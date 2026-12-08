@@ -1,0 +1,21 @@
+{
+  "name": "@types/command-line-args",
+  "version": "5.2.3",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/command-line-args",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-command-line-args/distfiles/command-line-args-5.2.3.tgz"
+  ],
+  "archiveSha256": "73960f523854533c07ea32fc408573e08aa967a17bad50ff058d2938eb019972",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-command-line-args/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-command-line-args.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/command-line-args",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

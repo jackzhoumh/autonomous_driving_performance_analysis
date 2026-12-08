@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-gast@0.6.0",
+  "sourceDirectory": "python-gast/src",
+  "treeSha256": "ab7b63de59ee866ea7a5be62c171bd115fb601f7eaf5e5d0320616c33ad56bdc"
+}

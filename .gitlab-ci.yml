@@ -1,0 +1,44 @@
+deploy-pages:
+  stage: deploy
+  image: ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")'
+  resource_group: gitlab-pages
+  environment:
+    name: gitlab-pages
+    url: $CI_PAGES_URL
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y --no-install-recommends build-essential ca-certificates cmake git python3 python3-venv unzip xz-utils
+    - |
+      node_archive=$(python3 -B - <<'PY'
+      from contextlib import redirect_stdout
+      import json
+      from pathlib import Path
+      import sys
+
+      sys.path.insert(0, 'tools/vendor')
+      from input_cache import Input, locked, prepare
+
+      seeds = json.loads(Path('buildtools/seeds.json').read_text(encoding='utf-8'))
+      node = seeds['platforms']['linux-x64']['node']
+      archive = Input(node['archive'], node['sha256'], node['url'])
+      with redirect_stdout(sys.stderr), locked('materialize-inputs'):
+          prepare([archive])
+      print(archive.destination)
+      PY
+      )
+      mkdir -p out/pages-node
+      tar -xJf "$node_archive" --strip-components=1 -C out/pages-node
+      export PATH="$CI_PROJECT_DIR/out/pages-node/bin:$PATH"
+  script:
+    - node tools/pages/release.mjs prepare
+    - |
+      tip=$(git ls-remote --exit-code --symref origin HEAD)
+      if ! printf '%s\n' "$tip" | grep -Fqx "$(printf 'ref: refs/heads/%s\tHEAD' "$CI_COMMIT_BRANCH")" ||
+         ! printf '%s\n' "$tip" | grep -Fqx "$(printf '%s\tHEAD' "$CI_COMMIT_SHA")"; then
+        printf 'The default branch changed after this pipeline started.\n' >&2
+        exit 1
+      fi
+  pages:
+    publish: out/pages

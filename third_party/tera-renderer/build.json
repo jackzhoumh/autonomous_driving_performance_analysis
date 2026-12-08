@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "Source build recipe requires verification",
+  "id": "vendor/tera-renderer@0.2.1",
+  "sourceDirectory": "tera-renderer/src",
+  "treeSha256": "f92c643d8c01d49313bb7b1102a424e24888bb35df3aaf42a4b963888b3b3a1b"
+}

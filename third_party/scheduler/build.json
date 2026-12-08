@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/scheduler",
+  "id": "vendor/scheduler@0.28.0",
+  "sourceDirectory": "scheduler/src",
+  "treeSha256": "e29656a7cb2d988505d8e0d1e195691e62349955d1f0425aa25b8f707540e02a"
+}

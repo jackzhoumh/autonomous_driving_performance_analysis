@@ -1,0 +1,13 @@
+{
+  "name": "acorn",
+  "version": "8.15.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/acornjs/acorn.git",
+  "revision": "6dc537416ad628b3959b3ff963fbdcfdb380e0a3",
+  "distributions": [
+    "acorn/distfiles/acorn-8.15.0.tgz"
+  ],
+  "archiveSha256": "1052f49846f0e1527edd71c8d99fb23a39858cec3f7586c4f39f21b5748bc582",
+  "archiveUrl": "https://codeload.github.com/acornjs/acorn/tar.gz/6dc537416ad628b3959b3ff963fbdcfdb380e0a3",
+  "localArchive": "acorn/source.tar.gz"
+}

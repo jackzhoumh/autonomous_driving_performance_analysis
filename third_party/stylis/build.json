@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/stylis@4.4.0",
+  "sourceDirectory": "stylis/src",
+  "treeSha256": "871f443ba8622ee624c1c1ccd07be582965827c9d05418c1def4834cc7567b5b"
+}

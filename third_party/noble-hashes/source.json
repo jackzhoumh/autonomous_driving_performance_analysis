@@ -1,0 +1,14 @@
+{
+  "name": "@noble/hashes",
+  "version": "2.4.0",
+  "kind": "upstream",
+  "origin": "https://github.com/paulmillr/noble-hashes",
+  "revision": "663c2aeeffc308ac0cded59bd32f7c212adacfc2",
+  "archiveUrl": "https://codeload.github.com/paulmillr/noble-hashes/tar.gz/663c2aeeffc308ac0cded59bd32f7c212adacfc2",
+  "archiveSha256": "ee5786c9daef2c202dc6a90e7a3d65e7dd91f9185b2f710227b9f22da7619878",
+  "localArchive": "noble-hashes/noble-hashes-663c2aeeffc308ac0cded59bd32f7c212adacfc2.tar.gz",
+  "revisionEvidence": "npm registry gitHead and upstream tag 2.4.0",
+  "distributions": [
+    "noble-hashes/distfiles/hashes-2.4.0.tgz"
+  ]
+}

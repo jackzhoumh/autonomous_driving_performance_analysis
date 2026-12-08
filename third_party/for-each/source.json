@@ -1,0 +1,13 @@
+{
+  "name": "for-each",
+  "version": "0.3.5",
+  "kind": "upstream",
+  "origin": "git+https://github.com/Raynos/for-each.git",
+  "revision": "45229651ed893773058ba9ccc42af8999014409f",
+  "distributions": [
+    "for-each/distfiles/for-each-0.3.5.tgz"
+  ],
+  "archiveSha256": "40218ff0f84a854552295eb775c241170f00a0db9b2f0deaabfd5b5530fe0834",
+  "archiveUrl": "https://codeload.github.com/Raynos/for-each/tar.gz/45229651ed893773058ba9ccc42af8999014409f",
+  "localArchive": "for-each/source.tar.gz"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-d3-delaunay@6.0.4",
+  "sourceDirectory": "types-d3-delaunay/src",
+  "treeSha256": "b32ed4ed7240e707572db4bb3e3773e06501d7262b48d22947b860775e6b28ec"
+}

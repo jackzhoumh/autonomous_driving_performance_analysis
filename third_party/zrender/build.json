@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/zrender@6.1.0",
+  "sourceDirectory": "zrender/src",
+  "treeSha256": "16ff5ac3013d32ad220f398ef60b28537215dcca2b6fa801a95fecbe0d7c9bf1"
+}

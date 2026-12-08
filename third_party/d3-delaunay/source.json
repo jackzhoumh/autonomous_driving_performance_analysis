@@ -1,0 +1,15 @@
+{
+  "name": "d3-delaunay",
+  "version": "6.0.6",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-delaunay",
+  "revision": "ab2aeceb50cd446034d310151319217ea18ce2ef",
+  "distributions": [
+    "d3-delaunay/distfiles/d3-delaunay-6.0.6.tgz"
+  ],
+  "archiveSha256": "5e0efbce68ee8b157d1a204dde1315a5b14bbf8e580058ba8e2dfd0f88bce839",
+  "archiveUrl": "https://codeload.github.com/d3/d3-delaunay/tar.gz/ab2aeceb50cd446034d310151319217ea18ce2ef",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-delaunay/d3-d3-delaunay-ab2aeceb50cd446034d310151319217ea18ce2ef.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

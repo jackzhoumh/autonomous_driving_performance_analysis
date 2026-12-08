@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/get-intrinsic@1.3.0",
+  "sourceDirectory": "get-intrinsic/src",
+  "treeSha256": "aa22e7fae717f18938328de8eeb2615458f8b8c8eef0d101b2754d2f35c61e2b"
+}

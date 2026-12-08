@@ -1,0 +1,15 @@
+{
+  "name": "@rc-component/notification",
+  "version": "2.1.1",
+  "kind": "upstream",
+  "origin": "https://github.com/react-component/notification",
+  "revision": "cea66a122c369b701c0c3d59f8ea329ca3be2220",
+  "distributions": [
+    "rc-component-notification/distfiles/notification-2.1.1.tgz"
+  ],
+  "archiveSha256": "f97b61aaa57b351b48f72f184d925cf52be2467d75b9ab0da064ebc93a95c3f9",
+  "archiveUrl": "https://codeload.github.com/react-component/notification/tar.gz/cea66a122c369b701c0c3d59f8ea329ca3be2220",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "rc-component-notification/react-component-notification-cea66a122c369b701c0c3d59f8ea329ca3be2220.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

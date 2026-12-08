@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-nan@1.3.2",
+  "sourceDirectory": "is-nan/src",
+  "treeSha256": "b3e76e46c724ef398c68017957ee7916202ccd7a88e4c58ee180b84e550d0878"
+}

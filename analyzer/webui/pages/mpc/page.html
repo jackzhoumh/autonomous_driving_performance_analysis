@@ -1,0 +1,44 @@
+<section id="solverPage" class="panel page" hidden>
+  <div class="row"><h2>MPC分析</h2><div class="row"><button id="solverExport" disabled>导出结果 JSON</button><button id="solverSvg" disabled>导出对照图 SVG</button></div></div>
+  <p id="mpcSourceStatus" class="muted" role="status"></p>
+  <div id="solverResult" data-jump="求解结果" data-jump-content></div>
+  <div id="modelRegistration"></div>
+  <div id="fourWsExperiment"><h3>复算参数</h3>
+  <p id="mpcReferenceStatus" class="muted" role="status"></p><div id="mpcReferenceTable"></div>
+  <div class="row options"><label>实验 <select id="solverVariant"><option value="baseline">基准：原参考复算</option><option value="zero_rate">变化率目标置零</option><option value="body_weight">车身航向权重 × 倍数</option><option value="smooth">空间航向插值</option></select></label><label>权重倍数 <input id="solverMultiplier" type="number" value="10" min="0" step="any"></label><label>迭代上限 <input id="solverIterations" type="number" value="8" min="1" max="100"></label>
+    <button id="solverRun" class="primary" disabled>重新计算</button><button id="solverReset">恢复录包参数</button><span id="mpcRunStatus" role="status" class="muted"></span>
+  </div>
+  <details id="mpcParameterFields"><summary data-jump>权重与约束</summary><p class="muted">留空继承当前周期的值。权重旁的单位对应目标通道。</p>
+    <h4>状态与控制权重 Q/R</h4><div id="mpcWeightFields" class="mpc-parameter-grid"></div>
+    <h4>约束</h4><div id="mpcLimitFields" class="mpc-parameter-grid"></div>
+    <details id="mpcAdvanced"><summary data-jump>高级 JSON</summary><textarea id="solverBounds" aria-label="优化参数 JSON" rows="7" spellcheck="false"></textarea></details>
+  </details>
+  <p id="mpcParamError" role="status" hidden></p>
+  <section id="mpcCostSection" aria-labelledby="mpcCostTitle">
+    <h3 id="mpcCostTitle">代价分项分析</h3>
+    <p id="mpcCostMeta" class="muted" role="status"></p>
+    <div class="row options">
+      <label>迭代轮次 <select id="mpcCostIteration" disabled></select></label>
+      <label>分项排序 <select id="mpcCostSort" disabled><option value="value">本轮代价降序</option><option value="change">变化量绝对值降序</option></select></label>
+      <span id="mpcCostState"></span>
+    </div>
+    <div id="mpcCostValues" hidden>
+      <div class="row options cost-summary">
+        <span><span>录包目标函数</span> <strong id="mpcRecordedTotal"></strong></span>
+        <span><span>复算 Total Cost</span> <strong id="mpcCostTotal"></strong></span>
+        <span id="mpcCrossSummary"></span>
+        <span id="mpcCostDeltaSummary" hidden><span>较上一轮</span> <strong id="mpcCostDelta"></strong></span>
+      </div>
+      <p id="mpcCostMismatch" role="status" hidden>分项之和与本轮求解器目标函数不一致。</p>
+      <p id="mpcRecordedCostNote" class="muted"></p>
+      <div class="table-scroll cost-table" id="mpcCostTable"></div>
+    </div>
+  </section>
+  <section id="solverFigure" aria-labelledby="solverFigureTitle">
+    <h3 id="solverFigureTitle">控制记录与复算目标对比</h3>
+    <svg id="solverChart" aria-label="控制记录与复算目标对比"></svg>
+    <div id="solverHover" class="hover"></div>
+    <div id="solverLegend" class="legend"></div>
+  </section>
+</div>
+</section>

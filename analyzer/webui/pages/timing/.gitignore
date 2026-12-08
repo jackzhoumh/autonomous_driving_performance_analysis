@@ -1,0 +1,6 @@
+# 运行耗时页组件分图、同图对比与计时导出快照
+*.timing.csv
+*.timing.svg
+*.latency.json
+*.debug.svg
+!page.html

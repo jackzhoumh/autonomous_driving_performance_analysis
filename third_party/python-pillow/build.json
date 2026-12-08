@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-pillow@13.0.0",
+  "sourceDirectory": "python-pillow/src",
+  "treeSha256": "1becded97b823c3d14f17b64a4e298c04a9b8e4c8bc38e8e2827a751a461d339"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/cross-spawn@7.0.6",
+  "sourceDirectory": "cross-spawn/src",
+  "treeSha256": "8d93ad4a23015a45b87970408b801adc76e5ab738706fbb46f1aa4a5a7d2fdc6"
+}

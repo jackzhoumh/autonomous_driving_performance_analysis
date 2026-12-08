@@ -1,0 +1,15 @@
+{
+  "name": "@antv/util",
+  "version": "3.3.11",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/util",
+  "revision": "426c79b89406cb6597575829f26fa93024e96fcc",
+  "distributions": [
+    "antv-util/distfiles/util-3.3.11.tgz"
+  ],
+  "archiveSha256": "9849cbbe644582e472675f4d817bd5ae747dedd6364bfe2a1eea00699ac0ba1b",
+  "archiveUrl": "https://codeload.github.com/antvis/util/tar.gz/426c79b89406cb6597575829f26fa93024e96fcc",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "antv-util/antvis-util-426c79b89406cb6597575829f26fa93024e96fcc.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

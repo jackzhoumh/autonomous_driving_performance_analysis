@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/x",
+  "id": "vendor/ant-design-x@2.10.0",
+  "sourceDirectory": "ant-design-x/src",
+  "treeSha256": "76830d19de536f0040e38a8f08d533cd8cfd155290a5df6b295dda9d3595ea84"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "github.com/yuin/goldmark",
+  "version": "v1.4.13",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/yuin/goldmark@v1.4.13",
+  "revision": "v1.4.13",
+  "goModule": "github.com/yuin/goldmark",
+  "goSum": "h1:fVcFKWvrslecOb/tg+Cc05dkeYx540o0FuFt3nUVDoE=",
+  "goModSum": "h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=",
+  "archiveSha256": "bb41a602b174345fda392c8ad83fcc93217c285c763699677630be90feb7a5e3",
+  "distributions": [],
+  "localArchive": "go-github.com--yuin--goldmark/v1.4.13.zip"
+}

@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-tzdata@2026.6",
+  "sourceDirectory": "python-tzdata/src",
+  "treeSha256": "32353cb06c3fafec5e27ef93a25544af2c6ed2b9bbce9e3936cd8e47de451d88"
+}

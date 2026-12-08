@@ -1,0 +1,6 @@
+# 轨迹一致性与平面坐标积分本地调试导出
+*.trajectory.csv
+*.trajectory.svg
+*.consistency.json
+*.debug.csv
+*.tmp.json

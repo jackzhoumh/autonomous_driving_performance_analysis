@@ -1,0 +1,11 @@
+# 母版 HTML/CSS 本地压缩预览与 DOM 缩短映射调试文件
+*.min.css
+*.min.html
+*.dom-map.json
+*.preview.html
+
+# 保护受控母版模板与样式源码
+!index.html
+!prompt.html
+!style.css
+!prompt.css

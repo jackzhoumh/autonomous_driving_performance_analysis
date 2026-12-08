@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/echarts@6.1.0",
+  "sourceDirectory": "echarts/src",
+  "treeSha256": "a4220e8aa47f46e758199572f7ca27c4d6ffa843345411e2062bc9d8fb54951a"
+}

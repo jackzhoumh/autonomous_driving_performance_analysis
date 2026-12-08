@@ -1,0 +1,13 @@
+{
+  "name": "lz4js",
+  "version": "0.2.0",
+  "kind": "upstream",
+  "origin": "git+ssh://git@github.com/Benzinga/lz4js.git",
+  "revision": "aa6be2ff78e2179f42695cfaa454ac6fec2f15ff",
+  "distributions": [
+    "lz4js/distfiles/lz4js-0.2.0.tgz"
+  ],
+  "archiveSha256": "851c4edba38b4c073e0b3cee2020eeb84da91e48e8b5afcdfff1f2b7c995893a",
+  "archiveUrl": "https://codeload.github.com/Benzinga/lz4js/tar.gz/aa6be2ff78e2179f42695cfaa454ac6fec2f15ff",
+  "localArchive": "lz4js/source.tar.gz"
+}

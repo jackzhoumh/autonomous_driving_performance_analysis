@@ -1,0 +1,13 @@
+{
+  "name": "minimatch",
+  "version": "11.0.4",
+  "kind": "upstream",
+  "origin": "git+ssh://git@github.com/isaacs/minimatch.git",
+  "revision": "f24eba95d759c794f9f2529a650b6f9418544228",
+  "distributions": [
+    "minimatch/distfiles/minimatch-11.0.4.tgz"
+  ],
+  "archiveSha256": "983df13596ce44cd34daca81487614233e4db28d90e6752848ea9a4942bb65a6",
+  "archiveUrl": "https://codeload.github.com/isaacs/minimatch/tar.gz/f24eba95d759c794f9f2529a650b6f9418544228",
+  "localArchive": "minimatch/source.tar.gz"
+}

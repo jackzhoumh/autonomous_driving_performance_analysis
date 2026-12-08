@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/has-symbols@1.1.0",
+  "sourceDirectory": "has-symbols/src",
+  "treeSha256": "383e109ad579f38ee74828820555125280f880cb0cfa930e1c98f1fcad7b6290"
+}

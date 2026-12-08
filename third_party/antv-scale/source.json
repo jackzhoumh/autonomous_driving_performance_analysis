@@ -1,0 +1,15 @@
+{
+  "name": "@antv/scale",
+  "version": "0.5.2",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/scale",
+  "revision": "9d85dfa5a53564a857235f14dfbad8991409882a",
+  "distributions": [
+    "antv-scale/distfiles/scale-0.5.2.tgz"
+  ],
+  "archiveSha256": "32f80608445a62ebee7ecf7d4b506021c21c59d32c91fedd3b6b6f358edfc7ab",
+  "archiveUrl": "https://codeload.github.com/antvis/scale/tar.gz/9d85dfa5a53564a857235f14dfbad8991409882a",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "antv-scale/antvis-scale-9d85dfa5a53564a857235f14dfbad8991409882a.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

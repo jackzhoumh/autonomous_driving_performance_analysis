@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/cytoscape-fcose@2.2.0",
+  "sourceDirectory": "cytoscape-fcose/src",
+  "treeSha256": "639fa90eed1f1293ef1a998b4c9dbcdc00ae23644c1bcb8f73fd16ca8fc6ec38"
+}

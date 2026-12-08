@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/node-gyp-build@4.8.4",
+  "sourceDirectory": "node-gyp-build/src",
+  "treeSha256": "9613ad879fa38d593c9f4abaac914f4b00b82dca1061ed284bb83e3b9cad0a05"
+}

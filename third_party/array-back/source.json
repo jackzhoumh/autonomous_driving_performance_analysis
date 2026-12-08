@@ -1,0 +1,15 @@
+{
+  "name": "array-back",
+  "version": "6.2.3",
+  "kind": "upstream",
+  "origin": "https://github.com/75lb/array-back",
+  "revision": "28e66ae2cee8a46d8e99eb3459d166376e73f0ba",
+  "distributions": [
+    "array-back/distfiles/array-back-6.2.3.tgz"
+  ],
+  "archiveSha256": "8fda9f0f101d47f8a52d2c605753cc4b460311e0721baaaae240044741c2628f",
+  "archiveUrl": "https://codeload.github.com/75lb/array-back/tar.gz/28e66ae2cee8a46d8e99eb3459d166376e73f0ba",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "array-back/75lb-array-back-28e66ae2cee8a46d8e99eb3459d166376e73f0ba.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

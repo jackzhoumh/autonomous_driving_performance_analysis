@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/core",
+  "id": "vendor/xstate@5.33.4",
+  "sourceDirectory": "xstate/src",
+  "treeSha256": "2462f377ccbeb245fff78b06b3aac0b27f615661ded9749c4eb17df751b06e90"
+}

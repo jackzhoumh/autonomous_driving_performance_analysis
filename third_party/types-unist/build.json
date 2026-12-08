@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-unist@3.0.3",
+  "sourceDirectory": "types-unist/src",
+  "treeSha256": "df910676a1848b77dbf19eae5f53a84db8fdaf07a54ffa95a63d4a4af4b69af2"
+}

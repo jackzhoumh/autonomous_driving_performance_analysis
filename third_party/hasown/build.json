@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/hasown@2.0.4",
+  "sourceDirectory": "hasown/src",
+  "treeSha256": "d04bd7ba497339e5e27ff1ad0db057b517879f92cd01d151319ac8d2f8770be1"
+}

@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-scipy@1.18.0",
+  "sourceDirectory": "python-scipy/src",
+  "treeSha256": "6916910977114d37f1a41eb2815b1a55576dbe0137d55bbb24f81260204dae18"
+}

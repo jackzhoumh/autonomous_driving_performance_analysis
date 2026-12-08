@@ -1,0 +1,13 @@
+{
+  "name": "fsevents",
+  "version": "2.3.3",
+  "kind": "upstream",
+  "origin": "git+https://github.com/fsevents/fsevents.git",
+  "revision": "2db891e51aa0f2975c5eaaf6aa30f13d720a830a",
+  "distributions": [
+    "fsevents/distfiles/fsevents-2.3.3.tgz"
+  ],
+  "archiveSha256": "b08d6c3005ca4b0b256bac9f9f5021dfc524ada0320663c8e0528924dcfeac87",
+  "archiveUrl": "https://codeload.github.com/fsevents/fsevents/tar.gz/2db891e51aa0f2975c5eaaf6aa30f13d720a830a",
+  "localArchive": "fsevents/source.tar.gz"
+}

@@ -1,0 +1,35 @@
+# 全局依赖与虚拟环境
+/node_modules/
+/.npm-cache/
+/.venv/
+/.venv-*/
+
+# Git 网页预览入口
+!/index.html
+
+# 统一编译、发布与回归验证输出
+/out/
+/dist/
+/artifacts/
+/output/
+/.playwright-cli/
+
+# 编辑器、本地 Agent 状态与操作系统元数据
+/.vscode/
+/.idea/
+/.agents/
+/.codex/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# 全局 Python 字节码兜底
+__pycache__/
+*.py[cod]
+
+# 保护地开发指南与验收文档的根级入口
+!/AGENTS.md
+!/VALIDATION.md

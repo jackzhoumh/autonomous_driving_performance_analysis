@@ -1,0 +1,13 @@
+{
+  "name": "fzstd",
+  "version": "0.1.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/101arrowz/fzstd.git",
+  "revision": "807a854cac2c5766ef030832cc5b66482dc7ca8a",
+  "distributions": [
+    "fzstd/distfiles/fzstd-0.1.1.tgz"
+  ],
+  "archiveSha256": "b375897224d3af415b0355110c04faa25369202be83746886a74bb24a1ac6121",
+  "archiveUrl": "https://codeload.github.com/101arrowz/fzstd/tar.gz/807a854cac2c5766ef030832cc5b66482dc7ca8a",
+  "localArchive": "fzstd/source.tar.gz"
+}

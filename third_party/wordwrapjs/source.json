@@ -1,0 +1,15 @@
+{
+  "name": "wordwrapjs",
+  "version": "5.1.1",
+  "kind": "upstream",
+  "origin": "https://github.com/75lb/wordwrapjs",
+  "revision": "a7555f4d13f16ee3babd2113ade130c41a77ee2d",
+  "distributions": [
+    "wordwrapjs/distfiles/wordwrapjs-5.1.1.tgz"
+  ],
+  "archiveSha256": "97be1a56e36b8767b8fe65b123af51ab4c8639ab190ff9b57631263e3022e676",
+  "archiveUrl": "https://codeload.github.com/75lb/wordwrapjs/tar.gz/a7555f4d13f16ee3babd2113ade130c41a77ee2d",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "wordwrapjs/75lb-wordwrapjs-a7555f4d13f16ee3babd2113ade130c41a77ee2d.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

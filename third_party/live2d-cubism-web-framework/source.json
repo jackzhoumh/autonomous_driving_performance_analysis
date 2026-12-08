@@ -1,0 +1,12 @@
+{
+  "name": "live2d-cubism-web-framework",
+  "version": "5-r.5",
+  "kind": "upstream",
+  "origin": "https://github.com/Live2D/CubismWebFramework",
+  "revision": "5-r.5",
+  "commit": "198a3769c26c",
+  "distributions": [],
+  "archiveUrl": "https://codeload.github.com/Live2D/CubismWebFramework/tar.gz/refs/tags/5-r.5",
+  "archiveSha256": "c469549d2f6388ed866b6744b95267cbcbfe30928ee41a0c6ff8d2891a3ccc24",
+  "localArchive": "live2d-cubism-web-framework/CubismWebFramework-5-r.5.tar.gz"
+}

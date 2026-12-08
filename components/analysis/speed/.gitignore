@@ -1,0 +1,6 @@
+# 变步长加加速度车速积分本地调试导出
+*.speed.csv
+*.speed.svg
+*.jerk-trace.json
+*.debug.csv
+*.tmp.json

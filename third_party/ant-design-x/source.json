@@ -1,0 +1,16 @@
+{
+  "name": "@ant-design/x",
+  "version": "2.10.0",
+  "kind": "upstream",
+  "origin": "https://github.com/ant-design/x",
+  "revision": "da08db16714b608d7f5db248c2b2fcc30a756660",
+  "distributions": [
+    "ant-design-x/distfiles/x-2.10.0.tgz"
+  ],
+  "archiveSha256": "6baf51aee2b761986db672e173fc0e38d5e458ee7bf6624a821b7915daf21172",
+  "archiveUrl": "https://codeload.github.com/ant-design/x/tar.gz/da08db16714b608d7f5db248c2b2fcc30a756660",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "ant-design-x/ant-design-x-da08db16714b608d7f5db248c2b2fcc30a756660.tar.gz",
+  "revisionEvidence": "refs/tags/2.10.0",
+  "subdirectory": "packages/x"
+}

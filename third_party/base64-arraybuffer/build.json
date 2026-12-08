@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/base64-arraybuffer@1.0.2",
+  "sourceDirectory": "base64-arraybuffer/src",
+  "treeSha256": "490a53b8c80193a61fe65f78fdc0d95484b0ff4089b63af67a6c56ff1806b38d"
+}

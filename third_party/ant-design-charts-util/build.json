@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "Expanded npm release; independent upstream rebuild not verified.",
+  "id": "vendor/ant-design-charts-util@0.0.3",
+  "sourceDirectory": "ant-design-charts-util/src",
+  "treeSha256": "da236053003cd39c9970e0fcb1342690921c30142739410a97d562ba3f3895bb"
+}

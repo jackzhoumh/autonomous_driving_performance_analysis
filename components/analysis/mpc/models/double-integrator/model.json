@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "double-integrator",
+  "revision": "1",
+  "states": [
+    {
+      "id": "position",
+      "unit": "m"
+    },
+    {
+      "id": "velocity",
+      "unit": "m/s"
+    }
+  ],
+  "controls": [
+    {
+      "id": "acceleration",
+      "unit": "m/s²"
+    }
+  ],
+  "parameters": [],
+  "stageOutputs": [
+    {
+      "id": "position",
+      "unit": "m"
+    },
+    {
+      "id": "velocity",
+      "unit": "m/s"
+    },
+    {
+      "id": "acceleration",
+      "unit": "m/s²"
+    }
+  ],
+  "terminalOutputs": [
+    {
+      "id": "position",
+      "unit": "m"
+    },
+    {
+      "id": "velocity",
+      "unit": "m/s"
+    }
+  ],
+  "timeGrid": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "recordMapping": "registered-inputs",
+  "acados": {
+    "modelScript": "generate.py"
+  },
+  "acado": {
+    "generator": "reference.cpp",
+    "exportDirectory": "export_reference",
+    "sourceSha256": "94e996c313e02a507b525b18ed3de6712b74edd6bb4773a42dded3d9f386cc85"
+  }
+}

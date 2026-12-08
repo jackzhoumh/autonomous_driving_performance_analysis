@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-geojson@7946.0.16",
+  "sourceDirectory": "types-geojson/src",
+  "treeSha256": "918d42d2ab8dfb5a4ee327012c5272fdde793fa33e7b452ea26f15b5bbb851e0"
+}

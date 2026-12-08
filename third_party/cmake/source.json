@@ -1,0 +1,11 @@
+{
+  "kind": "upstream",
+  "name": "cmake",
+  "version": "3.28.3",
+  "revision": "v3.28.3",
+  "archiveSha256": "0a392a318df22a7449fa95a185cd18795bb5d9825b40fae734ff95c191a2294c",
+  "archiveUrl": "https://codeload.github.com/Kitware/CMake/tar.gz/v3.28.3",
+  "origin": "https://codeload.github.com/Kitware/CMake/tar.gz/v3.28.3",
+  "distributions": [],
+  "localArchive": "cmake/source.tar.gz"
+}

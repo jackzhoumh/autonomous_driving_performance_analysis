@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/javascript-obfuscator@5.10.1",
+  "sourceDirectory": "javascript-obfuscator/src",
+  "treeSha256": "508055e5a6646da47b3f57d81d50b0b83a560479332c9df6dcc362c9a5645b1c"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "d3-dsv",
+  "version": "3.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-dsv",
+  "revision": "485751b00344f95f0fd9aee75e262ee09eef7f88",
+  "distributions": [
+    "d3-dsv/distfiles/d3-dsv-3.0.2.tgz"
+  ],
+  "archiveSha256": "e96b9ba08f3a868245785efaea95c09ea6e6c3f82816975682604e1cd1696d23",
+  "archiveUrl": "https://codeload.github.com/d3/d3-dsv/tar.gz/485751b00344f95f0fd9aee75e262ee09eef7f88",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-dsv/d3-d3-dsv-485751b00344f95f0fd9aee75e262ee09eef7f88.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

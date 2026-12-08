@@ -1,0 +1,8 @@
+{
+  "builder": "go-binary",
+  "binary": "tsgo",
+  "entry": "./cmd/tsgo",
+  "id": "vendor/typescript@7.0.2",
+  "sourceDirectory": "typescript/src",
+  "treeSha256": "fac8d452d7aa98216cba890b6debb25c9aaae9dd43eed629e1ec1532cb56ec67"
+}

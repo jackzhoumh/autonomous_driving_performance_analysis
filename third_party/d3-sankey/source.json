@@ -1,0 +1,15 @@
+{
+  "name": "d3-sankey",
+  "version": "0.12.3",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-sankey",
+  "revision": "bb7233ea0004669878d922e55fe83084ef3cb555",
+  "distributions": [
+    "d3-sankey/distfiles/d3-sankey-0.12.3.tgz"
+  ],
+  "archiveSha256": "269ccd4e9f5b988649be961f79fc4f99f3763e6b720d28e21ab5f504f30c69c3",
+  "archiveUrl": "https://codeload.github.com/d3/d3-sankey/tar.gz/bb7233ea0004669878d922e55fe83084ef3cb555",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-sankey/d3-d3-sankey-bb7233ea0004669878d922e55fe83084ef3cb555.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

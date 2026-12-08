@@ -1,0 +1,15 @@
+{
+  "name": "cytoscape",
+  "version": "3.35.0",
+  "kind": "upstream",
+  "origin": "https://github.com/cytoscape/cytoscape.js",
+  "revision": "72c580c2ba4b1b4e774bf36f5b9030e327b75e1c",
+  "distributions": [
+    "cytoscape/distfiles/cytoscape-3.35.0.tgz"
+  ],
+  "archiveSha256": "aea77865803714f42f9b74429989bbb708fa3565a4a5c2fe0d904fc5328c92ab",
+  "archiveUrl": "https://codeload.github.com/cytoscape/cytoscape.js/tar.gz/72c580c2ba4b1b4e774bf36f5b9030e327b75e1c",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "cytoscape/cytoscape-cytoscape.js-72c580c2ba4b1b4e774bf36f5b9030e327b75e1c.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

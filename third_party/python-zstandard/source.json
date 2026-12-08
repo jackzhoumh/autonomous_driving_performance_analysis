@@ -1,0 +1,24 @@
+{
+  "name": "zstandard",
+  "version": "0.25.0",
+  "kind": "upstream",
+  "origin": {
+    "Documentation": "https://python-zstandard.readthedocs.io/en/latest/",
+    "Homepage": "https://github.com/indygreg/python-zstandard"
+  },
+  "revision": null,
+  "distributions": [
+    "python-zstandard/distfiles/zstandard-0.25.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  ],
+  "archiveSha256": "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b",
+  "archiveUrl": "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz",
+  "githubRelease": {
+    "repository": "https://github.com/indygreg/python-zstandard",
+    "tag": "0.25.0",
+    "revision": "7a77a7510b8ce068e4a103d29aea1b5ec829d8b6",
+    "archiveUrl": "https://codeload.github.com/indygreg/python-zstandard/tar.gz/7a77a7510b8ce068e4a103d29aea1b5ec829d8b6",
+    "archiveSha256": "f62d2a22ff5041d885f65e4c5bc81fb13d1d0dcaf5ef96d1123f4577261fdf76"
+  },
+  "versionEvidence": "The 0.25.0 release source distribution shares 97 identical files with the [GitHub tag](https://github.com/indygreg/python-zstandard/tree/7a77a7510b8ce068e4a103d29aea1b5ec829d8b6). Its seven additional files are packaging metadata. Build the wheel from the recorded sdist.",
+  "localArchive": "python-zstandard/zstandard-0.25.0.tar.gz"
+}

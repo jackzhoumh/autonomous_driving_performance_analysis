@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-resize-observer@1.1.2",
+  "sourceDirectory": "rc-component-resize-observer/src",
+  "treeSha256": "77faad510595ea49417b917ba11f7b1e01eaf60e099f1f833378bd6bb8a152f4"
+}

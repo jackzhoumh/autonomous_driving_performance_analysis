@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-color-picker@3.1.1",
+  "sourceDirectory": "rc-component-color-picker/src",
+  "treeSha256": "4897efba2094cc589063e41dacabba8dc6426d6563e897c68cb7fbbfb2d5a80f"
+}

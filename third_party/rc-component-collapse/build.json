@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-collapse@1.3.0",
+  "sourceDirectory": "rc-component-collapse/src",
+  "treeSha256": "a5f7ce00ca073baad83d9c5c4bee41465bb1f581b1c297db1dc85037ea598a2d"
+}

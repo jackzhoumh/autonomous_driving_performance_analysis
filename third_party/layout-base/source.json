@@ -1,0 +1,15 @@
+{
+  "name": "layout-base",
+  "version": "2.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/iVis-at-Bilkent/layout-base",
+  "revision": "3f7549940feef31416cc35ef8256282ebc4d1ecd",
+  "distributions": [
+    "layout-base/distfiles/layout-base-2.0.1.tgz"
+  ],
+  "archiveSha256": "a4931f675297d347ad3a0e63d3af5a91e1a7f37377d4c7c77bcd3e345e97589f",
+  "archiveUrl": "https://codeload.github.com/iVis-at-Bilkent/layout-base/tar.gz/3f7549940feef31416cc35ef8256282ebc4d1ecd",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "layout-base/iVis-at-Bilkent-layout-base-3f7549940feef31416cc35ef8256282ebc4d1ecd.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

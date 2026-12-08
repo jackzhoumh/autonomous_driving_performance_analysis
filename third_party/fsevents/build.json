@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/fsevents@2.3.3",
+  "sourceDirectory": "fsevents/src",
+  "treeSha256": "9c29ea4f84dfcaa34797c582dcb8bcb5f02bdfb2033d1a03a1f0919ae99f96f2"
+}

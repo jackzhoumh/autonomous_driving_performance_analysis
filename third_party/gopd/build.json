@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/gopd@1.2.0",
+  "sourceDirectory": "gopd/src",
+  "treeSha256": "5bacbdc489257a375a4e80b4b93f6f67f3f30aac0d35fe335b2bb47a33b02d20"
+}

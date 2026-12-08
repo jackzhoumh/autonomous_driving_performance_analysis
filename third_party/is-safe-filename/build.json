@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-safe-filename@0.1.1",
+  "sourceDirectory": "is-safe-filename/src",
+  "treeSha256": "137194584c10cec0c1a0883b06dd0bd890044680e3ca4887f1913b28c298146e"
+}

@@ -1,0 +1,5 @@
+# 速度序列页四条车速曲线本地导出快照
+*.speed.csv
+*.speed.svg
+*.debug.svg
+!page.html

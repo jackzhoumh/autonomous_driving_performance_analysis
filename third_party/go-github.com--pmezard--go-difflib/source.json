@@ -1,0 +1,13 @@
+{
+  "name": "github.com/pmezard/go-difflib",
+  "version": "v1.0.0",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/pmezard/go-difflib@v1.0.0",
+  "revision": "v1.0.0",
+  "goModule": "github.com/pmezard/go-difflib",
+  "goSum": "h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=",
+  "goModSum": "h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=",
+  "archiveSha256": "de04cecc1a4b8d53e4357051026794bcbc54f2e6a260cfac508ce69d5d6457a0",
+  "distributions": [],
+  "localArchive": "go-github.com--pmezard--go-difflib/v1.0.0.zip"
+}

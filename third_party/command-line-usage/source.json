@@ -1,0 +1,15 @@
+{
+  "name": "command-line-usage",
+  "version": "7.0.4",
+  "kind": "upstream",
+  "origin": "https://github.com/75lb/command-line-usage",
+  "revision": "f3dbb83dd7883b72a8bf84df9234bc8bb784d926",
+  "distributions": [
+    "command-line-usage/distfiles/command-line-usage-7.0.4.tgz"
+  ],
+  "archiveSha256": "c1551504f7d5b47a19f7c8c79c0be17b68c7a783ef6741c6922aff66ab2687f7",
+  "archiveUrl": "https://codeload.github.com/75lb/command-line-usage/tar.gz/f3dbb83dd7883b72a8bf84df9234bc8bb784d926",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "command-line-usage/75lb-command-line-usage-f3dbb83dd7883b72a8bf84df9234bc8bb784d926.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

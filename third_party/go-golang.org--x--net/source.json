@@ -1,0 +1,13 @@
+{
+  "name": "golang.org/x/net",
+  "version": "v0.56.0",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/golang.org/x/net@v0.56.0",
+  "revision": "v0.56.0",
+  "goModule": "golang.org/x/net",
+  "goSum": "h1:Rw8j/hFzGvJUZwNBXnAtf5sVDVt+65SK2C7IxCxZt5o=",
+  "goModSum": "h1:D3Ku6r+V6JROoZK144D2XfMHFcMq/0zSfLelVTCFKec=",
+  "archiveSha256": "bbc975b3ec9cd86892cfc515badc125657e135c00162d0da5de33f6d07930464",
+  "distributions": [],
+  "localArchive": "go-golang.org--x--net/v0.56.0.zip"
+}

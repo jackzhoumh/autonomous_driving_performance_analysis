@@ -1,0 +1,13 @@
+{
+  "name": "npm-run-path",
+  "version": "4.0.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/sindresorhus/npm-run-path.git",
+  "revision": "09c9017b77591ced1723bd71ef9f3b5e72349268",
+  "distributions": [
+    "npm-run-path/distfiles/npm-run-path-4.0.1.tgz"
+  ],
+  "archiveSha256": "a91f17633dfb8fce09a882540b6f798d0e72d16c713460ed6bbf1c570c579308",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/npm-run-path/tar.gz/09c9017b77591ced1723bd71ef9f3b5e72349268",
+  "localArchive": "npm-run-path/source.tar.gz"
+}

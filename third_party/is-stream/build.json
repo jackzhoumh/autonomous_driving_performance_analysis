@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-stream@2.0.1",
+  "sourceDirectory": "is-stream/src",
+  "treeSha256": "a5172af63dabf76bdd83af600e75e58521de82238f0af7e8afd137677c6620cd"
+}

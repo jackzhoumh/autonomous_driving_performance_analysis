@@ -1,0 +1,15 @@
+{
+  "versions": {
+    "go": "go version go1.26.1 linux/amd64"
+  },
+  "inputs": {
+    "github.com/bufbuild/protocompile": "v0.14.1",
+    "google.golang.org/protobuf": "v1.36.6",
+    "golang.org/x/sync": "v0.21.0",
+    "bridge": "bffdb334c10c582b322bd03c02d6ad9d656aac86ebcd6b362ba67b1ea702486e"
+  },
+  "hashes": {
+    "wasm_exec.js": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",
+    "protocompile.wasm": "8460e7d80a1281e362e2bf0d5f18d803e981768fa990b0280ded692f5b8fc412"
+  }
+}

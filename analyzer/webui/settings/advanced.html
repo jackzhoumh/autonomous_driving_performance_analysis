@@ -1,0 +1,10 @@
+<section id="settings-advanced" role="tabpanel" aria-labelledby="settings-tab-advanced" tabindex="0" hidden>
+      <div id="startupDiagnosticsField" data-help="startupDiagnostics" data-jump="启动诊断与预览提示"></div>
+      <div id="hintDelayField" data-help="tooltipDelaySec" data-jump="悬停与长按提示阈值"></div>
+      <div class="row options integration-settings" data-jump="积分起点">
+        <label>坐标积分起点 <select id="trajectoryIntegrationAnchor" class="integration-anchor-select"></select></label>
+        <label>航向角积分起点 <select id="headingIntegrationAnchor" class="integration-anchor-select"></select></label>
+        <label>速度积分起点 <select id="speedIntegrationAnchor" class="integration-anchor-select"></select></label>
+      </div>
+      <p>故障规则支持 physicalMeaning。dictionaries.physical 可按“来源.字段路径”或“来源.字段路径#位号”设置物理含义。字段路径为声明式配置，不执行脚本。</p><p class="muted">timingSignals 可配置其他耗时字段的主题、路径、组件、名称、分类与单位。</p><button id="refreshJson" data-jump="高级 JSON">将表单更新到 JSON</button><div id="profileRawField"></div>
+    </section>

@@ -1,0 +1,15 @@
+{
+  "name": "space-separated-tokens",
+  "version": "2.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/space-separated-tokens",
+  "revision": "faaabb2a4d24bf5c61cc7125484ca805ad0aae67",
+  "distributions": [
+    "space-separated-tokens/distfiles/space-separated-tokens-2.0.2.tgz"
+  ],
+  "archiveSha256": "94e9150c96f1dcc43e285f47f8c34a204512966ffce03a9bc64b4f57e132367c",
+  "archiveUrl": "https://codeload.github.com/wooorm/space-separated-tokens/tar.gz/faaabb2a4d24bf5c61cc7125484ca805ad0aae67",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "space-separated-tokens/wooorm-space-separated-tokens-faaabb2a4d24bf5c61cc7125484ca805ad0aae67.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@duckdb/duckdb-wasm",
+  "version": "1.32.0",
+  "kind": "upstream",
+  "origin": "https://github.com/duckdb/duckdb-wasm",
+  "revision": "a20b8290e79e37a7b914e62621aa412d69ba95fc",
+  "distributions": [
+    "duckdb-duckdb-wasm/distfiles/duckdb-wasm-1.32.0.tgz"
+  ],
+  "archiveSha256": "78208375790f528ed6579fa6712e70c0b2eca5927ef7a5051f8d1094122cd9a3",
+  "archiveUrl": "https://codeload.github.com/duckdb/duckdb-wasm/tar.gz/a20b8290e79e37a7b914e62621aa412d69ba95fc",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "licenseSource": {
+    "url": "https://raw.githubusercontent.com/duckdb/duckdb-wasm/a20b8290e79e37a7b914e62621aa412d69ba95fc/LICENSE",
+    "sha256": "7e17fd31249fa875cb3b1c5e05c6c3e99b75509f6a2804ca176c217834de1dcb"
+  },
+  "localArchive": "duckdb-duckdb-wasm/duckdb-duckdb-wasm-a20b8290e79e37a7b914e62621aa412d69ba95fc.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "packages/duckdb-wasm",
+  "versionEvidence": "The npm publisher identifies this exact commit; the source package manifest declares 1.11.0."
+}

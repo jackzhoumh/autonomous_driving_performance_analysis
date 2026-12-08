@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "plot",
+  "id": "vendor/antv-g2-extension-plot@0.2.2",
+  "sourceDirectory": "antv-g2-extension-plot/src",
+  "treeSha256": "b0602483a6f8b49559ce48d5996c8e84d50eee1815abba55978aea5ef60ff647"
+}

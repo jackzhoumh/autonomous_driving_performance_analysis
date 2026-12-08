@@ -1,0 +1,16 @@
+{
+  "name": "@dnd-kit/accessibility",
+  "version": "3.1.1",
+  "kind": "upstream",
+  "origin": "https://github.com/clauderic/dnd-kit",
+  "revision": "2ed036393f80066423545acfe1b394ca0822c1fe",
+  "distributions": [
+    "dnd-kit-accessibility/distfiles/accessibility-3.1.1.tgz"
+  ],
+  "archiveSha256": "18165982eae55d9bc06289a55da083b40cad08fb9b477b5d0fb7cc484f6bab84",
+  "archiveUrl": "https://codeload.github.com/clauderic/dnd-kit/tar.gz/2ed036393f80066423545acfe1b394ca0822c1fe",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "dnd-kit-accessibility/clauderic-dnd-kit-2ed036393f80066423545acfe1b394ca0822c1fe.tar.gz",
+  "revisionEvidence": "refs/tags/@dnd-kit/accessibility@3.1.1",
+  "subdirectory": "packages/accessibility"
+}

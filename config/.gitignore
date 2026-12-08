@@ -1,0 +1,6 @@
+# 本地未加密口令环境变量与临时凭据覆盖文件
+.env*
+*.local.json
+*.secret.json
+*.bak
+!auth-credentials.json

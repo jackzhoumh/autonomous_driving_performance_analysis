@@ -1,0 +1,20 @@
+{
+  "name": "@bufbuild/protobuf",
+  "version": "2.17.0",
+  "kind": "upstream",
+  "origin": "https://github.com/bufbuild/protobuf-es",
+  "revision": "01a8c3b7c95d17758c641b2b9e8ee2f14a3ee9d7",
+  "distributions": [
+    "bufbuild-protobuf/distfiles/protobuf-2.17.0.tgz"
+  ],
+  "archiveSha256": "0eb725e2eacad7cc266ac6a622fe66471f9b626cfb328733f3406481f4a097b6",
+  "archiveUrl": "https://codeload.github.com/bufbuild/protobuf-es/tar.gz/01a8c3b7c95d17758c641b2b9e8ee2f14a3ee9d7",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "licenseSource": {
+    "url": "https://raw.githubusercontent.com/bufbuild/protobuf-es/01a8c3b7c95d17758c641b2b9e8ee2f14a3ee9d7/LICENSE",
+    "sha256": "c04b4216f1cd4c5a4f7fb2f2a1b0ae70d847e9e0cac7c9dee9bf8cc03177c449"
+  },
+  "localArchive": "bufbuild-protobuf/bufbuild-protobuf-es-01a8c3b7c95d17758c641b2b9e8ee2f14a3ee9d7.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "packages/protobuf"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "github.com/peter-evans/patience",
+  "version": "v0.3.0",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/peter-evans/patience@v0.3.0",
+  "revision": "v0.3.0",
+  "goModule": "github.com/peter-evans/patience",
+  "goSum": "h1:rX0JdJeepqdQl1Sk9c9uvorjYYzL2TfgLX1adqYm9cA=",
+  "goModSum": "h1:Kmxu5sY1NmBLFSStvXjX1wS9mIv7wMcP/ubucyMOAu0=",
+  "archiveSha256": "c906874fce4ff10415a537779adbad62414240af8e3be1db0170fa50360a5f90",
+  "distributions": [],
+  "localArchive": "go-github.com--peter-evans--patience/v0.3.0.zip"
+}

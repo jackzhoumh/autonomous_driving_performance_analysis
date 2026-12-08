@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-setuptools-scm@10.3.4",
+  "sourceDirectory": "python-setuptools-scm/src",
+  "treeSha256": "a1d0d2347775b7f31a8245f28259c37d2f07c242e251eea1beb5cf5e3d210efb"
+}

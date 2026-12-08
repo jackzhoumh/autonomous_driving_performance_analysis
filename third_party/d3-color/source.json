@@ -1,0 +1,15 @@
+{
+  "name": "d3-color",
+  "version": "3.1.1",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-color",
+  "revision": "67b05a924a85e79016254dbbd5ddccc46f51edc6",
+  "distributions": [
+    "d3-color/distfiles/d3-color-3.1.1.tgz"
+  ],
+  "archiveSha256": "177cb58faf40e30df8979a2e14cab3164ae885335e60d34c4402d9573e8ade11",
+  "archiveUrl": "https://codeload.github.com/d3/d3-color/tar.gz/67b05a924a85e79016254dbbd5ddccc46f51edc6",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-color/d3-d3-color-67b05a924a85e79016254dbbd5ddccc46f51edc6.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

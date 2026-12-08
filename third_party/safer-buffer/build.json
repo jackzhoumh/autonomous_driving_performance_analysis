@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/safer-buffer@2.1.2",
+  "sourceDirectory": "safer-buffer/src",
+  "treeSha256": "f61035a41403bc38fa71392855ab5d51f2e35fbe44facc5630286e63fc35425c"
+}

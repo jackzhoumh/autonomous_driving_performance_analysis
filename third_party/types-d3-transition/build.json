@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-d3-transition@3.0.9",
+  "sourceDirectory": "types-d3-transition/src",
+  "treeSha256": "82b77991ac01caa5e5ecbed9e9c3c55f0cfc4b85ad42f7063569f1a8c6425aaa"
+}

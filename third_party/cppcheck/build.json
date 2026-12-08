@@ -1,0 +1,11 @@
+{
+  "builder": "cmake",
+  "subdirectory": "",
+  "options": [
+    "-DBUILD_GUI=OFF",
+    "-DBUILD_TESTS=OFF"
+  ],
+  "id": "toolchain/cppcheck@2.18.0",
+  "sourceDirectory": "cppcheck/src",
+  "treeSha256": "4adf29736a1dd1944cf8c218a47fcf13c8557e2a4d277505e63fc443183db3fb"
+}

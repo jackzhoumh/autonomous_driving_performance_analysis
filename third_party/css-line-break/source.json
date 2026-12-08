@@ -1,0 +1,15 @@
+{
+  "name": "css-line-break",
+  "version": "2.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/niklasvh/css-line-break",
+  "revision": "96bcee7ee8eba7de4a0ec9c2733884501f6320de",
+  "distributions": [
+    "css-line-break/distfiles/css-line-break-2.1.0.tgz"
+  ],
+  "archiveSha256": "cd37a67c7a6ae84a8d3bb6a48483e2a9819d31f8342969395cbf709bbaaec6c2",
+  "archiveUrl": "https://codeload.github.com/niklasvh/css-line-break/tar.gz/96bcee7ee8eba7de4a0ec9c2733884501f6320de",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "css-line-break/niklasvh-css-line-break-96bcee7ee8eba7de4a0ec9c2733884501f6320de.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

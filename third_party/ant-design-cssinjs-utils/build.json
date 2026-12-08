@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/ant-design-cssinjs-utils@2.1.2",
+  "sourceDirectory": "ant-design-cssinjs-utils/src",
+  "treeSha256": "8e61114814e8914aa94cc4fa5eca6d7127af262977ced1cf325813ca6343d8c0"
+}

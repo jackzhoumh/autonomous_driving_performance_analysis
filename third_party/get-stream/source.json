@@ -1,0 +1,13 @@
+{
+  "name": "get-stream",
+  "version": "6.0.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/sindresorhus/get-stream.git",
+  "revision": "c17901233590aa49675a7fd0f42d70b9bed1c580",
+  "distributions": [
+    "get-stream/distfiles/get-stream-6.0.1.tgz"
+  ],
+  "archiveSha256": "2cbff34e43f5b1523030d44d82ea8b9dd2a0037d1d29a19f6b435fa9d86b8e3e",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/get-stream/tar.gz/c17901233590aa49675a7fd0f42d70b9bed1c580",
+  "localArchive": "get-stream/source.tar.gz"
+}

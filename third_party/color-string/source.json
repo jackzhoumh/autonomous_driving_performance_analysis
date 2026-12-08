@@ -1,0 +1,15 @@
+{
+  "name": "color-string",
+  "version": "1.9.1",
+  "kind": "upstream",
+  "origin": "https://github.com/Qix-/color-string",
+  "revision": "d9b04bb2989b2279079ed1b48ac2e9d61291ef64",
+  "distributions": [
+    "color-string/distfiles/color-string-1.9.1.tgz"
+  ],
+  "archiveSha256": "1ba913a3430b0654bcd83b5bf98eeaff57e5832cc8ddcc065f6a0b22db03dff8",
+  "archiveUrl": "https://codeload.github.com/Qix-/color-string/tar.gz/d9b04bb2989b2279079ed1b48ac2e9d61291ef64",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "color-string/Qix--color-string-d9b04bb2989b2279079ed1b48ac2e9d61291ef64.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

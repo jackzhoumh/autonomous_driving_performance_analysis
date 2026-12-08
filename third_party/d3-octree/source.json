@@ -1,0 +1,15 @@
+{
+  "name": "d3-octree",
+  "version": "1.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/vasturiano/d3-octree",
+  "revision": "28beff983b94757c90b003c51c2c8a053ddd63be",
+  "distributions": [
+    "d3-octree/distfiles/d3-octree-1.1.0.tgz"
+  ],
+  "archiveSha256": "596dfe80d8341f1760fef23d6e80184172ca17cd96973a0cce3503a85303758b",
+  "archiveUrl": "https://codeload.github.com/vasturiano/d3-octree/tar.gz/28beff983b94757c90b003c51c2c8a053ddd63be",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "d3-octree/vasturiano-d3-octree-28beff983b94757c90b003c51c2c8a053ddd63be.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

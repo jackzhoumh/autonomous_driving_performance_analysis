@@ -1,0 +1,38 @@
+# 本地调试录包、DuckDB 临时库与 Proto 展开产物
+*.record
+*.record.[0-9]*
+*.mcap
+*.duckdb
+*.duckdb.wal
+native/**/*.pb.cc
+native/**/*.pb.h
+
+# Cyber record C++ / Emscripten 与 Go Proto 本地编译中间文件
+build/
+native/**/build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+build.ninja
+.ninja_*
+*.o
+*.obj
+*.a
+*.lib
+native/proto/protocompile.wasm
+native/proto/wasm_exec.js
+native/proto/cache/
+native/proto/gopath/
+go.work
+go.work.sum
+*.catalog.tmp.json
+
+# 本地准备的编解码器与归档的诊断字典
+/prebuilt/*.wasm
+/prebuilt/*.mjs
+/prebuilt/wasm_exec.js
+!catalog.json
+!legacy-control-catalog.json

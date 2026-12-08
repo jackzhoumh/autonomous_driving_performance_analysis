@@ -1,0 +1,15 @@
+{
+  "name": "points-on-curve",
+  "version": "0.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/pshihn/bezier-points",
+  "revision": "48241476eb86307294f54913ccfb60a3e7338c56",
+  "distributions": [
+    "points-on-curve/distfiles/points-on-curve-0.2.0.tgz"
+  ],
+  "archiveSha256": "f31f62a6c74550a354f76c25acc2b10cb8a5f9bbeccf5dbf14572d875614d92e",
+  "archiveUrl": "https://codeload.github.com/pshihn/bezier-points/tar.gz/48241476eb86307294f54913ccfb60a3e7338c56",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "points-on-curve/pshihn-bezier-points-48241476eb86307294f54913ccfb60a3e7338c56.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

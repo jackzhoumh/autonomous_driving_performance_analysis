@@ -1,0 +1,29 @@
+# 本地转换输出与 OPFS/ZIP 临时打包文件
+*.mcap
+*.record
+*.record.[0-9]*
+*.zip
+*.part
+*.opfs-tmp
+
+# libzip / zlib 原生桥接本地编译中间文件
+build/
+native/build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+build.ninja
+.ninja_*
+zlib-install/
+zip-install/
+*.o
+*.obj
+*.a
+*.lib
+
+# 本地准备的 ZIP WASM 模块
+/prebuilt/conversion_zip.mjs
+/prebuilt/conversion_zip.wasm

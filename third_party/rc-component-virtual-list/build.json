@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-virtual-list@1.6.0",
+  "sourceDirectory": "rc-component-virtual-list/src",
+  "treeSha256": "6f8165d19a0468e3c40ec6b223f4f606c987e7dbfcfe018b318c866a5453e19c"
+}

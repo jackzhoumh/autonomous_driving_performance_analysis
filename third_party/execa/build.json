@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/execa@5.1.1",
+  "sourceDirectory": "execa/src",
+  "treeSha256": "6f9accd3468bfe6998b0d84da1e6446b27571b93ca5a2a73585bbb226a94a663"
+}

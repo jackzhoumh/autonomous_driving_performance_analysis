@@ -1,0 +1,348 @@
+{
+  "format": 1,
+  "python": "3.12",
+  "platforms": {
+    "darwin-arm64": [
+      {
+        "name": "Deprecated",
+        "version": "1.2.18",
+        "url": "https://files.pythonhosted.org/packages/6e/c6/ac0b6c1e2d138f1002bcf799d330bd6d85084fece321e662a14223794041/Deprecated-1.2.18-py2.py3-none-any.whl",
+        "sha256": "bd5011788200372a32418f888e326a09ff80d0214bd961147cfed01b5c018eec",
+        "file": "python-deprecated/distfiles/Deprecated-1.2.18-py2.py3-none-any.whl"
+      },
+      {
+        "name": "casadi",
+        "version": "3.7.2",
+        "url": "https://files.pythonhosted.org/packages/1e/c0/3c4704394a6fd4dfb2123a4fd71ba64a001f340670a3eba45be7a19ac736/casadi-3.7.2-cp312-none-macosx_11_0_arm64.whl",
+        "sha256": "6033381234db810b2247d16c6352e679a009ec4365d04008fc768866e011ed58",
+        "file": "python-casadi/distfiles/casadi-3.7.2-cp312-none-macosx_11_0_arm64.whl"
+      },
+      {
+        "name": "contourpy",
+        "version": "1.4.0",
+        "url": "https://files.pythonhosted.org/packages/dd/f5/c5bf67522d49a2222f3154fe46879451d26f0e35ece41770758a64ea78cb/contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl",
+        "sha256": "c76f3a5318164db7d9401132fc1b5364b784c613c93fa506e3b5e6d1bf353ec8",
+        "file": "python-contourpy/distfiles/contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl"
+      },
+      {
+        "name": "cycler",
+        "version": "0.12.1",
+        "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+        "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+        "file": "python-cycler/distfiles/cycler-0.12.1-py3-none-any.whl"
+      },
+      {
+        "name": "Cython",
+        "version": "3.2.9",
+        "url": "https://files.pythonhosted.org/packages/fd/37/c74d842306c8fe381c415b37460d5e3086a820fac72b8ff5cb48513ccfcd/cython-3.2.9-cp312-cp312-macosx_11_0_arm64.whl",
+        "sha256": "114b2dee0fa1daa48a59574d848da0ff1b6bdb725a755e9b92fad14962e1ff8d",
+        "file": "python-cython/distfiles/cython-3.2.9-cp312-cp312-macosx_11_0_arm64.whl"
+      },
+      {
+        "name": "fonttools",
+        "version": "4.69.1",
+        "url": "https://files.pythonhosted.org/packages/34/4c/9cb1be468c036994a719e5c42cb31c0fdc452c99051a3c4e3ce9a23948f8/fonttools-4.69.1-cp312-cp312-macosx_10_13_universal2.whl",
+        "sha256": "42d8b7c35023553e4adeaab89266fbcf47871675bea53111c93c030e733c3160",
+        "file": "python-fonttools/distfiles/fonttools-4.69.1-cp312-cp312-macosx_10_13_universal2.whl"
+      },
+      {
+        "name": "kiwisolver",
+        "version": "1.5.1",
+        "url": "https://files.pythonhosted.org/packages/84/e5/bdb34e21523e01dceda064d63713f3bdec91388af24fba1eca7ea5e85864/kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl",
+        "sha256": "1798e83840c3f627246104c4d8a9639c60fa068adf9ce92b61791781fa8a68c1",
+        "file": "python-kiwisolver/distfiles/kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl"
+      },
+      {
+        "name": "matplotlib",
+        "version": "3.10.7",
+        "url": "https://files.pythonhosted.org/packages/11/0b/1ae80ddafb8652fd8046cb5c8460ecc8d4afccb89e2c6d6bec61e04e1eaf/matplotlib-3.10.7-cp312-cp312-macosx_11_0_arm64.whl",
+        "sha256": "c380371d3c23e0eadf8ebff114445b9f970aff2010198d498d4ab4c3b41eea4f",
+        "file": "python-matplotlib/distfiles/matplotlib-3.10.7-cp312-cp312-macosx_11_0_arm64.whl"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.1",
+        "url": "https://files.pythonhosted.org/packages/42/77/fdf34a71dd30f54979b18603bee915e0aaf825b07afe79acd60b04b691e2/numpy-2.5.1-cp312-cp312-macosx_14_0_arm64.whl",
+        "sha256": "78798bd5b9ad744056af8efa90e3b9ddaa53272a0848a483084a1cc0a13b2dc0",
+        "file": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-macosx_14_0_arm64.whl"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "file": "python-packaging/distfiles/packaging-26.4-py3-none-any.whl"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0",
+        "url": "https://files.pythonhosted.org/packages/39/4b/f2ed53d83aa44ac19599ac0a54897f867fafb95f406980d1e24083f8cbe3/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl",
+        "sha256": "fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52",
+        "file": "python-pillow/distfiles/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl"
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.3.3",
+        "url": "https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl",
+        "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+        "file": "python-pyparsing/distfiles/pyparsing-3.3.3-py3-none-any.whl"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0",
+        "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+        "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+        "file": "python-python-dateutil/distfiles/python_dateutil-4.0.0-py3-none-any.whl"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.0",
+        "url": "https://files.pythonhosted.org/packages/9b/2d/11dd93d21e147a73ba22bd75c0b9208d3a2e0ec76d53170ce7d9029b1015/scipy-1.18.0-cp312-cp312-macosx_14_0_arm64.whl",
+        "sha256": "9ab7b758be6940954a713ee466e2043e9f6e2ed965c1fce5c91039f4be3d90a9",
+        "file": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-macosx_14_0_arm64.whl"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6",
+        "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+        "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+        "file": "python-tzdata/distfiles/tzdata-2026.6-py2.py3-none-any.whl"
+      },
+      {
+        "name": "wrapt",
+        "version": "1.17.3",
+        "url": "https://files.pythonhosted.org/packages/33/df/bdf864b8997aab4febb96a9ae5c124f700a5abd9b5e13d2a3214ec4be705/wrapt-1.17.3-cp312-cp312-macosx_11_0_arm64.whl",
+        "sha256": "6b538e31eca1a7ea4605e44f81a48aa24c4632a277431a6ed3f328835901f4fd",
+        "file": "python-wrapt/distfiles/wrapt-1.17.3-cp312-cp312-macosx_11_0_arm64.whl"
+      }
+    ],
+    "linux-x64": [
+      {
+        "name": "Deprecated",
+        "version": "1.2.18",
+        "url": "https://files.pythonhosted.org/packages/6e/c6/ac0b6c1e2d138f1002bcf799d330bd6d85084fece321e662a14223794041/Deprecated-1.2.18-py2.py3-none-any.whl",
+        "sha256": "bd5011788200372a32418f888e326a09ff80d0214bd961147cfed01b5c018eec",
+        "file": "python-deprecated/distfiles/Deprecated-1.2.18-py2.py3-none-any.whl"
+      },
+      {
+        "name": "casadi",
+        "version": "3.7.2",
+        "url": "https://files.pythonhosted.org/packages/24/ab/d7233c915b12c005655437c6c4cf0ae46cbbb2b20d743cb5e4881ad3104a/casadi-3.7.2-cp312-none-manylinux2014_x86_64.whl",
+        "sha256": "cde616930fa1440ad66f1850670399423edd37354eed9b12e74b3817b98d1187",
+        "file": "python-casadi/distfiles/casadi-3.7.2-cp312-none-manylinux2014_x86_64.whl"
+      },
+      {
+        "name": "contourpy",
+        "version": "1.4.0",
+        "url": "https://files.pythonhosted.org/packages/78/f9/b6831508960d559581c448532ba4df312217072975486dbf2b24fcc5b76f/contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591",
+        "file": "python-contourpy/distfiles/contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      },
+      {
+        "name": "cycler",
+        "version": "0.12.1",
+        "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+        "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+        "file": "python-cycler/distfiles/cycler-0.12.1-py3-none-any.whl"
+      },
+      {
+        "name": "Cython",
+        "version": "3.2.9",
+        "url": "https://files.pythonhosted.org/packages/56/1b/c04520ac7f3157aa12a69b632c16261170dac9fab6c48608cc004b8f1b17/cython-3.2.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "23e80bc885c599e72072e18d0746df82d394b73100c1e153cda7359e6e59fe09",
+        "file": "python-cython/distfiles/cython-3.2.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+      },
+      {
+        "name": "fonttools",
+        "version": "4.69.1",
+        "url": "https://files.pythonhosted.org/packages/ba/5e/f81d7eb69048a5216b28b32f24c85f4ec6d3502cef7e2ebcb968b6a8e1fb/fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118",
+        "file": "python-fonttools/distfiles/fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+      },
+      {
+        "name": "kiwisolver",
+        "version": "1.5.1",
+        "url": "https://files.pythonhosted.org/packages/fc/f4/dadfec469313c7f428efa7e84b4aba9732f813c13ea7131a24b7b008ef57/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38",
+        "file": "python-kiwisolver/distfiles/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+      },
+      {
+        "name": "matplotlib",
+        "version": "3.10.7",
+        "url": "https://files.pythonhosted.org/packages/7d/18/95ae2e242d4a5c98bd6e90e36e128d71cf1c7e39b0874feaed3ef782e789/matplotlib-3.10.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "d5f256d49fea31f40f166a5e3131235a5d2f4b7f44520b1cf0baf1ce568ccff0",
+        "file": "python-matplotlib/distfiles/matplotlib-3.10.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.1",
+        "url": "https://files.pythonhosted.org/packages/b8/a9/6e73d68500f80773f65f0654ea932019d6694329a0eb0ed0533de38df376/numpy-2.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "59fda5e192b570217ec2580c96f00e9a7e12ef6866a900eb089b62c1a32545ca",
+        "file": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "file": "python-packaging/distfiles/packaging-26.4-py3-none-any.whl"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0",
+        "url": "https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+        "file": "python-pillow/distfiles/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.3.3",
+        "url": "https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl",
+        "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+        "file": "python-pyparsing/distfiles/pyparsing-3.3.3-py3-none-any.whl"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0",
+        "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+        "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+        "file": "python-python-dateutil/distfiles/python_dateutil-4.0.0-py3-none-any.whl"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.0",
+        "url": "https://files.pythonhosted.org/packages/dd/aa/1b939f6c67ed68635bb538e6752d3dacc02f66535182e939a89581a44e9c/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "1f55797419e16e7f30cf88ffb3113ce0467f00cfe3f70d5c281730b21769bfc2",
+        "file": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6",
+        "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+        "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+        "file": "python-tzdata/distfiles/tzdata-2026.6-py2.py3-none-any.whl"
+      },
+      {
+        "name": "wrapt",
+        "version": "1.17.3",
+        "url": "https://files.pythonhosted.org/packages/9f/81/5d931d78d0eb732b95dc3ddaeeb71c8bb572fb01356e9133916cd729ecdd/wrapt-1.17.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+        "sha256": "042ec3bb8f319c147b1301f2393bc19dba6e176b7da446853406d041c36c7828",
+        "file": "python-wrapt/distfiles/wrapt-1.17.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl"
+      }
+    ],
+    "win32-x64": [
+      {
+        "name": "Deprecated",
+        "version": "1.2.18",
+        "url": "https://files.pythonhosted.org/packages/6e/c6/ac0b6c1e2d138f1002bcf799d330bd6d85084fece321e662a14223794041/Deprecated-1.2.18-py2.py3-none-any.whl",
+        "sha256": "bd5011788200372a32418f888e326a09ff80d0214bd961147cfed01b5c018eec",
+        "file": "python-deprecated/distfiles/Deprecated-1.2.18-py2.py3-none-any.whl"
+      },
+      {
+        "name": "casadi",
+        "version": "3.7.2",
+        "url": "https://files.pythonhosted.org/packages/3e/b9/5b984124f539656efdf079f3d8f09d73667808ec8d0546e6bce6dc60ade6/casadi-3.7.2-cp312-none-win_amd64.whl",
+        "sha256": "81d677d2b020c1307c1eb25eae15686e5de199bb066828c3eaabdfaaaf457ffd",
+        "file": "python-casadi/distfiles/casadi-3.7.2-cp312-none-win_amd64.whl"
+      },
+      {
+        "name": "contourpy",
+        "version": "1.4.0",
+        "url": "https://files.pythonhosted.org/packages/50/a9/dab08786bb4d77ef9a046b3c1be923be4e73c5d07d91f5a54e8ea9b09e41/contourpy-1.4.0-cp312-cp312-win_amd64.whl",
+        "sha256": "6e697d94e69f499ff6bebb899cae97a58d5d14f0e1fe9568b43a0248d2f9af8c",
+        "file": "python-contourpy/distfiles/contourpy-1.4.0-cp312-cp312-win_amd64.whl"
+      },
+      {
+        "name": "cycler",
+        "version": "0.12.1",
+        "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+        "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+        "file": "python-cycler/distfiles/cycler-0.12.1-py3-none-any.whl"
+      },
+      {
+        "name": "Cython",
+        "version": "3.2.9",
+        "url": "https://files.pythonhosted.org/packages/0b/b5/4ce33235a25b19fcd51dc639f0f403b783a3b7f9b1934eade0d993fbe029/cython-3.2.9-cp312-cp312-win_amd64.whl",
+        "sha256": "4b1fd5a9c03f72a18618668a8e90d569442ed742f910e3ad003dcc9348e9598b",
+        "file": "python-cython/distfiles/cython-3.2.9-cp312-cp312-win_amd64.whl"
+      },
+      {
+        "name": "fonttools",
+        "version": "4.69.1",
+        "url": "https://files.pythonhosted.org/packages/37/a4/c64ac8a6259a43b00e1690898d25df897cc6ccdd61b3336c49048ed7e5bc/fonttools-4.69.1-cp312-cp312-win_amd64.whl",
+        "sha256": "fc373eed76df520e33cdc37709f0e86c2b519a54faa0e84e7d9f772ce88d063a",
+        "file": "python-fonttools/distfiles/fonttools-4.69.1-cp312-cp312-win_amd64.whl"
+      },
+      {
+        "name": "kiwisolver",
+        "version": "1.5.1",
+        "url": "https://files.pythonhosted.org/packages/6e/7c/7b210498f9f92e1cd7855f260fa69ef056881087b199ee20c208f0e4189a/kiwisolver-1.5.1-cp312-cp312-win_amd64.whl",
+        "sha256": "06a6917674de9e0fe3f66f5430787f59a9f2ddb64af9b714eaec547e29ef5c19",
+        "file": "python-kiwisolver/distfiles/kiwisolver-1.5.1-cp312-cp312-win_amd64.whl"
+      },
+      {
+        "name": "matplotlib",
+        "version": "3.10.7",
+        "url": "https://files.pythonhosted.org/packages/31/3c/80816f027b3a4a28cd2a0a6ef7f89a2db22310e945cd886ec25bfb399221/matplotlib-3.10.7-cp312-cp312-win_amd64.whl",
+        "sha256": "0d8c32b7ea6fb80b1aeff5a2ceb3fb9778e2759e899d9beff75584714afcc5ee",
+        "file": "python-matplotlib/distfiles/matplotlib-3.10.7-cp312-cp312-win_amd64.whl"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.1",
+        "url": "https://files.pythonhosted.org/packages/65/66/53f31807a48a750f9d748da273bc3fcedd12b27ff1f3e373bfec55ef2dc0/numpy-2.5.1-cp312-cp312-win_amd64.whl",
+        "sha256": "f7d60026c0bdb1380e83bfa7a0419c4577ee4b9a08880afcb6dadeb74c649fa2",
+        "file": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-win_amd64.whl"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "file": "python-packaging/distfiles/packaging-26.4-py3-none-any.whl"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0",
+        "url": "https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+        "sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+        "file": "python-pillow/distfiles/pillow-13.0.0-cp312-cp312-win_amd64.whl"
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.3.3",
+        "url": "https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl",
+        "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+        "file": "python-pyparsing/distfiles/pyparsing-3.3.3-py3-none-any.whl"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0",
+        "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+        "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+        "file": "python-python-dateutil/distfiles/python_dateutil-4.0.0-py3-none-any.whl"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.0",
+        "url": "https://files.pythonhosted.org/packages/2b/54/9a9edb45345bd6744da5ddfb6628e5d5185920494c6a67ec45b6381004cb/scipy-1.18.0-cp312-cp312-win_amd64.whl",
+        "sha256": "71ccc8faa2dd16ac310233203474a8b5cb67f10dedd54a3116d34943f4b19132",
+        "file": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-win_amd64.whl"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6",
+        "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+        "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+        "file": "python-tzdata/distfiles/tzdata-2026.6-py2.py3-none-any.whl"
+      },
+      {
+        "name": "wrapt",
+        "version": "1.17.3",
+        "url": "https://files.pythonhosted.org/packages/28/de/49493f962bd3c586ab4b88066e967aa2e0703d6ef2c43aa28cb83bf7b507/wrapt-1.17.3-cp312-cp312-win_amd64.whl",
+        "sha256": "e71d5c6ebac14875668a1e90baf2ea0ef5b7ac7918355850c0908ae82bcb297c",
+        "file": "python-wrapt/distfiles/wrapt-1.17.3-cp312-cp312-win_amd64.whl"
+      }
+    ]
+  }
+}

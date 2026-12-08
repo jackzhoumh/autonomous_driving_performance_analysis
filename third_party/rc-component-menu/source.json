@@ -1,0 +1,15 @@
+{
+  "name": "@rc-component/menu",
+  "version": "1.6.3",
+  "kind": "upstream",
+  "origin": "https://github.com/react-component/menu",
+  "revision": "765a2d5cbb7a33c016bf6c9cfbbd3a42997f038f",
+  "distributions": [
+    "rc-component-menu/distfiles/menu-1.6.3.tgz"
+  ],
+  "archiveSha256": "2f393b7355b11d21c3e2fca772a73179b74b2bae7e815bcd8b77df6d44ab4589",
+  "archiveUrl": "https://codeload.github.com/react-component/menu/tar.gz/765a2d5cbb7a33c016bf6c9cfbbd3a42997f038f",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "rc-component-menu/react-component-menu-765a2d5cbb7a33c016bf6c9cfbbd3a42997f038f.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "upstream",
+  "name": "centos-gcc",
+  "version": "4.8.5-44.el7",
+  "origin": "https://vault.centos.org/7.9.2009/os/Source/",
+  "archiveUrl": "https://vault.centos.org/7.9.2009/os/Source/SPackages/gcc-4.8.5-44.el7.src.rpm",
+  "archiveSha256": "642c4085f6af9565e39583e54a9d7a5d9e6b93dd8c8e9474aec8a892d6c7aa36",
+  "sourceFormat": "source-rpm",
+  "revision": "4.8.5-44.el7",
+  "distributions": [],
+  "localArchive": "centos-gcc/gcc-4.8.5-44.el7.src.rpm"
+}

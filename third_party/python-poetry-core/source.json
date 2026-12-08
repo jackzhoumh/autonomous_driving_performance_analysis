@@ -1,0 +1,20 @@
+{
+  "kind": "upstream",
+  "name": "poetry-core",
+  "version": "2.5.0",
+  "origin": {
+    "Bug Tracker": "https://github.com/python-poetry/poetry/issues",
+    "Homepage": "https://github.com/python-poetry/poetry-core",
+    "Repository": "https://github.com/python-poetry/poetry-core"
+  },
+  "archiveSha256": "81d04c9253b19d0604718268d781867c8f7b2128e5b25bbf1e84141eec6b89c4",
+  "archiveUrl": "https://files.pythonhosted.org/packages/42/b5/50f1fda26c4fe5b1d6ce5cdf0391bdfa1ca12fdcb8ad68344d5cf678fc90/poetry_core-2.5.0.tar.gz",
+  "distributions": [
+    "python-poetry-core/distfiles/poetry_core-2.5.0-py3-none-any.whl"
+  ],
+  "pythonBackend": true,
+  "wheelUrl": "https://files.pythonhosted.org/packages/b7/25/7ed0a2ea4fe12f7fd0394387b5debbcd6fdbd06e5ac9daab96ba11471da8/poetry_core-2.5.0-py3-none-any.whl",
+  "wheelSha256": "98ee465b66f7e14bb9fbe68fb5e00d0cff184f036993ec94610ae4b5612f3add",
+  "license": "MIT",
+  "localArchive": "python-poetry-core/poetry_core-2.5.0.tar.gz"
+}

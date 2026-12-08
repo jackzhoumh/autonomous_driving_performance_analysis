@@ -1,0 +1,282 @@
+{
+  "model": {
+    "format": 1,
+    "id": "century-4ws",
+    "revision": "mpc-4ws-20260805",
+    "states": [
+      {
+        "id": "x",
+        "unit": "m"
+      },
+      {
+        "id": "y",
+        "unit": "m"
+      },
+      {
+        "id": "body",
+        "unit": "rad",
+        "period": 6.283185307179586
+      },
+      {
+        "id": "speed",
+        "unit": "m/s"
+      },
+      {
+        "id": "acceleration",
+        "unit": "m/s²"
+      },
+      {
+        "id": "frontAngle",
+        "unit": "rad"
+      },
+      {
+        "id": "rearAngle",
+        "unit": "rad"
+      }
+    ],
+    "controls": [
+      {
+        "id": "jerk",
+        "unit": "m/s³"
+      },
+      {
+        "id": "frontRate",
+        "unit": "rad/s"
+      },
+      {
+        "id": "rearRate",
+        "unit": "rad/s"
+      }
+    ],
+    "parameters": [
+      {
+        "id": "lf",
+        "unit": "m"
+      },
+      {
+        "id": "lr",
+        "unit": "m"
+      }
+    ],
+    "stageOutputs": [
+      {
+        "id": "x",
+        "unit": "m"
+      },
+      {
+        "id": "y",
+        "unit": "m"
+      },
+      {
+        "id": "body",
+        "unit": "rad",
+        "period": 6.283185307179586
+      },
+      {
+        "id": "slip",
+        "unit": "rad"
+      },
+      {
+        "id": "speed",
+        "unit": "m/s"
+      },
+      {
+        "id": "acceleration",
+        "unit": "m/s²"
+      },
+      {
+        "id": "frontAngle",
+        "unit": "rad"
+      },
+      {
+        "id": "rearAngle",
+        "unit": "rad"
+      },
+      {
+        "id": "common",
+        "unit": "rad"
+      },
+      {
+        "id": "differential",
+        "unit": "rad"
+      },
+      {
+        "id": "jerk",
+        "unit": "m/s³"
+      },
+      {
+        "id": "frontRate",
+        "unit": "rad/s"
+      },
+      {
+        "id": "rearRate",
+        "unit": "rad/s"
+      }
+    ],
+    "terminalOutputs": [
+      {
+        "id": "x",
+        "unit": "m"
+      },
+      {
+        "id": "y",
+        "unit": "m"
+      },
+      {
+        "id": "body",
+        "unit": "rad",
+        "period": 6.283185307179586
+      },
+      {
+        "id": "slip",
+        "unit": "rad"
+      },
+      {
+        "id": "speed",
+        "unit": "m/s"
+      },
+      {
+        "id": "acceleration",
+        "unit": "m/s²"
+      },
+      {
+        "id": "frontAngle",
+        "unit": "rad"
+      },
+      {
+        "id": "rearAngle",
+        "unit": "rad"
+      },
+      {
+        "id": "common",
+        "unit": "rad"
+      },
+      {
+        "id": "differential",
+        "unit": "rad"
+      }
+    ],
+    "timeGrid": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2,
+      2.1,
+      2.2,
+      2.3,
+      2.4,
+      2.5,
+      2.6,
+      2.7,
+      2.8,
+      2.9,
+      3
+    ],
+    "recordMapping": "century-4ws-snapshot-v1"
+  },
+  "manifestSha256": "4eb12641f1fe51dd54b127a0c833b659b5ea1df86edf8f169e534afe598eb729",
+  "backends": {
+    "acados": {
+      "bridgeSha256": "076867d7fa8062210e9facbe144e95429740d1a9e242db3164b2afe293b10447",
+      "sources": {
+        "acados_solver_ocp_century_4ws_95b2e834.c": "50e7200c3c659100b2b66d3e934c9a8fb2b9b3cf551acce0461b6f385f3fe6ac",
+        "century_4ws_model/century_4ws_expl_ode_fun.c": "101b7e39f3c377fa19967ed3f09c86944263a8e86d577da9ee0805df7e7ff642",
+        "century_4ws_model/century_4ws_expl_vde_forw.c": "d92fffb9612fec7731fd1c5c3667c50af7e64679b086702d9112ff94b2a2aca0",
+        "century_4ws_model/century_4ws_expl_vde_adj.c": "f9b6c7eb510bcb0ceed0a63c73c2c19e13d401435a9d29c4edc4626e1f7e83e8",
+        "century_4ws_constraints/century_4ws_constr_h_0_fun_jac_uxt_zt.c": "96effbbff55e720d8900a705c9bb128f526f6ed23447c3d20864da39868f957e",
+        "century_4ws_constraints/century_4ws_constr_h_0_fun.c": "17a09a7728ecab822223aa9f499c4c9ea3df44e394355d3294dcd7c154e9eaba",
+        "century_4ws_constraints/century_4ws_constr_h_fun_jac_uxt_zt.c": "f405b384b9ba119fd49da7769d207c396cde73fc8b77287f548d77445fedf924",
+        "century_4ws_constraints/century_4ws_constr_h_fun.c": "568885d2837e31378889aa490ed1ea8a5cdff9444d7a16ee25851bc82a6bdfa4",
+        "century_4ws_cost/century_4ws_cost_y_0_fun.c": "c6373f8db3f265319c15843f140d523378186daaae13a82a34c8f7bf1f202e85",
+        "century_4ws_cost/century_4ws_cost_y_0_fun_jac_ut_xt.c": "8643594b77c2cfbdddcbfbfb59aee7ea51609e7504a53fae18120161f81fe004",
+        "century_4ws_cost/century_4ws_cost_y_fun.c": "666a2a07560dcd497f1026f0581207caa2947a6f392b1a8977d5587f29dd2eee",
+        "century_4ws_cost/century_4ws_cost_y_fun_jac_ut_xt.c": "ef1dd97b07ca3cd73b39b15b9ae8c7ba1dc2f773c0a561cee1d8651c1ff02e4c",
+        "century_4ws_cost/century_4ws_cost_y_e_fun.c": "46a96938599a10407e45169d7670181168d93c3c6ebafe0f0c7d99f89d29c7fa",
+        "century_4ws_cost/century_4ws_cost_y_e_fun_jac_ut_xt.c": "aca1c4e8f23e2bc48a15eeb2b5479b9f21de098078a4402e27d2904c76db3d88"
+      },
+      "libraries": {
+        "acados": "effc9cfe2e5073117573ddcafb48fe889e6e500807bc1e2537cdd5fd6884bb7c",
+        "hpipm": "9c5e6572b0255271b8d6e37844d86c778ecf63570d549777e15481c3e622c57e",
+        "blasfeo": "c9b08b6df6dffb7475256d150f7467bcc14f79272f515949f3c384efe5f48dbe"
+      },
+      "generatorSha256": "1b9df6f2eddb2c9cfb9b94151fd6335026891a6be9357d4d8171dbf2a9999ddf",
+      "rendererSha256": "64a0a0f8d85be0b92234231fd1a9ff50c9d8f13d6208063707e56c9354a976d3",
+      "dimensions": {
+        "N": 30,
+        "n_global_data": 0,
+        "nbu": 3,
+        "nbx": 4,
+        "nbx_0": 7,
+        "nbx_e": 4,
+        "nbxe_0": 7,
+        "ng": 0,
+        "ng_e": 0,
+        "nh": 6,
+        "nh_0": 6,
+        "nh_e": 0,
+        "np": 2,
+        "np_global": 0,
+        "nphi": 0,
+        "nphi_0": 0,
+        "nphi_e": 0,
+        "nr": 0,
+        "nr_0": 0,
+        "nr_e": 0,
+        "ns": 0,
+        "ns_0": 0,
+        "ns_e": 0,
+        "nsbu": 0,
+        "nsbx": 0,
+        "nsbx_e": 0,
+        "nsg": 0,
+        "nsg_e": 0,
+        "nsh": 0,
+        "nsh_0": 0,
+        "nsh_e": 0,
+        "nsphi": 0,
+        "nsphi_0": 0,
+        "nsphi_e": 0,
+        "nu": 3,
+        "nx": 7,
+        "nx_next": 7,
+        "ny": 13,
+        "ny_0": 13,
+        "ny_e": 10,
+        "nz": 0
+      },
+      "solver": "FULL_CONDENSING_HPIPM",
+      "tolerances": [
+        0.000001,
+        0.000001,
+        0.000001,
+        0.000001
+      ],
+      "wasmSha256": "7277bf5124e1ce768a685281dd1187b6b70f96e10eafb6d2b54fedc7d166b11c",
+      "jsSha256": "ba57bdf94b1f95485188af580a3836eb6f3e6288c742570df6179f429e588a4a"
+    },
+    "acado": {
+      "generatorSha256": "0a436fa53b786d94a19596f6958b22c5a7076754a27e1f3c1148fe23f7b7ddba",
+      "solverSha256": "b6a668f1df148331619ba75f4ea7b7a89c7392f39979b429cb6d0e3484c2f495",
+      "integratorSha256": "00a937ecf8b1918e12d625a8af2292c6e16b2492dab1519f4b77f6e0c4c437e9",
+      "wasmSha256": "f707f6446161c7af1ea36776079eb37dd436eb71620827226814669607977e7b",
+      "jsSha256": "194b7a53c6241cf6c7d55a45e3858ceadbdbf0d6d68a849d425a473a7cdf2da3"
+    }
+  }
+}

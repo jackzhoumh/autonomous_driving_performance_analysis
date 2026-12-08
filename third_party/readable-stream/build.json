@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/readable-stream@3.6.2",
+  "sourceDirectory": "readable-stream/src",
+  "treeSha256": "347de4752fcd10f5eb7ed85b4e96a7db2737632c4a9806f3490dcbc6595fb4bd"
+}

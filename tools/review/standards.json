@@ -1,0 +1,98 @@
+[
+  {
+    "id": "c-safe",
+    "title": "ISO/IEC TS 17961:2013",
+    "url": "https://www.iso.org/standard/61134.html",
+    "scope": "C"
+  },
+  {
+    "id": "c-cor",
+    "title": "ISO/IEC TS 17961 勘误 1:2016",
+    "url": "https://www.iso.org/standard/72086.html",
+    "scope": "C"
+  },
+  {
+    "id": "misra-c",
+    "title": "MISRA C:2025",
+    "url": "https://misra.org.uk/product/misra-c2025/",
+    "scope": "C"
+  },
+  {
+    "id": "misra-cpp",
+    "title": "MISRA C++:2023（TC1:2026）",
+    "url": "https://misra.org.uk/product/misra-cpp2023/",
+    "scope": "C++"
+  },
+  {
+    "id": "autosar",
+    "title": "AUTOSAR C++14 R19-03",
+    "url": "https://www.autosar.org/fileadmin/standards/R19-03/AP/AUTOSAR_RS_CPP14Guidelines.pdf",
+    "scope": "C++"
+  },
+  {
+    "id": "misra-compliance",
+    "title": "MISRA Compliance 2020",
+    "url": "https://misra.org.uk/publication-type/misra-compliance/",
+    "scope": "assurance"
+  },
+  {
+    "id": "arp4754",
+    "title": "SAE ARP4754B",
+    "url": "https://saemobilus.sae.org/standards/arp4754b-guidelines-development-civil-aircraft-systems",
+    "scope": "requirements"
+  },
+  {
+    "id": "arp4761",
+    "title": "SAE ARP4761A",
+    "url": "https://saemobilus.sae.org/standards/arp4761a-guidelines-conducting-safety-assessment-process-civil-aircraft-systems-equipment",
+    "scope": "safety"
+  },
+  {
+    "id": "do326",
+    "title": "RTCA DO-326A",
+    "url": "https://my.rtca.org/productdetails?id=a1B36000001IcfvEAC",
+    "scope": "security"
+  },
+  {
+    "id": "csf",
+    "title": "NIST CSF 2.0",
+    "url": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+    "scope": "governance"
+  },
+  {
+    "id": "ssdf",
+    "title": "NIST SSDF 1.1 / SP 800-218",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "scope": "development"
+  },
+  {
+    "id": "isms-overview",
+    "title": "ISO/IEC 27000:2026",
+    "url": "https://www.iso.org/standard/27000",
+    "scope": "governance"
+  },
+  {
+    "id": "isms",
+    "title": "ISO/IEC 27001:2022",
+    "url": "https://www.iso.org/standard/82875.html",
+    "scope": "governance"
+  },
+  {
+    "id": "isms-amd",
+    "title": "ISO/IEC 27001 Amd 1:2024",
+    "url": "https://www.iso.org/standard/88435.html",
+    "scope": "governance"
+  },
+  {
+    "id": "controls",
+    "title": "ISO/IEC 27002:2022",
+    "url": "https://www.iso.org/standard/75652.html",
+    "scope": "governance"
+  },
+  {
+    "id": "automotive",
+    "title": "ISO/SAE 21434:2021",
+    "url": "https://www.iso.org/standard/70918.html",
+    "scope": "automotive interfaces"
+  }
+]

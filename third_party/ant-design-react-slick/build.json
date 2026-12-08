@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/ant-design-react-slick@2.0.0",
+  "sourceDirectory": "ant-design-react-slick/src",
+  "treeSha256": "cefca412e8db3425ee89f35493ccfad237aa92af25b1190ee75ef18a704f6d5f"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-force-3d@3.0.6",
+  "sourceDirectory": "d3-force-3d/src",
+  "treeSha256": "21c275daecde105d9e3d418d1bd39f529f4c4a9e911fc7bbec26e40d08b9f2c0"
+}

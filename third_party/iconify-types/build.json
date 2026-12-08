@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "Expanded npm release; independent upstream rebuild not verified.",
+  "id": "vendor/iconify-types@2.0.0",
+  "sourceDirectory": "iconify-types/src",
+  "treeSha256": "63b829acd7faf80936e41932b4c18ecbd957b33c1ffa0a0d244b9dcaff59341d"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/utilities",
+  "id": "vendor/dnd-kit-utilities@3.2.2",
+  "sourceDirectory": "dnd-kit-utilities/src",
+  "treeSha256": "047890b2b72ebe9c7a2e9e3cbed5b01bbd43c2b6b0fafae67a85128e66e3f9c0"
+}

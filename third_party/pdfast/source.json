@@ -1,0 +1,15 @@
+{
+  "name": "pdfast",
+  "version": "0.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/gyosh/pdfast",
+  "revision": "6b0d5c2830b8e00fd11e2561aeb267df5166ded0",
+  "distributions": [
+    "pdfast/distfiles/pdfast-0.2.0.tgz"
+  ],
+  "archiveSha256": "36d7a21b26fe37cee05db8f84f877d43ec64488ba2eec26d9cde47f5671cc8c0",
+  "archiveUrl": "https://codeload.github.com/gyosh/pdfast/tar.gz/6b0d5c2830b8e00fd11e2561aeb267df5166ded0",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "pdfast/gyosh-pdfast-6b0d5c2830b8e00fd11e2561aeb267df5166ded0.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

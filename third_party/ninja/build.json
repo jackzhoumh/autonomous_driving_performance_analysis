@@ -1,0 +1,10 @@
+{
+  "builder": "cmake",
+  "subdirectory": "",
+  "options": [
+    "-DBUILD_TESTING=OFF"
+  ],
+  "id": "toolchain/ninja@1.13.2",
+  "sourceDirectory": "ninja/src",
+  "treeSha256": "ec676912dbd06bb6dc15040c072c63f447fd2533ff90d3e4dd81e7127bd84e9b"
+}

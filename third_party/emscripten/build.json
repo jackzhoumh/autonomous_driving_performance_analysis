@@ -1,0 +1,8 @@
+{
+  "builder": "emscripten-sdk",
+  "llvm": "llvm-project",
+  "binaryen": "binaryen",
+  "id": "toolchain/emscripten@7.0.0",
+  "sourceDirectory": "emscripten/src",
+  "treeSha256": "a51678a855c6c6aec13534ff01a48902fc2c6da71ef43eac61de1c44fc56cd39"
+}

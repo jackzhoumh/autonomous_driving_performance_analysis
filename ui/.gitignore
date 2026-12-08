@@ -1,0 +1,5 @@
+# 共用绘图层、色板预览与 SVG 导出调试产物
+*.chart-debug.svg
+*.palette-preview.html
+*.tmp.css
+!theme-colors.json

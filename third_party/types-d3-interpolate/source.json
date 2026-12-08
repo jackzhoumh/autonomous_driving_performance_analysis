@@ -1,0 +1,21 @@
+{
+  "name": "@types/d3-interpolate",
+  "version": "3.0.4",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/d3-interpolate",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-d3-interpolate/distfiles/d3-interpolate-3.0.4.tgz"
+  ],
+  "archiveSha256": "62d59f21426a7db1bb4209f9128ace3ce5ba7b579d080e2e69f487beb20d8a0a",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-d3-interpolate/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-d3-interpolate.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/d3-interpolate",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

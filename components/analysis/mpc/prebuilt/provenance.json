@@ -1,0 +1,24 @@
+{
+  "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.0 (777e6e5db7b4990bcaeb1b9998ed642cc84e6629)",
+  "model": {
+    "states": 7,
+    "controls": 3,
+    "intervals": 30,
+    "stepSec": 0.1
+  },
+  "hashes": {
+    "native/mpc/acado/acado_integrator.c": "00a937ecf8b1918e12d625a8af2292c6e16b2492dab1519f4b77f6e0c4c437e9",
+    "native/mpc/acado/acado_solver.c": "b6a668f1df148331619ba75f4ea7b7a89c7392f39979b429cb6d0e3484c2f495",
+    "native/mpc/acado/acado_qpoases_interface.cpp": "0be86004ac0b80c205e28a41da506ce52624c4ffc527bcff9551b3edb9bef7eb",
+    "native/mpc/solver_bridge.cpp": "054da82a3b6435cec5f7bdf46f320019d945583c1a4c691129521842cfd7561c",
+    "vendor/qpOASES/SRC/Bounds.cpp": "bd540ceeefb3b4b431c0d3be6a170f1403d139dff9042da0c8f8f8c982a798b1",
+    "vendor/qpOASES/SRC/Constraints.cpp": "3586215e20487cd54ab5f3a9a0e37f4623ea5d5a31a798157fb5e4d6bbb05d92",
+    "vendor/qpOASES/SRC/CyclingManager.cpp": "e6a978166e59fd3171a9abda1d2f716d466c29a5c1880b537c3f9ca0f3bbd97f",
+    "vendor/qpOASES/SRC/Indexlist.cpp": "aea8bd4c4830ea492ad2abd1f56c616930d7d2eaf1f10b7e5427e7134c5a0330",
+    "vendor/qpOASES/SRC/MessageHandling.cpp": "5186e578af156c10d0839ccede555e7bc4744a710bfd173f4a107c1208859eec",
+    "vendor/qpOASES/SRC/QProblem.cpp": "39b06b1ac5387d5ec5b64b6bbdfd57aac0a15514bf6782f56e0bf7c9f6595692",
+    "vendor/qpOASES/SRC/QProblemB.cpp": "fc3799f595de1c3b15fe8ef15f180caf53969309fc41c3511676284d7dd1ea73",
+    "vendor/qpOASES/SRC/SubjectTo.cpp": "7acbfbd6062f47de3121d3145f1a5b30c5e967f4a3cef0b7c5276144c505bd9b",
+    "vendor/qpOASES/SRC/Utils.cpp": "d7a0a50ba9926d758038336a3b7ba0b2b2b949bf9e927a5a30bb7b916eb58a3c"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "numpy",
+  "version": "2.5.1",
+  "kind": "upstream",
+  "origin": {
+    "documentation": "https://numpy.org/doc/",
+    "download": "https://pypi.org/project/numpy/#files",
+    "homepage": "https://numpy.org",
+    "release notes": "https://numpy.org/doc/stable/release",
+    "source": "https://github.com/numpy/numpy",
+    "tracker": "https://github.com/numpy/numpy/issues"
+  },
+  "revision": null,
+  "distributions": [
+    "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  ],
+  "archiveSha256": "a48a113e6afea91f5608793bafa7ef2ad481fefbda87ec5069f483de61cb9fa3",
+  "archiveUrl": "https://files.pythonhosted.org/packages/22/fd/89965aa4ac08c74998539fcbf24fa3540f3e15237fbeb6bcf9c908f4aade/numpy-2.5.1.tar.gz",
+  "submodules": [
+    "submodule.doc/source/_static/scipy-mathjax.path doc/source/_static/scipy-mathjax",
+    "submodule.numpy/_core/src/umath/svml.path numpy/_core/src/umath/svml",
+    "submodule.numpy/_core/src/npysort/x86-simd-sort.path numpy/_core/src/npysort/x86-simd-sort",
+    "submodule.vendored-meson/meson.path vendored-meson/meson",
+    "submodule.numpy/_core/src/highway.path numpy/_core/src/highway",
+    "submodule.numpy/fft/pocketfft.path numpy/fft/pocketfft",
+    "submodule.numpy/_core/src/common/pythoncapi-compat.path numpy/_core/src/common/pythoncapi-compat"
+  ],
+  "localArchive": "python-numpy/numpy-2.5.1.tar.gz"
+}

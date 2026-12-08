@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/es-errors@1.3.0",
+  "sourceDirectory": "es-errors/src",
+  "treeSha256": "28ed938cbe4f29ebf2a9407e73b1511bbe64400dc5f15a72fc8a68a6ed5a9b52"
+}

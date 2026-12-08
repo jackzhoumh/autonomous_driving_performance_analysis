@@ -1,0 +1,13 @@
+{
+  "name": "gotest.tools/v3",
+  "version": "v3.5.2",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/gotest.tools/v3@v3.5.2",
+  "revision": "v3.5.2",
+  "goModule": "gotest.tools/v3",
+  "goSum": "h1:7koQfIKdy+I8UTetycgUqXWSDwpgv193Ka+qRsmBY8Q=",
+  "goModSum": "h1:LtdLGcnqToBH83WByAAi/wiwSFCArdFIUV/xxN4pcjA=",
+  "archiveSha256": "d7c40ae135e4a34dee9ca4847ad18208f138847721e693647b897259287a1d4b",
+  "distributions": [],
+  "localArchive": "go-gotest.tools--v3/v3.5.2.zip"
+}

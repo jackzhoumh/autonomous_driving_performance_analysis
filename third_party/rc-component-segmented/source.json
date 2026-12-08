@@ -1,0 +1,15 @@
+{
+  "name": "@rc-component/segmented",
+  "version": "1.4.0",
+  "kind": "upstream",
+  "origin": "https://github.com/react-component/segmented",
+  "revision": "8cbec0b3a0a4097b683a55b39b565ea1e249b47f",
+  "distributions": [
+    "rc-component-segmented/distfiles/segmented-1.4.0.tgz"
+  ],
+  "archiveSha256": "a1893ff2fa039f076f919d776068dd81545807b77faed15abf2d70b1f39f164b",
+  "archiveUrl": "https://codeload.github.com/react-component/segmented/tar.gz/8cbec0b3a0a4097b683a55b39b565ea1e249b47f",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "rc-component-segmented/react-component-segmented-8cbec0b3a0a4097b683a55b39b565ea1e249b47f.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

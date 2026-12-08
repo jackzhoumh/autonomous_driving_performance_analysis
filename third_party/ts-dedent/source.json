@@ -1,0 +1,15 @@
+{
+  "name": "ts-dedent",
+  "version": "2.3.0",
+  "kind": "upstream",
+  "origin": "https://github.com/tamino-martinius/node-ts-dedent",
+  "revision": "29f5011f057f6c28f2a0a874bcb0ef29e0af0be6",
+  "distributions": [
+    "ts-dedent/distfiles/ts-dedent-2.3.0.tgz"
+  ],
+  "archiveSha256": "99e3f3c6b8c23c2a69a72e36665ec0b987e6fcd86c032188deaeb8b5949b58fc",
+  "archiveUrl": "https://codeload.github.com/tamino-martinius/node-ts-dedent/tar.gz/29f5011f057f6c28f2a0a874bcb0ef29e0af0be6",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "ts-dedent/tamino-martinius-node-ts-dedent-29f5011f057f6c28f2a0a874bcb0ef29e0af0be6.tar.gz",
+  "revisionEvidence": "refs/tags/v2.3.0"
+}

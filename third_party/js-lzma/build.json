@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/js-lzma@0.1.0",
+  "sourceDirectory": "js-lzma/src",
+  "treeSha256": "b3a675eb4ddc83502a34f98339b7b5f2a0d7ce9b6789105a1a432108fa2cc149"
+}

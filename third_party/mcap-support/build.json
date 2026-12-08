@@ -1,0 +1,12 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "typescript/support",
+  "tsconfigs": [
+    "tsconfig.json",
+    "tsconfig.cjs.json"
+  ],
+  "commonjsMarker": "dist/cjs/package.json",
+  "id": "vendor/mcap-support@1.1.1",
+  "sourceDirectory": "mcap-support/src",
+  "treeSha256": "924e95403e6d9de43bf598d688556b902ee445115b32b66b574d6c9ace1554d6"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "property-information",
+  "version": "7.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/property-information",
+  "revision": "f6f547b1ab52429dba18dcee19fd1ef4c1212b78",
+  "distributions": [
+    "property-information/distfiles/property-information-7.2.0.tgz"
+  ],
+  "archiveSha256": "b3e60452740c2ea82129ca2b8289e77c71c24a853a99bf3861abb48488854d35",
+  "archiveUrl": "https://codeload.github.com/wooorm/property-information/tar.gz/f6f547b1ab52429dba18dcee19fd1ef4c1212b78",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "property-information/wooorm-property-information-f6f547b1ab52429dba18dcee19fd1ef4c1212b78.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/javascript-obfuscator-estraverse@5.4.0",
+  "sourceDirectory": "javascript-obfuscator-estraverse/src",
+  "treeSha256": "7e0dcedd3b703c21d033b1b32c31974a47ff6786ab1c751ffef5f1ef91f20fab"
+}

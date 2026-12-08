@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-pyparsing@3.3.3",
+  "sourceDirectory": "python-pyparsing/src",
+  "treeSha256": "a826820b413abc6ed57322df73dadf3aaaf89cdf62aa00641b824b371bcf7da9"
+}

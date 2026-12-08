@@ -1,0 +1,15 @@
+{
+  "name": "d3-dispatch",
+  "version": "3.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-dispatch",
+  "revision": "3d7d734c26a09a7d97c566808f311201602c7267",
+  "distributions": [
+    "d3-dispatch/distfiles/d3-dispatch-3.0.2.tgz"
+  ],
+  "archiveSha256": "00dc3eecf5d61ddef1adc1178c9a367a761b44bf256a9a319b8df7a390067b68",
+  "archiveUrl": "https://codeload.github.com/d3/d3-dispatch/tar.gz/3d7d734c26a09a7d97c566808f311201602c7267",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-dispatch/d3-d3-dispatch-3d7d734c26a09a7d97c566808f311201602c7267.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

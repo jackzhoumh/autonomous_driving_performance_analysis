@@ -1,0 +1,13 @@
+{
+  "name": "seek-bzip",
+  "version": "2.0.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/cscott/seek-bzip.git",
+  "revision": "ef36fdbe40ddc1f3985ebd4e131ffaf4fcd4a2bd",
+  "distributions": [
+    "seek-bzip/distfiles/seek-bzip-2.0.0.tgz"
+  ],
+  "archiveSha256": "7b8d929e254cefcaf6f888b6432a814dfe4e7dfd9b4a21b0541808b8b30cdbf0",
+  "archiveUrl": "https://codeload.github.com/cscott/seek-bzip/tar.gz/ef36fdbe40ddc1f3985ebd4e131ffaf4fcd4a2bd",
+  "localArchive": "seek-bzip/source.tar.gz"
+}

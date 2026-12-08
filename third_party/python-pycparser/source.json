@@ -1,0 +1,18 @@
+{
+  "kind": "upstream",
+  "name": "pycparser",
+  "version": "3.12",
+  "origin": {
+    "Homepage": "https://github.com/eliben/pycparser"
+  },
+  "archiveSha256": "f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6",
+  "archiveUrl": "https://files.pythonhosted.org/packages/cb/27/eeb9f307bf07060f3d9f9aa0fb8c15b01bdfded0a941e4b2719c7f94cacd/pycparser-3.12.tar.gz",
+  "distributions": [
+    "python-pycparser/distfiles/pycparser-3.12-py3-none-any.whl"
+  ],
+  "pythonBackend": true,
+  "wheelUrl": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+  "wheelSha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+  "license": "BSD-3-Clause",
+  "localArchive": "python-pycparser/pycparser-3.12.tar.gz"
+}

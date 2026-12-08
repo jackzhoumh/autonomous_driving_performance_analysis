@@ -1,0 +1,13 @@
+{
+  "name": "@rc-component/steps",
+  "version": "1.2.5",
+  "kind": "published-distribution",
+  "origin": "https://github.com/react-component/steps.git",
+  "revision": "1.2.5",
+  "distributions": [
+    "rc-component-steps/distfiles/steps-1.2.5.tgz"
+  ],
+  "archiveSha256": "09f32b9decd7d8a0a4dddebf9ab00ce82866b5df1cbb2a8a1ec73256139d0b4f",
+  "archiveUrl": "https://registry.npmjs.org/@rc-component/steps/-/steps-1.2.5.tgz",
+  "sourceIssue": "Expanded npm release; independent upstream rebuild not verified."
+}

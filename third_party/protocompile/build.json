@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/protocompile@v0.14.1",
+  "sourceDirectory": "protocompile/src",
+  "treeSha256": "58d3e9d5b9f8b18d84ae6d2adcef7a2075b9875c6f5ca5c53222c5ecadd8c26c"
+}

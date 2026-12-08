@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "Source build recipe requires verification",
+  "id": "vendor/zip.js-zip.js@2.15.0",
+  "sourceDirectory": "zip.js-zip.js/src",
+  "treeSha256": "d90afeff7a7b3fe92c47dace9052652e7026d4f416b1e559bcb7931d7863a4f6"
+}

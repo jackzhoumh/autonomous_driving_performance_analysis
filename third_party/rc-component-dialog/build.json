@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "The publisher commit returned HTTP 404. The tag @rc-component/dialog@1.10.0 points to 3ebf65ce693a3b5795b2b66c691493cc0c43b356, whose package manifest declares 1.9.0.",
+  "id": "vendor/rc-component-dialog@1.10.0",
+  "sourceDirectory": "rc-component-dialog/src",
+  "treeSha256": "400eebb7120ed2c4e8295ef67d818288cde6f303baa854f5e574869740b2239c"
+}

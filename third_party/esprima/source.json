@@ -1,0 +1,13 @@
+{
+  "name": "esprima",
+  "version": "4.0.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/jquery/esprima.git",
+  "revision": "0ed4b8afdf2abd416f738977672c6232836f410a",
+  "distributions": [
+    "esprima/distfiles/esprima-4.0.1.tgz"
+  ],
+  "archiveSha256": "9ef65e6f1f338f74b1315234ad260cf66a4a327100514c54d8c1d959ffb0983d",
+  "archiveUrl": "https://codeload.github.com/jquery/esprima/tar.gz/0ed4b8afdf2abd416f738977672c6232836f410a",
+  "localArchive": "esprima/source.tar.gz"
+}

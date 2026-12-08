@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/object.assign@4.1.7",
+  "sourceDirectory": "object.assign/src",
+  "treeSha256": "2cc72d7da3453f55babb25b4bccc0f0f905b0e0f6da7c82863b01508372f8420"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@antv/coord",
+  "version": "0.4.7",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/coord",
+  "revision": "a02e131645008884139e1d9a498c9d451c9368cb",
+  "distributions": [
+    "antv-coord/distfiles/coord-0.4.7.tgz"
+  ],
+  "archiveSha256": "c7fa87645badd73510fa76a40c4008f34ec7ea574fe04ba973fc9f5a1f09c667",
+  "archiveUrl": "https://codeload.github.com/antvis/coord/tar.gz/a02e131645008884139e1d9a498c9d451c9368cb",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "antv-coord/antvis-coord-a02e131645008884139e1d9a498c9d451c9368cb.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

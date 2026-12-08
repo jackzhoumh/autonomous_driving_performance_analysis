@@ -1,0 +1,16 @@
+{
+  "name": "@chevrotain/types",
+  "version": "11.1.2",
+  "kind": "upstream",
+  "origin": "https://github.com/Chevrotain/chevrotain",
+  "revision": "3a0ee6abc9ef3b22448cc72ec54ec4987e44ab9b",
+  "distributions": [
+    "chevrotain-types/distfiles/types-11.1.2.tgz"
+  ],
+  "archiveSha256": "1b42840189d04ffe6fdb95b1e4bf7de5645f4180ccac6eaa836df2642e7ad9b1",
+  "archiveUrl": "https://codeload.github.com/Chevrotain/chevrotain/tar.gz/3a0ee6abc9ef3b22448cc72ec54ec4987e44ab9b",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "chevrotain-types/Chevrotain-chevrotain-3a0ee6abc9ef3b22448cc72ec54ec4987e44ab9b.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "packages/types"
+}

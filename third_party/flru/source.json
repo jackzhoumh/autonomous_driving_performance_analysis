@@ -1,0 +1,15 @@
+{
+  "name": "flru",
+  "version": "1.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/lukeed/flru",
+  "revision": "35d9a9aa9d29a6c6a2fb7948be04c1f6dddc3baf",
+  "distributions": [
+    "flru/distfiles/flru-1.0.2.tgz"
+  ],
+  "archiveSha256": "e3b79c87e61d8cca1a26fa07e8a7bb011ced85a30302cc7180cff9858de0771a",
+  "archiveUrl": "https://codeload.github.com/lukeed/flru/tar.gz/35d9a9aa9d29a6c6a2fb7948be04c1f6dddc3baf",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "flru/lukeed-flru-35d9a9aa9d29a6c6a2fb7948be04c1f6dddc3baf.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

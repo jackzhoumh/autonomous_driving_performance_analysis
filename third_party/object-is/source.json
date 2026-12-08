@@ -1,0 +1,13 @@
+{
+  "name": "object-is",
+  "version": "1.1.6",
+  "kind": "upstream",
+  "origin": "git://github.com/es-shims/object-is.git",
+  "revision": "a4d045ace233763a3715d90c3d3af5052a290dc4",
+  "distributions": [
+    "object-is/distfiles/object-is-1.1.6.tgz"
+  ],
+  "archiveSha256": "e38c6ea411e4dd367cd60692bea3064b12952b3408f36a7c87d7e6d7c98278a9",
+  "archiveUrl": "https://codeload.github.com/es-shims/object-is/tar.gz/a4d045ace233763a3715d90c3d3af5052a290dc4",
+  "localArchive": "object-is/source.tar.gz"
+}

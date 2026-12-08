@@ -1,0 +1,4 @@
+# 七个设置页草稿导出与静态渲染预览临时文件
+*.draft.json
+*.settings-export.json
+*.rendered.html

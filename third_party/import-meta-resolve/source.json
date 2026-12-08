@@ -1,0 +1,15 @@
+{
+  "name": "import-meta-resolve",
+  "version": "4.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/import-meta-resolve",
+  "revision": "88a0e387cb4617c0f03217026adef2208018d41a",
+  "distributions": [
+    "import-meta-resolve/distfiles/import-meta-resolve-4.2.0.tgz"
+  ],
+  "archiveSha256": "c08b1a3e14b7ecd025dde13e21719e67bc87273960c3f3e2014c627c395e20ca",
+  "archiveUrl": "https://codeload.github.com/wooorm/import-meta-resolve/tar.gz/88a0e387cb4617c0f03217026adef2208018d41a",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "import-meta-resolve/wooorm-import-meta-resolve-88a0e387cb4617c0f03217026adef2208018d41a.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

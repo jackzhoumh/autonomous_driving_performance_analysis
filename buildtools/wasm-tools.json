@@ -1,0 +1,26 @@
+{
+  "version": "7.0.0",
+  "revision": "777e6e5db7b4990bcaeb1b9998ed642cc84e6629",
+  "llvmRevision": "84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+  "binaryenRevision": "a9141c8ccdd082009c61970e715c02a8652a3f6f",
+  "platforms": {
+    "darwin-arm64": {
+      "file": "out/vendor-cache/sdk-archives/darwin-arm64/emscripten-7.0.0-wasm-binaries-arm64.tar.xz",
+      "sha256": "6912ef524fc1173c2b60cd454b04a2e74160c09df73caeb6efc63c122ff88c57",
+      "size": 293601928,
+      "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/mac/6afbd83493d647051772d491124187d4e9a0cda9/wasm-binaries-arm64.tar.xz"
+    },
+    "linux-x64": {
+      "file": "out/vendor-cache/sdk-archives/linux-x64/emscripten-7.0.0-wasm-binaries.tar.xz",
+      "sha256": "6e7c6d26cf8bde31e6cf6a377c113f913cb2d30f4c2d671c1042e1c4bcd16495",
+      "size": 322310412,
+      "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/6afbd83493d647051772d491124187d4e9a0cda9/wasm-binaries.tar.xz"
+    },
+    "win32-x64": {
+      "file": "out/vendor-cache/sdk-archives/win32-x64/emscripten-7.0.0-wasm-binaries.zip",
+      "sha256": "ada8333d584467723321ffe8928fb9dfb64f50bb22cc7c720722aad7fb3163d5",
+      "size": 748527107,
+      "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/win/6afbd83493d647051772d491124187d4e9a0cda9/wasm-binaries.zip"
+    }
+  }
+}

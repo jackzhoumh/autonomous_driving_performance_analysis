@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/container/libraries/plugin",
+  "id": "vendor/inversifyjs-plugin@0.2.0",
+  "sourceDirectory": "inversifyjs-plugin/src",
+  "treeSha256": "03ff5be989047313b7c554a82750c97b695fd55bbe1827f7fb627e9c0b949f5b"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "function-bind",
+  "version": "1.1.2",
+  "kind": "upstream",
+  "origin": "git+https://github.com/Raynos/function-bind.git",
+  "revision": "40197beb5f4cf89dd005f0b268256c1e4716ea81",
+  "distributions": [
+    "function-bind/distfiles/function-bind-1.1.2.tgz"
+  ],
+  "archiveSha256": "d8fcd3b2d5292f1539d2d4f8e030be1e2e2fded06098af24e09645544443a9d1",
+  "archiveUrl": "https://codeload.github.com/Raynos/function-bind/tar.gz/40197beb5f4cf89dd005f0b268256c1e4716ea81",
+  "localArchive": "function-bind/source.tar.gz"
+}

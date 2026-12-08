@@ -1,0 +1,13 @@
+{
+  "kind": "upstream",
+  "name": "centos-gcc-libraries",
+  "version": "8.3.1-2.1.1.el7",
+  "origin": "https://vault.centos.org/7.9.2009/os/Source/",
+  "archiveUrl": "https://vault.centos.org/7.9.2009/os/Source/SPackages/gcc-libraries-8.3.1-2.1.1.el7.src.rpm",
+  "archiveSha256": "cf2a1d2c2e5a56eb2e495c2638e64769b73db07555e1f7ce34cbd9feff6891f5",
+  "sourceFormat": "source-rpm",
+  "revision": "8.3.1-2.1.1.el7",
+  "distributions": [],
+  "localArchive": "centos-gcc-libraries/gcc-libraries-8.3.1-2.1.1.el7.src.rpm",
+  "downloadOnly": true
+}

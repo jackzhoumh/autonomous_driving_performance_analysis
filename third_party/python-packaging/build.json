@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-packaging@26.4",
+  "sourceDirectory": "python-packaging/src",
+  "treeSha256": "198c529132a69d516369164dc86ffee65d90af4e6470faa34b1f197c384bd763"
+}

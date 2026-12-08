@@ -1,0 +1,50 @@
+# acados Python/Tera 代码生成本地中间目录与动态库
+c_generated_code*/
+acados_ocp*.json
+acados_sim*.json
+libacados*.so
+libacados*.dylib
+libacados*.dll
+link_libs.json
+
+# ACADO 本地代码生成器可执行文件与导出临时目录
+models/*/generate
+models/*/generate.exe
+models/*/*_export/
+models/*/build/
+
+# CMake / C++ / Emscripten 本地求解器编译中间产物
+build/
+native/build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+build.ninja
+.ninja_*
+*.o
+*.obj
+*.a
+*.lib
+*.out
+*.exe
+
+# 本地单周期敏感性实验与快照转储
+*.mpc-experiment.json
+*.mpc.svg
+*.snapshot-dump.json
+
+# 归档的生产 ACADO 源码和模型登记
+!native/
+!native/generated/
+!native/generated/**
+/prebuilt/**/*.wasm
+/prebuilt/**/*.mjs
+!/prebuilt/model-registry.mjs
+!models/
+!models/*/
+!models/*/model.json
+!models/*/generate.py
+!models/*/*.cpp

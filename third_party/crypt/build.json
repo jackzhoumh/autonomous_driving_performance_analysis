@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/crypt@0.0.2",
+  "sourceDirectory": "crypt/src",
+  "treeSha256": "f3b7411d6de5d1483714b88f1068e49b1b784f24b43bbc03ffd2e36741d836df"
+}

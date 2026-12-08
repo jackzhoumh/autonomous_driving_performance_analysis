@@ -1,0 +1,10 @@
+{
+  "name": "acado",
+  "version": "1.2.2beta",
+  "origin": "https://github.com/acado/acado",
+  "kind": "upstream",
+  "revision": "b8e586639fc714bf3263152637da3b0efce23a32",
+  "distributions": [],
+  "localArchive": "acado/source.tar.gz",
+  "archiveSha256": "ce98e072a60e5a61e3ebf86b9c6abc770d93d32d429df53aefdac9b47cb02104"
+}

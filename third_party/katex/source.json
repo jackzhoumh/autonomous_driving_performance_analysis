@@ -1,0 +1,15 @@
+{
+  "name": "katex",
+  "version": "0.16.47",
+  "kind": "upstream",
+  "origin": "https://github.com/KaTeX/KaTeX",
+  "revision": "878a61be7743a8ec4ee725b0b5efa810b5167c79",
+  "distributions": [
+    "katex/distfiles/katex-0.16.47.tgz"
+  ],
+  "archiveSha256": "eb14838c385bdedb785304c46c5b8c624ea052e7b002a86020337a1637907426",
+  "archiveUrl": "https://codeload.github.com/KaTeX/KaTeX/tar.gz/878a61be7743a8ec4ee725b0b5efa810b5167c79",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "katex/KaTeX-KaTeX-878a61be7743a8ec4ee725b0b5efa810b5167c79.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "mascot": {
+    "enabled": true
+  },
+  "webCrypto": {
+    "enabled": true
+  },
+  "startupDiagnostics": {
+    "enabled": false
+  },
+  "crossPlatformValidation": {
+    "enabled": false
+  },
+  "integrity": {
+    "checks": ["full", "feishu", "kdocs"]
+  }
+}

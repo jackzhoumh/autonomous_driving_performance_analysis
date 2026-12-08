@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/strip-final-newline@2.0.0",
+  "sourceDirectory": "strip-final-newline/src",
+  "treeSha256": "a8b2a1ae741152373a0894be9183b7256a97e254ec1736b79101e807a8616a63"
+}

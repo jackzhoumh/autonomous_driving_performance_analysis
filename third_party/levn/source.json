@@ -1,0 +1,13 @@
+{
+  "name": "levn",
+  "version": "0.3.0",
+  "kind": "upstream",
+  "origin": "git://github.com/gkz/levn.git",
+  "revision": "a92b9acf928282ba81134b4ae8e6a5f29e1f5e1e",
+  "distributions": [
+    "levn/distfiles/levn-0.3.0.tgz"
+  ],
+  "archiveSha256": "c3f2703b2bd14c8b1170cff7675672888ff9ec925be22a5f0224787b49b992b6",
+  "archiveUrl": "https://codeload.github.com/gkz/levn/tar.gz/a92b9acf928282ba81134b4ae8e6a5f29e1f5e1e",
+  "localArchive": "levn/source.tar.gz"
+}

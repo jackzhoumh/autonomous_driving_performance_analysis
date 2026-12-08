@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/iconv-lite@0.6.3",
+  "sourceDirectory": "iconv-lite/src",
+  "treeSha256": "e79fe1f8871a9ba226f94e9d5c457d7e18799dc8ce9e6b814b9694ad6bb981be"
+}

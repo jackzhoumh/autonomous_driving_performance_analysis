@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/ant-design-fast-color@3.0.1",
+  "sourceDirectory": "ant-design-fast-color/src",
+  "treeSha256": "9a46b3cf804602804de4caf624a6abe7b7e0c34eeac4f6cba872b3e41419b74f"
+}

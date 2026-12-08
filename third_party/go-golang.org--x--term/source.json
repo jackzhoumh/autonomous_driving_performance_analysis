@@ -1,0 +1,13 @@
+{
+  "name": "golang.org/x/term",
+  "version": "v0.44.0",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/golang.org/x/term@v0.44.0",
+  "revision": "v0.44.0",
+  "goModule": "golang.org/x/term",
+  "goSum": "h1:0rLvDRCtNj0gZkyIXhCyOb2OAzEhLVqc4B+hrsBhrmc=",
+  "goModSum": "h1:7ze4MdzUzLXpSAoFP1H0bOI9aXDqveSvatT5vKcFh2Y=",
+  "archiveSha256": "e420c6640012a697d806c2e865df26993c82a9ab1b16d286787cb77fc10062f7",
+  "distributions": [],
+  "localArchive": "go-golang.org--x--term/v0.44.0.zip"
+}

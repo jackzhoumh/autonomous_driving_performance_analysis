@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/points-on-path@0.2.1",
+  "sourceDirectory": "points-on-path/src",
+  "treeSha256": "38911980dfcda80eda411a76e8fb4000c7ae8aeb7a99d26146001f8e9e495d97"
+}

@@ -1,0 +1,6 @@
+{
+  "builder": "source-rpm",
+  "id": "vendor/gcc-almalinux@8.5.0-28.el8_10.alma.1",
+  "sourceDirectory": "gcc-almalinux/src",
+  "treeSha256": "60636bb1617012e2643d92c8e8a762ce726299a7b36cdf3bb82abd0051ef4d05"
+}

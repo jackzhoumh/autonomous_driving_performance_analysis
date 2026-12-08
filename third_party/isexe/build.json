@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/isexe@2.0.0",
+  "sourceDirectory": "isexe/src",
+  "treeSha256": "2d6bc2bb92727f18fc1c7adfe5bffe45cd79030f101b6df5c77e9a3da65be903"
+}

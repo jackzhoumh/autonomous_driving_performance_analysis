@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/icons-react",
+  "id": "vendor/ant-design-icons@6.3.4",
+  "sourceDirectory": "ant-design-icons/src",
+  "treeSha256": "b033ff8858a4afecefbc0f25a0c888d7464fce010e2eb7a29f50e7ba78e870a8"
+}

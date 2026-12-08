@@ -1,0 +1,13 @@
+{
+  "name": "hasown",
+  "version": "2.0.4",
+  "kind": "upstream",
+  "origin": "git+https://github.com/inspect-js/hasOwn.git",
+  "revision": "97f3a857d30d06e4081626ea6e5e3c00023627ff",
+  "distributions": [
+    "hasown/distfiles/hasown-2.0.4.tgz"
+  ],
+  "archiveSha256": "c7637f7f6e162f03c067f2205027f032fa5126239d05e8cc157fca7ddba36992",
+  "archiveUrl": "https://codeload.github.com/inspect-js/hasOwn/tar.gz/97f3a857d30d06e4081626ea6e5e3c00023627ff",
+  "localArchive": "hasown/source.tar.gz"
+}

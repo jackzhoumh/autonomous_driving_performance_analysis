@@ -1,0 +1,14 @@
+{
+  "name": "@inversifyjs/reflect-metadata-utils",
+  "version": "1.4.1",
+  "kind": "upstream",
+  "origin": "https://github.com/inversify/monorepo",
+  "revision": "4121bcf5c058ed5a95e690c039e3de8a5e2b4d31",
+  "distributions": [
+    "inversifyjs-reflect-metadata-utils/distfiles/reflect-metadata-utils-1.4.1.tgz"
+  ],
+  "archiveSha256": "362b17d7ef911b3c1be82fcba6e97096e27f14d1c32fbaf0cb2bd5efc02a2c27",
+  "subdirectory": "packages/foundation/libraries/reflect-metadata-utils",
+  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/4121bcf5c058ed5a95e690c039e3de8a5e2b4d31",
+  "localArchive": "inversifyjs-reflect-metadata-utils/source.tar.gz"
+}

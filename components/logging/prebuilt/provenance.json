@@ -1,0 +1,12 @@
+{
+  "version": "0.7.1",
+  "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.0-git (777e6e5db7b4990bcaeb1b9998ed642cc84e6629)",
+  "hashes": {
+    "third_party/glog/glog-0.7.1.tar.gz": "00e4a87e87b7e7612f519a41e491f16623b12423620006f59f5688bfd8d13b08",
+    "third_party/notices/glog.txt": "136d48dea7a681413691f3db3098f6cf5ffaa3119d96d97bb83b8cff3ce38c4a",
+    "components/logging/native/bridge.cpp": "c8b0879f97f54827e01bc0332becd95e38e5f3273f99a3031780523ef4341f8e",
+    "components/logging/native/CMakeLists.txt": "e133b52041ae2789cac5008cdd58ae86c27f6141831432de42d234949a01011a",
+    "components/logging/prebuilt/glog.wasm": "6ea10c4795e33943799ba0dcfc856905af3054d03c875e2b698a6cc08e38e707",
+    "components/logging/prebuilt/glog.mjs": "b181ca873b16f1b181d4a4105109448c4f36c8af53cc2e396d22f276bc2e3890"
+  }
+}

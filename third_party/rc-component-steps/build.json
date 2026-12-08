@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "Expanded npm release; independent upstream rebuild not verified.",
+  "id": "vendor/rc-component-steps@1.2.5",
+  "sourceDirectory": "rc-component-steps/src",
+  "treeSha256": "14c0f622fedfeab9478fad9a54f1a232f2af686bf1be0a8a2a34a332e6b67991"
+}

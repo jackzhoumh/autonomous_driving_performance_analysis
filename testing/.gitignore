@@ -1,0 +1,6 @@
+# 单元/平台测试覆盖率输出与夹具调试转储
+coverage/
+.nyc_output/
+*.lcov
+*.test.log
+*.fixture-dump.json

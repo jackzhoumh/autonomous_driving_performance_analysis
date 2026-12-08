@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/merge-stream@2.0.0",
+  "sourceDirectory": "merge-stream/src",
+  "treeSha256": "6159a5672df4cb637da93e1e33205518cb26e9fcdb3557f23fa31f2ec8301fb7"
+}

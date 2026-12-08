@@ -1,0 +1,21 @@
+{
+  "name": "@types/d3-quadtree",
+  "version": "3.0.6",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/d3-quadtree",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-d3-quadtree/distfiles/d3-quadtree-3.0.6.tgz"
+  ],
+  "archiveSha256": "54112ca4368b8a398c44bdfc8041c5311e403c76fffaa9ae43b3235f622bafbb",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-d3-quadtree/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-d3-quadtree.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/d3-quadtree",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

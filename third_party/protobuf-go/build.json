@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/protobuf-go@v1.36.6",
+  "sourceDirectory": "protobuf-go/src",
+  "treeSha256": "8e9779fdcd516ff69e4155dcd5f42912961fa5d34a7681845c34bdfd626d57db"
+}

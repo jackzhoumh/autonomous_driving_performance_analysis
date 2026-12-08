@@ -1,0 +1,7 @@
+# 预测域偏差、FFT 功率谱密度与带通滤波本地核算导出
+*.psd.csv
+*.psd.json
+*.bandpass.csv
+*.statistics.json
+*.fft-dump.json
+*.tmp.json

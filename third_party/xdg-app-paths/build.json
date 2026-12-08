@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/xdg-app-paths@5.5.1",
+  "sourceDirectory": "xdg-app-paths/src",
+  "treeSha256": "790233cbd518191fedef47de09a863fd6390b90be8102319dd548fccb20249ba"
+}

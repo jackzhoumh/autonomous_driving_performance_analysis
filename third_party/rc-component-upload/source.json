@@ -1,0 +1,15 @@
+{
+  "name": "@rc-component/upload",
+  "version": "1.1.1",
+  "kind": "upstream",
+  "origin": "https://github.com/react-component/upload",
+  "revision": "d53036dbfab8b2efca4942a7f8c76d15fbdcafc5",
+  "distributions": [
+    "rc-component-upload/distfiles/upload-1.1.1.tgz"
+  ],
+  "archiveSha256": "dc380a9d26a70a07a798bce57bee10258ba48ec4d9659ae9f862b8e331fab406",
+  "archiveUrl": "https://codeload.github.com/react-component/upload/tar.gz/d53036dbfab8b2efca4942a7f8c76d15fbdcafc5",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "rc-component-upload/react-component-upload-d53036dbfab8b2efca4942a7f8c76d15fbdcafc5.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

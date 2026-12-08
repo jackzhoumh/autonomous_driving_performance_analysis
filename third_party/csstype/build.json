@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/csstype@3.2.4",
+  "sourceDirectory": "csstype/src",
+  "treeSha256": "3d73337242080272fc0b997ac95cba6e9865aa72815979ddb890e74c0e90dca5"
+}

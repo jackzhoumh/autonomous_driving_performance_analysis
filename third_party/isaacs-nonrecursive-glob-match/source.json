@@ -1,0 +1,14 @@
+{
+  "name": "@isaacs/nonrecursive-glob-match",
+  "version": "1.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/isaacs/nonrecursive-glob-match",
+  "revision": "0ac7bea32e2be9613ca4eab38bbf108ef8f6f9fe",
+  "distributions": [
+    "isaacs-nonrecursive-glob-match/distfiles/nonrecursive-glob-match-1.1.0.tgz"
+  ],
+  "archiveSha256": "4631384895117e903d1c0cbedec3fc98ee19e89642092b7c00f43d211fa48730",
+  "subdirectory": "",
+  "archiveUrl": "https://codeload.github.com/isaacs/nonrecursive-glob-match/tar.gz/0ac7bea32e2be9613ca4eab38bbf108ef8f6f9fe",
+  "localArchive": "isaacs-nonrecursive-glob-match/source.tar.gz"
+}

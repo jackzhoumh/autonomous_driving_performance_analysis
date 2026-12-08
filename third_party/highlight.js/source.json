@@ -1,0 +1,15 @@
+{
+  "name": "highlight.js",
+  "version": "10.7.3",
+  "kind": "upstream",
+  "origin": "https://github.com/highlightjs/highlight.js",
+  "revision": "0c4cc8a1c3aa373aee06796433c1389e4d2a3a45",
+  "distributions": [
+    "highlight.js/distfiles/highlight.js-10.7.3.tgz"
+  ],
+  "archiveSha256": "8b0ecd66b05d18d5787c8af3f3854dc9dc343fdb32cbdf51b0de0ca2445dab31",
+  "archiveUrl": "https://codeload.github.com/highlightjs/highlight.js/tar.gz/0c4cc8a1c3aa373aee06796433c1389e4d2a3a45",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "highlight.js/highlightjs-highlight.js-0c4cc8a1c3aa373aee06796433c1389e4d2a3a45.tar.gz",
+  "revisionEvidence": "refs/tags/10.7.3"
+}

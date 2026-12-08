@@ -1,0 +1,18 @@
+{
+  "name": "lodash.throttle",
+  "version": "4.1.1",
+  "kind": "published-distribution",
+  "origin": "lodash/lodash",
+  "revision": "4.1.1",
+  "distributions": [
+    "lodash.throttle/distfiles/lodash.throttle-4.1.1.tgz"
+  ],
+  "archiveSha256": "1fc83367c8959627885a11258ed7ae4f87ae3d845705e9ea8631099517cbafcd",
+  "archiveUrl": "https://registry.npmjs.org/lodash.throttle/-/lodash.throttle-4.1.1.tgz",
+  "sourceIssue": "A matching upstream revision for the standalone lodash.throttle 4.1.1 package was not established. The published package contains its readable index.js and license.",
+  "upstreamCheck": {
+    "repository": "https://github.com/lodash/lodash",
+    "publisherCommit": null,
+    "result": "unverified"
+  }
+}

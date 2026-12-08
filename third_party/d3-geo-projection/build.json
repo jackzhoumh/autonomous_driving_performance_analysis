@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-geo-projection@4.0.1",
+  "sourceDirectory": "d3-geo-projection/src",
+  "treeSha256": "9e25a6a2cb921728350beb92123ec5cc527feec400338d18427dca88656cc621"
+}

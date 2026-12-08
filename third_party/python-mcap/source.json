@@ -1,0 +1,15 @@
+{
+  "name": "mcap",
+  "version": "1.4.0",
+  "kind": "upstream",
+  "origin": {
+    "Homepage": "https://github.com/foxglove/mcap"
+  },
+  "revision": null,
+  "distributions": [
+    "python-mcap/distfiles/mcap-1.4.0-py3-none-any.whl"
+  ],
+  "archiveSha256": "0528e2f86a61bfec73779e0628e6cf27af83d01d89e20b27d5ec9f0b556a63ac",
+  "archiveUrl": "https://files.pythonhosted.org/packages/f8/d7/0f17e59733a71bd4d5b38afc8484531c2cd7648b08c79863ee95fc42b002/mcap-1.4.0.tar.gz",
+  "localArchive": "python-mcap/mcap-1.4.0.tar.gz"
+}

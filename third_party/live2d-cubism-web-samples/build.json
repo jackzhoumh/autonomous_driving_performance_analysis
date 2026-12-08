@@ -1,0 +1,6 @@
+{
+  "builder": "static-assets",
+  "id": "vendor/live2d-cubism-web-samples@5-r.5",
+  "sourceDirectory": "live2d-cubism-web-samples/src",
+  "treeSha256": "794b613e05793214251ed0f9135b4def2db838303f104df3c65ca28335a1950f"
+}

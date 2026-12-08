@@ -1,0 +1,16 @@
+{
+  "name": "wrapt",
+  "version": "1.17.3",
+  "kind": "upstream",
+  "origin": "https://pypi.org/project/wrapt",
+  "revision": "1.17.3",
+  "archiveUrl": "https://files.pythonhosted.org/packages/95/8f/aeb76c5b46e273670962298c23e7ddde79916cb74db802131d49a85e4b7d/wrapt-1.17.3.tar.gz",
+  "archiveSha256": "f66eb08feaa410fe4eebd17f2a2c8e2e46d3476e9f8c783daa8e09e0faa666d0",
+  "localArchive": "python-wrapt/wrapt-1.17.3.tar.gz",
+  "distributions": [
+    "python-wrapt/distfiles/wrapt-1.17.3-cp312-cp312-macosx_11_0_arm64.whl",
+    "python-wrapt/distfiles/wrapt-1.17.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "python-wrapt/distfiles/wrapt-1.17.3-cp312-cp312-win_amd64.whl"
+  ],
+  "purpose": "offline solver generation"
+}

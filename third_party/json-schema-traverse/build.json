@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/json-schema-traverse@1.0.0",
+  "sourceDirectory": "json-schema-traverse/src",
+  "treeSha256": "0e32f5099ad65f3b56b14da8ff2cc836b0bf84b5e1dcc360b537c788fc205386"
+}

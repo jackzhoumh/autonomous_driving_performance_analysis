@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-hierarchy@3.1.3",
+  "sourceDirectory": "d3-hierarchy/src",
+  "treeSha256": "8352c89f0f4019b3ecc74ed41bc615b6e76e625277afb0bd66a290c7218f6697"
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "upstream",
+  "name": "pkgconfig",
+  "version": "1.6.0",
+  "origin": {
+    "Homepage": "https://github.com/matze/pkgconfig"
+  },
+  "archiveSha256": "4a5a6631ce937fafac457104a40d558785a658bbdca5c49b6295bc3fd651907f",
+  "archiveUrl": "https://files.pythonhosted.org/packages/52/fd/0adde075cd3bfecd557bc7d757e00e231d34d8a6edb4c8d1642759254c21/pkgconfig-1.6.0.tar.gz",
+  "distributions": [
+    "python-pkgconfig/distfiles/pkgconfig-1.6.0-py3-none-any.whl"
+  ],
+  "pythonBackend": true,
+  "wheelUrl": "https://files.pythonhosted.org/packages/75/6f/f7ec07fba48f07c555cc4099481df644fbbc12067879072c17ac229f6556/pkgconfig-1.6.0-py3-none-any.whl",
+  "wheelSha256": "98e71754855e9563838d952a160eb577edabb57782e49853edb5381927e6bea1",
+  "license": "MIT",
+  "localArchive": "python-pkgconfig/pkgconfig-1.6.0.tar.gz"
+}

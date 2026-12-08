@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "Expanded npm release; independent upstream rebuild not verified.",
+  "id": "vendor/swc-helpers@0.5.24",
+  "sourceDirectory": "swc-helpers/src",
+  "treeSha256": "165ed27f971d1802f7afcaf3b00ff02301b3c4245c82a0a04700060fd01683e7"
+}

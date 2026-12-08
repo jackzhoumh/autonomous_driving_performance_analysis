@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/delaunator@5.1.0",
+  "sourceDirectory": "delaunator/src",
+  "treeSha256": "e79233505216a596a789ed10957587e822feb7fb578afeb712b71df9b771972c"
+}

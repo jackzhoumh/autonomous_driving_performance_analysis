@@ -1,0 +1,18 @@
+{
+  "name": "@antv/expr",
+  "version": "1.0.2",
+  "kind": "published-distribution",
+  "origin": "https://github.com/antvis/expr",
+  "revision": "1.0.2",
+  "distributions": [
+    "antv-expr/distfiles/expr-1.0.2.tgz"
+  ],
+  "archiveSha256": "7105bc67a18e585f1320d98197fc0f67600c2e5b52905a2ac0fa8245e8315162",
+  "archiveUrl": "https://registry.npmjs.org/@antv/expr/-/expr-1.0.2.tgz",
+  "sourceIssue": "The publisher commit returned HTTP 404. The inspected upstream package manifest declared 1.0.1.",
+  "upstreamCheck": {
+    "repository": "https://github.com/antvis/expr",
+    "publisherCommit": "e8c48e4a37e3efef9ef924bd607a44f2e9091013",
+    "result": "unverified"
+  }
+}

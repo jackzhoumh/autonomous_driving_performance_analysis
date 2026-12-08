@@ -1,0 +1,5 @@
+# 单周期组装与时间关联本地性能采样与转储
+*.cycle-dump.json
+*.session-trace.json
+*.cpuprofile
+*.heapsnapshot

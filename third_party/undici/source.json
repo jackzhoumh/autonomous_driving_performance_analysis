@@ -1,0 +1,13 @@
+{
+  "name": "undici",
+  "version": "6.29.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/nodejs/undici.git",
+  "revision": "8c57f6c68c95465338ae97bfc991cb1513d2f76e",
+  "distributions": [
+    "undici/distfiles/undici-6.29.1.tgz"
+  ],
+  "archiveSha256": "60f71f442a2da263882fb35819c2c399ae4b19a6f7eb3dab1412939991bcf4da",
+  "archiveUrl": "https://codeload.github.com/nodejs/undici/tar.gz/8c57f6c68c95465338ae97bfc991cb1513d2f76e",
+  "localArchive": "undici/source.tar.gz"
+}

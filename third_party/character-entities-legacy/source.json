@@ -1,0 +1,15 @@
+{
+  "name": "character-entities-legacy",
+  "version": "3.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/character-entities-legacy",
+  "revision": "3c5e1de6252250ed56825e8c77fe975dbb3f0d6f",
+  "distributions": [
+    "character-entities-legacy/distfiles/character-entities-legacy-3.0.0.tgz"
+  ],
+  "archiveSha256": "2978e6b3a1e936aa1f06b9aeacb0370e3d19b2f74344603b0440cbe842ba3dfc",
+  "archiveUrl": "https://codeload.github.com/wooorm/character-entities-legacy/tar.gz/3c5e1de6252250ed56825e8c77fe975dbb3f0d6f",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "character-entities-legacy/wooorm-character-entities-legacy-3c5e1de6252250ed56825e8c77fe975dbb3f0d6f.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/go-gotest.tools--v3@v3.5.2",
+  "sourceDirectory": "go-gotest.tools--v3/src",
+  "treeSha256": "367749cf2d2a6dd434e2bb5282d0e64d432d52e70a9615d6bf29ca36946c184e"
+}

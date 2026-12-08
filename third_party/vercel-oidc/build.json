@@ -1,0 +1,17 @@
+{
+  "builder": "npm-source",
+  "vercelRelease": {
+    "sourceArchive": "upstream-c628be7835e0.tar",
+    "archiveSha256": "71319c3ea9206059f9b97a447720e5b24cb786856721c5b68f71386db1ac4a3c",
+    "dependencies": {
+      "@vercel/style-guide": "4.0.2",
+      "jose": "5.10.0",
+      "@vercel/cli-config": "0.3.1",
+      "@vercel/cli-exec": "1.0.1",
+      "@types/node": "26.6.6"
+    }
+  },
+  "id": "vendor/vercel-oidc@3.8.10",
+  "sourceDirectory": "vercel-oidc/src",
+  "treeSha256": "0cb93618b2d1c3f808b0d73bc6520129d68e3531d8420cb94951ff161aaa8981"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "util-deprecate",
+  "version": "1.0.2",
+  "kind": "upstream",
+  "origin": "git://github.com/TooTallNate/util-deprecate.git",
+  "revision": "475fb6857cd23fafff20c1be846c1350abf8e6d4",
+  "distributions": [
+    "util-deprecate/distfiles/util-deprecate-1.0.2.tgz"
+  ],
+  "archiveSha256": "458fdc86c475c1ac4d8208d11b249c13619688579fb5f1089438075cc1147569",
+  "archiveUrl": "https://codeload.github.com/TooTallNate/util-deprecate/tar.gz/475fb6857cd23fafff20c1be846c1350abf8e6d4",
+  "localArchive": "util-deprecate/source.tar.gz"
+}

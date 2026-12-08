@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/character-entities-legacy@3.0.0",
+  "sourceDirectory": "character-entities-legacy/src",
+  "treeSha256": "7f6943efc15aa144d88e19922b63858125d992e8903a09bd5020da8e3bcbe6f4"
+}

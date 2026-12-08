@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-async-validator@6.0.0",
+  "sourceDirectory": "rc-component-async-validator/src",
+  "treeSha256": "a0b06d1a690a3bc21033497a1ee3a3318c3a47e92cb692cd149b2cdc388a297e"
+}

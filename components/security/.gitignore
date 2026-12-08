@@ -1,0 +1,10 @@
+# 本地口令实验、密钥材料与载荷加解密调试转储
+*.key
+*.pem
+*.secret
+*.passwd
+*.xz
+*.b91
+*.payload.bin
+*.decrypted.*
+local-credentials*.json

@@ -1,0 +1,7 @@
+{
+  "builder": "qpoases",
+  "target": "analysis_qpoases",
+  "id": "vendor/qpoases@century-snapshot",
+  "sourceDirectory": "qpoases/src",
+  "treeSha256": "3a7afc25465b5f5aae01ef52edcb092edfd71d667e001c7c63314bad2254b680"
+}

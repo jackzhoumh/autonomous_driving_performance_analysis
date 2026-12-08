@@ -1,0 +1,13 @@
+{
+  "name": "postcss-selector-parser",
+  "version": "7.1.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/postcss/postcss-selector-parser.git",
+  "revision": "ea6cd9324b4be90a4c529c3602deefbc4a2d7a82",
+  "distributions": [
+    "postcss-selector-parser/distfiles/postcss-selector-parser-7.1.0.tgz"
+  ],
+  "archiveSha256": "e9903dec492dae91981418e4661c8d583279921bd9bed02f79924ef3a6e6a1a4",
+  "archiveUrl": "https://codeload.github.com/postcss/postcss-selector-parser/tar.gz/ea6cd9324b4be90a4c529c3602deefbc4a2d7a82",
+  "localArchive": "postcss-selector-parser/source.tar.gz"
+}

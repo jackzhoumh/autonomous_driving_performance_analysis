@@ -1,0 +1,366 @@
+[
+  {
+    "platform": "linux-x64",
+    "wheel": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "member": "numpy.libs/libgfortran-83c28eba-b4027c22.so.5.0.0",
+    "sha256": "fd1eab02b28ddb97628ca82220f0141336e390990d1d92ae6a3475aaf4f51b03",
+    "sourceProject": "vendor/gcc-almalinux@8.5.0-28.el8_10.alma.1",
+    "producer": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/93/8d/181259f6f0b8362a544e287058181a936b08d2ed891012be4c5e4c6a27e6/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a1b1f6a49806c1ce29f2e97b346b5186e8ee4d07247611981ad1a9975405ad2a",
+      "member": "scipy_openblas64/lib/libgfortran-83c28eba.so.5.0.0",
+      "elfBuildId": "04dbe32dceb80654422140fb7641f732065999c8"
+    },
+    "sourceEvidence": {
+      "binaryRpm": "https://repo.almalinux.org/almalinux/8/BaseOS/x86_64/os/Packages/libgfortran-8.5.0-28.el8_10.alma.1.x86_64.rpm",
+      "binaryRpmSha256": "9a32e0f526dff21a2cc891d0bbc174ce6f1c70d6e232f806e962907ae575aba5",
+      "elfBuildId": "04dbe32dceb80654422140fb7641f732065999c8",
+      "sourceRpmSha256": "c94dbbd2cd6d5d01a5a6822ea18f8ce34942c25a80e17b4682d547d5e652dbd0"
+    },
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a1b1f6a49806c1ce29f2e97b346b5186e8ee4d07247611981ad1a9975405ad2a",
+      "member": "scipy_openblas64/lib/libgfortran-83c28eba.so.5.0.0",
+      "fingerprints": [
+        "fd69c1360c73d6aa595bbe03bf9d11725de31f9f658fdd74ae11a8114fb0a784",
+        "80d0e692052fb23a9855230d9af7cb1bf8459fc38bdd258671957e1fa9349609"
+      ],
+      "url": "https://files.pythonhosted.org/packages/93/8d/181259f6f0b8362a544e287058181a936b08d2ed891012be4c5e4c6a27e6/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    "producerSbom": [
+      {
+        "name": "libgfortran",
+        "version": "8.5.0-28.el8_10.alma.1",
+        "purl": "pkg:rpm/almalinux/libgfortran@8.5.0-28.el8_10.alma.1"
+      }
+    ]
+  },
+  {
+    "platform": "linux-x64",
+    "wheel": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "member": "numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+    "sha256": "6bc3069003caec1f075be3c51ae8355332f081fa9465910c4b5724e7fe7d8ad4",
+    "sourceProject": "vendor/gcc-almalinux@8.5.0-28.el8_10.alma.1",
+    "producer": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/93/8d/181259f6f0b8362a544e287058181a936b08d2ed891012be4c5e4c6a27e6/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a1b1f6a49806c1ce29f2e97b346b5186e8ee4d07247611981ad1a9975405ad2a",
+      "member": "scipy_openblas64/lib/libquadmath-2284e583.so.0.0.0",
+      "elfBuildId": "c1c5f8d61f17e5579c4e85718845b74e4b94116c"
+    },
+    "sourceEvidence": {
+      "binaryRpm": "https://repo.almalinux.org/almalinux/8/BaseOS/x86_64/os/Packages/libquadmath-8.5.0-28.el8_10.alma.1.x86_64.rpm",
+      "binaryRpmSha256": "e50ce3215fc8c5fcabb60664fe4933dc84db9f7b27d304e3168fafacb6016a9e",
+      "elfBuildId": "c1c5f8d61f17e5579c4e85718845b74e4b94116c",
+      "sourceRpmSha256": "c94dbbd2cd6d5d01a5a6822ea18f8ce34942c25a80e17b4682d547d5e652dbd0"
+    },
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a1b1f6a49806c1ce29f2e97b346b5186e8ee4d07247611981ad1a9975405ad2a",
+      "member": "scipy_openblas64/lib/libquadmath-2284e583.so.0.0.0",
+      "fingerprints": [
+        "4425e7ca4dfe60074f61032f0f97cff167434f95c213057b269580de2002f140",
+        "db684df2071208d9df9abb5a94a2ffd65a48fdc93a678792751ba1d5c18fe7b2"
+      ],
+      "url": "https://files.pythonhosted.org/packages/93/8d/181259f6f0b8362a544e287058181a936b08d2ed891012be4c5e4c6a27e6/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    "producerSbom": [
+      {
+        "name": "libquadmath",
+        "version": "8.5.0-28.el8_10.alma.1",
+        "purl": "pkg:rpm/almalinux/libquadmath@8.5.0-28.el8_10.alma.1"
+      }
+    ]
+  },
+  {
+    "platform": "linux-x64",
+    "wheel": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "member": "numpy.libs/libscipy_openblas64_-017048f4.so",
+    "sha256": "7f88e5cb3075a73d1610511f5de871c93e11701e862341c002ec8db936a60af8",
+    "sourceProject": "vendor/scipy-openblas-libs@0.3.33.112.0",
+    "producer": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/93/8d/181259f6f0b8362a544e287058181a936b08d2ed891012be4c5e4c6a27e6/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a1b1f6a49806c1ce29f2e97b346b5186e8ee4d07247611981ad1a9975405ad2a",
+      "member": "scipy_openblas64/lib/libscipy_openblas64_.so",
+      "elfBuildId": "80f9a4fd4eac651a07e44b9cde718b74bdb37677"
+    },
+    "submoduleRevision": "9bdf051b96e956f848dfcef89c23e1993b0e1b3e",
+    "basis": "Pinned producer wheel; matched code and constants/UUID in both binaries",
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a1b1f6a49806c1ce29f2e97b346b5186e8ee4d07247611981ad1a9975405ad2a",
+      "member": "scipy_openblas64/lib/libscipy_openblas64_.so",
+      "fingerprints": [
+        "62b0104e27c9a48609db64e8feab3b633799cfe72a798476fe94e87ed9f90ab8",
+        "80d6b9cad4ee33c92a568a7daf81770621e6594ba5e0e53634b1f904d9a7c466"
+      ],
+      "url": "https://files.pythonhosted.org/packages/93/8d/181259f6f0b8362a544e287058181a936b08d2ed891012be4c5e4c6a27e6/scipy_openblas64-0.3.33.112.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    }
+  },
+  {
+    "platform": "linux-x64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "member": "scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+    "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+    "sourceProject": "vendor/centos-gcc-libraries@8.3.1-2.1.1.el7",
+    "producer": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/40/57/9401e4e8356f890d9afbd2f69dacd560613a9b6c43ae0cf224eaaf3590d3/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "f47105a360afdb2a9307ee51802eb55c7ad8ca00db900a5fdf58e3f002b565da",
+      "member": "scipy_openblas32/lib/libgfortran-040039e1.so.5.0.0",
+      "elfBuildId": "5bbe74eb6855e0a2c043c0bec2f484bf3e9f14c0"
+    },
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "f47105a360afdb2a9307ee51802eb55c7ad8ca00db900a5fdf58e3f002b565da",
+      "member": "scipy_openblas32/lib/libgfortran-040039e1.so.5.0.0",
+      "fingerprints": [
+        "774dd2e9d04a30d4b1e68bac3fe0b023bf85a30388d90942c03c8cc2c57da790",
+        "ac4fb77497638a59b0fcdb3211ec95949697e4296732e246d45b401fbd459e2e"
+      ],
+      "url": "https://files.pythonhosted.org/packages/40/57/9401e4e8356f890d9afbd2f69dacd560613a9b6c43ae0cf224eaaf3590d3/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    "producerSbom": [
+      {
+        "name": "libgfortran5",
+        "version": "8.3.1-2.1.1.el7",
+        "purl": "pkg:rpm/centos/libgfortran5@8.3.1-2.1.1.el7"
+      }
+    ],
+    "sourceEvidence": {
+      "binaryRpm": "https://vault.centos.org/7.9.2009/os/x86_64/Packages/libgfortran5-8.3.1-2.1.1.el7.x86_64.rpm",
+      "binaryRpmSha256": "f0bebfc9c53dbbd867f3e6a509afb3352a7a9bd2bee0f34f798f7d17b7ff9f66",
+      "elfBuildId": "5bbe74eb6855e0a2c043c0bec2f484bf3e9f14c0",
+      "sourceRpmSha256": "cf2a1d2c2e5a56eb2e495c2638e64769b73db07555e1f7ce34cbd9feff6891f5"
+    }
+  },
+  {
+    "platform": "linux-x64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "member": "scipy.libs/libgfortran-83c28eba.so.5.0.0",
+    "sha256": "e554879fee7eda80055b6ca1407a54d00050874f830cc86b2bf3f50df5c7bb2b",
+    "sourceProject": "vendor/gcc-almalinux@8.5.0-28.el8_10.alma.1",
+    "sourceEvidence": {
+      "binaryRpm": "https://repo.almalinux.org/almalinux/8/BaseOS/x86_64/os/Packages/libgfortran-8.5.0-28.el8_10.alma.1.x86_64.rpm",
+      "binaryRpmSha256": "9a32e0f526dff21a2cc891d0bbc174ce6f1c70d6e232f806e962907ae575aba5",
+      "elfBuildId": "04dbe32dceb80654422140fb7641f732065999c8",
+      "sourceRpmSha256": "c94dbbd2cd6d5d01a5a6822ea18f8ce34942c25a80e17b4682d547d5e652dbd0"
+    }
+  },
+  {
+    "platform": "linux-x64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "member": "scipy.libs/libquadmath-2284e583.so.0.0.0",
+    "sha256": "a9307bbaa353623fa014e8b682d50c4629f5e5c7d61daa9a8652f7d165cd421a",
+    "sourceProject": "vendor/gcc-almalinux@8.5.0-28.el8_10.alma.1",
+    "sourceEvidence": {
+      "binaryRpm": "https://repo.almalinux.org/almalinux/8/BaseOS/x86_64/os/Packages/libquadmath-8.5.0-28.el8_10.alma.1.x86_64.rpm",
+      "binaryRpmSha256": "e50ce3215fc8c5fcabb60664fe4933dc84db9f7b27d304e3168fafacb6016a9e",
+      "elfBuildId": "c1c5f8d61f17e5579c4e85718845b74e4b94116c",
+      "sourceRpmSha256": "c94dbbd2cd6d5d01a5a6822ea18f8ce34942c25a80e17b4682d547d5e652dbd0"
+    }
+  },
+  {
+    "platform": "linux-x64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "member": "scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+    "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6",
+    "sourceProject": "vendor/centos-gcc@4.8.5-44.el7",
+    "producer": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/40/57/9401e4e8356f890d9afbd2f69dacd560613a9b6c43ae0cf224eaaf3590d3/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "f47105a360afdb2a9307ee51802eb55c7ad8ca00db900a5fdf58e3f002b565da",
+      "member": "scipy_openblas32/lib/libquadmath-96973f99.so.0.0.0",
+      "elfBuildId": "549b4c82347785459571c79239872ad31509dcf4"
+    },
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "f47105a360afdb2a9307ee51802eb55c7ad8ca00db900a5fdf58e3f002b565da",
+      "member": "scipy_openblas32/lib/libquadmath-96973f99.so.0.0.0",
+      "fingerprints": [
+        "4dcdf3ba6ed0886a109161a4cdb6701252fb46496c77f1ac425951dfa6860458",
+        "e136180b0009974224ea550f3caadad87dfa57095c50427d0aa0d54e8be69d35"
+      ],
+      "url": "https://files.pythonhosted.org/packages/40/57/9401e4e8356f890d9afbd2f69dacd560613a9b6c43ae0cf224eaaf3590d3/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    "producerSbom": [
+      {
+        "name": "libquadmath",
+        "version": "4.8.5-44.el7",
+        "purl": "pkg:rpm/centos/libquadmath@4.8.5-44.el7"
+      }
+    ],
+    "sourceEvidence": {
+      "binaryRpm": "https://vault.centos.org/7.9.2009/os/x86_64/Packages/libquadmath-4.8.5-44.el7.x86_64.rpm",
+      "binaryRpmSha256": "72c210666a44092430a965f8319492faf4950959d56650067d0629ee71caa2ab",
+      "elfBuildId": "549b4c82347785459571c79239872ad31509dcf4",
+      "sourceRpmSha256": "642c4085f6af9565e39583e54a9d7a5d9e6b93dd8c8e9474aec8a892d6c7aa36"
+    }
+  },
+  {
+    "platform": "linux-x64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "member": "scipy.libs/libscipy_openblas-5f890258.so",
+    "sha256": "2a5b4c1a6311873c59132b2ceaaf3c26258a17350b7cd27ea8782a47e3322981",
+    "sourceProject": "vendor/scipy-openblas-libs@0.3.31.22.0",
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "f47105a360afdb2a9307ee51802eb55c7ad8ca00db900a5fdf58e3f002b565da",
+      "member": "scipy_openblas32/lib/libscipy_openblas.so",
+      "fingerprints": [
+        "f07ee9137b24f16db1778ceae9778142b5062f117412081cbbb583513de203d6",
+        "70527c4aa3953f2331a008780be8071e1e572ebfdd92328263fa5ee35df5ac21"
+      ],
+      "url": "https://files.pythonhosted.org/packages/40/57/9401e4e8356f890d9afbd2f69dacd560613a9b6c43ae0cf224eaaf3590d3/scipy_openblas32-0.3.31.22.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    "submoduleRevision": "5ffbf38b41a1fe494d038efcb09cf22f4d527c22",
+    "basis": "Pinned producer wheel; matched code and constants/UUID in both binaries"
+  },
+  {
+    "platform": "darwin-arm64",
+    "wheel": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-macosx_11_0_arm64.whl",
+    "member": "numpy/.dylibs/libscipy_openblas64_.dylib",
+    "sha256": "4c016c3c3d60539124e0c7cf04d88c066408cd9d810642bf8b7020122adc6749",
+    "sourceProject": "vendor/scipy-openblas-libs@0.3.33.112.0",
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-macosx_11_0_arm64.whl",
+      "sha256": "18ec5506a9ab0e756a9f6f6541469891aeefd9695f910a69153a0fcd60b511d8",
+      "member": "scipy_openblas64/lib/libscipy_openblas64_.dylib",
+      "fingerprints": [
+        "56a7ef52ead6cc1e5dbb1041a874847d0e96563380fbb4b3fb01065c3322f784",
+        "93866b7bdd98369fa398fa97d8187e74"
+      ],
+      "url": "https://files.pythonhosted.org/packages/ae/93/c96cd3e511fd629f7921bd087d677e54e6f2f966c5d129870932ab25c1cb/scipy_openblas64-0.3.33.112.0-py3-none-macosx_11_0_arm64.whl"
+    },
+    "submoduleRevision": "9bdf051b96e956f848dfcef89c23e1993b0e1b3e",
+    "basis": "Pinned producer wheel; matched code and constants/UUID in both binaries"
+  },
+  {
+    "platform": "darwin-arm64",
+    "wheel": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-macosx_11_0_arm64.whl",
+    "member": "numpy/.dylibs/libgfortran.5.dylib",
+    "sha256": "728b8a719b0b015422632c74de2913ed14d82b319bc3a0643830bd506492662e",
+    "sourceProject": null,
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-macosx_11_0_arm64.whl",
+      "sha256": "18ec5506a9ab0e756a9f6f6541469891aeefd9695f910a69153a0fcd60b511d8",
+      "member": "scipy_openblas64/.dylibs/libgfortran.5.dylib",
+      "fingerprints": [
+        "537485475991d54a056eb7546813228a4c3872c2e91c9dd16b4d29dfd4e94e1c",
+        "dd0e012ab6de31b1a28e260c7b51e595"
+      ],
+      "url": "https://files.pythonhosted.org/packages/ae/93/c96cd3e511fd629f7921bd087d677e54e6f2f966c5d129870932ab25c1cb/scipy_openblas64-0.3.33.112.0-py3-none-macosx_11_0_arm64.whl"
+    }
+  },
+  {
+    "platform": "darwin-arm64",
+    "wheel": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-macosx_11_0_arm64.whl",
+    "member": "numpy/.dylibs/libquadmath.0.dylib",
+    "sha256": "1b341ae276c4adcb30c070b774ec6e68e819c883e897f0de8941d553f7989a0d",
+    "sourceProject": null,
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-macosx_11_0_arm64.whl",
+      "sha256": "18ec5506a9ab0e756a9f6f6541469891aeefd9695f910a69153a0fcd60b511d8",
+      "member": "scipy_openblas64/.dylibs/libquadmath.0.dylib",
+      "fingerprints": [
+        "a09b9fed014174718893a41263d9240feba00285ea2b93630c5b05db82d2dbd3",
+        "6d39d54bd80e3218a095b81ad0b3be90"
+      ],
+      "url": "https://files.pythonhosted.org/packages/ae/93/c96cd3e511fd629f7921bd087d677e54e6f2f966c5d129870932ab25c1cb/scipy_openblas64-0.3.33.112.0-py3-none-macosx_11_0_arm64.whl"
+    }
+  },
+  {
+    "platform": "darwin-arm64",
+    "wheel": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-macosx_11_0_arm64.whl",
+    "member": "numpy/.dylibs/libgcc_s.1.1.dylib",
+    "sha256": "baee2e6118dd54c0852f881d718516d70884de84bfaa085de5d8d8f90baa3b06",
+    "sourceProject": null
+  },
+  {
+    "platform": "darwin-arm64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-macosx_12_0_arm64.whl",
+    "member": "scipy/.dylibs/libgfortran.5.dylib",
+    "sha256": "fb1e0363366c4ca0b9d1ed0a47583bdb49c9480292d021ac547c4b6b73486e49",
+    "sourceProject": null
+  },
+  {
+    "platform": "darwin-arm64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-macosx_12_0_arm64.whl",
+    "member": "scipy/.dylibs/libscipy_openblas.dylib",
+    "sha256": "2a8c446b91a5aef37d2e75d7469c91f1caa620642f4f15a277912dc26cc99c0c",
+    "sourceProject": "vendor/scipy-openblas-libs@0.3.31.22.0",
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas32-0.3.31.22.0-py3-none-macosx_11_0_arm64.whl",
+      "sha256": "a8db24d962f9212ec51856e5a094043c068653c9c8ee69a23470c441192e6689",
+      "member": "scipy_openblas32/lib/libscipy_openblas.dylib",
+      "fingerprints": [
+        "4c42a6f194525e8d5ddb8f31128064760bfb1c218341c8ecac577a1b7f5c2907",
+        "c71160d36d41345e88a90abdf8b9c404"
+      ],
+      "url": "https://files.pythonhosted.org/packages/e2/82/b4ece793b57fb818f918befb55bfd80c785cf60ffeb2537df78241a06d2b/scipy_openblas32-0.3.31.22.0-py3-none-macosx_11_0_arm64.whl"
+    },
+    "submoduleRevision": "5ffbf38b41a1fe494d038efcb09cf22f4d527c22",
+    "basis": "Pinned producer wheel; matched code and constants/UUID in both binaries"
+  },
+  {
+    "platform": "darwin-arm64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-macosx_12_0_arm64.whl",
+    "member": "scipy/.dylibs/libquadmath.0.dylib",
+    "sha256": "c3636f3bf764d561b8ea79ba1bd1f4b41f3016aa76e55fcfacfbc639440bc6df",
+    "sourceProject": null
+  },
+  {
+    "platform": "darwin-arm64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-macosx_12_0_arm64.whl",
+    "member": "scipy/.dylibs/libgcc_s.1.1.dylib",
+    "sha256": "78c829714221c1dda22108a2f8f58e18a7480d4649700b60e7c25cfafc796de3",
+    "sourceProject": null
+  },
+  {
+    "platform": "win32-x64",
+    "wheel": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-win_amd64.whl",
+    "member": "numpy.libs/libscipy_openblas64_-b788215d9d47792bcba3a2e2a7114320.dll",
+    "sha256": "b788215d9d47792bcba3a2e2a71143205a57282828a483f1fb071ca2c159f616",
+    "sourceProject": "vendor/scipy-openblas-libs@0.3.33.112.0",
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas64-0.3.33.112.0-py3-none-win_amd64.whl",
+      "sha256": "d18ac7fc6239fabddbb3e0c9e130a994eb7e1d5dd94fd4ad2c82d14062001384",
+      "member": "scipy_openblas64/lib/libscipy_openblas64_.dll",
+      "fingerprints": [
+        "d222e9ec0d3c1bcd20835f43932e3837903ff732be7101acdc7cff70728a6dfb",
+        "64ea55e37ab81bab00d283722f229cd2b741256b15d50443edd63a27556c3279"
+      ],
+      "url": "https://files.pythonhosted.org/packages/85/ed/950dc195b40c0d72e79997c1cb83775175e95d870c0186697bf12ad0ca4b/scipy_openblas64-0.3.33.112.0-py3-none-win_amd64.whl"
+    },
+    "submoduleRevision": "9bdf051b96e956f848dfcef89c23e1993b0e1b3e",
+    "basis": "Pinned producer wheel; matched code and constants/UUID in both binaries"
+  },
+  {
+    "platform": "win32-x64",
+    "wheel": "python-numpy/distfiles/numpy-2.5.1-cp312-cp312-win_amd64.whl",
+    "member": "numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+    "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+    "sourceProject": null
+  },
+  {
+    "platform": "win32-x64",
+    "wheel": "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-win_amd64.whl",
+    "member": "scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+    "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+    "sourceProject": "vendor/scipy-openblas-libs@0.3.31.22.0",
+    "producerSections": {
+      "file": "scipy-openblas-libs/distfiles/scipy_openblas32-0.3.31.22.0-py3-none-win_amd64.whl",
+      "sha256": "c45f36fbfd6a20245c4a0dc18ef95ed4557e28089736c6aa51b40f8bb9a3405f",
+      "member": "scipy_openblas32/lib/libscipy_openblas.dll",
+      "fingerprints": [
+        "4b9adf0244f579fa46cfd7d7053e12286a7f7e942a717145dc400bfcf2486e9a",
+        "db88bcf4ed530d25d7cc1f3566cc7ab84c3e3c9b97f6cb045ee14dc26a6e092c"
+      ],
+      "url": "https://files.pythonhosted.org/packages/75/55/353bbb8156b111f01fdeb79ed8093be73bfcef9cbc22de0387586c05a3b8/scipy_openblas32-0.3.31.22.0-py3-none-win_amd64.whl"
+    },
+    "submoduleRevision": "5ffbf38b41a1fe494d038efcb09cf22f4d527c22",
+    "basis": "Pinned producer wheel; matched code and constants/UUID in both binaries"
+  }
+]

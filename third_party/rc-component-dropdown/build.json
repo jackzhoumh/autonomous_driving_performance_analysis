@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-dropdown@2.0.1",
+  "sourceDirectory": "rc-component-dropdown/src",
+  "treeSha256": "82d55c9ad0fd2aa7256a86b6303f35bceeceaec1658baf3d7bb7f8c9961d6b3e"
+}

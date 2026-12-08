@@ -1,0 +1,15 @@
+{
+  "name": "echarts",
+  "version": "6.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/apache/echarts",
+  "revision": "c5a48f5f97d23e5379720870b8444cd05b50ffb4",
+  "distributions": [
+    "echarts/distfiles/echarts-6.1.0.tgz"
+  ],
+  "archiveSha256": "bd0bb9055f85c6997be8b867d00dead92f94229b8db42a035011a334168e6541",
+  "archiveUrl": "https://codeload.github.com/apache/echarts/tar.gz/c5a48f5f97d23e5379720870b8444cd05b50ffb4",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "echarts/apache-echarts-c5a48f5f97d23e5379720870b8444cd05b50ffb4.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

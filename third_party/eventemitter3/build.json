@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/eventemitter3@5.0.4",
+  "sourceDirectory": "eventemitter3/src",
+  "treeSha256": "f1373fbc675a29e8487025521a942cb45189b5fddcc145fd6b1392ff4570f67b"
+}

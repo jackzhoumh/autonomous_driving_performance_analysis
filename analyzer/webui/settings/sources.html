@@ -1,0 +1,15 @@
+<section id="settings-sources" role="tabpanel" aria-labelledby="settings-tab-sources" tabindex="0" hidden>
+      <fieldset class="source-filters" id="protoDirectory">
+        <legend data-jump>项目 .proto 目录</legend>
+        <div class="row options">
+          <output id="protoDirectoryName">未选择项目目录</output>
+          <button type="button" id="chooseProtoDirectory">选择目录</button>
+          <button type="button" id="clearProtoDirectory" disabled>清空目录</button>
+          <button type="button" id="authorizeProtoDirectory" hidden>重新授权</button>
+          <input type="file" id="protoDirectoryFiles" webkitdirectory hidden>
+        </div>
+        <p class="muted">加载录包时递归读取项目协议。留空时使用录包定义。</p>
+        <p class="muted" id="protoDirectoryStatus" role="status"></p>
+      </fieldset>
+      <div id="sourceSettings" data-jump="消息源与时间关联" class="table-scroll"></div>
+    </section>

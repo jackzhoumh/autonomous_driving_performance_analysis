@@ -1,0 +1,28 @@
+# 各库目录跟踪源码归档、许可证和来源清单
+/*/src/
+/*/distfiles/
+/*/prebuilt/decoder.generated.js
+
+# Zig 独立源码目标按需下载的归档
+/zig/upstream-*.tar.gz
+
+# 构建从锁定来源直接准备的大型归档
+/llvm-project/source.tar.gz
+/node/source.tar.gz
+/centos-gcc-libraries/gcc-libraries-8.3.1-2.1.1.el7.src.rpm
+/undici-types/submodule-test-web-platform-tests-wpt.tar.gz
+
+# 本地下载、展开与校验的临时文件
+*.original
+*.download
+*.part
+.tmp-*/
+__pycache__/
+*.py[cod]
+
+# 保护离线归档清单与跨平台 Python 锁文件
+!manifest.json
+!catalog.json
+!model-python.json
+!shipped-npm.json
+!requirements*.lock

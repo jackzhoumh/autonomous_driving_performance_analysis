@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/array-back@6.2.3",
+  "sourceDirectory": "array-back/src",
+  "treeSha256": "4e49fe8aafae4b9fb58183f7f0f71861ad017cc56d8c3870c20835082aef7eaa"
+}

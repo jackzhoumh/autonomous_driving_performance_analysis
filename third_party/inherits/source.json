@@ -1,0 +1,13 @@
+{
+  "name": "inherits",
+  "version": "2.0.4",
+  "kind": "upstream",
+  "origin": "git://github.com/isaacs/inherits.git",
+  "revision": "9a2c29400c6d491e0b7beefe0c32efa3b462545d",
+  "distributions": [
+    "inherits/distfiles/inherits-2.0.4.tgz"
+  ],
+  "archiveSha256": "994c3812e99add5c3ecac78dddf986cd849d4c3737ee5f94ac3af16c945e9584",
+  "archiveUrl": "https://codeload.github.com/isaacs/inherits/tar.gz/9a2c29400c6d491e0b7beefe0c32efa3b462545d",
+  "localArchive": "inherits/source.tar.gz"
+}

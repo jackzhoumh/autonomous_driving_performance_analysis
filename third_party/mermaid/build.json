@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/mermaid",
+  "id": "vendor/mermaid@11.17.2",
+  "sourceDirectory": "mermaid/src",
+  "treeSha256": "097b2c51dce310876f8294567d9c5f21fc420e82a265e8c0b0aa1f93f2e2c9ef"
+}

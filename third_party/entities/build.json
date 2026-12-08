@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/entities@6.0.1",
+  "sourceDirectory": "entities/src",
+  "treeSha256": "4b1d54419c93eceedee4e06f5693c8785e7ff713383e3a976eb3918bfde97c99"
+}

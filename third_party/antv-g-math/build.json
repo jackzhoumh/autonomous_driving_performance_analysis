@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/g-math",
+  "id": "vendor/antv-g-math@3.1.0",
+  "sourceDirectory": "antv-g-math/src",
+  "treeSha256": "cd914ee084127df22b4d4c9d6784d29aa79a4f51734fc82f973e90179d06f51b"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "es-toolkit",
+  "version": "1.53.2",
+  "kind": "upstream",
+  "origin": "https://github.com/toss/es-toolkit",
+  "revision": "1913a7627a2995b095249d6b0b6453b900cdd4bc",
+  "distributions": [
+    "es-toolkit/distfiles/es-toolkit-1.53.2.tgz"
+  ],
+  "archiveSha256": "8921955e2caf9d3ccf1b2c8e85ce537c8ab5fc9e5791cff86123d45fcb476fec",
+  "archiveUrl": "https://codeload.github.com/toss/es-toolkit/tar.gz/1913a7627a2995b095249d6b0b6453b900cdd4bc",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "es-toolkit/toss-es-toolkit-1913a7627a2995b095249d6b0b6453b900cdd4bc.tar.gz",
+  "revisionEvidence": "refs/tags/v1.53.2"
+}

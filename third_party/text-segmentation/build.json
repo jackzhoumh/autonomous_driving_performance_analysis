@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/text-segmentation@1.0.3",
+  "sourceDirectory": "text-segmentation/src",
+  "treeSha256": "d711c192432e5fd833560fb52068cf901fe83f413d77a9adec08f09b41283c2f"
+}

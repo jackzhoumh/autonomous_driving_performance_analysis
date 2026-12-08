@@ -1,0 +1,20 @@
+{
+  "kind": "upstream",
+  "name": "patchelf",
+  "version": "0.19.3.0",
+  "origin": {
+    "Bug Tracker": "https://github.com/mayeut/patchelf-pypi/issues",
+    "Homepage": "https://github.com/NixOS/patchelf",
+    "Source Code": "https://github.com/mayeut/patchelf-pypi"
+  },
+  "archiveSha256": "568ede62875dc8e30ee0eb2920da5d39e6aebb43216c48d7362f80384217fee8",
+  "archiveUrl": "https://files.pythonhosted.org/packages/7c/99/1f5174c64fc0ed2e6e7da7ef59ae4d36ec694256ef93aa2c08231cbe1dbc/patchelf-0.19.3.0.tar.gz",
+  "distributions": [
+    "python-patchelf/distfiles/patchelf-0.19.3.0-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl"
+  ],
+  "pythonBackend": true,
+  "wheelUrl": "https://files.pythonhosted.org/packages/b3/d8/b261671a4064a145ae8129c5585ac79d121d852055043d03b66ee0aa4653/patchelf-0.19.3.0-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl",
+  "wheelSha256": "1668a30fcc414debbb1604cd0a361b2f28a33a0ff6e74a74bc71766ee746e21f",
+  "license": "GPL-3.0-or-later",
+  "localArchive": "python-patchelf/patchelf-0.19.3.0.tar.gz"
+}

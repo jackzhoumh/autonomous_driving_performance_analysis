@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/uuid@14.0.3",
+  "sourceDirectory": "uuid/src",
+  "treeSha256": "87fa221d2058f7346668fd8086a5193610709907284280b84baba666f32b70d0"
+}

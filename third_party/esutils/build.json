@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/esutils@2.0.3",
+  "sourceDirectory": "esutils/src",
+  "treeSha256": "a9fbac9e66e9a189d7be0eb4e2c9458fbec52aa5e3fa3bd4a641ca3035795483"
+}

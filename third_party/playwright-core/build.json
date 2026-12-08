@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/playwright-core@1.66.0-alpha-1794252756000",
+  "sourceDirectory": "playwright-core/src",
+  "treeSha256": "a4ef15a39432153e46ff837a78119cfa4686472e924d0c2c2d326a905c0b91e3"
+}

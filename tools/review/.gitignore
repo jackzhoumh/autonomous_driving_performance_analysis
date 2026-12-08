@@ -1,0 +1,6 @@
+# 原生静态分析临时 XML 与代码度量草稿
+__pycache__/
+*.py[cod]
+*.cppcheck.xml
+*.metrics.tmp.json
+!standards.json

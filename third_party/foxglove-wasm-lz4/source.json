@@ -1,0 +1,13 @@
+{
+  "name": "@foxglove/wasm-lz4",
+  "version": "1.0.2",
+  "kind": "upstream",
+  "origin": "git+https://github.com/cruise-automation/wasm-lz4.git",
+  "revision": "5e9a62975497ff655563b1f0e86b1d3604759c9f",
+  "distributions": [
+    "foxglove-wasm-lz4/distfiles/wasm-lz4-1.0.2.tgz"
+  ],
+  "archiveSha256": "e8a9a627fc69ea9a029106bb1b1d8e13ff3eb7c0aa1e0b62d78b39ad7c00f263",
+  "archiveUrl": "https://codeload.github.com/cruise-automation/wasm-lz4/tar.gz/5e9a62975497ff655563b1f0e86b1d3604759c9f",
+  "localArchive": "foxglove-wasm-lz4/source.tar.gz"
+}

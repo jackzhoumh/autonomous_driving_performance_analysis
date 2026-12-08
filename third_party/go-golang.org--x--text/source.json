@@ -1,0 +1,13 @@
+{
+  "name": "golang.org/x/text",
+  "version": "v0.38.0",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/golang.org/x/text@v0.38.0",
+  "revision": "v0.38.0",
+  "goModule": "golang.org/x/text",
+  "goSum": "h1:sXmwo9DwP3OK9EZ7PqAdaooSGozfl/3a6/xJcbzPRhE=",
+  "goModSum": "h1:YXZt3QhHUKYT53r2lLKFIVi6Ao1jdzrTR/KQ09qyxF4=",
+  "archiveSha256": "be98266212ac63cdc78631ae0ff8f783e0f5e47d9b6094c11ffebe43fd0424b3",
+  "distributions": [],
+  "localArchive": "go-golang.org--x--text/v0.38.0.zip"
+}

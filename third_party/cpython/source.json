@@ -1,0 +1,13 @@
+{
+  "name": "cpython",
+  "version": "3.12.3",
+  "kind": "upstream",
+  "origin": "https://github.com/python/cpython",
+  "revision": "v3.12.3",
+  "distributions": [
+    null
+  ],
+  "archiveSha256": "5c91f5e64a3c85c582cd0454edafb820d4f6226a8eab232cd05185de60350c8d",
+  "archiveUrl": "https://codeload.github.com/python/cpython/tar.gz/v3.12.3",
+  "localArchive": "cpython/source.tar.gz"
+}

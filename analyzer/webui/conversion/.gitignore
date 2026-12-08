@@ -1,0 +1,5 @@
+# 数据转换窗口本地拖放/打包调试输出
+conversion-results*.zip
+*.mcap.zip
+*.resolution-dump.json
+*.ui-snapshot.html

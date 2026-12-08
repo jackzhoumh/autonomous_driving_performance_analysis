@@ -1,0 +1,12 @@
+{
+  "name": "protocompile",
+  "version": "v0.14.1",
+  "kind": "upstream",
+  "origin": "https://github.com/bufbuild/protocompile",
+  "revision": "v0.14.1",
+  "goModule": "github.com/bufbuild/protocompile",
+  "distributions": [],
+  "archiveUrl": "https://proxy.golang.org/github.com/bufbuild/protocompile/@v/v0.14.1.zip",
+  "localArchive": "protocompile/v0.14.1.zip",
+  "archiveSha256": "e91f690874eeec2dce2c24b777a79b0569501b4c5014e0360ad746566cf719ef"
+}
