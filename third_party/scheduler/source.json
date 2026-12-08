@@ -1,0 +1,16 @@
+{
+  "name": "scheduler",
+  "version": "0.28.0",
+  "kind": "upstream",
+  "origin": "https://github.com/react/react",
+  "revision": "1d34f91dfde6bba84d08b683aaba164c7194dacb",
+  "distributions": [
+    "scheduler/distfiles/scheduler-0.28.0.tgz"
+  ],
+  "archiveSha256": "ef34c2ad2fe4af769cdc8a067d827fbba8fde677d83f5befaa8a8cc5c3a8c6be",
+  "archiveUrl": "https://codeload.github.com/react/react/tar.gz/1d34f91dfde6bba84d08b683aaba164c7194dacb",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "scheduler/react-react-1d34f91dfde6bba84d08b683aaba164c7194dacb.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "packages/scheduler"
+}

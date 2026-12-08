@@ -1,0 +1,13 @@
+{
+  "name": "@iconify/types",
+  "version": "2.0.0",
+  "kind": "published-distribution",
+  "origin": "https://github.com/iconify/iconify.git",
+  "revision": "2.0.0",
+  "distributions": [
+    "iconify-types/distfiles/types-2.0.0.tgz"
+  ],
+  "archiveSha256": "5f7e04471bc860469083c4678e531de379a74dcf569c2715052e40cc8b25fce4",
+  "archiveUrl": "https://registry.npmjs.org/@iconify/types/-/types-2.0.0.tgz",
+  "sourceIssue": "Expanded npm release; independent upstream rebuild not verified."
+}

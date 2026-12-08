@@ -1,0 +1,13 @@
+{
+  "name": "js-lzma",
+  "version": "0.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/Magister/js-lzma",
+  "revision": "c11f0c16135522e39e3da4b1e7bc64812a6f4790",
+  "distributions": [
+    "js-lzma/distfiles/js-lzma-0.1.0.tgz"
+  ],
+  "archiveSha256": "ddfd1e6d08481f3c538c6fa0fc7dd353fb7d8565e82b28826c003b5fbcfa526b",
+  "archiveUrl": "https://codeload.github.com/Magister/js-lzma/tar.gz/c11f0c16135522e39e3da4b1e7bc64812a6f4790",
+  "localArchive": "js-lzma/source.tar.gz"
+}

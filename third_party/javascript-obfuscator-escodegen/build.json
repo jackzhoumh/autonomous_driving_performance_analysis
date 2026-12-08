@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/javascript-obfuscator-escodegen@2.4.2",
+  "sourceDirectory": "javascript-obfuscator-escodegen/src",
+  "treeSha256": "6f0d5a3a4baa2c7f79d18e4527a15905d7c0dfff7205a026a2cc8a9b1d0a84ce"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "The publisher commit returned HTTP 404. The inspected upstream package manifest declared 1.0.11. The distribution includes readable JavaScript.",
+  "id": "vendor/fastdom@1.0.12",
+  "sourceDirectory": "fastdom/src",
+  "treeSha256": "0bef2354724ca4a700cb0aeea4a6dc28bf0e4671a77e019970dec734f7644bb6"
+}

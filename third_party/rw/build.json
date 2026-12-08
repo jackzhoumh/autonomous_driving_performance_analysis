@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rw@1.3.3",
+  "sourceDirectory": "rw/src",
+  "treeSha256": "b19cffdcb7b5bafe70b56822c0f84f3d8a00c107651ef15faf1234a958b7e9fb"
+}

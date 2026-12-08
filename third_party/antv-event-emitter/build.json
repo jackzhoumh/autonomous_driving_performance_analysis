@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/antv-event-emitter@0.1.3",
+  "sourceDirectory": "antv-event-emitter/src",
+  "treeSha256": "778c1ff0c665fb66c0f7693156a156df30b4b464f69dacbf13929fb32f79e33b"
+}

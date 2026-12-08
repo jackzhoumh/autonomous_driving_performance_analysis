@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-zstandard@0.25.0",
+  "sourceDirectory": "python-zstandard/src",
+  "treeSha256": "d92e66ff4e621f55875a81b1eade79e4ba64329455ae55af79f3ff2c9cb88c04"
+}

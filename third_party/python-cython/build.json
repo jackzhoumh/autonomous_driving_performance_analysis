@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-cython@3.2.9",
+  "sourceDirectory": "python-cython/src",
+  "treeSha256": "f607f713bc7c889a81ba585b273755e2b573cefcbc1368eff5602a54d59d3f21"
+}

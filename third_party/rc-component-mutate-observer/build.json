@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-mutate-observer@2.0.2",
+  "sourceDirectory": "rc-component-mutate-observer/src",
+  "treeSha256": "2d0700f2f8e11d23e24ed2ca0bfd544bf78152f74c5ee53145f4c8c864b93e12"
+}

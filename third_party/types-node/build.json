@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "types/node",
+  "id": "vendor/types-node@26.6.6",
+  "sourceDirectory": "types-node/src",
+  "treeSha256": "21843a6b734eb2a4ded831d51ba371131898eff905bfd484042518b12c1fa311"
+}

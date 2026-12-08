@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-poetry-core@2.5.0",
+  "sourceDirectory": "python-poetry-core/src",
+  "treeSha256": "fbc5b19a268926f3ee030b3aafb87cd34d00a2ccc3fb731efa31ea98f1183883"
+}

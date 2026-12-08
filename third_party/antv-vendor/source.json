@@ -1,0 +1,15 @@
+{
+  "name": "@antv/vendor",
+  "version": "1.0.11",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/vendor",
+  "revision": "e12ba5e60aa4b7473c362fba488188a91b9ad758",
+  "distributions": [
+    "antv-vendor/distfiles/vendor-1.0.11.tgz"
+  ],
+  "archiveSha256": "bc2aa2bfb3cc2fe4582fe531db8715110e02f88914e7a337537130f34742e596",
+  "archiveUrl": "https://codeload.github.com/antvis/vendor/tar.gz/e12ba5e60aa4b7473c362fba488188a91b9ad758",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "antv-vendor/antvis-vendor-e12ba5e60aa4b7473c362fba488188a91b9ad758.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

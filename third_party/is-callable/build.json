@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-callable@1.2.7",
+  "sourceDirectory": "is-callable/src",
+  "treeSha256": "205581b5a7bc2a7db035a941bc486a5950f7b399c659779e51b4474f9b8d6920"
+}

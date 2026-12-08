@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/antv-scale@0.5.2",
+  "sourceDirectory": "antv-scale/src",
+  "treeSha256": "fcf4264a411f607c16964f8a0b2a1a3f4c066edabb95bbe4ab9598633c4ce76a"
+}

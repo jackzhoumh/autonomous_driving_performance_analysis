@@ -1,0 +1,43 @@
+name: Validate pull request
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Read the locked Node.js version
+        id: node
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("buildtools/seeds.json"))["platforms"]["linux-x64"]["node"]["version"])')
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ steps.node.outputs.version }}
+          package-manager-cache: false
+      - name: Validate the npm lock and archive paths
+        run: node tools/vendor/offline-deps.mjs --verify-npm-lock
+      - name: Prepare and install the locked npm dependencies
+        run: |
+          python3 -B tools/vendor/build-inputs.py npm
+          npm ci --offline --include=dev --include=optional
+      - name: Check TypeScript
+        run: npm run check
+      - name: Test archives and Pages releases
+        run: |
+          node --import tsx --test tools/vendor/offline-deps.test.ts tools/review/vendor-inputs.test.ts tools/pages/release.test.ts build/release-shell.test.ts
+          node --import tsx tools/pages/release.mjs verify

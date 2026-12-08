@@ -1,0 +1,22 @@
+{
+  "name": "@foxglove/wasm-zstd",
+  "version": "1.0.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/foxglove/wasm-zstd.git",
+  "revision": "07430db254752a6549e210e85c79e79fe776aae5",
+  "distributions": [
+    "foxglove-wasm-zstd/wasm-zstd-1.0.1-adpa.tgz"
+  ],
+  "archiveSha256": "424a9203b1c0c0b5cde64f402014d8e3fe50279fd0172ffba6624208bc03fe3d",
+  "archiveUrl": "https://codeload.github.com/foxglove/wasm-zstd/tar.gz/07430db254752a6549e210e85c79e79fe776aae5",
+  "localArchive": "foxglove-wasm-zstd/source.tar.gz",
+  "projectBuild": {
+    "compiler": "777e6e5db7b4990bcaeb1b9998ed642cc84e6629",
+    "llvm": "84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+    "zstandard": "1.5.7",
+    "upstreamDistribution": {
+      "url": "https://registry.npmjs.org/@foxglove/wasm-zstd/-/wasm-zstd-1.0.1.tgz",
+      "integrity": "sha512-hqKTO45Sl+kSq9SDqM9xi5L+GncjFEZIJgYEkGTlpJXTfhy1Gf+a+3epWMcE0tLUKmzM77dtu8snape/J+7ueQ=="
+    }
+  }
+}

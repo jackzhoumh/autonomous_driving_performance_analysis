@@ -1,0 +1,13 @@
+{
+  "name": "generator-function",
+  "version": "2.0.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/TimothyGu/generator-function.git",
+  "revision": "e44c753dc1205a5a1cd45176acbcd139c8d68a7b",
+  "distributions": [
+    "generator-function/distfiles/generator-function-2.0.1.tgz"
+  ],
+  "archiveSha256": "f60926d03d667e11f238f7a2e600c1c6d3bf82824628a1fc68745be2b6604b1b",
+  "archiveUrl": "https://codeload.github.com/TimothyGu/generator-function/tar.gz/e44c753dc1205a5a1cd45176acbcd139c8d68a7b",
+  "localArchive": "generator-function/source.tar.gz"
+}

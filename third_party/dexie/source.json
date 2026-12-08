@@ -1,0 +1,15 @@
+{
+  "name": "dexie",
+  "version": "4.4.7",
+  "kind": "upstream",
+  "origin": "https://github.com/dexie/Dexie.js",
+  "revision": "da6b2b820f5514dd0ac73d773f7e99d4aeafc0a9",
+  "distributions": [
+    "dexie/distfiles/dexie-4.4.7.tgz"
+  ],
+  "archiveSha256": "55cdbb4ba5509d6c0d172a7ca604767cd3367c19181b1de5473e356dd21ebc48",
+  "archiveUrl": "https://codeload.github.com/dexie/Dexie.js/tar.gz/da6b2b820f5514dd0ac73d773f7e99d4aeafc0a9",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "dexie/dexie-Dexie.js-da6b2b820f5514dd0ac73d773f7e99d4aeafc0a9.tar.gz",
+  "revisionEvidence": "refs/tags/v4.4.7"
+}

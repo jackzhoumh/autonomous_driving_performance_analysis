@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/internmap@2.0.3",
+  "sourceDirectory": "internmap/src",
+  "treeSha256": "ef20351f2e420506dffbcb5bb4a0b321aebacc556cbf6f6b2e11ea9083df2656"
+}

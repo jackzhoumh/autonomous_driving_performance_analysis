@@ -1,0 +1,29 @@
+<section id="settings-logs" role="tabpanel" aria-labelledby="settings-tab-logs" tabindex="0" hidden>
+      <div><h3>日志设置</h3>
+        <div class="row options log-settings">
+          <label>最低诊断等级 <select id="logLevel"><option>INFO</option><option>WARNING</option><option>ERROR</option><option>FATAL</option></select></label>
+          <label>日志保留 <select id="logRetention"><option value="session">仅本次会话</option><option value="local">本机跨会话保留</option></select></label>
+          <label>压缩缓存上限（MiB） <input id="logCapacity" type="number" min="1" step="1"></label>
+          <label>保留天数 <input id="logDays" type="number" min="1" step="1" placeholder="不限"></label>
+          <label>保留会话数 <input id="logSessions" type="number" min="1" step="1" placeholder="不限"></label>
+        </div>
+      </div>
+      <div id="logDock"><div id="logViewer">
+        <div class="row log-heading"><h3>运行日志</h3><button id="logFloatButton">浮出日志窗口</button><button id="logDockButton" hidden>关闭浮窗</button></div>
+        <div class="row log-actions"><label>查看范围 <select id="logScope"></select></label>
+          <button id="logTextExport" title="导出所选会话范围内的全部等级">导出 .log</button><button id="logJsonExport" title="导出所选会话范围内的全部等级">导出 .jsonl</button><button id="logClear">清理日志</button>
+        </div>
+        <div id="logDisplayLevels" data-help="logAllLevels" class="row options" role="group" aria-labelledby="logDisplayLevelLabel">
+          <span id="logDisplayLevelLabel">显示等级</span>
+          <label><input id="logAllLevels" type="checkbox" checked>全选</label>
+          <label><input type="checkbox" value="INFO" checked>INFO</label>
+          <label><input type="checkbox" value="WARNING" checked>WARNING</label>
+          <label><input type="checkbox" value="ERROR" checked>ERROR</label>
+          <label><input type="checkbox" value="FATAL" checked>FATAL</label>
+        </div>
+        <div id="logConfirm" class="row" hidden><span>确定清除所选会话范围内全部等级的日志？</span><button id="logClearYes">清除</button><button id="logClearNo">取消</button></div>
+        <p id="logUsage" class="muted"></p><p id="logNotice" class="muted" role="status" hidden></p>
+        <div id="logScroll" class="table-scroll" tabindex="0" aria-label="运行日志"></div>
+        <div class="row log-paging"><button id="logOlder">更早日志</button><button id="logLatest">最新日志</button></div>
+      </div></div>
+    </section>

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/string_decoder@1.3.0",
+  "sourceDirectory": "string_decoder/src",
+  "treeSha256": "0198af51dbc6698f40925b618d358cdde571410d7f704f8e997bdeb127c7bfa1"
+}

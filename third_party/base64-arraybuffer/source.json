@@ -1,0 +1,15 @@
+{
+  "name": "base64-arraybuffer",
+  "version": "1.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/niklasvh/base64-arraybuffer",
+  "revision": "5339d8f0abed59c893e87116a785bf52acdc17aa",
+  "distributions": [
+    "base64-arraybuffer/distfiles/base64-arraybuffer-1.0.2.tgz"
+  ],
+  "archiveSha256": "5307ce4aa0f46c37256333e886ff5e7f90b41ca8b4259c5f3fdccbe5af0a0e44",
+  "archiveUrl": "https://codeload.github.com/niklasvh/base64-arraybuffer/tar.gz/5339d8f0abed59c893e87116a785bf52acdc17aa",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "base64-arraybuffer/niklasvh-base64-arraybuffer-5339d8f0abed59c893e87116a785bf52acdc17aa.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

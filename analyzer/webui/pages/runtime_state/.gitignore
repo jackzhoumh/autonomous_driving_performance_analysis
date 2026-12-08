@@ -1,0 +1,6 @@
+# 运行状态页 UML 状态图与自定义状态机本地调试快照
+*.mermaid.svg
+*.uml.svg
+*.custom-fsm.json
+*.custom-fsm.mmd
+!page.html

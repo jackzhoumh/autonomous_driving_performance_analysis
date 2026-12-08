@@ -1,0 +1,13 @@
+{
+  "name": "string_decoder",
+  "version": "1.3.0",
+  "kind": "upstream",
+  "origin": "git://github.com/nodejs/string_decoder.git",
+  "revision": "60db81e031c126112039157ba9437484b1329dff",
+  "distributions": [
+    "string_decoder/distfiles/string_decoder-1.3.0.tgz"
+  ],
+  "archiveSha256": "1dc73f444106ec658b2a2a08f87518c84b62592a17867b30fed7b7c4d202ad2a",
+  "archiveUrl": "https://codeload.github.com/nodejs/string_decoder/tar.gz/60db81e031c126112039157ba9437484b1329dff",
+  "localArchive": "string_decoder/source.tar.gz"
+}

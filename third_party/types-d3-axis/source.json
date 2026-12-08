@@ -1,0 +1,21 @@
+{
+  "name": "@types/d3-axis",
+  "version": "3.0.6",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/d3-axis",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-d3-axis/distfiles/d3-axis-3.0.6.tgz"
+  ],
+  "archiveSha256": "b76af1e113ecc2a25b255105d000dff8c1aedacfaa685b046691aafc16fa417a",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-d3-axis/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-d3-axis.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/d3-axis",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

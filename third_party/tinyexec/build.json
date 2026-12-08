@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/tinyexec@1.4.0",
+  "sourceDirectory": "tinyexec/src",
+  "treeSha256": "fbf295738894de5bbf19667174ea0bf0bc2a8a21ef03f2d44ab7102f85c7d6e6"
+}

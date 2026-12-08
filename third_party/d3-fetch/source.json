@@ -1,0 +1,15 @@
+{
+  "name": "d3-fetch",
+  "version": "3.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-fetch",
+  "revision": "6f10c864354ee460aad44b22bea4f2943f3a025a",
+  "distributions": [
+    "d3-fetch/distfiles/d3-fetch-3.0.2.tgz"
+  ],
+  "archiveSha256": "06a38e8792e61a304022b3c3cc1f66a0fd4304252a7691620a2e4f760253de74",
+  "archiveUrl": "https://codeload.github.com/d3/d3-fetch/tar.gz/6f10c864354ee460aad44b22bea4f2943f3a025a",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-fetch/d3-d3-fetch-6f10c864354ee460aad44b22bea4f2943f3a025a.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

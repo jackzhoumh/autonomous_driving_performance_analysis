@@ -1,0 +1,16 @@
+<section id="trajectorySequencePage" class="panel page" hidden>
+  <div class="row"><h2>当前周期的轨迹坐标序列</h2>
+    <button id="fitTrajectorySequence" type="button" class="chart-fit-button" aria-label="还原本页三张图" aria-controls="trajectorySequenceChart trajectoryXChart trajectoryYChart" disabled hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V3h12M6 15V6h12M9 14V9h5m2 0h5v5m0 2v5h-5m-2 0H9v-5"/></svg>
+    </button>
+  </div>
+  <div id="trajectorySequenceSwitches" data-jump="轨迹曲线选择" class="series-switches"></div>
+  <svg id="trajectorySequenceChart" data-jump="平面轨迹图" aria-label="平面轨迹图"></svg>
+  <div id="trajectorySequenceHover" class="hover"></div>
+  <h3>X 坐标序列</h3>
+  <svg id="trajectoryXChart" aria-label="X 坐标序列"></svg>
+  <div id="trajectoryXHover" class="hover"></div>
+  <h3>Y 坐标序列</h3>
+  <svg id="trajectoryYChart" aria-label="Y 坐标序列"></svg>
+  <div id="trajectoryYHover" class="hover"></div>
+</section>

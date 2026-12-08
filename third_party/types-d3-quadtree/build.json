@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-d3-quadtree@3.0.6",
+  "sourceDirectory": "types-d3-quadtree/src",
+  "treeSha256": "8fcd9323a7f6e1a50e4f235bf017ac507f13b2a1ac96145cba9dfde3424ae133"
+}

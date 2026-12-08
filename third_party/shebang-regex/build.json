@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/shebang-regex@3.0.0",
+  "sourceDirectory": "shebang-regex/src",
+  "treeSha256": "418f9daa61c54e91557f6241976265653d80e58f1107622ffeaf6555773e9211"
+}

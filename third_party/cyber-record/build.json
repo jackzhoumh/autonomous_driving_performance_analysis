@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/cyber-record@0.1.13+local.20260929",
+  "sourceDirectory": "cyber-record/src",
+  "treeSha256": "b1840008c562a725a5a0ed7d6e359533523614877d4b3d11826881b1a9fa2bc6"
+}

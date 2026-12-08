@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/space-separated-tokens@2.0.2",
+  "sourceDirectory": "space-separated-tokens/src",
+  "treeSha256": "e35dccd9eac7c1520de0b724c6ac956c4796fdd445c7a23b7458482698665ced"
+}

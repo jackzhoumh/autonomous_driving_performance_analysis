@@ -1,0 +1,13 @@
+# The Pages workflow publishes the bytes verified by the standalone startup shell.
+/index.html -text -diff
+
+# Preserve the bytes used by the offline manifests and native provenance records.
+third_party/** -text
+buildtools/seeds/** -text
+components/analysis/mpc/native/** -text
+components/analysis/mpc/prebuilt/** -text
+components/logging/native/** -text
+components/logging/prebuilt/** -text
+*.wasm -text
+*.whl -text
+*.tgz -text

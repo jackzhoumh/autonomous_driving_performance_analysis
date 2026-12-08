@@ -1,0 +1,17 @@
+{
+  "name": "setuptools",
+  "version": "84.0.0",
+  "kind": "upstream",
+  "origin": {
+    "Changelog": "https://setuptools.pypa.io/en/stable/history.html",
+    "Documentation": "https://setuptools.pypa.io/",
+    "Source": "https://github.com/pypa/setuptools"
+  },
+  "revision": null,
+  "distributions": [
+    "python-setuptools/distfiles/setuptools-84.0.0-py3-none-any.whl"
+  ],
+  "archiveSha256": "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73",
+  "archiveUrl": "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz",
+  "localArchive": "python-setuptools/setuptools-84.0.0.tar.gz"
+}

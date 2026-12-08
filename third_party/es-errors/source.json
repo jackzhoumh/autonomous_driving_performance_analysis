@@ -1,0 +1,13 @@
+{
+  "name": "es-errors",
+  "version": "1.3.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/ljharb/es-errors.git",
+  "revision": "5599cf0ebe75cc3685445f83ca80207a357fdb12",
+  "distributions": [
+    "es-errors/distfiles/es-errors-1.3.0.tgz"
+  ],
+  "archiveSha256": "0d252f97395046a04e284da6b5527646ad9e937f7e7334914bcbc3d8956ec8be",
+  "archiveUrl": "https://codeload.github.com/ljharb/es-errors/tar.gz/5599cf0ebe75cc3685445f83ca80207a357fdb12",
+  "localArchive": "es-errors/source.tar.gz"
+}

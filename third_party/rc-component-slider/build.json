@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-slider@1.2.2",
+  "sourceDirectory": "rc-component-slider/src",
+  "treeSha256": "f0975c87bfc5650310281c96b24cb781164688177382e78895dd774ae6a09238"
+}

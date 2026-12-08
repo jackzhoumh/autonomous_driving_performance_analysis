@@ -1,0 +1,15 @@
+{
+  "name": "cose-base",
+  "version": "2.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/iVis-at-Bilkent/cose-base",
+  "revision": "37f07ed2b8803211ec6c74110574cc47c156a136",
+  "distributions": [
+    "cose-base/distfiles/cose-base-2.2.0.tgz"
+  ],
+  "archiveSha256": "3b195c01fd49b78b41be89c9c65e8bb8f086eddbdff0f43d18695c247a10f072",
+  "archiveUrl": "https://codeload.github.com/iVis-at-Bilkent/cose-base/tar.gz/37f07ed2b8803211ec6c74110574cc47c156a136",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "cose-base/iVis-at-Bilkent-cose-base-37f07ed2b8803211ec6c74110574cc47c156a136.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

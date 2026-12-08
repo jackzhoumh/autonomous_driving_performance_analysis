@@ -1,0 +1,15 @@
+{
+  "name": "cytoscape-cose-bilkent",
+  "version": "4.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/cytoscape/cytoscape.js-cose-bilkent",
+  "revision": "999090a8438b4f14788d636ef4fd7a5355e29e8c",
+  "distributions": [
+    "cytoscape-cose-bilkent/distfiles/cytoscape-cose-bilkent-4.1.0.tgz"
+  ],
+  "archiveSha256": "7b1de678b99b274661185367201039d76884213e2bf92820e92eb4a345f599a0",
+  "archiveUrl": "https://codeload.github.com/cytoscape/cytoscape.js-cose-bilkent/tar.gz/999090a8438b4f14788d636ef4fd7a5355e29e8c",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "cytoscape-cose-bilkent/cytoscape-cytoscape.js-cose-bilkent-999090a8438b4f14788d636ef4fd7a5355e29e8c.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

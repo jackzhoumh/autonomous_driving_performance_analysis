@@ -1,0 +1,13 @@
+{
+  "name": "retry",
+  "version": "0.13.1",
+  "kind": "upstream",
+  "origin": "git://github.com/tim-kos/node-retry.git",
+  "revision": "b8e26ea7adda3f11c19086a762d15e95521f3e4e",
+  "distributions": [
+    "retry/distfiles/retry-0.13.1.tgz"
+  ],
+  "archiveSha256": "434454f9eefe4349980957a360e58703d40bbd11b70ba296c6a9bc6fa6e7fa38",
+  "archiveUrl": "https://codeload.github.com/tim-kos/node-retry/tar.gz/b8e26ea7adda3f11c19086a762d15e95521f3e4e",
+  "localArchive": "retry/source.tar.gz"
+}

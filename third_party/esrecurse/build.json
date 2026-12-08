@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/esrecurse@4.3.0",
+  "sourceDirectory": "esrecurse/src",
+  "treeSha256": "143078f0993fc4b87c6de26e72967d16533d0cbd55e159676be14a15e79bea97"
+}

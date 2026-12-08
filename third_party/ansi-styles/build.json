@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/ansi-styles@4.3.0",
+  "sourceDirectory": "ansi-styles/src",
+  "treeSha256": "5e6fe575eb9c6ad0b67c7a9bbb5c21c181afb09801bab81884113a547318df7b"
+}

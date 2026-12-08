@@ -1,0 +1,16 @@
+{
+  "name": "@iconify/utils",
+  "version": "3.1.7",
+  "kind": "upstream",
+  "origin": "https://github.com/iconify/iconify",
+  "revision": "37c897c83fcfdba2ece3ec936da264f89ec9326d",
+  "distributions": [
+    "iconify-utils/distfiles/utils-3.1.7.tgz"
+  ],
+  "archiveSha256": "a295bf6c66b3775e721f9d5cbac3e3303bb6de79b0624aedc23a77bdb241f400",
+  "archiveUrl": "https://codeload.github.com/iconify/iconify/tar.gz/37c897c83fcfdba2ece3ec936da264f89ec9326d",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "iconify-utils/iconify-iconify-37c897c83fcfdba2ece3ec936da264f89ec9326d.tar.gz",
+  "revisionEvidence": "release commit bumping package.json to 3.1.7",
+  "subdirectory": "packages/utils"
+}

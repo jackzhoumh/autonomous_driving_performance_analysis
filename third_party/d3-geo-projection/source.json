@@ -1,0 +1,15 @@
+{
+  "name": "d3-geo-projection",
+  "version": "4.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-geo-projection",
+  "revision": "868c4b17178b9c00998a06528da953b9324e8d1f",
+  "distributions": [
+    "d3-geo-projection/distfiles/d3-geo-projection-4.0.1.tgz"
+  ],
+  "archiveSha256": "5b3c236e9daabec60948ec4eb839f47b1cf4ca31e6a9f0ec1168ae2657dc7aef",
+  "archiveUrl": "https://codeload.github.com/d3/d3-geo-projection/tar.gz/868c4b17178b9c00998a06528da953b9324e8d1f",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "d3-geo-projection/d3-d3-geo-projection-868c4b17178b9c00998a06528da953b9324e8d1f.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

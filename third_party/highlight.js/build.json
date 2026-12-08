@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/highlight.js@10.7.3",
+  "sourceDirectory": "highlight.js/src",
+  "treeSha256": "82447adc0142e63c874f61849bea1867e9ff9c94f9856f4ea6925aa5758984d3"
+}

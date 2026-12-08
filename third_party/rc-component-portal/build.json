@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-portal@2.2.1",
+  "sourceDirectory": "rc-component-portal/src",
+  "treeSha256": "365df819ef31125321a9e6592d4de4fc7614be84efec9172ae1954b99ecfe3e2"
+}

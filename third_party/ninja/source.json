@@ -1,0 +1,11 @@
+{
+  "kind": "upstream",
+  "name": "ninja",
+  "version": "1.13.2",
+  "revision": "v1.13.2",
+  "archiveSha256": "974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17",
+  "archiveUrl": "https://codeload.github.com/ninja-build/ninja/tar.gz/v1.13.2",
+  "origin": "https://codeload.github.com/ninja-build/ninja/tar.gz/v1.13.2",
+  "distributions": [],
+  "localArchive": "ninja/source.tar.gz"
+}

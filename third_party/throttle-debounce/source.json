@@ -1,0 +1,15 @@
+{
+  "name": "throttle-debounce",
+  "version": "5.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/niksy/throttle-debounce",
+  "revision": "bb02ea22128987fdf41e5cc6a817ba2aeeb9f7a2",
+  "distributions": [
+    "throttle-debounce/distfiles/throttle-debounce-5.0.2.tgz"
+  ],
+  "archiveSha256": "d3e7971536487645115d48b523967aa74a2b1887be74c7c04740038be8e2a623",
+  "archiveUrl": "https://codeload.github.com/niksy/throttle-debounce/tar.gz/bb02ea22128987fdf41e5cc6a817ba2aeeb9f7a2",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "throttle-debounce/niksy-throttle-debounce-bb02ea22128987fdf41e5cc6a817ba2aeeb9f7a2.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,5 @@
+# 分析/转换/日志 Worker 本地独立打包与消息轨迹
+*.worker.bundle.js
+*.worker.js.map
+*.wasm.bin
+*.worker-log.jsonl

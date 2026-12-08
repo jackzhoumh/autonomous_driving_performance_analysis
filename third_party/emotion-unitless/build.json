@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/unitless",
+  "id": "vendor/emotion-unitless@0.7.5",
+  "sourceDirectory": "emotion-unitless/src",
+  "treeSha256": "22bb49e29af2fa430e2b4b27c3cd9d3ef1469b929ec71da5bb35c456eb1bc80b"
+}

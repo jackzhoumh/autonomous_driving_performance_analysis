@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/cytoscape-cose-bilkent@4.1.0",
+  "sourceDirectory": "cytoscape-cose-bilkent/src",
+  "treeSha256": "7b0a0835a3d0ecbc7643aaf22bb95cd519f2300e650e45531f377aeb3b9abc42"
+}

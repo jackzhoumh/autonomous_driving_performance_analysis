@@ -1,0 +1,14 @@
+{
+  "name": "packaging",
+  "version": "26.4",
+  "kind": "upstream",
+  "origin": "https://pypi.org/project/packaging",
+  "revision": "26.4",
+  "archiveUrl": "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz",
+  "archiveSha256": "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a",
+  "localArchive": "python-packaging/packaging-26.4.tar.gz",
+  "distributions": [
+    "python-packaging/distfiles/packaging-26.4-py3-none-any.whl"
+  ],
+  "purpose": "offline solver generation"
+}

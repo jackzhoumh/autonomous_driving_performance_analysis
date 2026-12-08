@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/types",
+  "id": "vendor/chevrotain-types@11.1.2",
+  "sourceDirectory": "chevrotain-types/src",
+  "treeSha256": "aea171cf691fdc4099bf79fecfb952cf289b17b967d59e2428fa0022b54cb82d"
+}

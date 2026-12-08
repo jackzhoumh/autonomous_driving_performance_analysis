@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/package-manager-detector@1.9.0",
+  "sourceDirectory": "package-manager-detector/src",
+  "treeSha256": "da324cdef3b1bcca0bfb9a5536d79b3e974b1e233bc812a0e92bf976c3647b49"
+}

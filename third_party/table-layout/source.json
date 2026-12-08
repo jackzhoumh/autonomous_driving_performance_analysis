@@ -1,0 +1,15 @@
+{
+  "name": "table-layout",
+  "version": "4.1.1",
+  "kind": "upstream",
+  "origin": "https://github.com/75lb/table-layout",
+  "revision": "35ad3cf8f7285ad8f32824fa6dcc71e357915365",
+  "distributions": [
+    "table-layout/distfiles/table-layout-4.1.1.tgz"
+  ],
+  "archiveSha256": "e0d18ab72cf69efb34d8e01f607cbcb3d153ff8b58dfbff6fa243da999269ccb",
+  "archiveUrl": "https://codeload.github.com/75lb/table-layout/tar.gz/35ad3cf8f7285ad8f32824fa6dcc71e357915365",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "table-layout/75lb-table-layout-35ad3cf8f7285ad8f32824fa6dcc71e357915365.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

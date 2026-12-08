@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/table-layout@4.1.1",
+  "sourceDirectory": "table-layout/src",
+  "treeSha256": "159194a7f9b0696be37b7d6090aaac48c32d1f1be59a65cff289d6e1fa3e9b29"
+}

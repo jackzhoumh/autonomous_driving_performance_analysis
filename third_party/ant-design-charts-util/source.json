@@ -1,0 +1,17 @@
+{
+  "name": "@ant-design/charts-util",
+  "version": "0.0.3",
+  "kind": "published-distribution",
+  "origin": "git+https://github.com/ant-design/ant-design-charts.git",
+  "revision": "0.0.3",
+  "distributions": [
+    "ant-design-charts-util/distfiles/charts-util-0.0.3.tgz"
+  ],
+  "archiveSha256": "14d4fb33725580460127e3c0e4b88ed0fa1293897cb6ac4c21dc788c28b558a2",
+  "archiveUrl": "https://registry.npmjs.org/@ant-design/charts-util/-/charts-util-0.0.3.tgz",
+  "sourceIssue": "Expanded npm release; independent upstream rebuild not verified.",
+  "licenseSource": {
+    "url": "https://raw.githubusercontent.com/ant-design/ant-design-charts/16d2061c895d9f525ef8fd013c0a4c3a266edd7a/LICENSE",
+    "sha256": "e8b861daa8ac239e48e37de3cff89a04be7aed1f0ea2f7b30256fbe93b33697b"
+  }
+}

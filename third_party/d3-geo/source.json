@@ -1,0 +1,15 @@
+{
+  "name": "d3-geo",
+  "version": "3.1.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-geo",
+  "revision": "bcfc112de60605429a9e9397109ae4de5b0674fa",
+  "distributions": [
+    "d3-geo/distfiles/d3-geo-3.1.2.tgz"
+  ],
+  "archiveSha256": "02fec83aa63ca583ecaf01f5f4f84fc912825fdd134a44788cfefbb263687396",
+  "archiveUrl": "https://codeload.github.com/d3/d3-geo/tar.gz/bcfc112de60605429a9e9397109ae4de5b0674fa",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-geo/d3-d3-geo-bcfc112de60605429a9e9397109ae4de5b0674fa.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

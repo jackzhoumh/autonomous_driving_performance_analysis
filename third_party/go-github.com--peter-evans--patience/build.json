@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/go-github.com--peter-evans--patience@v0.3.0",
+  "sourceDirectory": "go-github.com--peter-evans--patience/src",
+  "treeSha256": "379907413e3355f6daed2b1146ff48f9cf4ac2dc0f778d6c40bdf24f6c320b87"
+}

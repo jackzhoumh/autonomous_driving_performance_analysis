@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/dunder-proto@1.0.1",
+  "sourceDirectory": "dunder-proto/src",
+  "treeSha256": "5b9d8d81262b3cc27077bcff112bd41c9944fe21419d0c2895d813b953ec5ce4"
+}

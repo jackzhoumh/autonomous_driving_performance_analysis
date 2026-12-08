@@ -1,0 +1,15 @@
+{
+  "name": "utrie",
+  "version": "1.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/niklasvh/utrie",
+  "revision": "83aa0322513b942e8730d71a7916e8da7dbf4bae",
+  "distributions": [
+    "utrie/distfiles/utrie-1.0.2.tgz"
+  ],
+  "archiveSha256": "d13adf615b21e626c988bb9b67a2212459b38fe7d5eab9015b71b421346c8259",
+  "archiveUrl": "https://codeload.github.com/niklasvh/utrie/tar.gz/83aa0322513b942e8730d71a7916e8da7dbf4bae",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "utrie/niklasvh-utrie-83aa0322513b942e8730d71a7916e8da7dbf4bae.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "inversify",
+  "version": "7.11.0",
+  "kind": "upstream",
+  "origin": "https://github.com/inversify/monorepo",
+  "revision": "7bcae4224b782a8d8568a266594681df89e66fa8",
+  "distributions": [
+    "inversify/distfiles/inversify-7.11.0.tgz"
+  ],
+  "archiveSha256": "4bb0aecabb83bd9a4b62026a722e3722fbeb6a5fb0b9cfa2c569b0f7bdf56604",
+  "subdirectory": "packages/container/libraries/inversify",
+  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/7bcae4224b782a8d8568a266594681df89e66fa8",
+  "localArchive": "inversify/source.tar.gz"
+}

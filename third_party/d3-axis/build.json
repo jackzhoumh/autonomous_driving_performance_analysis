@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-axis@3.0.1",
+  "sourceDirectory": "d3-axis/src",
+  "treeSha256": "3e2b92946a3ac9b7335b5997057ff8d36de4be1bd82a954aa7c26b7035b3ee6a"
+}

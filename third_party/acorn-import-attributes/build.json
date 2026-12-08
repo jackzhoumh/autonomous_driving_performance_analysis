@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/acorn-import-attributes@1.9.5",
+  "sourceDirectory": "acorn-import-attributes/src",
+  "treeSha256": "c70e14a9ce38d16891edff59e17e46bbcf8ad69bf8bfc21b395f5e71a90769c7"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/base64-js@1.5.1",
+  "sourceDirectory": "base64-js/src",
+  "treeSha256": "358341127b01819e53c683445f79b1558c895f35d87544f7bfeb5aab4ff2ad96"
+}

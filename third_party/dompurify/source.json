@@ -1,0 +1,15 @@
+{
+  "name": "dompurify",
+  "version": "3.5.0",
+  "kind": "upstream",
+  "origin": "https://github.com/cure53/DOMPurify",
+  "revision": "dbed59119d6761e4fc321a4173355f77b2ee29db",
+  "distributions": [
+    "dompurify/distfiles/dompurify-3.5.0.tgz"
+  ],
+  "archiveSha256": "5a408b6f4e1ea8c46b1e2d5bfc1c1e157473abb7888052298617d949e8eaee60",
+  "archiveUrl": "https://codeload.github.com/cure53/DOMPurify/tar.gz/dbed59119d6761e4fc321a4173355f77b2ee29db",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "dompurify/cure53-DOMPurify-dbed59119d6761e4fc321a4173355f77b2ee29db.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

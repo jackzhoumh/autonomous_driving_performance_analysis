@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/go-github.com--microsoft--go-winio@v0.6.2",
+  "sourceDirectory": "go-github.com--microsoft--go-winio/src",
+  "treeSha256": "454b08539b77af29b785ab821a488a9d7306dc1cee24a8435e6d9337bf4a8019"
+}

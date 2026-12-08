@@ -1,0 +1,14 @@
+{
+  "name": "zod",
+  "version": "4.6.6",
+  "kind": "upstream",
+  "origin": "git+https://github.com/colinhacks/zod.git",
+  "revision": "284243fb0d6532665afdc9239188773bb624f73c",
+  "distributions": [
+    "zod/distfiles/zod-4.6.6.tgz"
+  ],
+  "archiveSha256": "6755392b196996f224342e4f295848d6272ee85a8df024e624ca0399c33b6b2a",
+  "archiveUrl": "https://codeload.github.com/colinhacks/zod/tar.gz/284243fb0d6532665afdc9239188773bb624f73c",
+  "localArchive": "zod/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

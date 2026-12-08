@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-sankey@0.12.3",
+  "sourceDirectory": "d3-sankey/src",
+  "treeSha256": "d6c977244027d0c2f5ae929a2981f33ef71c32c5f166b5e703d7e20275f5ead0"
+}

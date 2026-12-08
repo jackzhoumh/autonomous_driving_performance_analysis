@@ -1,0 +1,6 @@
+# 轨迹序列页平面图与 X/Y 时序导出快照
+*.sequence.csv
+*.sequence.svg
+*.xy-series.csv
+*.debug.svg
+!page.html

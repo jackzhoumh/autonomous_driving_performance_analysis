@@ -1,0 +1,6 @@
+# 轨迹预览页本地图表与多周期一致性导出快照
+*.preview.csv
+*.preview.svg
+*.overlay-diff.csv
+*.debug.svg
+!page.html

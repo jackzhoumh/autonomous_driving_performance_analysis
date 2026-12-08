@@ -1,0 +1,13 @@
+{
+  "name": "is-node-process",
+  "version": "1.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/mswjs/is-node-process",
+  "revision": "8a6152c795d8705be97166bd5167e70ac6efc67c",
+  "distributions": [
+    "is-node-process/distfiles/is-node-process-1.2.0.tgz"
+  ],
+  "archiveSha256": "27e20108d505b7a2b1f8743c57ef90db9a0946f46296f182bca9f75ead59c64a",
+  "archiveUrl": "https://codeload.github.com/mswjs/is-node-process/tar.gz/8a6152c795d8705be97166bd5167e70ac6efc67c",
+  "localArchive": "is-node-process/source.tar.gz"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "tera-renderer",
+  "version": "0.2.1",
+  "kind": "upstream",
+  "origin": "https://github.com/acados/tera_renderer",
+  "revision": "v0.2.1",
+  "distributions": [],
+  "archiveUrl": "https://codeload.github.com/acados/tera_renderer/tar.gz/refs/tags/v0.2.1",
+  "archiveSha256": "84d14610ac00f823262f298b0684c6eada7689567b783be579b87f3b8a7cb567",
+  "localArchive": "tera-renderer/tera-renderer-v0.2.1.tar.gz",
+  "hostTools": {
+    "linux-x64": {
+      "localArchive": "tera-renderer/distfiles/t_renderer-v0.2.1-linux-amd64",
+      "url": "https://github.com/acados/tera_renderer/releases/download/v0.2.1/t_renderer-v0.2.1-linux-amd64",
+      "sha256": "64a0a0f8d85be0b92234231fd1a9ff50c9d8f13d6208063707e56c9354a976d3"
+    },
+    "darwin-arm64": {
+      "localArchive": "tera-renderer/distfiles/t_renderer-v0.2.1-osx-arm64",
+      "url": "https://github.com/acados/tera_renderer/releases/download/v0.2.1/t_renderer-v0.2.1-osx-arm64",
+      "sha256": "ca871f6a32f10d2bebd27997b37cf8bfa22c4f272ad751ede86707e17d039c17"
+    },
+    "win32-x64": {
+      "localArchive": "tera-renderer/distfiles/t_renderer-v0.2.1-windows-amd64.exe",
+      "url": "https://github.com/acados/tera_renderer/releases/download/v0.2.1/t_renderer-v0.2.1-windows-amd64.exe",
+      "sha256": "7c83a2d8640dfdf1586f7d0a97ec177f80e41a379b616c8eaf3f3e7d563dd85e"
+    }
+  },
+  "license": "Not declared in the upstream v0.2.1 source archive",
+  "sourceIssue": "The tagged generator repository contains no separate license. Independent redistribution review is pending."
+}

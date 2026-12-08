@@ -1,0 +1,16 @@
+{
+  "name": "mermaid",
+  "version": "11.17.2",
+  "kind": "upstream",
+  "origin": "https://github.com/mermaid-js/mermaid",
+  "revision": "dcb694ddb58dc5ad3502e7e903cac05fd812eac3",
+  "distributions": [
+    "mermaid/distfiles/mermaid-11.17.2.tgz"
+  ],
+  "archiveSha256": "bf7f92105e0270193900b3a910d2857207e997657b46d67eb876b637ac12d68e",
+  "archiveUrl": "https://codeload.github.com/mermaid-js/mermaid/tar.gz/dcb694ddb58dc5ad3502e7e903cac05fd812eac3",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "mermaid/mermaid-js-mermaid-dcb694ddb58dc5ad3502e7e903cac05fd812eac3.tar.gz",
+  "revisionEvidence": "refs/tags/mermaid@11.17.2",
+  "subdirectory": "packages/mermaid"
+}

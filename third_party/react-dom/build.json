@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/react-dom",
+  "id": "vendor/react-dom@19.3.1",
+  "sourceDirectory": "react-dom/src",
+  "treeSha256": "76e13862e63012b9253590cc00c22624e9ec576cfbd89580b851db85aa47b03b"
+}

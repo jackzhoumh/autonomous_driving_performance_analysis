@@ -1,0 +1,15 @@
+{
+  "name": "lz4",
+  "version": "4.4.5",
+  "kind": "upstream",
+  "origin": {
+    "Homepage": "https://github.com/python-lz4/python-lz4"
+  },
+  "revision": null,
+  "distributions": [
+    "python-lz4/distfiles/lz4-4.4.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+  ],
+  "archiveSha256": "5f0b9e53c1e82e88c10d7c180069363980136b9d7a8306c4dca4f760d60c39f0",
+  "archiveUrl": "https://files.pythonhosted.org/packages/57/51/f1b86d93029f418033dddf9b9f79c8d2641e7454080478ee2aab5123173e/lz4-4.4.5.tar.gz",
+  "localArchive": "python-lz4/lz4-4.4.5.tar.gz"
+}

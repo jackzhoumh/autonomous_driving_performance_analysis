@@ -1,0 +1,6 @@
+{
+  "builder": "configure-make",
+  "id": "vendor/xz@5.2.3",
+  "sourceDirectory": "xz/src",
+  "treeSha256": "159510c0421807b54e30ea7fd7e6d316e6349f829cef18d6dcd079097e14c3f0"
+}

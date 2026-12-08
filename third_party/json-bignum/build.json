@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "Expanded npm release; independent upstream rebuild not verified.",
+  "id": "vendor/json-bignum@0.0.3",
+  "sourceDirectory": "json-bignum/src",
+  "treeSha256": "55b93f95481f7d856238082249f8f9c547b78a16c710a41f95654193978d03b7"
+}

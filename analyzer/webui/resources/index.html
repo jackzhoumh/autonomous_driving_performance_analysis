@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__PRODUCT_NAME__</title><style>__STYLE__</style></head>
+<body><main>
+<header id="workspaceHeader"></header>
+<input id="files" type="file" multiple hidden><input id="profileFile" type="file" accept=".json" hidden>
+<section id="dropzone" class="dropzone"></section>
+<input id="analysisDirectory" type="file" webkitdirectory hidden>
+<section id="importStatus" class="panel" hidden><div class="row"><strong id="progressText">建立索引…</strong><button id="cancel">取消</button></div><div id="progress"></div></section>
+<ul id="recordingReport" aria-live="polite" hidden></ul>
+<div data-workspace-alert><span id="error" hidden></span></div><div id="fileSummary" class="file-summary"></div>
+<div id="analysisWorkspace">
+<div id="analysisNavigation">
+<section id="timelinePanel" class="panel timeline-panel" hidden>
+ <div class="timeline-tools">
+  <div id="cycleControls"><button id="prev" title="上一周期">←</button><button id="next" title="下一周期">→</button><label>时间 <input id="timeInput" type="number" step="0.02"> s</label><button id="jumpTime">按时间定位</button><label>控制序号 <input id="seqInput" type="text"></label><button id="jumpSeq">按序号定位</button></div>
+  <div class="timeline-events"><button id="listAeb" aria-haspopup="dialog" aria-controls="replanDialog">AEB 时刻</button><button id="listReplans" aria-haspopup="dialog" aria-controls="replanDialog">重规划时刻</button></div>
+  <label id="coordinatePicker">显示坐标 <select id="coordinate"><option value="ego" selected>自车坐标</option><option value="map">地图坐标</option></select></label>
+ </div>
+ <div id="timelineTrack" title="点击时间轴定位，方向键逐周期移动。橙色和红色标出故障，紫色标出重规划。青绿色标出 AEB，向上和向下的三角形分别表示升级和降级。">
+  <div id="events" aria-label="故障标记时间轴"></div>
+  <div id="aebRail" class="event-rail" hidden><div data-event-graphic aria-hidden="true"></div><div id="aebHits"></div></div>
+  <div id="replanRail" class="event-rail" hidden><div data-event-graphic aria-hidden="true"></div><div id="replanHits"></div></div>
+  <div id="timeline"></div>
+  <div class="axis-label"><span id="startTime"></span><span id="endTime"></span></div>
+ </div>
+ <div id="cycleMeta" class="cycle-meta" tabindex="0" role="group" aria-label="当前周期信息"><span id="cycleLoadStatus" role="status" hidden></span><span id="cycleCount"></span><span id="cycleTime"></span><span id="cycleSequence"></span><span id="cycleControlState" class="badge unknown" tabindex="0" aria-expanded="false" aria-controls="controlStateDetails">控制状态：未记录</span><span id="cycleSolve"></span><span id="trajectoryMode" class="badge unknown" tabindex="0" aria-expanded="false" aria-controls="modeDetails">轨迹模式：未知</span><span id="cycleReplan" class="badge unknown" tabindex="0" aria-expanded="false" aria-controls="replanDetails">重规划：未知</span><span id="cycleSource" tabindex="0"></span></div>
+ <div id="controlStateDetails" class="mode-details meta-popover" hidden><span id="controlStateSource" class="muted"></span><button id="controlStateSettings">配置状态信号</button></div>
+ <div id="modeDetails" class="mode-details meta-popover" hidden><span id="trajectoryModeSource" class="muted"></span><button id="trajectoryModeSettings">配置模式信号</button></div>
+ <div id="replanDetails" class="mode-details meta-popover" hidden><span id="replanSource" class="muted"></span><button id="replanSettings">配置重规划信号</button></div>
+</section>
+<dialog id="replanDialog" aria-labelledby="replanTitle">
+ <div class="row"><h2 id="replanTitle">重规划时刻</h2><button id="closeReplans" aria-label="关闭时刻列表">×</button></div>
+ <p id="replanSummary" role="status"></p>
+ <button id="earlierMoments" hidden>显示更早时刻</button>
+ <div class="table-scroll" id="replanTable"><table><thead><tr><th>来源文件</th><th id="eventKindHeading">端点</th><th id="eventSeqHeading">规划序号</th><th id="eventTimeHeading">规划录包时间（s）</th><th>控制录包时间（s）</th><th>关联方式</th><th id="eventLevelHeading" hidden>AEB 告警等级</th><th>定位控制周期</th></tr></thead><tbody id="replanRows"></tbody></table></div>
+ <button id="moreReplans" hidden>显示更多时刻</button>
+</dialog>
+<nav id="tabs" class="tabs" aria-label="分析标签页"><button data-tab="trajectory" class="active">轨迹预览</button><button data-tab="trajectorySequence">轨迹序列</button><button data-tab="heading">航向序列</button><button data-tab="speed">速度序列</button><button data-tab="controlErrors">控制误差</button><button data-tab="faults">故障列表</button><button data-tab="obstacles">障碍物信息</button><button data-tab="statistics">统计分析</button><button data-tab="runtimeState">运行状态</button><button data-tab="timing">运行耗时</button><button data-tab="cilqrCost">CiLQR分析</button><button data-tab="solver">MPC分析</button></nav>
+</div>
+<p id="noAnalysisTabs" class="panel muted" role="status" hidden>所有分析标签页已关闭。可在设置的「标签页显示」中重新开启。</p>
+<div id="analysisSections" class="section-layout">
+<!-- include pages/heading/page.html -->
+<!-- include pages/trajectory_preview/page.html -->
+<!-- include pages/speed/page.html -->
+<!-- include pages/control_errors/page.html -->
+<!-- include pages/trajectory_sequence/page.html -->
+<!-- include pages/faults/page.html -->
+<!-- include pages/obstacles/page.html -->
+<!-- include pages/statistics/page.html -->
+<!-- include pages/runtime_state/page.html -->
+<!-- include pages/timing/page.html -->
+<!-- include pages/cilqr/page.html -->
+<!-- include pages/mpc/page.html -->
+<nav id="analysisSectionNav" class="section-nav" aria-label="本页快速跳转"><strong>本页快速跳转</strong><div></div></nav>
+</div>
+<footer><span id="buildInfo"></span><span>文件与计算留在浏览器中 · 所有工具均内置于此 HTML</span></footer>
+</div>
+</main>
+<dialog id="conversionDialog" aria-labelledby="conversionTitle">
+  <div class="row"><h2 id="conversionTitle">数据转换</h2><button type="button" data-guide-open="conversion">帮助</button><button id="conversionClose" type="button" aria-label="关闭数据转换">✕</button></div>
+  <div id="conversionIntake"></div>
+  <input id="conversionFiles" type="file" multiple hidden><input id="conversionDirectory" type="file" webkitdirectory hidden>
+  <div id="conversionInputs" data-help="conversion-input" class="table-scroll conversion-inputs"></div>
+  <div id="conversionInputReport" class="muted" role="status"></div>
+  <div class="row options"><label>输出方式 <select id="conversionMode"></select></label><button class="primary" id="conversionRun">开始转换</button><button id="conversionCancel" hidden>取消</button></div>
+  <p class="muted" id="conversionHint"></p>
+  <details id="conversionAdvanced"><summary>筛选与高级选项</summary><div class="row options"><label>录包时间 <select id="conversionTimeUnit"><option value="relative">相对秒</option><option value="ns">绝对纳秒</option></select></label>
+    <label>开始 <input id="conversionStart" type="text" inputmode="decimal"></label><label>结束 <input id="conversionEnd" type="text" inputmode="decimal"></label></div>
+    <p class="muted">起止均包含。相对秒以勾选输入的最早消息为零点。</p>
+    <p id="conversionTimeStatus" class="muted" role="status"></p>
+    <fieldset class="source-filters"><legend>话题筛选</legend>
+      <div class="row options"><input id="conversionTopicSearch" type="search" placeholder="搜索话题" aria-label="搜索话题">
+        <button id="conversionTopicsAll" type="button">全选</button><button id="conversionTopicsNone" type="button">清空</button>
+        <span id="conversionTopicCount" class="muted" role="status"></span></div>
+      <div id="conversionTopics" data-help="conversion-topic" class="chips conversion-topics"></div>
+      <span id="conversionIndexStatus" class="muted" role="status"></span><button id="conversionRetryIndex" type="button" hidden>重新读取索引</button>
+    </fieldset>
+    <div class="row options"><label><input id="conversionDedup" type="checkbox">跨文件精确去重</label><label><input id="conversionStrict" type="checkbox">严格消息定义</label>
+    <label><input id="conversionIndex" type="checkbox">要求有效的 record 索引</label></div></details>
+  <p id="conversionStatus" role="status"></p><div id="conversionProgress" hidden></div>
+  <ul id="conversionWarnings" aria-live="polite" hidden></ul>
+  <div id="conversionResults" class="conversion-results" hidden><ul id="conversionPaths"></ul>
+    <details id="conversionResolutions" hidden><summary id="conversionResolutionSummary"></summary><div id="conversionResolutionRows"></div></details>
+    <div class="conversion-output-actions"><button id="conversionZip" type="button">下载 ZIP 压缩包</button><button id="conversionSaveDirectory" class="primary" hidden>保存到目录</button></div></div>
+</dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <form method="dialog"><div class="row"><h2 id="settingsTitle">信号映射与分析设置</h2><button type="button" data-guide-open="settings">帮助</button><button value="cancel" aria-label="关闭设置">✕</button></div></form>
+  <div id="settingsLayout">
+  <nav id="settingsTabs" class="settings-tabs" aria-label="设置标签页"></nav>
+  <div id="settingsBody" class="settings-body">
+    <div id="settingsSections" class="section-layout">
+    <!-- include settings/profile.html -->
+    <!-- include settings/sources.html -->
+    <!-- include settings/signals.html -->
+    <!-- include settings/display.html -->
+    <!-- include settings/mascot.html -->
+    <!-- include settings/advanced.html -->
+    <!-- include settings/logs.html -->
+    <!-- include settings/licenses.html -->
+      <nav id="settingsSectionNav" class="section-nav" aria-label="本页快速跳转"><strong>本页快速跳转</strong><div></div></nav>
+    </div>
+  </div>
+  </div>
+  <div id="settingsFooter">
+    <p class="muted" id="settingsProgress" role="status" hidden></p><div id="settingsError" role="alert"></div><div class="row settings-actions"><button id="profileApply" class="primary">应用并保存</button><button id="profileCancel">取消</button></div>
+  </div>
+  <dialog id="settingsLeaveDialog" aria-labelledby="settingsLeaveTitle" aria-describedby="settingsLeaveMessage">
+    <h2 id="settingsLeaveTitle">设置有未保存的修改</h2>
+    <p id="settingsLeaveMessage"></p>
+    <div class="row settings-actions">
+      <button type="button" id="settingsLeaveSave" class="primary">保存</button>
+      <button type="button" id="settingsLeaveCancel" autofocus>取消</button>
+      <button type="button" id="settingsLeaveDiscard">放弃</button>
+    </div>
+  </dialog>
+</dialog>
+<aside id="logFloat" aria-label="运行日志" hidden></aside>
+<aside id="mascotStage" aria-label="看板娘" hidden></aside>
+<script>__SCRIPT__</script></body></html>

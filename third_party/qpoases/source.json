@@ -1,0 +1,12 @@
+{
+  "name": "qpOASES",
+  "version": "century-snapshot",
+  "kind": "project-pinned-source",
+  "origin": "https://github.com/coin-or/qpOASES",
+  "revision": null,
+  "distributions": [
+    null
+  ],
+  "localArchive": "qpoases/source-snapshot.tar.gz",
+  "archiveSha256": "434ae20a426db73dcb88c51a44d155c9661c2420a20236c61857c7dbe91d033d"
+}

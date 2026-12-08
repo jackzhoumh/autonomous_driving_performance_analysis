@@ -1,0 +1,14 @@
+{
+  "name": "cross-spawn",
+  "version": "7.1.2",
+  "kind": "upstream",
+  "origin": "git+ssh://git@github.com/moxystudio/node-cross-spawn.git",
+  "revision": "9bfd202a902078177b7e80d5eed4514ee6efc2d0",
+  "distributions": [
+    "cross-spawn/distfiles/cross-spawn-7.1.2.tgz"
+  ],
+  "archiveSha256": "e26f5da14f431c06c55afd753c889e0b2d7fe03386f3e7f787eb5675fe314b46",
+  "archiveUrl": "https://codeload.github.com/moxystudio/node-cross-spawn/tar.gz/9bfd202a902078177b7e80d5eed4514ee6efc2d0",
+  "localArchive": "cross-spawn/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,3 @@
+# Local mascot UI and runtime bundle scratch artifacts.
+*.mascot.bundle.js
+*.mascot-preview.png

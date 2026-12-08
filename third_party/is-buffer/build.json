@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-buffer@2.0.5",
+  "sourceDirectory": "is-buffer/src",
+  "treeSha256": "a11be480197bd0ce4fb4cf939dd18165bef446da86fca48407bd01661264f560"
+}

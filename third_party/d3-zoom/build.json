@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-zoom@3.0.1",
+  "sourceDirectory": "d3-zoom/src",
+  "treeSha256": "71992a148518878b752c0f715e0da01af3e04a52b7a64fc91cb7615b827d8185"
+}

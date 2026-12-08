@@ -1,0 +1,6 @@
+# 车身/轨迹航向连续展开与切线补点本地调试导出
+*.heading.csv
+*.heading.svg
+*.unwrap.json
+*.debug.csv
+*.tmp.json

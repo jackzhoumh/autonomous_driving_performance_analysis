@@ -1,0 +1,16 @@
+{
+  "name": "@mermaid-js/parser",
+  "version": "1.2.1",
+  "kind": "upstream",
+  "origin": "https://github.com/mermaid-js/mermaid",
+  "revision": "293b1c153a6f94c3a4a1d9cd5eae4dde609f1ec4",
+  "distributions": [
+    "mermaid-js-parser/distfiles/parser-1.2.1.tgz"
+  ],
+  "archiveSha256": "37a9f828755890421d14c6fad1fa3ed84f6e29a4c8db7a12963cf4a55b49ff56",
+  "archiveUrl": "https://codeload.github.com/mermaid-js/mermaid/tar.gz/293b1c153a6f94c3a4a1d9cd5eae4dde609f1ec4",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "mermaid-js-parser/mermaid-js-mermaid-293b1c153a6f94c3a4a1d9cd5eae4dde609f1ec4.tar.gz",
+  "revisionEvidence": "refs/tags/@mermaid-js/parser@1.2.1",
+  "subdirectory": "packages/parser"
+}

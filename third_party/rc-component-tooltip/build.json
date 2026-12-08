@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-tooltip@1.5.2",
+  "sourceDirectory": "rc-component-tooltip/src",
+  "treeSha256": "5b3ea40d2068060c794f216241c01e37d603b28790cb4dfb5d9df079905bb99c"
+}

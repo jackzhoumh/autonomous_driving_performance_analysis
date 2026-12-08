@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/assert@2.1.0",
+  "sourceDirectory": "assert/src",
+  "treeSha256": "0b752f151b34dc28a7a12686ff819ece34b3be35a59e757eb38047b613b8e71f"
+}

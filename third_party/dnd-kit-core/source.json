@@ -1,0 +1,16 @@
+{
+  "name": "@dnd-kit/core",
+  "version": "6.3.1",
+  "kind": "upstream",
+  "origin": "https://github.com/clauderic/dnd-kit",
+  "revision": "e9215e820798459ae036896fce7fd9a6fe855772",
+  "distributions": [
+    "dnd-kit-core/distfiles/core-6.3.1.tgz"
+  ],
+  "archiveSha256": "086aba002db4ad47529467cdc18fcda6688bf4750c79af62aea4072845d08c74",
+  "archiveUrl": "https://codeload.github.com/clauderic/dnd-kit/tar.gz/e9215e820798459ae036896fce7fd9a6fe855772",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "dnd-kit-core/clauderic-dnd-kit-e9215e820798459ae036896fce7fd9a6fe855772.tar.gz",
+  "revisionEvidence": "refs/tags/@dnd-kit/core@6.3.1",
+  "subdirectory": "packages/core"
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "upstream",
+  "name": "gast",
+  "version": "0.6.0",
+  "origin": {
+    "Homepage": "https://github.com/serge-sans-paille/gast/"
+  },
+  "archiveSha256": "88fc5300d32c7ac6ca7b515310862f71e6fdf2c029bbec7c66c0f5dd47b6b1fb",
+  "archiveUrl": "https://files.pythonhosted.org/packages/3c/14/c566f5ca00c115db7725263408ff952b8ae6d6a4e792ef9c84e77d9af7a1/gast-0.6.0.tar.gz",
+  "distributions": [
+    "python-gast/distfiles/gast-0.6.0-py3-none-any.whl"
+  ],
+  "pythonBackend": true,
+  "wheelUrl": "https://files.pythonhosted.org/packages/a3/61/8001b38461d751cd1a0c3a6ae84346796a5758123f3ed97a1b121dfbf4f3/gast-0.6.0-py3-none-any.whl",
+  "wheelSha256": "52b182313f7330389f72b069ba00f174cfe2a06411099547288839c6cbafbd54",
+  "license": "BSD 3-Clause",
+  "localArchive": "python-gast/gast-0.6.0.tar.gz"
+}

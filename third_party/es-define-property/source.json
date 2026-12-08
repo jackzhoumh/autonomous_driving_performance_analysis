@@ -1,0 +1,13 @@
+{
+  "name": "es-define-property",
+  "version": "1.0.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/ljharb/es-define-property.git",
+  "revision": "50ef129225ae17336a774f0eefc4e6bc88c79b8e",
+  "distributions": [
+    "es-define-property/distfiles/es-define-property-1.0.1.tgz"
+  ],
+  "archiveSha256": "ac33045560ee23ed67e2ec81837d8e73c5f23280adb09dd07a5a8f24781e962c",
+  "archiveUrl": "https://codeload.github.com/ljharb/es-define-property/tar.gz/50ef129225ae17336a774f0eefc4e6bc88c79b8e",
+  "localArchive": "es-define-property/source.tar.gz"
+}

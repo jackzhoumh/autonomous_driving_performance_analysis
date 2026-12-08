@@ -1,0 +1,15 @@
+{
+  "name": "@rc-component/resize-observer",
+  "version": "1.1.2",
+  "kind": "upstream",
+  "origin": "https://github.com/react-component/resize-observer",
+  "revision": "084d6927e1f3cbae6b96f16be7ca30b50c1bb964",
+  "distributions": [
+    "rc-component-resize-observer/distfiles/resize-observer-1.1.2.tgz"
+  ],
+  "archiveSha256": "4f5bb3679afcb89b85e532dacee4f2f2d28fe324ebc181e86b6ac50cdc4f9736",
+  "archiveUrl": "https://codeload.github.com/react-component/resize-observer/tar.gz/084d6927e1f3cbae6b96f16be7ca30b50c1bb964",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "rc-component-resize-observer/react-component-resize-observer-084d6927e1f3cbae6b96f16be7ca30b50c1bb964.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

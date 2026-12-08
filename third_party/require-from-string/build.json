@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/require-from-string@2.0.2",
+  "sourceDirectory": "require-from-string/src",
+  "treeSha256": "f8e087451d1d8cb9faac870c46e76bff1dc558cc4e110848c71a748cb119ee51"
+}

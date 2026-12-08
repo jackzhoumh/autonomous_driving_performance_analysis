@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/antv-component@2.1.12",
+  "sourceDirectory": "antv-component/src",
+  "treeSha256": "e79f244f2cb0ff105be640060201faac2bcb6874dab23b0a3f650873ba156cba"
+}

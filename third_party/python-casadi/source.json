@@ -1,0 +1,16 @@
+{
+  "name": "casadi",
+  "version": "3.7.2",
+  "kind": "upstream",
+  "origin": "https://pypi.org/project/casadi",
+  "revision": "3.7.2",
+  "archiveUrl": "https://files.pythonhosted.org/packages/92/62/1e98662024915ecb09c6894c26a3f497f4afa66570af3f53db4651fc45f1/casadi-3.7.2.tar.gz",
+  "archiveSha256": "b4d7bd8acdc4180306903ae1c9eddaf41be2a3ae2fa7154c57174ae64acdc60d",
+  "localArchive": "python-casadi/casadi-3.7.2.tar.gz",
+  "distributions": [
+    "python-casadi/distfiles/casadi-3.7.2-cp312-none-macosx_11_0_arm64.whl",
+    "python-casadi/distfiles/casadi-3.7.2-cp312-none-manylinux2014_x86_64.whl",
+    "python-casadi/distfiles/casadi-3.7.2-cp312-none-win_amd64.whl"
+  ],
+  "purpose": "offline solver generation"
+}

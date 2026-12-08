@@ -1,0 +1,13 @@
+{
+  "name": "long",
+  "version": "5.3.2",
+  "kind": "upstream",
+  "origin": "git+https://github.com/dcodeIO/long.js.git",
+  "revision": "e1bcb4f65096465b69f0fd67e68fc2a79a67ade9",
+  "distributions": [
+    "long/distfiles/long-5.3.2.tgz"
+  ],
+  "archiveSha256": "3f527cfcabc766549c7a1f781bfc9cf98e597888692016a72f3d4cd351bbe106",
+  "archiveUrl": "https://codeload.github.com/dcodeIO/long.js/tar.gz/e1bcb4f65096465b69f0fd67e68fc2a79a67ade9",
+  "localArchive": "long/source.tar.gz"
+}

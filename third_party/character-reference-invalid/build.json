@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/character-reference-invalid@2.0.1",
+  "sourceDirectory": "character-reference-invalid/src",
+  "treeSha256": "4aef2c791601eb1cde3de397c6749f8455f3311ce9e9df538e2dd8c3a2955826"
+}

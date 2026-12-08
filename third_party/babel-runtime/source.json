@@ -1,0 +1,33 @@
+{
+  "name": "@babel/runtime",
+  "version": "8.1.4",
+  "kind": "upstream",
+  "origin": "https://github.com/babel/babel",
+  "revision": "fea299601299eac3eb60ec645617ce040b7ad3a7",
+  "distributions": [
+    "babel-runtime/babel-runtime-8.1.4-adpa.tgz"
+  ],
+  "archiveSha256": "130a6a1ff1398715710c7d9e7509bc2d69cb94838d7320798d67ff1c87d3aa34",
+  "archiveUrl": "https://codeload.github.com/babel/babel/tar.gz/fea299601299eac3eb60ec645617ce040b7ad3a7",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "babel-runtime/babel-babel-fea299601299eac3eb60ec645617ce040b7ad3a7.tar.gz",
+  "revisionEvidence": "refs/tags/v8.1.4",
+  "subdirectory": "packages/babel-runtime",
+  "projectBuild": {
+    "upstreamDistribution": {
+      "url": "https://registry.npmjs.org/@babel/runtime/-/runtime-8.1.4.tgz",
+      "integrity": "sha512-bJicjBos1Jtm3LT39yhIHiG9aI2MSwnUnRdZi/yms/QfJ4Jl53MzwmvZsdn04RwBhi9Re6Ot8vt5QZTThC5vQA=="
+    },
+    "compatibility": "Expose legacy ESM helper names and the old generator interface over Babel 8 implementations.",
+    "compatFiles": {
+      "compat/regeneratorRuntime.js": "bd11d3d52ace1a247d791afb5a21e6067ae40a0e0b3bb8ca70ce19a04b1ee01f",
+      "compat/regenerator.js": "cd44d1b9883e6aeb5cf667f4a7c79d0b65c14b25e2ae2a7034cc1247b3240c09"
+    },
+    "generatorAdapterSource": {
+      "package": "@babel/runtime@7.29.16",
+      "file": "helpers/regeneratorRuntime.js",
+      "url": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.16.tgz",
+      "integrity": "sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ=="
+    }
+  }
+}

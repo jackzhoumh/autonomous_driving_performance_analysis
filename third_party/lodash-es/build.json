@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/lodash-es@4.18.1",
+  "sourceDirectory": "lodash-es/src",
+  "treeSha256": "03735b93df176158d3bf034c573f2a95e17468d29041ccc5ebb5b857ec1d4535"
+}

@@ -1,0 +1,32 @@
+<section id="faultsPage" class="panel page" hidden>
+  <h2>故障列表</h2>
+  <fieldset class="source-filters"><legend data-jump>诊断来源（可多选）</legend>
+    <div class="fault-source-row">
+      <div id="faultSources" class="chips"></div>
+      <div class="fault-source-actions">
+        <button type="button" id="faultSourcesAll">全选</button>
+        <button type="button" id="faultSourcesNone">清空</button>
+      </div>
+    </div>
+  </fieldset>
+  <div class="row options fault-toolbar" data-jump="筛选与导出">
+    <div class="fault-filter-controls">
+      <label>状态 <select id="faultFilter"><option value="all">全部状态</option><option value="abnormal">异常条目</option><option value="info">信息</option><option value="unknown">未知 / 缺失</option><option value="normal">明确正常</option></select></label>
+      <label>是否阻断 <select id="faultBlocking"><option value="all">全部</option><option value="yes">是</option><option value="no">否</option><option value="unknown">未知</option></select></label>
+      <input id="faultSearch" type="search" aria-label="搜索诊断" placeholder="搜索组件、字段、故障码或说明"><span id="faultCount"></span>
+    </div>
+    <div class="fault-export">
+      <div class="fault-export-actions">
+        <label>导出范围 <select id="faultScope"><option value="cycle">当前周期诊断</option><option value="dataset">完整诊断（全包逐消息）</option></select></label>
+        <label><input id="faultApplyFilter" type="checkbox" checked>应用当前筛选</label>
+        <button id="faultCsv">导出诊断 CSV</button><button id="faultJson">导出诊断 JSON</button>
+        <button id="faultCancel" hidden>取消导出</button>
+      </div>
+      <div id="faultExportProgress" hidden></div><div id="faultExportStatus" role="status"></div>
+    </div>
+  </div>
+  <div id="faultSummary" data-jump="诊断汇总" data-jump-content class="callout"></div><div id="associations" data-jump="消息关联" data-jump-content class="associations"></div>
+  <div id="faultBody" class="table-scroll fault-table" data-jump="诊断明细"></div>
+  <div class="row pager"><button id="faultPrev">上一页</button><span id="faultPageNumber"></span><button id="faultNext">下一页</button></div>
+  <details><summary data-jump>完整原始消息树</summary><label>消息源 <select id="rawSource"></select></label><div id="rawTree" class="raw-tree"></div></details>
+</section>

@@ -1,0 +1,15 @@
+{
+  "name": "d3-time",
+  "version": "3.1.1",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-time",
+  "revision": "9831a9355322c09188a50b00665f0a3e984c77ac",
+  "distributions": [
+    "d3-time/distfiles/d3-time-3.1.1.tgz"
+  ],
+  "archiveSha256": "27fab02576a6b106561c21d96fdf4c30059d712114643e084c34f7d3b7c587a8",
+  "archiveUrl": "https://codeload.github.com/d3/d3-time/tar.gz/9831a9355322c09188a50b00665f0a3e984c77ac",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-time/d3-d3-time-9831a9355322c09188a50b00665f0a3e984c77ac.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

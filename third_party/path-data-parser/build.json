@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/path-data-parser@0.1.0",
+  "sourceDirectory": "path-data-parser/src",
+  "treeSha256": "a9f9706795103a0e4c26409f2f2803f5de8e4cfc68a05659f9100710ffcb74d2"
+}

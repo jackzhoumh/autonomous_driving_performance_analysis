@@ -1,0 +1,6 @@
+# 本机口令环境变量与本地授权记录
+.env*
+*.local.json
+*.secret.json
+*.bak
+/auth-credentials.json

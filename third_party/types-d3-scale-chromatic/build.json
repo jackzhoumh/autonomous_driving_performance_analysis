@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-d3-scale-chromatic@3.1.0",
+  "sourceDirectory": "types-d3-scale-chromatic/src",
+  "treeSha256": "e2ac3626cbf64ad3bec70e8b8da20694d7a32829b38d1136e92ede67133cdeaa"
+}

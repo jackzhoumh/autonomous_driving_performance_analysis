@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-motion@1.4.0",
+  "sourceDirectory": "rc-component-motion/src",
+  "treeSha256": "d9062fcb46b007d4d14be136353f7209a5536a951cc57abec5f34713fcfcd1cf"
+}

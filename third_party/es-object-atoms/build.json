@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/es-object-atoms@1.1.2",
+  "sourceDirectory": "es-object-atoms/src",
+  "treeSha256": "80f3451f6e7be3e6d748f6379a86e9ebe1d106a831aac1a5ba5cb256c3e624c6"
+}

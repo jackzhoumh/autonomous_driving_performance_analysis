@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>录包清单 · 自动驾驶性能分析</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .workspace { min-height: 100vh; }
+    .frame { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
+    .masthead { border-bottom: 1px solid; }
+    .masthead .frame, .page-heading, .filters, .identity, .result-count {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .masthead .frame, .page-heading, .filters { justify-content: space-between; }
+    .masthead .frame { min-height: 64px; padding-block: 10px; }
+    .identity { font-weight: 600; line-height: 1.3; }
+    .product-icon { display: grid; place-items: center; width: 32px; height: 32px;
+      flex: none; border-radius: 8px; font-size: 20px; }
+    main.frame { padding-block: 48px; }
+    .page-heading { margin-bottom: 24px; flex-wrap: wrap; }
+    .page-heading h1 { margin: 0 0 4px; font-size: clamp(28px, 4vw, 38px); }
+    .filters { flex-wrap: wrap; padding: 18px 20px; }
+    .filters .search { width: min(100%, 280px); }
+    .record-name.ant-btn { padding: 0; height: auto; max-width: 100%; font-weight: 600;
+      white-space: normal; text-align: start; justify-content: start; }
+    .record-path { display: block; overflow-wrap: anywhere; margin-top: 3px; }
+    .record-path, .topics, .duration { font-family: ui-monospace, Consolas, monospace; }
+    .duration { font-variant-numeric: tabular-nums; }
+    .result-count { min-height: 46px; padding: 10px 20px; }
+    .metadata { overflow-wrap: anywhere; }
+    .topics { margin: 0; padding-inline-start: 20px; }
+    @media (max-width: 600px) {
+      .frame { width: calc(100% - 32px); }
+      .identity { gap: 8px; }
+      .masthead .frame { min-height: 56px; }
+      main.frame { padding-block: 28px; }
+      .filters { align-items: stretch; padding: 14px 12px; gap: 10px; }
+      .filters .search { width: 100%; }
+      .result-count { padding-inline: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- 可直接替换这段 JSON。file 是唯一行键，duration_s 的单位是秒，null 表示未记录。 -->
+  <script type="application/json" id="recordings">
+[
+  {
+    "file": "vehicle/urban_merge_01.mcap",
+    "scene": {"zh": "城市道路并线", "en": "Urban lane change"},
+    "format": "MCAP", "source": "vehicle", "duration_s": 86.4,
+    "topics": ["/planning", "/control", "/localization"]
+  },
+  {
+    "file": "simulation/ramp_entry_02.record",
+    "scene": {"zh": "匝道汇入", "en": "Ramp entry"},
+    "format": "record", "source": "simulation", "duration_s": 58.2,
+    "topics": ["/planning", "/chassis"]
+  },
+  {
+    "file": "vehicle/curve_03.mcap",
+    "scene": {"zh": "弯道跟踪", "en": "Curve tracking"},
+    "format": "MCAP", "source": "vehicle", "duration_s": 124.8,
+    "topics": ["/planning", "/control", "/chassis"]
+  },
+  {
+    "file": "vehicle/parking_04.record",
+    "scene": {"zh": "泊车入库", "en": "Reverse parking"},
+    "format": "record", "source": "vehicle", "duration_s": null,
+    "topics": ["/control", "/localization"]
+  },
+  {
+    "file": "simulation/stop_line_05.mcap",
+    "scene": {"zh": "停止线停车", "en": "Stop-line approach"},
+    "format": "MCAP", "source": "simulation", "duration_s": 32.5,
+    "topics": ["/planning", "/control"]
+  },
+  {
+    "file": "simulation/snapshot_06.mcap",
+    "scene": {"zh": "静止单帧", "en": "Stationary snapshot"},
+    "format": "MCAP", "source": "simulation", "duration_s": 0,
+    "topics": ["/chassis"]
+  }
+]
+  </script>
+  <!-- APP_BUNDLE -->
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "xdg-portable",
+  "version": "7.3.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/rivy/js.xdg-portable.git",
+  "revision": "ee52d71c877570fffe103d7d8b0c74b9450ddb00",
+  "distributions": [
+    "xdg-portable/distfiles/xdg-portable-7.3.0.tgz"
+  ],
+  "archiveSha256": "de736e9e5281ac1bc91688c1f530183c91b66fbc5004aba2c7c29e404dbd9fec",
+  "archiveUrl": "https://codeload.github.com/rivy/js.xdg-portable/tar.gz/ee52d71c877570fffe103d7d8b0c74b9450ddb00",
+  "localArchive": "xdg-portable/source.tar.gz"
+}

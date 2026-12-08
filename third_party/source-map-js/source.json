@@ -1,0 +1,13 @@
+{
+  "name": "source-map-js",
+  "version": "1.2.4",
+  "kind": "upstream",
+  "origin": "git+https://github.com/7rulnik/source-map-js.git",
+  "revision": "adace91a04b510e419bde8b23b4c4ff0defb53b1",
+  "distributions": [
+    "source-map-js/distfiles/source-map-js-1.2.4.tgz"
+  ],
+  "archiveSha256": "32ded4df379ad5c06604bb048517e089666892051558a49eb0673710a4ae1023",
+  "archiveUrl": "https://codeload.github.com/7rulnik/source-map-js/tar.gz/adace91a04b510e419bde8b23b4c4ff0defb53b1",
+  "localArchive": "source-map-js/source.tar.gz"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "cytoscape-fcose",
+  "version": "2.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/iVis-at-Bilkent/cytoscape.js-fcose",
+  "revision": "78afcf96512a409abc903699277ad616c02dfad9",
+  "distributions": [
+    "cytoscape-fcose/distfiles/cytoscape-fcose-2.2.0.tgz"
+  ],
+  "archiveSha256": "0b57bfca68474dc52c44e7f434df29513a34481db7aeef9b4ed059d3e7f7bb5b",
+  "archiveUrl": "https://codeload.github.com/iVis-at-Bilkent/cytoscape.js-fcose/tar.gz/78afcf96512a409abc903699277ad616c02dfad9",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "cytoscape-fcose/iVis-at-Bilkent-cytoscape.js-fcose-78afcf96512a409abc903699277ad616c02dfad9.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

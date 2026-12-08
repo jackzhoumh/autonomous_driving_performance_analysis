@@ -1,0 +1,15 @@
+{
+  "name": "chalk-template",
+  "version": "0.4.0",
+  "kind": "upstream",
+  "origin": "https://github.com/chalk/chalk-template",
+  "revision": "3c973c32ac9f1476d41dfb1bee362d196318eb7f",
+  "distributions": [
+    "chalk-template/distfiles/chalk-template-0.4.0.tgz"
+  ],
+  "archiveSha256": "845c1c64b44a4a1f4d94cf0aa649c5d9938f71b7a2f90f20d66b5759f34231b8",
+  "archiveUrl": "https://codeload.github.com/chalk/chalk-template/tar.gz/3c973c32ac9f1476d41dfb1bee362d196318eb7f",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "chalk-template/chalk-chalk-template-3c973c32ac9f1476d41dfb1bee362d196318eb7f.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

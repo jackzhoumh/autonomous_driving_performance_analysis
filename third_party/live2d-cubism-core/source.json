@@ -1,0 +1,36 @@
+{
+  "name": "live2d-cubism-core",
+  "version": "06.00.0001",
+  "kind": "published-distribution",
+  "origin": "https://www.live2d.com/en/sdk/download/web/",
+  "revision": "06.00.0001",
+  "distributions": [
+    "live2d-cubism-core/distfiles/live2dcubismcore.min.js",
+    "live2d-cubism-core/distfiles/live2dcubismcore.d.ts"
+  ],
+  "archiveUrl": "https://raw.githubusercontent.com/hacxy/l2d/156ee3189b2905d565b75670b57beca7b46515b8/src/vendor/cubism6/Core/live2dcubismcore.min.js",
+  "archiveSha256": "8741f739779b5d5210872bd3d7d99f0f1e56e6c87409e7d26d6bb4b80aa1ef47",
+  "localArchive": "live2d-cubism-core/distfiles/live2dcubismcore.min.js",
+  "hostTools": {
+    "live2dcubismcore.d.ts": {
+      "url": "https://raw.githubusercontent.com/hacxy/l2d/156ee3189b2905d565b75670b57beca7b46515b8/src/vendor/cubism6/Core/live2dcubismcore.d.ts",
+      "localArchive": "live2d-cubism-core/distfiles/live2dcubismcore.d.ts",
+      "sha256": "25fcaa2a6dfe311db95ad1795a2a7e6286d9192719df4e2c3e634915dc050334"
+    },
+    "LICENSE.md": {
+      "url": "https://raw.githubusercontent.com/hacxy/l2d/156ee3189b2905d565b75670b57beca7b46515b8/src/vendor/cubism6/Core/LICENSE.md",
+      "localArchive": "live2d-cubism-core/distfiles/LICENSE.md",
+      "sha256": "b81e37048010ef1d336106151201a0323c3309cae44aecdedf57831fe88fa991"
+    },
+    "RedistributableFiles.txt": {
+      "url": "https://raw.githubusercontent.com/hacxy/l2d/156ee3189b2905d565b75670b57beca7b46515b8/src/vendor/cubism6/Core/RedistributableFiles.txt",
+      "localArchive": "live2d-cubism-core/distfiles/RedistributableFiles.txt",
+      "sha256": "d16c123688299e1e69a7f5ebc01b3bd75a8d408c024002a7d35b2aae94003f8c"
+    },
+    "CHANGELOG.md": {
+      "url": "https://raw.githubusercontent.com/hacxy/l2d/156ee3189b2905d565b75670b57beca7b46515b8/src/vendor/cubism6/Core/CHANGELOG.md",
+      "localArchive": "live2d-cubism-core/distfiles/CHANGELOG.md",
+      "sha256": "21556a2d10d8fe8aa5f9ff61786eed77b02f9595a8d8e713ba12de4e291c8327"
+    }
+  }
+}

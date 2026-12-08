@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-qrcode@2.0.0",
+  "sourceDirectory": "rc-component-qrcode/src",
+  "treeSha256": "5ef3ee422bfabd34768aa641e5683e163fe25c7aaee856bef20efb3606c2a02b"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/postcss@8.5.23",
+  "sourceDirectory": "postcss/src",
+  "treeSha256": "0e9f1d6007174d3caa1408e99eec469508fc933f434c019ff78e55b5cfd55cbc"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "brotli",
+  "version": "2.1.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/devongovett/brotli.js.git",
+  "revision": "4011e59a5c35bb602f3e97f114727aa662f795f7",
+  "distributions": [
+    "brotli/distfiles/brotli-2.1.0.tgz"
+  ],
+  "archiveSha256": "dc4f15ca58e52ee8a443c513f6cbfa9649d1c0552e93ccebaced8590a31d4ee4",
+  "archiveUrl": "https://codeload.github.com/devongovett/brotli.js/tar.gz/4011e59a5c35bb602f3e97f114727aa662f795f7",
+  "submodules": [
+    "submodule.vendor/brotli.path vendor/brotli"
+  ],
+  "submoduleSources": {
+    "vendor/brotli": {
+      "url": "https://github.com/google/brotli.git",
+      "revision": "ccec9628e49208173c9a8829ff66d0d7f6ceff5f",
+      "archiveUrl": "https://codeload.github.com/google/brotli/tar.gz/ccec9628e49208173c9a8829ff66d0d7f6ceff5f",
+      "sha256": "fc28242764315d6b649b2543fc1d02239b344200aaf79e224ef1b9a3dfe43a90",
+      "localArchive": "brotli/submodule-vendor-brotli.tar.gz"
+    }
+  },
+  "localArchive": "brotli/source.tar.gz"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "katex",
+  "version": "0.18.2",
+  "kind": "upstream",
+  "origin": "https://github.com/KaTeX/KaTeX",
+  "revision": "93c362b0a57e1e87684f08eb628ef4288938af2f",
+  "distributions": [
+    "katex/distfiles/katex-0.18.2.tgz"
+  ],
+  "archiveSha256": "566ae5c39e83658d4a6970fe633743adc9d7f86f1e9d33ba15d9f6d930c4accd",
+  "archiveUrl": "https://codeload.github.com/KaTeX/KaTeX/tar.gz/93c362b0a57e1e87684f08eb628ef4288938af2f",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "katex/KaTeX-KaTeX-93c362b0a57e1e87684f08eb628ef4288938af2f.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

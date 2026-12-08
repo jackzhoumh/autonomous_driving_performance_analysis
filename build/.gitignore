@@ -1,0 +1,7 @@
+# 模块编译暂存目录、esbuild 元数据与压缩临时产物
+.build-*/
+.staging-*/
+*.metafile.json
+*.dom-map.debug.json
+*.bundle.tmp.*
+*.xz.tmp

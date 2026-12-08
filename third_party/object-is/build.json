@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/object-is@1.1.6",
+  "sourceDirectory": "object-is/src",
+  "treeSha256": "8257bada3344c4e002dd4642c25a6b31cb436cb056a69392499029b8ca4189e4"
+}

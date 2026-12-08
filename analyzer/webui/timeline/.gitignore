@@ -1,0 +1,5 @@
+# 主时间轴与 AEB/重规划事件轨本地分段调试转储
+*.timeline-events.json
+*.aeb-segments.json
+*.replan-segments.json
+*.timeline.svg

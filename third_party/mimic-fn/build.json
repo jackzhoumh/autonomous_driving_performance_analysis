@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/mimic-fn@2.1.0",
+  "sourceDirectory": "mimic-fn/src",
+  "treeSha256": "dc793448897f86f35f02480fada777e64fae00c285ff6314d4d04afde75a33a7"
+}

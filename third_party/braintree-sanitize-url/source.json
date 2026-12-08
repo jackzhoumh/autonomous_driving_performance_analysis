@@ -1,0 +1,15 @@
+{
+  "name": "@braintree/sanitize-url",
+  "version": "7.1.2",
+  "kind": "upstream",
+  "origin": "https://github.com/braintree/sanitize-url",
+  "revision": "206cb8b942b10dad28dd3d31db3bf39e3fcdd7aa",
+  "distributions": [
+    "braintree-sanitize-url/distfiles/sanitize-url-7.1.2.tgz"
+  ],
+  "archiveSha256": "0fec3218a2bc7f03c884167c723544ce4e904e891017e0a1b93e8e89ca975c98",
+  "archiveUrl": "https://codeload.github.com/braintree/sanitize-url/tar.gz/206cb8b942b10dad28dd3d31db3bf39e3fcdd7aa",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "braintree-sanitize-url/braintree-sanitize-url-206cb8b942b10dad28dd3d31db3bf39e3fcdd7aa.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

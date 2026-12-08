@@ -1,0 +1,13 @@
+{
+  "name": "github.com/klauspost/cpuid/v2",
+  "version": "v2.2.10",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/klauspost/cpuid/v2@v2.2.10",
+  "revision": "v2.2.10",
+  "goModule": "github.com/klauspost/cpuid/v2",
+  "goSum": "h1:tBs3QSyvjDyFTq3uoc/9xFpCuOsJQFNPiAhYdw2skhE=",
+  "goModSum": "h1:hqwkgyIinND0mEev00jJYCxPNVRVXFQeu1XKlok6oO0=",
+  "archiveSha256": "db89665fa22cef477dc551b72d49707c516b749c17ed154bf67eb8081ee08dff",
+  "distributions": [],
+  "localArchive": "go-github.com--klauspost--cpuid--v2/v2.2.10.zip"
+}

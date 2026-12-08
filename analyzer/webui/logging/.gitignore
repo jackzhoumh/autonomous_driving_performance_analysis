@@ -1,0 +1,4 @@
+# 日志浮窗与按钮耗时打点本地导出文件
+*.log
+*.jsonl
+*.button-timing.json

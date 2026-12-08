@@ -1,0 +1,61 @@
+<section id="runtimeStatePage" class="panel page" hidden>
+  <div class="state-page-heading">
+    <h2>运行状态</h2>
+    <details id="stateMachineComponent" class="state-component-menu">
+      <summary data-jump="组件"><span>组件</span><strong id="stateComponentSelection"></strong></summary>
+      <fieldset id="stateComponentOptions" aria-label="显示组件"></fieldset>
+    </details>
+  </div>
+  <p id="stateNoComponents" class="notes" hidden>从组件菜单中勾选要查看的状态机。</p>
+  <div id="stateMachineCards" data-jump-list class="state-cards"></div>
+  <template id="stateMachineCardTemplate">
+    <article class="runtime-state-card">
+      <h3 class="state-card-heading" data-part="componentName"></h3>
+      <div class="state-machine-controls">
+        <label><span data-msg="状态机来源"></span><input type="text" data-part="stateMachinePath" readonly></label>
+        <div class="state-file-actions">
+          <button type="button" data-part="chooseStateMachine" data-msg="选择状态机文件"></button>
+          <button type="button" data-part="clearStateMachine" disabled></button>
+          <input data-part="stateMachineFile" type="file" accept=".json,.mmd,.mermaid,.md,.markdown" hidden>
+        </div>
+        <div data-part="stateMachinePicker" hidden><label><span data-msg="选择状态机"></span><select data-part="stateMachineDefinition"></select></label></div>
+      </div>
+      <p data-part="stateMachineStatus" class="muted state-file-status" role="status"></p>
+      <div class="runtime-state-summary">
+        <div><span data-part="runtimeStateLabel" class="muted"></span><strong data-part="runtimeStateValue" class="runtime-state-value"></strong></div>
+        <div><span class="muted" data-msg="原始值"></span><code data-part="runtimeStateRaw"></code></div>
+        <div><span class="muted" data-msg="状态字段"></span><code data-part="runtimeStateSignal"></code></div>
+      </div>
+      <div data-part="runtimeStateTransition" class="runtime-transition callout" role="status"></div>
+      <section class="state-jump" data-part="stateJump">
+        <h4 data-msg="状态快速跳转"></h4>
+        <div class="row options state-jump-options">
+          <label><span data-msg="查找事件"></span><select data-part="stateEventFilter"></select></label>
+          <label data-part="stateGuardPicker" hidden><span data-msg="转移条件"></span><select data-part="stateGuardFilter"></select></label>
+          <button type="button" data-part="previousStateEvent" data-msg="上一次" disabled></button>
+          <button type="button" data-part="nextStateEvent" data-msg="下一次" disabled></button>
+        </div>
+        <p class="muted" role="status" data-part="stateEventStatus"></p>
+        <details data-part="stateEventList" class="state-table-details">
+          <summary data-jump data-msg="命中时刻"></summary>
+          <div class="table-scroll"><table><thead><tr><th data-msg="来源文件"></th><th data-msg="录包相对时间（s）"></th><th data-msg="组件序号"></th><th data-msg="状态跳转"></th><th data-msg="条件依据"></th><th data-msg="定位控制周期"></th></tr></thead><tbody data-part="stateEventRows"></tbody></table></div>
+          <button type="button" data-part="moreStateEvents" data-msg="显示更多时刻" hidden></button>
+        </details>
+      </section>
+      <p data-part="stateMachineEmpty" class="notes" hidden></p>
+      <button data-part="expandStateGraph" type="button" hidden></button>
+      <div data-part="stateMachineLoaded">
+        <p data-part="stateMachineMatch" class="notes" hidden></p>
+        <figure data-part="stateMachineFigure" data-jump="UML 状态图" class="state-chart-frame">
+          <figcaption><i class="state-frame-kind">stm</i><strong data-part="stateDiagramName"></strong></figcaption>
+          <div class="state-diagram-viewport" role="region" data-part="stateViewport"><div data-part="runtimeStateDiagram" class="component-state-diagram" role="group"></div></div>
+        </figure>
+        <details data-part="stateMachineEdgeTable" class="state-table-details" open>
+          <summary data-jump data-msg="转移明细"></summary>
+          <div data-part="stateTransitionNote" class="muted" hidden></div>
+          <div class="table-scroll"><table><thead><tr><th data-msg="转移编号"></th><th data-msg="源状态"></th><th data-msg="目标状态"></th><th data-msg="转移说明"></th></tr></thead><tbody data-part="stateMachineTransitions" class="state-transitions"></tbody></table></div>
+        </details>
+      </div>
+    </article>
+  </template>
+</section>

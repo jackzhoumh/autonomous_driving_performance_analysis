@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/xdg-portable@7.3.0",
+  "sourceDirectory": "xdg-portable/src",
+  "treeSha256": "d383a21b29977293c5b9971025bab18c6d7e8500f25c301d7be26cf041bcc970"
+}

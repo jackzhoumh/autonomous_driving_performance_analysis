@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-contour@4.0.3",
+  "sourceDirectory": "d3-contour/src",
+  "treeSha256": "9f8b1f04705c5e3eff11aa9d4e9fc9fabd029e242480876e3dc7ca03f978017a"
+}

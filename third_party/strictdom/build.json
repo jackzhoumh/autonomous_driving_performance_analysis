@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/strictdom@1.0.1",
+  "sourceDirectory": "strictdom/src",
+  "treeSha256": "7bdf1f340419ea70c71dd0efc04b8c369016a8d66bdad8bcb9a9b3136b88a986"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/dayjs@1.11.23",
+  "sourceDirectory": "dayjs/src",
+  "treeSha256": "55c9215bcb0632c4fae5502e42b43f7df46a5f0c558982145cd14262054cb761"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/json2mq@0.2.0",
+  "sourceDirectory": "json2mq/src",
+  "treeSha256": "574f0be423ce21d8015da03f869d8bd2eefb011bfb5a0ff5a6517dad507756bf"
+}

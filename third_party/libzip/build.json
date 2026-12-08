@@ -1,0 +1,13 @@
+{
+  "builder": "cmake",
+  "subdirectory": "",
+  "options": [
+    "-DBUILD_REGRESS=OFF",
+    "-DBUILD_EXAMPLES=OFF",
+    "-DBUILD_TOOLS=OFF",
+    "-DBUILD_DOC=OFF"
+  ],
+  "id": "vendor/libzip@1.12.1",
+  "sourceDirectory": "libzip/src",
+  "treeSha256": "d29477abd5ea629b1419a5ba6aec17d725d78cc670e2416b3bdf22b3e185f440"
+}

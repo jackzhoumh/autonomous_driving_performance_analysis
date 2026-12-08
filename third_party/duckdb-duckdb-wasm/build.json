@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/duckdb-wasm",
+  "id": "vendor/duckdb-duckdb-wasm@1.32.0",
+  "sourceDirectory": "duckdb-duckdb-wasm/src",
+  "treeSha256": "0a7c302f36cd4971320eae11c3692c66f71180319759ffe4b86047f3b91af9ab"
+}

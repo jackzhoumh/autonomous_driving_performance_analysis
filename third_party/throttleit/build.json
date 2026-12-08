@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/throttleit@2.1.0",
+  "sourceDirectory": "throttleit/src",
+  "treeSha256": "04018e336053eeedd6f1ac949d98fffd6a6381d718a5e4eee81d8f19fdfa0e48"
+}

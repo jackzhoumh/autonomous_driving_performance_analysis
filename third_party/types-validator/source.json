@@ -1,0 +1,16 @@
+{
+  "name": "@types/validator",
+  "version": "13.15.10",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "revision": "68e65580ed7aac80c41967c74998206511723a67",
+  "distributions": [
+    "types-validator/distfiles/validator-13.15.10.tgz"
+  ],
+  "archiveSha256": "ef09208a067c9732a7ce5e211ff3b3fe8abee61d3de83a3649e7414c770a7798",
+  "archiveUrl": "https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/68e65580ed7aac80c41967c74998206511723a67",
+  "archiveSubdirectory": "types/validator",
+  "subdirectory": "",
+  "versionEvidence": "Records the exact upstream revision or verifies every shipped declaration/source file against this revision.",
+  "localArchive": "types-validator/source.tar.gz"
+}

@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-python-dateutil@4.0.0",
+  "sourceDirectory": "python-python-dateutil/src",
+  "treeSha256": "fd1dd55c84f38f9ee43c567026f86cbfeeee4d1c6cc92c6ff27f22abdd43c76b"
+}

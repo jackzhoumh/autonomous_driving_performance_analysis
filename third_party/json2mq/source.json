@@ -1,0 +1,15 @@
+{
+  "name": "json2mq",
+  "version": "0.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/akiran/json2mq",
+  "revision": "f7ac824a281a2ea5aeff3f220e8b3b73918822e7",
+  "distributions": [
+    "json2mq/distfiles/json2mq-0.2.0.tgz"
+  ],
+  "archiveSha256": "ec131942a08d6d675749d375082e80bb4b1a5b7c3443c6c7e1c3db8657b247d6",
+  "archiveUrl": "https://codeload.github.com/akiran/json2mq/tar.gz/f7ac824a281a2ea5aeff3f220e8b3b73918822e7",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "json2mq/akiran-json2mq-f7ac824a281a2ea5aeff3f220e8b3b73918822e7.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

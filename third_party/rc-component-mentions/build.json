@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-mentions@1.14.1",
+  "sourceDirectory": "rc-component-mentions/src",
+  "treeSha256": "0ee195fb00df27a6d1c82a79a5b3215a62e5d8c8e26f46ae5b37c205ee67e909"
+}

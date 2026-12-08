@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "id": "century-4ws",
+  "revision": "mpc-4ws-20260805",
+  "states": [
+    {
+      "id": "x",
+      "unit": "m"
+    },
+    {
+      "id": "y",
+      "unit": "m"
+    },
+    {
+      "id": "body",
+      "unit": "rad",
+      "period": 6.283185307179586
+    },
+    {
+      "id": "speed",
+      "unit": "m/s"
+    },
+    {
+      "id": "acceleration",
+      "unit": "m/s²"
+    },
+    {
+      "id": "frontAngle",
+      "unit": "rad"
+    },
+    {
+      "id": "rearAngle",
+      "unit": "rad"
+    }
+  ],
+  "controls": [
+    {
+      "id": "jerk",
+      "unit": "m/s³"
+    },
+    {
+      "id": "frontRate",
+      "unit": "rad/s"
+    },
+    {
+      "id": "rearRate",
+      "unit": "rad/s"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "lf",
+      "unit": "m"
+    },
+    {
+      "id": "lr",
+      "unit": "m"
+    }
+  ],
+  "stageOutputs": [
+    {
+      "id": "x",
+      "unit": "m"
+    },
+    {
+      "id": "y",
+      "unit": "m"
+    },
+    {
+      "id": "body",
+      "unit": "rad",
+      "period": 6.283185307179586
+    },
+    {
+      "id": "slip",
+      "unit": "rad"
+    },
+    {
+      "id": "speed",
+      "unit": "m/s"
+    },
+    {
+      "id": "acceleration",
+      "unit": "m/s²"
+    },
+    {
+      "id": "frontAngle",
+      "unit": "rad"
+    },
+    {
+      "id": "rearAngle",
+      "unit": "rad"
+    },
+    {
+      "id": "common",
+      "unit": "rad"
+    },
+    {
+      "id": "differential",
+      "unit": "rad"
+    },
+    {
+      "id": "jerk",
+      "unit": "m/s³"
+    },
+    {
+      "id": "frontRate",
+      "unit": "rad/s"
+    },
+    {
+      "id": "rearRate",
+      "unit": "rad/s"
+    }
+  ],
+  "terminalOutputs": [
+    {
+      "id": "x",
+      "unit": "m"
+    },
+    {
+      "id": "y",
+      "unit": "m"
+    },
+    {
+      "id": "body",
+      "unit": "rad",
+      "period": 6.283185307179586
+    },
+    {
+      "id": "slip",
+      "unit": "rad"
+    },
+    {
+      "id": "speed",
+      "unit": "m/s"
+    },
+    {
+      "id": "acceleration",
+      "unit": "m/s²"
+    },
+    {
+      "id": "frontAngle",
+      "unit": "rad"
+    },
+    {
+      "id": "rearAngle",
+      "unit": "rad"
+    },
+    {
+      "id": "common",
+      "unit": "rad"
+    },
+    {
+      "id": "differential",
+      "unit": "rad"
+    }
+  ],
+  "timeGrid": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0
+  ],
+  "recordMapping": "century-4ws-snapshot-v1",
+  "acados": {
+    "modelScript": "generate.py"
+  },
+  "acado": {
+    "generator": "mpc_4ws.cpp",
+    "exportDirectory": "export_mpc_4ws",
+    "sourceSha256": "0a436fa53b786d94a19596f6958b22c5a7076754a27e1f3c1148fe23f7b7ddba"
+  }
+}

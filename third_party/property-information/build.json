@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/property-information@7.2.0",
+  "sourceDirectory": "property-information/src",
+  "treeSha256": "e171afd4cb0929ef37e396f6275cff952f54201d6f639efc54c69ea1a6dd6b29"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-ease@3.0.2",
+  "sourceDirectory": "d3-ease/src",
+  "treeSha256": "ec2f8b56ef4677891de2216c21847ddb7c8db249ece58af557dbb4b3422adf80"
+}

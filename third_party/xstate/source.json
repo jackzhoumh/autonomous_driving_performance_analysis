@@ -1,0 +1,16 @@
+{
+  "name": "xstate",
+  "version": "5.33.4",
+  "kind": "upstream",
+  "origin": "https://github.com/statelyai/xstate",
+  "revision": "bd77717b8d33c49af1c8ee4a7e22cebb936cc8b1",
+  "distributions": [
+    "xstate/distfiles/xstate-5.33.4.tgz"
+  ],
+  "archiveSha256": "12f59c4c3b6ddeb6f923c28bfcf308b8fce43ab5e02d5cfdff1393b61c3fe6db",
+  "archiveUrl": "https://codeload.github.com/statelyai/xstate/tar.gz/bd77717b8d33c49af1c8ee4a7e22cebb936cc8b1",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "xstate/statelyai-xstate-bd77717b8d33c49af1c8ee4a7e22cebb936cc8b1.tar.gz",
+  "revisionEvidence": "refs/tags/xstate@5.33.4",
+  "subdirectory": "packages/core"
+}

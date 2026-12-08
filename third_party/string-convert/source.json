@@ -1,0 +1,15 @@
+{
+  "name": "string-convert",
+  "version": "0.2.1",
+  "kind": "upstream",
+  "origin": "https://github.com/akiran/string-convert",
+  "revision": "34450766e9da1e45aff16aae6da75b99f6d8c1a2",
+  "distributions": [
+    "string-convert/distfiles/string-convert-0.2.1.tgz"
+  ],
+  "archiveSha256": "0282d5386f16feba37419cfe30b6be45c9492c95ccfdede4a97611bac256afff",
+  "archiveUrl": "https://codeload.github.com/akiran/string-convert/tar.gz/34450766e9da1e45aff16aae6da75b99f6d8c1a2",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "string-convert/akiran-string-convert-34450766e9da1e45aff16aae6da75b99f6d8c1a2.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

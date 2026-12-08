@@ -1,0 +1,14 @@
+{
+  "name": "@noble/ciphers",
+  "version": "2.4.0",
+  "kind": "upstream",
+  "origin": "https://github.com/paulmillr/noble-ciphers",
+  "revision": "d9e8a6a599e7ed729d9be03854c46a3c73bd9a79",
+  "archiveUrl": "https://codeload.github.com/paulmillr/noble-ciphers/tar.gz/d9e8a6a599e7ed729d9be03854c46a3c73bd9a79",
+  "archiveSha256": "3bcf1bc60f00480615d370001efbcd000f10b542c7f15b3ab00acdb97cf6a41d",
+  "localArchive": "noble-ciphers/noble-ciphers-d9e8a6a599e7ed729d9be03854c46a3c73bd9a79.tar.gz",
+  "revisionEvidence": "npm registry gitHead and upstream tag 2.4.0",
+  "distributions": [
+    "noble-ciphers/distfiles/ciphers-2.4.0.tgz"
+  ]
+}

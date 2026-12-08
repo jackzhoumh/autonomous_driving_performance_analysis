@@ -1,0 +1,15 @@
+{
+  "name": "@upsetjs/venn.js",
+  "version": "2.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/upsetjs/venn.js",
+  "revision": "350c835aab4a92a7570963c28f725cf9f6e5f258",
+  "distributions": [
+    "upsetjs-venn.js/distfiles/venn.js-2.0.0.tgz"
+  ],
+  "archiveSha256": "f98a7572472e5952f4a81a0c9acaeb21bbc28175f1f438ba61db598ae8c7d057",
+  "archiveUrl": "https://codeload.github.com/upsetjs/venn.js/tar.gz/350c835aab4a92a7570963c28f725cf9f6e5f258",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "upsetjs-venn.js/upsetjs-venn.js-350c835aab4a92a7570963c28f725cf9f6e5f258.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

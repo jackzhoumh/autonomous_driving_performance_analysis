@@ -1,0 +1,13 @@
+{
+  "name": "brace-expansion",
+  "version": "5.0.13",
+  "kind": "upstream",
+  "origin": "git+https://github.com/juliangruber/brace-expansion.git",
+  "revision": "420ede4ada8375a94c8afa31d62fc038da44b9a1",
+  "distributions": [
+    "brace-expansion/distfiles/brace-expansion-5.0.13.tgz"
+  ],
+  "archiveSha256": "20a51fff9f28f1d02c17d0465849c493a42c6a9d45aa464c14363af38d2ae279",
+  "archiveUrl": "https://codeload.github.com/juliangruber/brace-expansion/tar.gz/420ede4ada8375a94c8afa31d62fc038da44b9a1",
+  "localArchive": "brace-expansion/source.tar.gz"
+}

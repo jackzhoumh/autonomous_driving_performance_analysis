@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-contourpy@1.4.0",
+  "sourceDirectory": "python-contourpy/src",
+  "treeSha256": "fc51b0ce674cecad983c29471c862623f1e0eadfa6b61bd4a7446420c84f6781"
+}

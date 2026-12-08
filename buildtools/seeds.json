@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "platforms": {
+    "linux-x64": {
+      "go": {
+        "version": "1.26.1",
+        "url": "https://dl.google.com/go/go1.26.1.linux-amd64.tar.gz",
+        "sha256": "031f088e5d955bab8657ede27ad4e3bc5b7c1ba281f05f245bcc304f327c987a",
+        "executableSha256": "548e61b2d08ae52043be2f1924ed3c1d2b2c41967e360f3e317667f6fa912fc2",
+        "archive": "buildtools/seeds/linux-x64/go1.26.1.linux-amd64.tar.gz"
+      },
+      "node": {
+        "version": "22.23.1",
+        "url": "https://nodejs.org/dist/v22.23.1/node-v22.23.1-linux-x64.tar.xz",
+        "sha256": "9749e988f437343b7fa832c69ded82a312e41a03116d766797ac14f6f9eee578",
+        "archive": "buildtools/seeds/linux-x64/node-v22.23.1-linux-x64.tar.xz"
+      },
+      "pythonVersion": "3.12",
+      "nativeTools": [
+        {
+          "name": "cc",
+          "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+          "version": "x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        },
+        {
+          "name": "c++",
+          "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+          "version": "x86_64-linux-gnu-g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        },
+        {
+          "name": "make",
+          "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+          "version": "GNU Make 4.3"
+        },
+        {
+          "name": "cmake",
+          "sha256": "1c5227af4edd22d8d689def545e18ee458260c0fd579eba2187967f38817e638",
+          "version": "cmake version 3.28.3"
+        },
+        {
+          "name": "python3",
+          "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+          "version": "Python 3.12.3"
+        },
+        {
+          "name": "node",
+          "sha256": "93956de2e59480474a7b46571da1651180b1a050cdf32641ebec4ce6e478e068",
+          "version": "v22.23.1"
+        }
+      ]
+    },
+    "win32-x64": {
+      "go": {
+        "version": "1.26.1",
+        "url": "https://dl.google.com/go/go1.26.1.windows-amd64.zip",
+        "sha256": "9b68112c913f45b7aebbf13c036721264bbba7e03a642f8f7490c561eebd1ecc",
+        "archive": "buildtools/seeds/win32-x64/go1.26.1.windows-amd64.zip",
+        "executableSha256": "a8f114f8a0a7e057fee64152b76ac50c7289981de2a76455b4baee1a034734fa"
+      },
+      "node": {
+        "version": "22.23.1",
+        "url": "https://nodejs.org/dist/v22.23.1/node-v22.23.1-win-x64.zip",
+        "sha256": "7df0bc9375723f4a86b3aa1b7cc73342423d9677a8df4538aca31a049e309c29",
+        "archive": "buildtools/seeds/win32-x64/node-v22.23.1-win-x64.zip"
+      },
+      "pythonVersion": "3.12",
+      "nativeTools": [],
+      "embeddedPython": {
+        "url": "https://www.python.org/ftp/python/3.12.3/python-3.12.3-embed-amd64.zip",
+        "sha256": "38b265fc0612027a126ae54d2485101f041b61893e41ef4f421dee6ac618a99e",
+        "version": "3.12.3",
+        "archive": "buildtools/seeds/win32-x64/python-3.12.3-embed-amd64.zip",
+        "signature": "buildtools/seed-attestations/python-3.12.3-embed-amd64.zip.sigstore"
+      }
+    },
+    "darwin-arm64": {
+      "go": {
+        "version": "1.26.1",
+        "url": "https://dl.google.com/go/go1.26.1.darwin-arm64.tar.gz",
+        "sha256": "353df43a7811ce284c8938b5f3c7df40b7bfb6f56cb165b150bc40b5e2dd541f",
+        "archive": "buildtools/seeds/darwin-arm64/go1.26.1.darwin-arm64.tar.gz",
+        "executableSha256": "e22f7267b6aa79b1d460e509eff04806401b84e11c2cd772d967c93fc7bb556f"
+      },
+      "node": {
+        "version": "22.23.1",
+        "url": "https://nodejs.org/dist/v22.23.1/node-v22.23.1-darwin-arm64.tar.gz",
+        "sha256": "ef28d8fab2c0e4314522d4bb1b7173270aa3937e93b92cb7de79c112ac1fa953",
+        "archive": "buildtools/seeds/darwin-arm64/node-v22.23.1-darwin-arm64.tar.gz"
+      },
+      "pythonVersion": "3.12",
+      "nativeTools": []
+    }
+  }
+}

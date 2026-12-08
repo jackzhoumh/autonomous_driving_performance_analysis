@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/g-plugin-dragndrop",
+  "id": "vendor/antv-g-plugin-dragndrop@2.1.3",
+  "sourceDirectory": "antv-g-plugin-dragndrop/src",
+  "treeSha256": "87746c0512b3237f2054e0d369adb90ccd732650be4679ad632ed0959cd5c32d"
+}

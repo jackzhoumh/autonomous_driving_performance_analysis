@@ -1,0 +1,25 @@
+# 本地导出的运行日志与 IndexedDB 压缩块转储
+*.log
+*.jsonl
+*.log.gz
+*.idb-dump.json
+
+# Google glog CMake / Emscripten 本地构建目录与中间文件
+build/
+native/build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+build.ninja
+.ninja_*
+*.o
+*.obj
+*.a
+*.lib
+
+# 本地准备的 glog WASM 模块
+/prebuilt/glog.mjs
+/prebuilt/glog.wasm

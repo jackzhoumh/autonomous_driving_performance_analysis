@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/inherits@2.0.4",
+  "sourceDirectory": "inherits/src",
+  "treeSha256": "d6853cc52ade59c9d8b2518cf828a616c9085a10603ffe6c5dd78b6790e6390f"
+}

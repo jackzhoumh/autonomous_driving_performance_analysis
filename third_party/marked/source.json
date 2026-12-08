@@ -1,0 +1,15 @@
+{
+  "name": "marked",
+  "version": "16.4.2",
+  "kind": "upstream",
+  "origin": "https://github.com/markedjs/marked",
+  "revision": "244941a19225303f94aa60cb728373dc56e1dadf",
+  "distributions": [
+    "marked/distfiles/marked-16.4.2.tgz"
+  ],
+  "archiveSha256": "8fcd163d5db2af25068524430b0f9574c2a1071fb0493fd0337d44c1d3509cf1",
+  "archiveUrl": "https://codeload.github.com/markedjs/marked/tar.gz/244941a19225303f94aa60cb728373dc56e1dadf",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "marked/markedjs-marked-244941a19225303f94aa60cb728373dc56e1dadf.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

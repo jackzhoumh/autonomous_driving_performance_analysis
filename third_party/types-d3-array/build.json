@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-d3-array@3.2.2",
+  "sourceDirectory": "types-d3-array/src",
+  "treeSha256": "f7ae97a392a11e3934e64efabed92c5fbbcd4e4db6998e2e9a6cda3bd3b1a8a4"
+}

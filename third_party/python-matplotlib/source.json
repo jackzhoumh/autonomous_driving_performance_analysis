@@ -1,0 +1,16 @@
+{
+  "name": "matplotlib",
+  "version": "3.10.7",
+  "kind": "upstream",
+  "origin": "https://pypi.org/project/matplotlib",
+  "revision": "3.10.7",
+  "archiveUrl": "https://files.pythonhosted.org/packages/ae/e2/d2d5295be2f44c678ebaf3544ba32d20c1f9ef08c49fe47f496180e1db15/matplotlib-3.10.7.tar.gz",
+  "archiveSha256": "a06ba7e2a2ef9131c79c49e63dad355d2d878413a0376c1727c8b9335ff731c7",
+  "localArchive": "python-matplotlib/matplotlib-3.10.7.tar.gz",
+  "distributions": [
+    "python-matplotlib/distfiles/matplotlib-3.10.7-cp312-cp312-macosx_11_0_arm64.whl",
+    "python-matplotlib/distfiles/matplotlib-3.10.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "python-matplotlib/distfiles/matplotlib-3.10.7-cp312-cp312-win_amd64.whl"
+  ],
+  "purpose": "offline solver generation"
+}

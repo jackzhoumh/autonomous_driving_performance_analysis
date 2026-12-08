@@ -1,0 +1,13 @@
+{
+  "name": "has-flag",
+  "version": "4.0.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/sindresorhus/has-flag.git",
+  "revision": "474aa39afca7333d356c022fc5be4d31732bbba3",
+  "distributions": [
+    "has-flag/distfiles/has-flag-4.0.0.tgz"
+  ],
+  "archiveSha256": "1e5c2bef257245511a57edaf037fd44f17f5e810a5bfe22f30a27e584bc2ad63",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/has-flag/tar.gz/474aa39afca7333d356c022fc5be4d31732bbba3",
+  "localArchive": "has-flag/source.tar.gz"
+}

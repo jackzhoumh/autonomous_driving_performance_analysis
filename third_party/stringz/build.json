@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/stringz@2.1.0",
+  "sourceDirectory": "stringz/src",
+  "treeSha256": "c476c006537b35b7bf162caad0f0ae53b1681ee8d857d383a27cd5935a928005"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "zig",
+  "version": "0.15.2",
+  "kind": "upstream",
+  "origin": "https://github.com/ziglang/zig",
+  "revision": "e4cbd752c8c05f131051f8c873cff7823177d7d3",
+  "archiveSha256": "de1a889b3e5a977eab3188ba4950fcaefa18860c309a81a9a9b957168f252adc",
+  "archiveUrl": "https://codeload.github.com/ziglang/zig/tar.gz/e4cbd752c8c05f131051f8c873cff7823177d7d3",
+  "license": "MIT and bundled notices",
+  "purpose": "platform-verification",
+  "versionEvidence": "Platform verification uses the official SDKs listed in source.json. Building the compiler from source uses CMake and matching LLVM, Clang and LLD 20.x development libraries. [Upstream instructions](src/README.md#building-from-source).",
+  "localArchive": "zig/upstream-e4cbd752c8c0.tar.gz",
+  "validationSdks": {
+    "linux-x64": {
+      "url": "https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz",
+      "sha256": "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239",
+      "archive": "distfiles/zig-x86_64-linux-0.15.2.tar.xz"
+    },
+    "win32-x64": {
+      "url": "https://ziglang.org/download/0.15.2/zig-x86_64-windows-0.15.2.zip",
+      "sha256": "3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c",
+      "archive": "distfiles/zig-x86_64-windows-0.15.2.zip"
+    }
+  }
+}

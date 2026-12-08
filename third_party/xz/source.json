@@ -1,0 +1,9 @@
+{
+  "kind": "upstream",
+  "name": "xz",
+  "version": "5.2.3",
+  "origin": "https://tukaani.org/xz/",
+  "localArchive": "xz/source.tar.bz2",
+  "archiveSha256": "fd9ca16de1052aac899ad3495ad20dfa906c27b4a5070102a2ec35ca3a4740c1",
+  "distributions": []
+}

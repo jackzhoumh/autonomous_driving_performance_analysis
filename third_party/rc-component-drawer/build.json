@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-drawer@1.4.3",
+  "sourceDirectory": "rc-component-drawer/src",
+  "treeSha256": "30a612395d328e4421f7b81950001f5d22abaf47064b4a7d3d859b873ebeec9c"
+}

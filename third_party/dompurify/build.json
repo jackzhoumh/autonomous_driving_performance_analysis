@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/dompurify@3.5.0",
+  "sourceDirectory": "dompurify/src",
+  "treeSha256": "3c41399459f504c32f1289a4692b9a27f142bf69946cd7f60fd0520b77d9eba7"
+}

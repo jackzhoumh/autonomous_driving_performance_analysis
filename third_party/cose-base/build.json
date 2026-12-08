@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/cose-base@2.2.0",
+  "sourceDirectory": "cose-base/src",
+  "treeSha256": "be469910c29072febd68f257f029911a93a9cb02e455191a86d38b64bc4699b5"
+}

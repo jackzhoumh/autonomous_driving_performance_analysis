@@ -1,0 +1,15 @@
+{
+  "name": "d3-regression",
+  "version": "1.3.10",
+  "kind": "upstream",
+  "origin": "https://github.com/HarryStevens/d3-regression",
+  "revision": "638dbe69324ad2de9ad204c0b628e2928136d51f",
+  "distributions": [
+    "d3-regression/distfiles/d3-regression-1.3.10.tgz"
+  ],
+  "archiveSha256": "13fcd06810533c272c2f15d3d0e9ac15586f3a77d47ef64207e50aaefec9e747",
+  "archiveUrl": "https://codeload.github.com/HarryStevens/d3-regression/tar.gz/638dbe69324ad2de9ad204c0b628e2928136d51f",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "d3-regression/HarryStevens-d3-regression-638dbe69324ad2de9ad204c0b628e2928136d51f.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "protobufjs",
+  "version": "8.8.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/protobufjs/protobuf.js.git",
+  "revision": "798b4c942cca81a7ae0a2694f28ecd2985d386c9",
+  "distributions": [
+    "protobufjs/distfiles/protobufjs-8.8.1.tgz"
+  ],
+  "archiveSha256": "14dacd9c94612ff0f4585b58b79ddbc3bd4d15cb2bd46464d5221c324305a787",
+  "archiveUrl": "https://codeload.github.com/protobufjs/protobuf.js/tar.gz/798b4c942cca81a7ae0a2694f28ecd2985d386c9",
+  "submodules": [
+    "submodule.lib/jsdoc-template.path lib/jsdoc-template"
+  ],
+  "submoduleSources": {
+    "lib/jsdoc-template": {
+      "url": "https://github.com/protobufjs/jsdoc-template.git",
+      "revision": "2713390f2ccdc772cb5dc7b43352841342d102e3",
+      "archiveUrl": "https://codeload.github.com/protobufjs/jsdoc-template/tar.gz/2713390f2ccdc772cb5dc7b43352841342d102e3",
+      "sha256": "aace9e1684c3dc5dcbf1e720a0fb5593cdd35cd73e0762472e4154d0bac76ae7",
+      "localArchive": "protobufjs/submodule-lib-jsdoc-template.tar.gz"
+    }
+  },
+  "localArchive": "protobufjs/source.tar.gz"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "wheel",
+  "version": "0.48.0",
+  "kind": "upstream",
+  "origin": {
+    "Changelog": "https://wheel.readthedocs.io/en/stable/news.html",
+    "Documentation": "https://wheel.readthedocs.io/",
+    "Issue Tracker": "https://github.com/pypa/wheel/issues",
+    "Source": "https://github.com/pypa/wheel"
+  },
+  "revision": null,
+  "distributions": [
+    "python-wheel/distfiles/wheel-0.48.0-py3-none-any.whl"
+  ],
+  "archiveSha256": "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322",
+  "archiveUrl": "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz",
+  "localArchive": "python-wheel/wheel-0.48.0.tar.gz"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/parse-entities@4.0.2",
+  "sourceDirectory": "parse-entities/src",
+  "treeSha256": "f6a4971dde5018b3da07f75c039475cabee17bcd80e28d8bb83ad54766b0a472"
+}

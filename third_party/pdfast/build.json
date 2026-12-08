@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/pdfast@0.2.0",
+  "sourceDirectory": "pdfast/src",
+  "treeSha256": "707f7614350d54b77613f3d1a18e622b323c6dea6e9732ff86996f324156892c"
+}

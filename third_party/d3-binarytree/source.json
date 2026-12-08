@@ -1,0 +1,15 @@
+{
+  "name": "d3-binarytree",
+  "version": "1.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/vasturiano/d3-binarytree",
+  "revision": "5c5e5a36910ddae8fa4ba535e030eb020ffd4857",
+  "distributions": [
+    "d3-binarytree/distfiles/d3-binarytree-1.0.2.tgz"
+  ],
+  "archiveSha256": "2201be195b3c3eac2c8a417b69afa9dd70fe46a92cd8ebd41071384fa7265bc3",
+  "archiveUrl": "https://codeload.github.com/vasturiano/d3-binarytree/tar.gz/5c5e5a36910ddae8fa4ba535e030eb020ffd4857",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "d3-binarytree/vasturiano-d3-binarytree-5c5e5a36910ddae8fa4ba535e030eb020ffd4857.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

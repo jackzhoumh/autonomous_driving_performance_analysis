@@ -1,0 +1,16 @@
+{
+  "name": "@antv/g-svg",
+  "version": "2.1.3",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/g",
+  "revision": "89b360c95bbc367f96b876ef9c27424e4c565084",
+  "distributions": [
+    "antv-g-svg/distfiles/g-svg-2.1.3.tgz"
+  ],
+  "archiveSha256": "8b76c27668e4e262deced6d815e6d8e266bcfdd62ef4763d61fac0859bd312f3",
+  "archiveUrl": "https://codeload.github.com/antvis/g/tar.gz/89b360c95bbc367f96b876ef9c27424e4c565084",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "antv-g-svg/antvis-g-89b360c95bbc367f96b876ef9c27424e4c565084.tar.gz",
+  "revisionEvidence": "release commit bumping package.json to 2.1.3",
+  "subdirectory": "packages/g-svg"
+}

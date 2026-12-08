@@ -1,0 +1,16 @@
+{
+  "name": "@dnd-kit/sortable",
+  "version": "10.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/clauderic/dnd-kit",
+  "revision": "2d862922975e5fa73e1a11845f8c781296f21d4b",
+  "distributions": [
+    "dnd-kit-sortable/distfiles/sortable-10.0.0.tgz"
+  ],
+  "archiveSha256": "3c6fab88681ce1aaa4d902cb5618201e88658774ffdad58b78314c4149ed0170",
+  "archiveUrl": "https://codeload.github.com/clauderic/dnd-kit/tar.gz/2d862922975e5fa73e1a11845f8c781296f21d4b",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "dnd-kit-sortable/clauderic-dnd-kit-2d862922975e5fa73e1a11845f8c781296f21d4b.tar.gz",
+  "revisionEvidence": "refs/tags/@dnd-kit/sortable@10.0.0",
+  "subdirectory": "packages/sortable"
+}

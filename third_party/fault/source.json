@@ -1,0 +1,15 @@
+{
+  "name": "fault",
+  "version": "1.0.4",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/fault",
+  "revision": "451abb5fe4a68df809db8498f65c46ef56eb228a",
+  "distributions": [
+    "fault/distfiles/fault-1.0.4.tgz"
+  ],
+  "archiveSha256": "2d8bd76ebf3c82cd081bdd3dc6256b4130b7bf512156bb74b208fb28e8ecbcde",
+  "archiveUrl": "https://codeload.github.com/wooorm/fault/tar.gz/451abb5fe4a68df809db8498f65c46ef56eb228a",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "fault/wooorm-fault-451abb5fe4a68df809db8498f65c46ef56eb228a.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

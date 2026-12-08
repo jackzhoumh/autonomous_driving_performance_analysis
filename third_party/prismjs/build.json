@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/prismjs@1.30.0",
+  "sourceDirectory": "prismjs/src",
+  "treeSha256": "e927411241910a452e23ea669bcb51b8df9886da3b4ba42954ce64c502271a53"
+}

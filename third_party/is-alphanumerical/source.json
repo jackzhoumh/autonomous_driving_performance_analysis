@@ -1,0 +1,15 @@
+{
+  "name": "is-alphanumerical",
+  "version": "2.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/is-alphanumerical",
+  "revision": "026b5f7b5f5888ff231c1db4e46fde2e0d774b61",
+  "distributions": [
+    "is-alphanumerical/distfiles/is-alphanumerical-2.0.1.tgz"
+  ],
+  "archiveSha256": "55f243eec8b0c8950ab754a72882b0a11070f68999797735385156eab4d84895",
+  "archiveUrl": "https://codeload.github.com/wooorm/is-alphanumerical/tar.gz/026b5f7b5f5888ff231c1db4e46fde2e0d774b61",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "is-alphanumerical/wooorm-is-alphanumerical-026b5f7b5f5888ff231c1db4e46fde2e0d774b61.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

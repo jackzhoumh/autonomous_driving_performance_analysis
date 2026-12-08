@@ -1,0 +1,17 @@
+# 文档本地预览导出与项目方外部受控标准正文副本
+*.tmp.html
+*.preview.pdf
+review/standards-library/
+review/*.pdf
+
+# 保护项目开发规范与验收记录
+!/AGENTS.md
+!/VALIDATION.md
+
+# 保护架构文档、审查清单与内置 Ant Design 离线模板
+!ARCHITECTURE.md
+!examples/antd/index.html
+!examples/antd/template.html
+!review/README.md
+!review/records.json
+!review/traceability.md

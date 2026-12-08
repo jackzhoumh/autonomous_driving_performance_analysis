@@ -1,0 +1,15 @@
+{
+  "name": "svg-path-parser",
+  "version": "1.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/hughsk/svg-path-parser",
+  "revision": "701893acedb778a467dd23eb1e1b6b6895647eb5",
+  "distributions": [
+    "svg-path-parser/distfiles/svg-path-parser-1.1.0.tgz"
+  ],
+  "archiveSha256": "4ca6a68aad18c2bd6f28e0c6e7217e801f61c99f8d634da1c6763153c8fbba36",
+  "archiveUrl": "https://codeload.github.com/hughsk/svg-path-parser/tar.gz/701893acedb778a467dd23eb1e1b6b6895647eb5",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "svg-path-parser/hughsk-svg-path-parser-701893acedb778a467dd23eb1e1b6b6895647eb5.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

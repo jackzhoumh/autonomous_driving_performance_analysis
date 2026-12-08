@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-deprecated@1.2.18",
+  "sourceDirectory": "python-deprecated/src",
+  "treeSha256": "c3cbec1c282faaf54c260b6431f03d431d031fae92b3d4cbbc2bb4b97e47036f"
+}

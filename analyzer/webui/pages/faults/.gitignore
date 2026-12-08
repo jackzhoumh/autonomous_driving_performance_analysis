@@ -1,0 +1,5 @@
+# 故障列表页单周期与全包诊断本地导出快照
+*.faults.csv
+*.faults.json
+*.debug-export.json
+!page.html

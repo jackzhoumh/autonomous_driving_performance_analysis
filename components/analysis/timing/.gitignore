@@ -1,0 +1,5 @@
+# 组件总耗时、聚合报告与阶段计时本地快照
+*.timing.csv
+*.timing.json
+*.latency-dump.json
+*.cpuprofile

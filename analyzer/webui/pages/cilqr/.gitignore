@@ -1,0 +1,5 @@
+# CiLQR 分析页轮次保留代价与有符号分项导出快照
+*.cilqr.csv
+*.cilqr.json
+*.cost-table.csv
+!page.html

@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-patchelf@0.19.3.0",
+  "sourceDirectory": "python-patchelf/src",
+  "treeSha256": "6db5a7ef4be7385d3734a8b38e44e9ac63af6a59d2ecc89c7afe37717527e711"
+}

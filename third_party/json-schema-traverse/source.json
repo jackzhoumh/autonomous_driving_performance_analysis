@@ -1,0 +1,15 @@
+{
+  "name": "json-schema-traverse",
+  "version": "1.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/epoberezkin/json-schema-traverse",
+  "revision": "6b45983cd76270042cc79527da5c8972f13599ec",
+  "distributions": [
+    "json-schema-traverse/distfiles/json-schema-traverse-1.0.0.tgz"
+  ],
+  "archiveSha256": "a5bd599d688d7e01dc6b3838d6d2e21a519793f3d4824f5ab14d7795135f38ba",
+  "archiveUrl": "https://codeload.github.com/epoberezkin/json-schema-traverse/tar.gz/6b45983cd76270042cc79527da5c8972f13599ec",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "json-schema-traverse/epoberezkin-json-schema-traverse-6b45983cd76270042cc79527da5c8972f13599ec.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

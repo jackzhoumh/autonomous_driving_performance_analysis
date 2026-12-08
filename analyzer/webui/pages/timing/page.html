@@ -1,0 +1,21 @@
+<section id="timingPage" class="panel page" hidden>
+  <h2>运行耗时</h2>
+  <div class="row options">
+    <label>来源 <select id="timingSource"><option value="">全部来源</option></select></label>
+    <label>时窗 <select id="timingWindow" data-jump="耗时时窗"><option value="current">选中时刻附近（1 s）</option><option value="custom">自定义区间</option><option value="all">全包</option></select></label>
+    <label>开始 <input id="timingStart" type="number" min="0" step="any"> s</label>
+    <label>结束 <input id="timingEnd" type="number" min="0" step="any"> s</label>
+    <button id="timingRun" class="primary" disabled>读取耗时</button>
+    <button id="timingCancel" hidden>取消</button>
+  </div>
+  <p id="timingStatus" class="muted" role="status">打开数据包后查看运行耗时。</p>
+  <div class="row options"><input id="timingFilter" type="search" placeholder="筛选组件、环节或字段" aria-label="筛选耗时项目"></div>
+  <h3>组件耗时</h3><div id="timingComponents" class="table-scroll"></div>
+  <h3>规划内部耗时</h3><div id="timingPlanning" class="table-scroll"></div>
+  <h3>控制内部耗时</h3><div id="timingControl" class="table-scroll"></div>
+  <p class="muted">按消息录包时间选取样本。计时报告的曲线显示各报告均值。分阶段计时可能重叠。</p>
+  <section class="timing-figures" aria-labelledby="timingFiguresTitle">
+    <div class="chart-heading"><h3 id="timingFiguresTitle">耗时曲线</h3><label>显示方式 <select id="timingChartMode"><option value="components">按组件分图</option><option value="compare">同图对比</option></select></label></div>
+    <div id="timingFigures" data-jump-list></div>
+  </section>
+</section>

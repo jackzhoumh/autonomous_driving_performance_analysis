@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/async-retry@1.3.3",
+  "sourceDirectory": "async-retry/src",
+  "treeSha256": "93f88b808cf1b5f3117c951ae46170dc7f743dbbda8f277791e78615f6b5cddb"
+}

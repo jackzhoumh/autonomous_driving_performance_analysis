@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/html2canvas@1.4.1",
+  "sourceDirectory": "html2canvas/src",
+  "treeSha256": "0428b6cc887204f82d2f3c47613ec6edf16e681fec511bb6fc316fc1874db5b0"
+}

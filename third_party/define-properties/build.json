@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/define-properties@1.2.1",
+  "sourceDirectory": "define-properties/src",
+  "treeSha256": "95f0a9ceb7ca6a3d28732648db68275185b22951a60a612fc10b2a40890e1290"
+}

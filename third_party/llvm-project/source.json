@@ -1,0 +1,12 @@
+{
+  "kind": "upstream",
+  "name": "llvm-project",
+  "version": "84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+  "revision": "84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+  "archiveSha256": "06e15ba80099e543fdf07db3f96667320e623c33af19654fd30f409d50536a99",
+  "archiveUrl": "https://codeload.github.com/llvm/llvm-project/tar.gz/84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+  "origin": "https://codeload.github.com/llvm/llvm-project/tar.gz/84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+  "distributions": [],
+  "localArchive": "llvm-project/source.tar.gz",
+  "downloadOnly": true
+}

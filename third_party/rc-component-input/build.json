@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-input@1.4.2",
+  "sourceDirectory": "rc-component-input/src",
+  "treeSha256": "af98a0463f8d7665020128b13892fb7d1457ef3fc726e010caf8318e170f64a6"
+}

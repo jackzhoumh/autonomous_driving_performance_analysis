@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/env-paths@4.0.0",
+  "sourceDirectory": "env-paths/src",
+  "treeSha256": "b0ffee06279ce8e469dbd5a1905d76a63f15b829da9c7da627337a0b10a26ee1"
+}

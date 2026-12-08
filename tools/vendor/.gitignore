@@ -1,0 +1,9 @@
+# 离线依赖核验缓存、归档损坏演练备份与 Python 字节码
+__pycache__/
+*.py[cod]
+.vendor-stage-*/
+.npm-cache-*/
+.pip-cache-*/
+*.download
+*.part
+*.original

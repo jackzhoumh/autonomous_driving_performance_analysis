@@ -1,0 +1,6 @@
+# MPC 分析页参数覆盖草稿、复算对照与航向图导出快照
+*.mpc.json
+*.mpc.svg
+*.override-draft.json
+*.debug.svg
+!page.html

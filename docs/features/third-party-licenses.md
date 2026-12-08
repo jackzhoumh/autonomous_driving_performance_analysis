@@ -1,0 +1,11 @@
+# 第三方组件与许可
+
+设置标签键为 `licenses`，面板 ID 为 `thirdPartyLicenses`。本页离线展示实际打入成品的 npm 包名、版本和许可原文，以及随附原生组件和适配来源的声明。查找同名不同版本时，右侧快速跳转可分别定位每个版本。[设置页面](../../analyzer/webui/settings/licenses.html) · [标签注册](../../analyzer/webui/settings/settings-tabs.tsx)
+
+## 从构建输入到可见条目
+
+1. 发布构建汇集启动壳、授权、工作区以及分析、转换、日志 Worker 的 esbuild 输出，按实际贡献字节的包目录查找其 `package.json`。两种 Web Crypto 构建均随 HTML 提供 @noble/hashes 2.4.0 和 @noble/ciphers 2.4.0，许可页分别列出两项 MIT 原文。构建还显式登记单独嵌入 WASM 的 `@foxglove/wasm-zstd`。用包名加版本去重，因此同名不同版本可并列显示。[收集逻辑 runtimeNotices](../../build/release-assets.mjs)
+2. 从各包目录读取适用的 LICENSE、COPYING、NOTICE 原文，按工程登记补入或回退到本地归档的原文。独立原生组件如 glog、acados、libzip 和 protocompile 使用工程内各自的声明。[离线归档清单](../../third_party/manifest.json) · [原生组件声明目录](../../third_party/notices/)
+3. 构建将各条目嵌入设置页。每项有独立标题和 `data-jump`，原文之间用全宽分隔线隔开。中英文切换保留包名、版本与许可原文。[页内快速跳转](../../ui/section-navigation.ts)
+
+排查某个依赖是否应显示时，先核对本次构建是否有该版本的实际输出，再对照页面标题和本地许可文件。现有回归逐项核对原文、分隔线和页内定位。[许可原文与布局回归](../../analyzer/test/browser/action-performance.mjs) · [离线设置页回归](../../analyzer/test/browser/ant-design.mjs) · [功能索引](README.md)
