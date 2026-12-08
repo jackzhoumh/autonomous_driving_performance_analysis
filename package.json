@@ -98,7 +98,7 @@
     "parse5": "7.3.0",
     "playwright-core": "1.66.0-alpha-1794252756000",
     "postcss": "8.5.6",
-    "postcss-selector-parser": "7.1.0",
+    "postcss-selector-parser": "7.1.6",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "@ant-design/cssinjs": "2.1.2"
