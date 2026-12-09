@@ -10,9 +10,9 @@
 | --- | --- |
 | 逐次调用或阶段耗时 | 读取明确的耗时字段，如 `latency_stats.total_time_ms`，或由 `LatencyRecordMap` 的 `end_time − begin_time` 求得时长。有效的零毫秒进入统计。逐次样本可算 P95。 |
 | `LatencyReport` 聚合报告 | 以报告的录包时间入窗，记录其调用次数、均值和最值。跨报告均值为 `Σ(报告均值 × 调用次数) / Σ调用次数`，最大值取报告最大值。每份报告的曲线点为其均值，报告行的 P95 显示为「—」。 |
-| 自定义 `timingSignals` | 每项指定 `topic`、`path`、`label`、`component`、`group`、`unit`。按 s、ms、us 或 ns 换算为毫秒。文件、话题、字段、分组、组件、名称和报告类型参与区分序列。 |
+| 自定义 `timingSignals` | 每项指定 `topic`、`path`、`label`、`component`、`group`、`unit`。`group` 可选 `component`、`planning` 或 `control`。按 s、ms、us 或 ns 换算为毫秒。文件、话题、字段、分组、组件、名称和报告类型参与区分序列。 |
 
-规划和控制的阶段计时可能重叠，组件总耗时使用该组件自己的测量。按组件分图和同图对比共用勾选与窗口，表格汇总使用有效样本全集。[数据提取](../../components/analysis/timing/timing.ts) · [加权聚合](../../components/recording/query-database.ts)
+规划和控制的阶段计时可能重叠，组件总耗时使用该组件自己的测量。缺少计时记录的组件显示「本时窗未记录耗时」。规划内部可查看任务和 CILQR 计时，控制内部可查看控制器调用顺序及 MPC 准备、反馈和优化计时。表格勾选后，页底默认按组件分图，可切换到同图对比。各图可分别还原横轴、纵轴或整图，表格汇总使用有效样本全集。[数据提取](../../components/analysis/timing/timing.ts) · [加权聚合](../../components/recording/query-database.ts)
 
 ## 切换周期时的阅读位置
 

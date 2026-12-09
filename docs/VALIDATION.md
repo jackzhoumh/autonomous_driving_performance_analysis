@@ -31,7 +31,7 @@ Gitleaks 以脱敏报告扫描工作树中 2,720 份可跟踪文本、两条本�
 
 ## 静态站点发布
 
-将根目录交付文件登记到静态站点发布清单后运行 `prepare`，输出的 `out/pages/index.html` 与根目录原件逐字节一致。用回环 HTTP 从项目子路径和显式 `index.html` 路径下载，两个响应的 SHA-512 均与清单一致。Chromium 149.0.7827.55 从项目子路径启动工作区，导入 7 个合成 MCAP 周期并切换到下一周期。[发布清单](../deploy/pages/manifest.json) · [托管配置](../README.md#静态站点托管)
+将根目录交付文件登记到静态站点发布清单后运行 `prepare`，输出的 `out/pages/index.html` 与根目录原件逐字节一致。用回环 HTTP 从项目子路径和显式 `index.html` 路径下载，两个响应的 SHA-512 均与清单一致。Chromium 149.0.7827.55 从项目子路径启动工作区，导入 7 个合成 MCAP 周期并切换到下一周期。[发布清单](../deploy/pages/manifest.json) · [托管配置](BUILD.md#静态站点托管)
 
 在 Linux x86-64、Node.js 22.23.1 和 Python 3.12.3 上，从缺少发布清单、`node_modules`、原生预构建件及依赖缓存的 Git 检出运行 `prepare`。常规构建从锁定来源获取依赖并生成 **37,773,622 字节** 的首页。成品通过 `full`、`feishu` 和 `kdocs` 三项启动摘要校验。在 Chromium 从项目子路径复测，成功导入同一份合成 MCAP 并切换周期。本次重建的完整文件 SHA-512 为 `ec3a60fa5989c6fcfe28490db39e3647db4a1c5cd2e5e70aa257c6a1ebbf1f9a57e999d6c36935ac449a99258f4a64010f4727f3af2a1ee1cbe184f507df462d`。
 
@@ -420,6 +420,12 @@ ADPA_RECORD_REPORT=/tmp/heading-records.json CENTURY_ROOT=/path/to/century npm r
 **外审状态。** Linux x86-64 的 `npm run review -- --all` 登记 620 个目标、2,720 份来源、16 项标准。外审仍为 Pending，与前一份全目标审查的 53 条待核实事项逐项一致。其中 18 条涉及上游源码、许可或构建方法，16 条涉及受控标准正文，16 条涉及独立条款清单，3 条涉及原生构建和功能等效报告。[本次审查](../artifacts/review/e54c9b4c6c96c4fbd596a010842180eba64344772f83193576bc87c587b18a4b/all.json)
 
 **历史报告恢复。** 本次实包集成首次运行使用了默认报告路径，覆盖了七包历史报告。已使用归档的旧源码和原七份输入重建，各包排除三项运行测量后的 SHA-256 均与冻结的 `record-equivalence.json` 匹配。该清单现有的 `indexSec`、`cycleMs`、`peakHeapMiB` 为重测数值，原文件的逐字节 SHA-512 与新清单不同。[七包报告](../artifacts/record-validation.json) · [原七包确定性摘要](../artifacts/refactor/record-equivalence.json)
+
+## 首页部署与首次使用说明核对
+
+- 在无网络的 Edge 158.0.4370.61 中打开根目录成品，通过「添加录包 → 添加文件（可多选）」导入两个控制周期的合成 MCAP。出现「数据加载完成」后输入控制序号 42，按 Enter 跳转。在「轨迹预览」导出 CSV 和 SVG，重新读取后分别得到 93 行轨迹点和 1360 × 613 的图。帮助中搜索 `station_error` 得到三个「里程误差」条目，打开结果可看到原始字段。[首页步骤](../README.md#基本使用) · [录包夹具](../testing/fixtures/travel-fixture.ts)
+- 用本地 Marked 与 parse5 渲染根 README 及 `docs/` 下的 Markdown，逐一检查相对链接和标题锚点。从功能索引可打开 26 份专题。使用网页的状态机文件解析器读入两份 JSON 示例和 Mermaid 示例，独立的 `.mmd` 文件与 Markdown 围栏得到相同转移。[功能索引](features/README.md) · [状态机文件与示例](features/runtime-state.md#状态机文件与示例)
+- Pages 发布、状态转移证据和 MPC 模型限值的 9 项回归通过。运行 `node --import tsx tools/pages/release.mjs verify`，根目录 HTML 通过启动完整性及网页、设置两个空口令验证。[发布登记](BUILD.md#静态站点托管)
 
 ## 分功能设计文档核对
 
@@ -965,7 +971,7 @@ Python 标准库逐个解压浏览器实际下载的文件，检查 DEFLATE、�
 
 ## MPC 录包查看与调参复算
 
-加载录包后，MPC分析显示当前控制消息的原始状态、目标函数、KKT、求解尝试次数、QP 工作集重算次数、耗时和优化轨迹。参数表单与高级 JSON 共用覆盖配置，明确的零权重有效。点击「重新计算」后可以同页查看新结果。对完整输入快照保留逐节点及终端权重、参考、几何和边界。两套结果使用同一个控制消息 ID，跨来源差值需要对应目标定义一致。[录包解析](../components/analysis/mpc/recorded.ts) · [参数与复算](../README.md#mpc分析的录包结果与参数复算)
+加载录包后，MPC分析显示当前控制消息的原始状态、目标函数、KKT、求解尝试次数、QP 工作集重算次数、耗时和优化轨迹。参数表单与高级 JSON 共用覆盖配置，明确的零权重有效。点击「重新计算」后可以同页查看新结果。对完整输入快照保留逐节点及终端权重、参考、几何和边界。两套结果使用同一个控制消息 ID，跨来源差值需要对应目标定义一致。[录包解析](../components/analysis/mpc/recorded.ts) · [参数与复算](features/mpc.md#录包输入与求解)
 
 | 控制序号 | 录包目标函数 | 录包 KKT | 尝试次数 / QP 工作集重算次数 | 已发布轨迹点 | 默认离线复算末值 | 复算轮次 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1404,7 +1410,7 @@ npm run test:performance -- /path/to/previous-release.html 5
 
 两种格式的 Control 23278（432.668490 s）均得到 31 个控制参考节点及 31 个控制目标节点；参考航向与历史 CSV 的最大差为 `1.74354e-7°`。该周期展开为 237 行诊断明细，其中每个位图字段仅按显式规则解析一次。
 
-430～450 s 共 1,000 个控制周期：车身航向误差 RMS 为 `0.1353933346°`，轨迹航向误差 RMS 为 `0.0137618242°`。5～20 Hz 的车身参考/误差相关系数为 `0.9974410403`，初始车身航向带内 RMS 为 `0.0004259357°`。这些是录包描述统计，不能单独证明物理共振。滤波使用实际中位周期与上下文网格，细节见 README。
+430～450 s 共 1,000 个控制周期：车身航向误差 RMS 为 `0.1353933346°`，轨迹航向误差 RMS 为 `0.0137618242°`。5～20 Hz 的车身参考/误差相关系数为 `0.9974410403`，初始车身航向带内 RMS 为 `0.0004259357°`。这些是录包描述统计，不能单独证明物理共振。滤波使用实际中位周期与上下文网格。[统计、频谱与导出](features/statistics.md#统计频谱与导出)
 
 数据检查可复现命令为 `npm run test:records`，结果保存在 `artifacts/record-validation.json` 与 `artifacts/statistics-validation.json`。
 

@@ -2,7 +2,7 @@
 
 悬停或聚焦轨迹勾选项可查看主选周期的文件、话题和坐标字段。叠加图例逐周期显示对应轨迹的来源。[曲线来源与交互](chart-interaction.md)
 
-工作区标签键为 `trajectory`，是默认启动页。在同一张平面图上查看规划期望、控制参考、控制目标三类轨迹，或固定其他控制周期与主选周期逐一比较。「显示完整规划」决定是否纳入规划历史拼接点。[页面模板](../../analyzer/webui/pages/trajectory_preview/page.html)
+工作区标签键为 `trajectory`，是默认启动页。在同一张平面图上查看规划期望、控制参考、控制目标三类轨迹，或固定其他控制周期与主选周期逐一比较。「显示完整规划」按全部规划点判断可用性，勾选后纳入规划历史拼接点。[页面模板](../../analyzer/webui/pages/trajectory_preview/page.html)
 
 ## 从录包到平面图
 
@@ -12,14 +12,14 @@
 | 控制参考 | 优先读控制消息中的 `referencePoints`。需要重建时，在实际消费的规划上按控制的预测节点采样。时间匹配以求解时刻对齐，位置匹配以位置匹配点时刻对齐。历史参考缺少实录点时保留缺失。 |
 | 控制目标 | 读当前控制消息中的 `targetPoints`，以求解时刻为绝对基准。已录点缺少时间时按点序号和配置步长推定，并标记重建。非递增时间会使目标序列失效。 |
 
-自车显示统一使用**主选周期**的求解初始位姿变换所有可见周期，车头为横轴 x 正向、车左为纵轴 y 正向。纵轴独立适配，总跨度至少 0.01 m。地图视图默认等比例。来源卡片说明主选周期的质量，叠加曲线的图例同时标识文件、控制序号和时刻。[周期适配 adaptCycle](../../analyzer/session/adapter.ts) · [页面 createTrajectoryPanel](../../analyzer/webui/pages/trajectory_preview/panel.ts)
+自车显示统一使用**主选周期**的求解初始位姿变换所有可见周期，车头为横轴 x 正向、车左为纵轴 y 正向。预览图的常规画布为 1200 × 460。纵轴独立适配，总跨度至少 0.01 m。缺少自车原点时采用地图坐标。规划原生采用自车坐标时，位置与航向原点由 `planningAnchorX`、`planningAnchorY` 和 `planningAnchorHeading` 绑定。地图视图默认等比例。来源卡片说明主选周期的质量，叠加曲线的图例同时标识文件、控制序号和时刻。[周期适配 adaptCycle](../../analyzer/session/adapter.ts) · [页面 createTrajectoryPanel](../../analyzer/webui/pages/trajectory_preview/panel.ts)
 
 重建只使用实际消费的当前外部规划。时间匹配使用求解时刻，位置匹配使用绝对时刻或规划头时间加相对时刻，两者同时记录时须在 1 µs 内一致。明确不可用的来源或模式会显示原因。缺少旧版诊断字段时沿用消费头和求解时基。位置匹配点只缺加加速度时，已有的有效时刻与坐标仍可使用。采样精确命中原节点时直接保留其字段，包括零。相邻节点缺某项时，该项的中间插值留空。[重建判定](../../analyzer/session/adapter.ts) · [采样](../../base/util.ts) · [实包与稀疏节点回归](../../analyzer/test/browser/reference-reconstruction.mjs)
 
 ## 多周期一致性与导出
 
-有两个及以上可见周期时，页末按每个叠加周期、每类已勾选来源列一行。`comparePositions` 回到地图坐标和双方各自的绝对时间，在共同有效的区间合并节点并分段线性插值。关闭完整规划时，图上可保留紧邻零时刻的负时间标记，比较表的规划区间仍从各自的预测零时刻起算。[绘图裁剪](../../base/util.ts) · [位置比较](../../components/analysis/trajectory/consistency.ts)
+先选中一个控制周期，点击「加入当前周期」，再用时间轴选另一个周期。有两个及以上可见周期时，页末按每个叠加周期、每类已勾选来源列一行。`comparePositions` 回到地图坐标和双方各自的绝对时间，在共同有效的区间合并节点并分段线性插值。关闭完整规划时，图上可保留紧邻零时刻的负时间标记，比较表的规划区间仍从各自的预测零时刻起算。[绘图裁剪](../../base/util.ts) · [位置比较](../../components/analysis/trajectory/consistency.ts)
 
-令 e 为叠加位置减主选位置，RMS 为 `sqrt(∫(ex² + ey²) dt / 有效重叠时长)`。分段用辛普森公式积分，最大值取合并端点的欧氏距离。只有一个共同时刻时，显示该点的距离、点数 1、时长 0，RMS 留空。缺点形成的间断分别处理。
+令 e 为叠加位置减主选位置，RMS 为 `sqrt(∫(ex² + ey²) dt / 有效重叠时长)`。分段用辛普森公式积分，最大值取合并端点的欧氏距离。只有一个共同时刻时，显示该点的距离、点数 1、时长 0，RMS 留空。坐标缺口形成的间断分别处理。表格同时列出两侧数据质量、重叠时长、有效时刻数、RMS 和最大距离（m）。无法对齐时在来源质量旁显示原因，窄屏可横向滚动。
 
 预览 CSV 导出当前可见周期和来源的绘图节点，列含 `series`、`frame`、`prediction_time_s`、`x_m`、`y_m`。SVG 使用当前视窗。数值用例中，0～1 s 内主选位置固定、叠加位置为 (3t, 4t) m，最大距离应为 5 m，RMS 为 5/√3 m。增密中间采样点或切换显示坐标系应得到相同结果。[数值边界用例](../../components/analysis/trajectory/trajectory-consistency.test.ts) · [离线轨迹回归](../../analyzer/test/browser/trajectory-view.mjs) · [功能索引](README.md)

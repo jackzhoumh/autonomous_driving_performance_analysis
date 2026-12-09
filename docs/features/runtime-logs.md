@@ -4,9 +4,11 @@
 
 工作区就绪时，日志组件记录本次启动校验结果。完整检查通过记为 INFO，飞书或金山预览检查通过记为 WARNING，遵循当前最低写入等级。预览警告也可直接在解锁页和工作区页首查看。[启动判定](access.md#三种启动检查)
 
+点击「浮出日志窗口」可同时浏览主时间轴，设置页与浮窗共用筛选和阅读范围。向上滚动可阅读较早的记录，回到底部或点击「最新日志」恢复跟随。窄屏在时间、等级和来源下方显示完整消息，关闭浮窗后继续采集。
+
 ## 一次按钮操作怎样计时
 
-`ButtonTiming` 观察激活事件，以 `performance.now()` 起算，等待该操作登记的异步工作、Worker 回复或可见页就绪后才记录 INFO。用 `context.operation = button` 和 `actionId` 对应一次操作，查看 `button`、`trigger`、`outcome`、`durationMs`。文件选择可另记 `pickerWaitMs`，保留零值。Worker 自己报告的耗时可用同一操作标识关联，前台总耗时还包含选择、排队和结果处理。[按钮计时](../../analyzer/webui/logging/button-timing.ts) · [日志写入 Worker](../../analyzer/workers/logging/worker.ts)
+`ButtonTiming` 观察激活事件，以 `performance.now()` 起算，等待该操作登记的异步工作、Worker 回复或可见页就绪后才记录 INFO。用 `context.operation = button` 和 `actionId` 对应一次操作，查看 `button`、`trigger`、`outcome`、`durationMs`。文件选择可另记 `pickerWaitMs`，该等待已计入总耗时。键盘激活还会记录功能键。Worker 自己报告的耗时可用同一操作标识关联，前台总耗时还包含选择、排队和结果处理。[按钮计时](../../analyzer/webui/logging/button-timing.ts) · [日志写入 Worker](../../analyzer/workers/logging/worker.ts)
 
 日志等级、容量及保留策略作为分析配置保存，恢复后才初始化日志组件。「配置管理」可查看这些设置的缓存位置。历史日志块写入独立的日志仓储。[网页设置缓存](configuration.md#当前缓存位置)
 
@@ -14,9 +16,11 @@
 
 | 设置或操作 | 影响 |
 | --- | --- |
-| 最低诊断等级 | 控制进入 glog 的记录，默认 INFO。可写等级为 INFO、WARNING、ERROR、FATAL。 |
-| 显示等级 | 四项精确多选，默认全选。会话与等级决定翻页可见记录。旧块缺少等级计数时按需解压。 |
+| 最低诊断等级 | 控制进入 glog 的记录，默认 INFO。录包索引完成记为 INFO，转换跳过话题记为 WARNING，操作失败记为 ERROR，业务 Worker 异常终止记为 FATAL。保存阈值后只影响后续写入。 |
+| 显示等级 | 四项精确多选，默认全选。会话与等级决定翻页可见记录。「更早日志」沿用当前选择。刷新后默认全选，缓存占用和记录总数仍按全部已保留日志统计。旧块缺少等级计数时按需解压。 |
 | 保留与容量 | 默认仅本次会话、100 MiB，可组合容量、天数和会话数。记录封成 gzip JSONL 块，启用本机历史后通过 IndexedDB 保存。存储失败时可继续使用会话内缓存。 |
-| 导出与清理 | 作用于所选会话范围的全部已写等级，导出为文本 .log 或 JSONL。导出先固定快照，导出操作本身的耗时随后产生。 |
+| 导出与清理 | 作用于所选会话范围的全部已写等级，可选本次、某次历史或全部会话。UTF-8 的 `.log` 与 `.jsonl` 均含时间、等级、来源、会话和消息，JSONL 另含任务号、文件或控制序号等可用上下文。清理前须确认。导出先固定快照，导出操作本身的耗时随后产生。 |
+
+刷新会开始新会话。天数或会话数留空表示该项不限，达到任一限制会先清理最早历史，单次会话超容量时淘汰最早块。切回「仅本次会话」后停止追加历史，已有记录仍可查看或手动清理。设置授权到期时浮窗收起，在途导出取消。
 
 核对“筛选后条目消失”可先查看写入阈值，再勾选该等级并切换历史页。检查异步按钮耗时可按 `actionId` 对齐前台结果与 Worker 完成记录。[会话与压缩块](../../components/logging/log-store.ts) · [日志回归](../../analyzer/test/browser/runtime-logs.mjs) · [按钮耗时回归](../../analyzer/test/browser/action-performance.mjs) · [功能索引](README.md)

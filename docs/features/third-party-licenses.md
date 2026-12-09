@@ -8,4 +8,6 @@
 2. 从各包目录读取适用的 LICENSE、COPYING、NOTICE 原文，按工程登记补入或回退到本地归档的原文。独立原生组件如 glog、acados、libzip 和 protocompile 使用工程内各自的声明。[离线归档清单](../../third_party/manifest.json) · [原生组件声明目录](../../third_party/notices/)
 3. 构建将各条目嵌入设置页。每项有独立标题和 `data-jump`，原文之间用全宽分隔线隔开。中英文切换保留包名、版本与许可原文。[页内快速跳转](../../ui/section-navigation.ts)
 
+录包解码使用随浏览器页面交付的模块。`@foxglove/wasm-zstd` 的本工程构建采用 Zstandard 1.5.7，BSD 许可随源码和 HTML 提供。在许可页还可按名称查找 fzstd、lz4js 和 seek-bzip。[源码与构建版本](../../third_party/foxglove-wasm-zstd/source.json) · [Zstandard 许可](../../third_party/notices/Zstandard.txt)
+
 排查某个依赖是否应显示时，先核对本次构建是否有该版本的实际输出，再对照页面标题和本地许可文件。现有回归逐项核对原文、分隔线和页内定位。[许可原文与布局回归](../../analyzer/test/browser/action-performance.mjs) · [离线设置页回归](../../analyzer/test/browser/ant-design.mjs) · [功能索引](README.md)

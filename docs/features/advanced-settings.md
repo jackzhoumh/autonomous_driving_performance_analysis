@@ -13,7 +13,7 @@
 | `defaults.speedIntegrationAnchor` | 速度序列的规划积分车速。 |
 | `defaults.tooltipDelaySec` | 全站悬停与触屏长按共用阈值，默认 1.0 s，严格超过才显示。竖向滑块以 0.1 s 步进，数值框兼容已有合法值。0 s 时即时显示，触屏超过 1.0 s 抑制本次点击。键盘聚焦直接显示。 |
 
-三个起点按规划起始点 `planning`、时间匹配点 `time`、位置匹配点 `position` 排列，默认均为 `planning`。旧配置逐项补缺。积分卡片内的选择经授权即时保存，高级配置的选择在「应用并保存」时写入。两处共用网页设置仓储的 `profile` 记录，可在配置管理查看当前保存位置。提示延迟优先取新字段。迁移旧 `trajectoryHelpDelaySec` 时，原默认 0.5 s 更新为 1 s，其他有效值沿用。[配置迁移](../../analyzer/common/profile.ts) · [卡片帮助与选择](../../analyzer/webui/pages/heading/planning-heading-help.ts)
+三个起点按规划起始点 `planning`、时间匹配点 `time`、位置匹配点 `position` 排列，默认均为 `planning`。旧配置逐项补缺。积分卡片内的选择经授权即时保存，高级配置的选择在「应用并保存」时写入。卡片和设置都采用紧凑下拉框，标签和选框间隔 12 px。卡片中切换起点会立即重绘，保留当前周期、曲线勾选和缩放。两处共用网页设置仓储的 `profile` 记录，可在配置管理查看当前保存位置。提示延迟优先取新字段。迁移旧 `trajectoryHelpDelaySec` 时，原默认 0.5 s 更新为 1 s，其他有效值沿用。[配置迁移](../../analyzer/common/profile.ts) · [卡片帮助与选择](../../analyzer/webui/pages/heading/planning-heading-help.ts)
 
 ## 高级 JSON 的生效边界
 

@@ -17,6 +17,6 @@
 
 ## 统计、频谱与导出
 
-默认区间为 0～10 s，也可按当前周期居中选择 0.1、0.3、1、3 或 10 s。均值、标准差和 RMS 使用有效的有符号值，P95/P99 取绝对误差的分位数，有效零参与统计。频谱对航向信号按求解时间展开角度，以相邻有效时间增量中位数重采样，线性去趋势、加汉宁窗后计算单边功率谱密度。5～20 Hz 分量使用双向巴特沃思带通。时间重复、断档、样本不足或采样率不足时查看相应提示。[分布与频谱](../../components/analysis/statistics/metrics.ts) · [区间聚合](../../components/recording/query-database.ts)
+默认区间为录包相对时间 0～10 s。0.1、0.3、1、3 或 10 s 快捷窗口以所选周期为中心，随时间轴移动而重算，在数据源边缘显示实际覆盖范围。手动编辑起止时间切回自定义模式。多份录包时间重叠时可筛选单一来源。均值、标准差和 RMS 使用有效的有符号值，P95/P99 取绝对误差的分位数，有效零参与统计。频谱对航向信号按求解时间展开角度，以相邻有效时间增量中位数重采样，线性去趋势、加汉宁窗后计算单边功率谱密度。重采样网格始于可用上下文的首个 SolveTime，JSON 导出实际网格和采样频率。5～20 Hz 分量使用四阶巴特沃思双向带通，取前后各 5 s 可用上下文并在两端做 27 点奇对称延拓。时间重复、断档、样本不足、采样率不足或区间过长时，页面给出相应提示。与 SciPy 的滤波数值对照见[验收记录](../VALIDATION.md#自动检查)。[分布与频谱](../../components/analysis/statistics/metrics.ts) · [区间聚合](../../components/recording/query-database.ts)
 
-区间的车身参考、求解初始航向和定位航向在地图中按各样本的规划发布方向分段显示，自车中统一使用主选周期的车头原点。坐标或主选原点变化时复用现有区间样本。频谱分析物理航向，发布误差直接读录包。区间 JSON 的 `headingDisplay` 与 CSV 的 `display_*_deg` 附加显示角和原点。区间 JSON 含样本、规划更新、统计和频谱，CSV 导出区间样本，SVG 合并各统计图的当前视窗。可用固定起点与倒挡用例核对误差方向，用已知频率信号核对峰值。[页面与导出](../../analyzer/webui/pages/statistics/panel.ts) · [预测域数值用例](../../components/analysis/statistics/prediction-deviation.test.ts) · [统计与频谱用例](../../analyzer/session/core.test.ts) · [功能索引](README.md)
+区间的车身参考、求解初始航向和定位航向在地图中按各样本的规划发布方向分段显示，自车中统一使用主选周期的车头原点。坐标或主选原点变化时复用现有区间样本。频谱分析物理航向，发布误差直接读录包。区间 JSON 的 `headingDisplay` 与 CSV 的 `display_*_deg` 附加显示角和原点。展开「相邻周期的规划更新事件」时按原顺序分批显示。区间 JSON 含样本、规划更新、统计和频谱，CSV 导出区间样本，SVG 合并各统计图的当前视窗。可用固定起点与倒挡用例核对误差方向，用已知频率信号核对峰值。[页面与导出](../../analyzer/webui/pages/statistics/panel.ts) · [预测域数值用例](../../components/analysis/statistics/prediction-deviation.test.ts) · [统计与频谱用例](../../analyzer/session/core.test.ts) · [功能索引](README.md)
