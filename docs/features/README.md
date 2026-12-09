@@ -14,10 +14,10 @@
 | 故障列表 | `faults` | 故障位、信息槽位、是否阻断、全包导出 | [故障列表](faults.md) |
 | 障碍物信息 | `obstacles` | 感知帧、采样对时、障碍物 ID、七类检查、预测线、证据及配图报告 | [障碍物信息](obstacles.md) |
 | 统计分析 | `statistics` | 预测域偏差、执行误差、相邻规划更新、P95、频谱 | [统计分析](statistics.md) |
-| 运行状态 | `runtimeState` | UML、状态进入、转移条件、同源时刻跳转 | [运行状态](runtime-state.md) |
+| 运行状态 | `runtimeState` | UML、JSON 与 Mermaid 文件示例、条件证据、同源时刻跳转 | [运行状态](runtime-state.md) · [文件示例](runtime-state.md#状态机文件与示例) |
 | 运行耗时 | `timing` | 组件时延、阶段耗时、聚合报告、加权均值 | [运行耗时](timing.md) |
 | CiLQR分析 | `cilqrCost` | 规划优化器帧、实际尝试轮次、保留代价 | [CiLQR分析](cilqr.md) |
-| MPC分析 | `solver` | 冻结控制周期、ACADO 快照、acados 复算、代价差 | [MPC分析](mpc.md) |
+| MPC分析 | `solver` | 冻结控制周期、ACADO 快照、权重覆盖、acados 复算、代价差与双后端限值 | [MPC分析](mpc.md) · [差值与导出](mpc.md#差值与导出) |
 
 ## 设置页面
 
@@ -45,4 +45,4 @@
 
 例如，排查“控制参考速度少了一个点”，先在速度序列页查看该节点的取值顺序。若对应规划帧缺失，再查录包读取与周期关联。若 CSV 有值而图上难以看见，再查曲线交互与导出。
 
-上述页面描述当前源码的设计。要引用某次实测结果，可在验收记录中按功能名称和成品摘要定位。工程目录及构建目标另有说明。[工程约束](../AGENTS.md) · [工程架构](../ARCHITECTURE.md) · [验收记录](../VALIDATION.md)
+上述页面描述当前源码的设计。要引用某次实测结果，可在验收记录中按功能名称和成品摘要定位。工程目录、构建命令和发布流程见对应指南。[工程约束](../AGENTS.md) · [工程架构](../ARCHITECTURE.md) · [构建与发布](../BUILD.md) · [验收记录](../VALIDATION.md)

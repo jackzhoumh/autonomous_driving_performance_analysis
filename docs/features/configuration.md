@@ -19,13 +19,13 @@
 | 项目 | 处理规则 |
 | --- | --- |
 | 配置与布局 | 分析配置保留 `version: 1`，布局在顶层 `tabLayout`。旧文件未提供布局时沿用当前布局。导出包含固定航向 `labels` 以兼容旧读取器。 |
-| 文件摘要 | 新文件另有 `profileFileVersion: 2` 及 `integrity.algorithm`、`integrity.digest`。对象键按 UTF-16 排序，数组保持顺序，排除摘要值后对规范化 JSON 的 UTF-8 字节求 SHA-512。读取先校验文件，再迁移及验证配置。原生与 JavaScript 实现共享这份规范化字节，两种模式之间可直接交换文件。 |
+| 文件摘要 | 新文件另有 `profileFileVersion: 2` 及 `integrity.algorithm`、`integrity.digest`。对象键按 UTF-16 排序，数组保持顺序，排除摘要值后对规范化 JSON 的 UTF-8 字节求 SHA-512。读取先校验文件，再迁移及验证配置。调整缩进或对象键序仍可通过校验。摘要可核对内容损坏，有能力修改文件的人也能重算摘要。原生与 JavaScript 实现共享这份规范化字节，两种模式之间可直接交换文件。 |
 | 旧文件与异常 | 两个校验字段都缺少时按历史配置读取并提示来源。JSON 语法错误、重复键、结构或摘要异常时载入默认分析配置及布局草稿，显示原因。只有应用后才更改生效配置。 |
 
 新仓储缺少某组记录时，从旧 `localStorage` 的 `century-control-analysis-profile-v1`、`century-control-analysis-ui-v1` 或 `century-control-analysis-mascot-v1` 读取该组。沿用现有配置校验、布局兼容和看板娘归一化，保留有效零值与布尔假。后续修改写入当前缓存位置。[文件封装与验证](../../analyzer/common/profile-file.ts) · [v1 结构与迁移](../../analyzer/common/profile.ts) · [项目目录](sources-and-proto.md)
 
 ## 离开设置时发生什么
 
-点击外部、右上角关闭、底部取消、按 Esc 或切换设置标签都走 `requestLeave`。有修改时，保存成功才执行原操作，取消保留草稿和阅读位置，放弃恢复已生效配置再执行原操作。改回原值可直接离开。编辑过的高级 JSON 文本即使未勾选应用 JSON 也算修改。切换或关闭时，可从 `hasChanges` 和 `leaveFlow` 追踪。[离开状态机](../../analyzer/webui/settings/leave-flow.ts) · [高级 JSON](advanced-settings.md)
+点击外部、右上角关闭、底部取消、按 Esc 或切换设置标签都走 `requestLeave`。有修改时，保存成功才执行原操作，取消保留草稿和阅读位置，放弃恢复已生效配置再执行原操作。确认框默认聚焦「取消」，Esc 可留在原页继续编辑。改回原值可直接离开。编辑过的高级 JSON 文本即使未勾选应用 JSON 也算修改。切换或关闭时，可从 `hasChanges` 和 `leaveFlow` 追踪。[离开状态机](../../analyzer/webui/settings/leave-flow.ts) · [高级 JSON](advanced-settings.md)
 
 复核可分别导入旧 v1、摘要有效和摘要错误的文件，再用四种关闭方式和切页检查草稿、生效配置和焦点。[配置文件回归](../../analyzer/test/browser/data-conversion.mjs) · [离开设置回归](../../analyzer/test/browser/settings-leave.mjs) · [功能索引](README.md)

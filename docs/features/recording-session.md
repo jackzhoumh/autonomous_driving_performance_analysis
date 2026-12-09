@@ -10,13 +10,13 @@
 
 ## 记录身份与时间
 
-`RecordedFile` 分块读取 record 1.x 或 MCAP，优先使用可用索引。record 支持无压缩、BZ2、ZSTD，MCAP 支持无压缩、ZSTD、LZ4。无索引或未完整结束的录包可扫描可恢复块，文件及通道错误保留在数据集摘要。索引先投影所需字段，周期详情或原始消息树再按需解码。[录包读取](../../components/recording/readers.ts) · [字段投影](../../components/recording/projection.ts)
+`RecordedFile` 分块读取 record 1.x 或 MCAP，优先使用可用索引。Century/Apollo record 支持无压缩、BZ2、ZSTD（含 Century 的 8 字节原始长度前缀），MCAP 支持无压缩、ZSTD、LZ4。无索引或未完整结束的录包只读扫描可恢复的完整块，部分恢复时在数据集摘要中保留读取错误。其他编码、压缩和损坏块报告原因。索引先投影所需字段，周期详情或原始消息树再按需解码。[录包读取](../../components/recording/readers.ts) · [字段投影](../../components/recording/projection.ts)
 
 - **记录身份**由文件、块和消息位置区分。相同控制序号可以对应多个周期，未求解和失败周期同样保留。
 - **录包相对时间**为 `(消息录包纳秒 − 所有选中文件中最早的消息录包纳秒) / 10⁹`。先做整数纳秒差，再换算为秒，录包原点可以早于首个控制周期。
 - **消息头时间**按来源配置的单位换算。计算关联年龄时优先用控制求解时间，缺失回退到控制头时间，再回退到该消息录包时间。来源端优先用来源头时间，缺失才取其录包时间。[时间索引](../../components/recording/time-index.ts) · [会话 AnalysisEngine](../../analyzer/session/engine.ts)
 
-主时间轴和同源前驱按录包纳秒、文件号、数值型块号及消息位置排序。JS Zstandard 回退在每帧解码前检查历史窗口和已声明的大小，多个帧共用该块的剩余输出预算，最后核对实际长度。分析与转换共用此读取入口。[物理排序](../../components/recording/time-index.ts) · [有界解码](../../components/recording/bounded-zstd.ts) · [读取与边界回归](../../analyzer/session/core.test.ts)
+主时间轴和同源前驱按录包纳秒、文件号、数值型块号及消息位置排序。uint64 时间和故障位以 BigInt 或十进制字符串保留精度。数据块缓存预算可配置，消息索引也占用浏览器内存。实测输入约有 1.09 GB 的 record 和 0.47 GB 的 MCAP，具体样本见[实包记录](../VALIDATION.md#真实数据)。JS Zstandard 回退的单块输出上限为 1 GiB，在每帧解码前检查历史窗口和已声明的大小，多个帧共用该块的剩余输出预算，最后核对实际长度。分析与转换共用此读取入口。[物理排序](../../components/recording/time-index.ts) · [有界解码](../../components/recording/bounded-zstd.ts) · [读取与边界回归](../../analyzer/session/core.test.ts)
 
 ## 控制消费了哪一帧
 

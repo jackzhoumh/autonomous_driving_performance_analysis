@@ -4,7 +4,7 @@
 
 ## 话题、角色和有效期
 
-`sources[role]` 含 `topics`、`type`、`timestamp`、`sequence`、`timeUnit` 和 `maxAge`。话题列表有值时按话题匹配，列表为空时按消息类型匹配。AEB 还须满足结果消息类型。消息头可按 s、ms、ns 解释，`maxAge` 以秒计。默认控制、底盘及定位为 0.2 s，规划与 AEB 为 0.5 s。实际消费头与仅按时间关联采用各自的判定规则。[角色识别](../../analyzer/session/engine.ts) · [周期关联与时钟](recording-session.md)
+`sources[role]` 含 `topics`、`type`、`timestamp`、`sequence`、`timeUnit` 和 `maxAge`。表格的角色列至少容纳五个等宽字母，完整名称最多两行，窄屏可横向滚动。话题列表有值时按话题匹配，列表为空时按消息类型匹配。AEB 还须满足结果消息类型。消息头可按 s、ms、ns 解释，`maxAge` 以秒计。默认控制、底盘及定位为 0.2 s，规划与 AEB 为 0.5 s。实际消费头与仅按时间关联采用各自的判定规则。[角色识别](../../analyzer/session/engine.ts) · [周期关联与时钟](recording-session.md)
 
 感知和预测来源用于障碍物页。预测按感知采样时刻唯一配对，定位可用双侧插值。控制周期的录包／采样上下文选择独立于该配对。[障碍物信息](obstacles.md)
 

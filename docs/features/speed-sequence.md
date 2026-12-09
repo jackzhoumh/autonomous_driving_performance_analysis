@@ -13,7 +13,7 @@
 | 控制参考 | 优先读有效快照的 `y[4]` 或终端 `yN[4]`，再看已录参考点速度、零点匹配参考速度、满足条件的同源规划插值。 |
 | 控制目标 | 在有成功求解依据时，依次检查已录目标点、同节点参考加残差、优化状态 `x[i][3]`。固定初始速度只用于零点。 |
 
-积分首段优先使用所选起点的 j，后续段使用规划段首的 j。缺 j 时用**原始相邻规划节点**的 Δa/Δt 补算，即使显示窗口只截取半段也沿用这一斜率。差分所需加速度也缺失时，保留最后一个有依据的积分点和停止原因。切换 `defaults.speedIntegrationAnchor` 只选择该页的起点。[起点与挡位符号](../../components/analysis/trajectory/integration-start.ts)
+积分首段优先使用规划起始点的 `x0.jerk` 或匹配点的 `jerk_mps3`，后续段使用规划段首的 `da`。显式的零加加速度有效。缺 j 时用**原始相邻规划节点**的 Δa/Δt 补算，即使显示窗口只截取半段也沿用这一斜率。差分所需加速度也缺失时，保留最后一个有依据的积分点和停止原因。切换 `defaults.speedIntegrationAnchor` 只选择该页的起点。[起点与挡位符号](../../components/analysis/trajectory/integration-start.ts)
 
 以规划补控制参考车速时共用控制参考重建判定。匹配模式明确不可用时，已有的求解快照、实录首节点或参考序列仍按各自证据展示。[参考资格](trajectory-preview.md) · [周期回归](../../analyzer/session/core.test.ts)
 

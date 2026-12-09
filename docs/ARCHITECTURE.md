@@ -77,7 +77,7 @@ MPC ..> QP
 
 ## React 工作区与登记模型
 
-界面采用适配器模式。会话按原有标识提供周期、可见曲线、来源和授权状态。标签、表格及图表适配器将这些输入交给 Ant Design、G2 或 Mermaid，再将用户操作交回原有会话命令。这一选择保留了 v1 配置和导出的含义，也要求工程继续处理单轴缩放、事件关联和读表位置。[控件和工程适配的逐项对照](../README.md#从旧页面逐项复核的组件缺口)
+界面采用适配器模式。会话按原有标识提供周期、可见曲线、来源和授权状态。标签、表格及图表适配器将这些输入交给 Ant Design、G2 或 Mermaid，再将用户操作交回原有会话命令。这一选择保留了 v1 配置和导出的含义，也要求工程继续处理单轴缩放、事件关联和读表位置。[组件与工程适配](#组件与工程适配)
 
 离线复算采用策略模式。模型清单定义通道、单位和时间网格，分析 Worker 把相同输入交给选定后端，再用独立的比较函数输出各通道差值。选择 ACADO 对照会增加一次求解，用户可以按当前实验需要启用。发布时将相同二进制按内容摘要合并，每个 Worker 只接收本任务使用的资源。[求解器登记](../components/analysis/mpc/registered-solver.ts) · [模型比较](../components/analysis/mpc/model-contract.ts)
 
@@ -87,7 +87,26 @@ MPC ..> QP
 
 看板娘协调器采用仓储模式。先载入的设置或渲染模块提供工厂，协调器在首次需要时保存仓储实例，两个独立脚本共用同一 IndexedDB 或会话内存。设置域提供写入授权和取消信号，仓储负责事务提交及回滚。模型解析与 WebGL 继续按各自入口延迟加载。[协调器](../analyzer/webui/mascot/coordinator.ts) · [仓储](../components/mascot/model-store.ts)
 
+### 组件与工程适配
+
+导航、表单、表格和操作反馈使用 React 与 Ant Design。专用图表、事件关联和求解器按下表接入。独立的录包清单模板演示筛选、详情和导出，可在示例目录替换数据或重新生成页面。[录包清单模板说明](examples/antd/README.md) · [Ant Design 组件目录](https://ant.design/components/overview/) · [迁移时对照的 Material UI 组件](https://mui.com/material-ui/all-components/)
+
+| 页面或操作 | 使用的组件或开源项目 | 工程负责的行为 |
+| --- | --- | --- |
+| 障碍物目标、事件与俯视图 | Ant Design Table、Form 和 G2 多边形、折线，配图 ZIP 使用已有 libzip。 | 场景适配器处理感知帧、跨包证据、等米视野、目标聚焦及前帧轮廓。俯视图按实录底盘档位显示方向和默认视野，可手动扩边适配当前帧目标。用同一感知帧核对图表、数字和 PNG。 [障碍物信息](features/obstacles.md) |
+| 文件、标签、设置、日志、故障与耗时表 | Ant Design 的 Upload.Dragger、Tabs、Dropdown、Form、Modal、Card、Table、Tree、Anchor、Alert 和 Progress。标签排序另用 [dnd-kit](https://github.com/clauderic/dnd-kit)。 | 顶层目录部分成功、导入区收起、触屏「更多」按横向可见范围更新、切页时保护草稿、长表刷新时保留阅读位置。 |
+| 轨迹、航向、速度与统计图 | [Ant Design Charts / G2](https://github.com/ant-design/ant-design-charts) 绘线，[D3 quadtree](https://github.com/d3/d3-quadtree) 查找原始悬停样本。 | 地图等比例、自车横向总宽下限 0.01 m、首点与预测时间绝对值小于 0.05 s 且最接近零的节点、单轴还原、峰谷抽稀和全精度 SVG 导出。 |
+| 主时间轴与运行状态 | Ant Design Slider、[ECharts](https://github.com/apache/echarts) 事件图层、[Ant Design X](https://github.com/ant-design/x) 的 Mermaid、[XState](https://github.com/statelyai/xstate)。 | 按录包时间选最近周期、重叠事件候选、AEB 等级变化、组件消息实际消费关系和 UML 转移证据。 |
+| 录包读取、转换、统计与导出 | [Buf](https://github.com/bufbuild/protobuf-es)、[protocompile](https://github.com/bufbuild/protocompile)、[DuckDB-Wasm](https://github.com/duckdb/duckdb-wasm)、[libzip](https://github.com/nih-at/libzip)。 | record 分块、旧字段映射、来源关联、候选描述符核验、失败话题跨分片剔除及 CSV/JSON 输出口径。 |
+| MPC 录包与数值复算 | Ant Design 展示参数和差值。[acados / HPIPM](https://github.com/acados/acados) 复算，[ACADO](https://github.com/acado/acado) 对照。 | 指定车辆模型、几何与约束、逐节点输入来源、角度周期差及项目批准的物理量上限。 |
+| 双域授权与单 HTML | Ant Design 解锁表单、浏览器 Web Crypto、本地资源封装，以及内嵌的 [@noble/hashes 2.4.0](../third_party/noble-hashes/README.md) 和 [@noble/ciphers 2.4.0](../third_party/noble-ciphers/README.md)。 | 网页和设置分别授权、锁屏恢复、整页自检和离线交付。 |
+| 网页 Live2D 看板娘 | 官方 [Live2D Cubism Web Framework](https://github.com/Live2D/CubismWebFramework)（`5-r.5`）与 Cubism Core（`06.00.0001`）、Ant Design 设置控件、Dexie 与 XState。 | 双阶段按需解密加载、8 个官方内置角色独立分片、离线文件夹／ZIP／`model_list.json` 导入并拒绝 Cubism 2、内置原生呼吸眨眼与导入 `Idle` 优先策略、全部分析页共用一个可拖拽实例、后台／锁屏暂停、关闭释放 WebGL 及编译期 `--no-mascot` 剔除。 |
+
+迁移复核使用相同录包、周期和输入比较计算结果，并从交付 HTML 核对主题、语言和操作。原页面的部分选择框、复选框和折叠区仍通过原生事件接入。新增同类控件优先使用受控组件。[迁移验收与基线](VALIDATION.md#ant-design-迁移与原项目复评)
+
 ## 构建与源码来源
+
+发布环境、离线依赖、模型登记命令和专项验收入口集中在[构建、发布与验证](BUILD.md)。
 
 `native/proto`、`native/record`、`native/zip` 分别从归档的 Go 模块、Protobuf C++、libzip 和 zlib 构建，回执包含本工程的桥接源码和实际生成的 JS/WASM 摘要。额外的 Worker 二进制按内容摘要登记，认证后按 Worker 用途在首次使用时分发。独立源库、发布归档和独立整编状态可分别追溯。[原生构建](../build/build-native-codec.mjs) · [运行时依赖逐项清单](../artifacts/ant-design-validation/dependencies.json)
 

@@ -6,7 +6,7 @@
 
 ## 规划积分坐标从哪里来
 
-1. `prepareIntegrationPlan` 将同一规划的节点对齐到本周期。默认起点 `planning` 使用 `cilqrInitialState`，通常为 `debug.cilqr_data.x0`。用同一规划中首个位置与初值相符的零里程节点确定初始时刻，位置及里程容差均为 0.000001 m。选择 `time` 或 `position` 时，使用各自匹配点的时刻、位姿和可核验的同源规划数据。[起点解析](../../components/analysis/trajectory/integration-start.ts)
+1. `prepareIntegrationPlan` 将同一规划的节点对齐到本周期。默认起点 `planning` 使用 `cilqrInitialState`，通常为 `debug.cilqr_data.x0`。可在「设置 → 信号映射」修改该路径。用同一规划中首个位置与初值相符的零里程节点确定初始时刻，位置及里程容差均为 0.000001 m。选择 `time` 或 `position` 时，使用各自匹配点的时刻、位姿和可核验的同源规划数据。[起点解析](../../components/analysis/trajectory/integration-start.ts)
 2. 从起点起算经过时间 τ，取 `v(τ) = v₀ + a₀τ` 和 `κ(τ) = κ₀ + κ̇₀τ`。初始方向采用起点的运动方向，斜行时保留与车身方向的偏差。解析积分 `vκ` 得方向变化，再在每个真实节点或裁剪边界之间用辛普森公式累计 `v cos(方向)`、`v sin(方向)`，得到地图 x、y，单位为 m。匹配起点的曲率变化率取所在规划段的 Δκ/Δt。[坐标积分 integratePlanningCoordinates](../../components/analysis/trajectory/cilqr-trajectory.ts)
 3. 起点早于预测零时刻时，从起点累积到可见窗口。终点取规划末尾和控制预测域末尾的较早者。缺少所选起点、必需运动量或有效重叠时，保留该来源的不可用原因。页面从 `planningIntegrals` 取已选结果，用主选周期位姿转换显示。[周期适配](../../analyzer/session/adapter.ts)
 

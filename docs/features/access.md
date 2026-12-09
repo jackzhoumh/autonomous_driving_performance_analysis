@@ -9,9 +9,11 @@
 | `true`（默认） | 按实际能力优先调用原生 `crypto.subtle`。普通局域网 HTTP 缺少此接口时，自动使用随 HTML 打包的 JavaScript 实现。 | 原生认证时优先使用 IndexedDB 加密授权。JavaScript 认证时只保存在当前页面内存中。 |
 | `false` | 从首次整页自检起使用内置 JavaScript 实现。 | 在当前页面最长有效 168 小时，刷新或重开时重新输入非空口令。 |
 
-命令行 `--with-web-crypto` / `--no-web-crypto` 优先于环境变量 `ANALYSIS_USE_WEB_CRYPTO` 和 [config/build-options.json](../../config/build-options.json)。旧文件省略选项时采用默认值。Node 构建继续使用原生密码算法生成 v2 密文。两种运行策略读取同一凭据、密钥封装、附加认证数据和分片格式。[选项解析](../../build/build-config.mjs) · [成品四种运行路径回归](../../analyzer/test/browser/web-crypto.mjs)
+命令行 `--with-web-crypto` / `--no-web-crypto` 优先于环境变量 `ANALYSIS_USE_WEB_CRYPTO` 和 [config/build-options.json](../../config/build-options.json)。例如，`npm run build -- --no-web-crypto` 强制采用内置实现，环境变量可设置为 0 或 1，两者均可配合 `--no-mascot`。旧文件省略选项时采用默认值。Node 构建继续使用原生密码算法生成 v2 密文。两种运行策略读取同一凭据、密钥封装、附加认证数据和分片格式。[选项解析](../../build/build-config.mjs) · [成品四种运行路径回归](../../analyzer/test/browser/web-crypto.mjs)
 
 启动壳、工作区与 Worker 各自缓存 SHA-256、SHA-512 的能力探测结果。认证层用临时输入验证 PBKDF2、HMAC、HKDF、AES-KW 和 AES-GCM 操作链，再选择原生或 JavaScript 策略，避免跨实现传递不可导出的密钥。JavaScript 通过 @noble/hashes 和 @noble/ciphers 2.4.0 执行异步 PBKDF2 和逐字节 HMAC 比对，解密时验证 GCM 标签，网页授权到期时清理用于延迟解密的密钥和该次授权内的资源缓存。实际口令、摘要与密文的校验错误直接交由对应业务入口处理。设置缓存、日志会话与转换任务的 UUID 取自安全随机数。[密码算法适配](../../components/security/auth-crypto.ts) · [摘要与 UUID](../../components/security/crypto-platform.ts)
+
+网页和设置各有独立的 32 字节盐。口令经 220,000 次 PBKDF2-HMAC-SHA-512 运算，随后按域校验完整的 64 字节验证值。网页口令还通过 HKDF 派生封装密钥，解封本版随机生成的业务密钥。原生模式以浏览器生成的不可导出设备密钥保护 IndexedDB 授权记录。改动一个域的口令会使新版对应域的旧授权失效。发布文件支持离线验证口令，选用口令时应考虑离线猜测。[凭据格式与密钥封装](../../components/security/format.ts) · [Web Crypto](https://www.w3.org/TR/webcrypto/) · [口令派生参考](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pbkdf2)
 
 ## 完整性检查编译选项
 
@@ -79,4 +81,4 @@
 
 ## 到期与复核
 
-网页到期会暂停受保护工作，进行中的导出可被取消。重新认证后恢复当前录包、周期和视图，设置域保留未提交草稿。`SsoUnlockProvider` 是源码预留的企业解锁接口。免密与需口令两种发布均可走对应入口验证。[解锁表单](../../analyzer/app/access-form.tsx) · [凭据与期限用例](../../components/security/security.test.ts) · [授权回归](../../analyzer/test/browser/access-check.mjs) · [免密入口回归](../../analyzer/test/browser/direct-entry.mjs) · [成品摘要](../VALIDATION.md#交付文件) · [功能索引](README.md)
+离线有效期按本机时钟计算，检测到时钟回拨时要求重新认证。网页到期会暂停受保护工作，进行中的导出可被取消。重新认证后恢复当前录包、周期和视图，设置域保留未提交草稿。`SsoUnlockProvider` 是源码预留的企业解锁接口，接收应用及发布包标识，返回主体、认证及到期时间和限本版使用的内容密钥。其预留用途是经 HTTPS 使用 OIDC 授权码和 PKCE，由获分配本应用的账号领取解密材料。设置域继续单独验证。免密与需口令两种发布均可走对应入口验证。[接口定义](../../components/security/access.ts) · [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1) · [解锁表单](../../analyzer/app/access-form.tsx) · [凭据与期限用例](../../components/security/security.test.ts) · [授权回归](../../analyzer/test/browser/access-check.mjs) · [免密入口回归](../../analyzer/test/browser/direct-entry.mjs) · [成品摘要](../VALIDATION.md#交付文件) · [功能索引](README.md)
