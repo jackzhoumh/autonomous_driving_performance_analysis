@@ -4,14 +4,14 @@
 
 ## 交付文件
 
-工程根目录和 `dist/` 的三份离线 HTML 来自同一次 XZ/LZMA2 6 级、AES-GCM 构建。`cmp` 逐字节核对通过，每份 **37,787,065 字节**。[index.html](../index.html) · [dist/index.html](../dist/index.html) · [dist/autonomous_driving_performance_analysis.html](../dist/autonomous_driving_performance_analysis.html)
+工程根目录和 `dist/` 的三份离线 HTML 来自同一次 XZ/LZMA2 6 级、AES-GCM 构建。`cmp` 逐字节核对通过，每份 **37,786,597 字节**。[index.html](../index.html) · [dist/index.html](../dist/index.html) · [dist/autonomous_driving_performance_analysis.html](../dist/autonomous_driving_performance_analysis.html)
 
 | 完整文件摘要 | 三份成品的共同值 |
 | --- | --- |
-| SHA-256 | `3c7355c7964ca96ea07a1bb2af40a2e92b4f494d1c0f44e915716e06a47b41be` |
-| SHA-512 | `7ce9f53e60f07aac3923e4db04fd0744b3367cf5fe327b6cf270305df2c88127f4811117476a28771ad3ed40e6f88148ee63fc3c9873e69d2f4fbb99d44fa10e` |
+| SHA-256 | `14c26068a2c4e89d2dbabd132e43a8e3497eb0998096498b1287d2f4a316c16d` |
+| SHA-512 | `9c05815b9386a1afbb455d756f94e828945a35c419b935471df0de73f09cbafe9c1ce9b114c7c67823f9a723abc332393706c67a6c5c7ede29eebd2de43926d1` |
 
-在 Linux x86-64、Node.js 22.23.1 通过常规构建、类型检查和 215 项单测。Edge 158.0.4370.61 与 WebKit 27.2 均通过成品的 `test:startup` 和 `test:preview`，覆盖原始页面、飞书和金山预览结构。
+在 Linux x86-64、Node.js 22.23.1 通过常规构建、类型检查和 215 项单测。Edge 158.0.4370.61 与 WebKit 27.2 均通过成品的 `test:startup` 和 `test:preview`，覆盖脚本禁用时用键盘展开双语提示，以及原始页面、飞书和金山预览结构回放。站内「打开 HTML 附件」的新版提示通过 `test:help` 检查。
 
 ## 源码与成品私密信息检查
 
@@ -158,7 +158,7 @@ TypeScript 检查和 205 项单元测试通过。使用 `20261123174725.mcap` �
 
 ## 正式网页启动进度与完整性故障
 
-Linux x86-64、Node.js 22.23.1、Microsoft Edge 157.0.4341.60 和 Playwright WebKit 27.2。以当前工程更新前的单文件为对照，直接打开本次根目录和 dist 成品，故障场景从同一发布文件或单独说明的受控构建重放。腾讯文档小程序的手机实测对象是参考工程的 `math.html`，用户确认单独导入后直接打开可运行。本分析工具的腾讯小程序入口仍待真机复测。[参考对话](codex://threads/01a23f99-51c0-77a2-bc9c-a780ea7d9e31) · [启动设计](features/access.md#启动进度与故障处理) · [阶段回归](../analyzer/test/browser/startup.mjs)
+Linux x86-64、Node.js 22.23.1、Microsoft Edge 157.0.4341.60 和 Playwright WebKit 27.2。以当前工程更新前的单文件为对照，直接打开本次根目录和 dist 成品，故障场景从同一发布文件或单独说明的受控构建重放。腾讯文档小程序的手机实测对象是参考工程的 `math.html`，用户确认单独导入后直接打开可运行。本分析工具的腾讯小程序入口仍待真机复测。[启动设计](features/access.md#启动进度与故障处理) · [阶段回归](../analyzer/test/browser/startup.mjs)
 
 | 输入与操作 | 实际结果 |
 | --- | --- |

@@ -16,8 +16,8 @@ export const startupSteps = {
 export type StartupStep = keyof typeof startupSteps;
 
 export const attachmentGuide = [
-  '若一直停在这里，请在腾讯文档中单独导入原始 HTML 文件，再从文件列表直接打开，或下载后用系统浏览器打开。',
-  'If this message stays on screen, import the original HTML as a separate file in Tencent Docs and open it from the file list, or download it and open it in your browser.',
+  '若一直停在这里，请下载后用系统浏览器打开。',
+  'If this message stays on screen, download the file and open it in your browser.',
 ] as const;
 
 export const startupErrors = {

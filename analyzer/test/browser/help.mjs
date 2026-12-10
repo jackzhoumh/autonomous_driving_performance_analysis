@@ -52,7 +52,7 @@ try {
   assert.match(await article(page).innerText(), /新数据载入成功后整批替换/);
   await search.fill('Tencent Docs');
   await article(page).getByRole('button', {name: '打开 HTML 附件', exact: true}).click();
-  assert.match(await article(page).innerText(), /从文件列表直接打开该文件/);
+  assert.match(await article(page).innerText(), /若一直停在这里，请下载后用系统浏览器打开。/);
   await search.fill('5/5');
   await article(page).getByRole('button', {name: '启动阶段与故障', exact: true}).click();
   assert.match(await article(page).innerText(), /4\/5 解密并解压资源/);
