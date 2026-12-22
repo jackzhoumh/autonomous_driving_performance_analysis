@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/clsx@2.1.1",
+  "sourceDirectory": "clsx/src",
+  "treeSha256": "c97b3027aec9ab05b0384305fe8998800e02430ac83f4229cf34275498910233"
+}

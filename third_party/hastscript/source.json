@@ -1,0 +1,16 @@
+{
+  "name": "hastscript",
+  "version": "9.0.3",
+  "kind": "upstream",
+  "origin": "https://github.com/syntax-tree/hastscript",
+  "revision": "777ba266a2750538a2254a0f5a9a0086f2c64252",
+  "distributions": [
+    "hastscript/distfiles/hastscript-9.0.3.tgz"
+  ],
+  "archiveSha256": "f6ab0db8da56747ff0aa811756ae2c55658721223c71a759ad19022adf103999",
+  "archiveUrl": "https://codeload.github.com/syntax-tree/hastscript/tar.gz/777ba266a2750538a2254a0f5a9a0086f2c64252",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "hastscript/syntax-tree-hastscript-777ba266a2750538a2254a0f5a9a0086f2c64252.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "versionEvidence": "The npm publisher identifies this exact commit; the source package manifest declares 9.0.2."
+}

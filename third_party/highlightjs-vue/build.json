@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/highlightjs-vue@1.0.0",
+  "sourceDirectory": "highlightjs-vue/src",
+  "treeSha256": "a7946e8f37789137ff32fa0114a541f123e916a595432a8e1531270ce25cd7d0"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/points-on-curve@0.2.0",
+  "sourceDirectory": "points-on-curve/src",
+  "treeSha256": "01665f0421bb48f02586ff9b4ed35bc042c6bc5b8e432507f0fe6f1996409632"
+}

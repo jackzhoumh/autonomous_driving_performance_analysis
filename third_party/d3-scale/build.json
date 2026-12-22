@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-scale@4.0.3",
+  "sourceDirectory": "d3-scale/src",
+  "treeSha256": "4d76d902eb71e550c5f9de525857e0cb03398e1922ee3963895a89e4459769e0"
+}

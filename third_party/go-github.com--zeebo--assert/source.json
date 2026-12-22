@@ -1,0 +1,13 @@
+{
+  "name": "github.com/zeebo/assert",
+  "version": "v1.3.0",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/zeebo/assert@v1.3.0",
+  "revision": "v1.3.0",
+  "goModule": "github.com/zeebo/assert",
+  "goSum": "h1:g7C04CbJuIDKNPFHmsk4hwZDO5O+kntRxzaUoNXj+IQ=",
+  "goModSum": "h1:Pq9JiuJQpG8JLJdtkwrJESF0Foym2/D9XMU5ciN/wJ0=",
+  "archiveSha256": "1f01421d74ff37cb8247988155be9e6877d336029bcd887a1d035fd32d7ab6ae",
+  "distributions": [],
+  "localArchive": "go-github.com--zeebo--assert/v1.3.0.zip"
+}

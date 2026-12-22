@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/chance@1.1.13",
+  "sourceDirectory": "chance/src",
+  "treeSha256": "116aa67b525fb68a72a66231e30b8c09c06b7bf8a4727a607a88591249e1b137"
+}

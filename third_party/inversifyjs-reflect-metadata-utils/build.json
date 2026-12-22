@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/foundation/libraries/reflect-metadata-utils",
+  "id": "vendor/inversifyjs-reflect-metadata-utils@1.4.1",
+  "sourceDirectory": "inversifyjs-reflect-metadata-utils/src",
+  "treeSha256": "77e8771cd6662d198a4b5bb0ccd5f8babea7a93d35dee71f143920289f5edc86"
+}

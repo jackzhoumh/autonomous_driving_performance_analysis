@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/scroll-into-view-if-needed@3.2.1",
+  "sourceDirectory": "scroll-into-view-if-needed/src",
+  "treeSha256": "2133785f8415b43040163c386a5c6802bf03f39cf7cf209c07cc2eb63c9847ea"
+}

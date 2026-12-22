@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/ts-dedent@2.3.0",
+  "sourceDirectory": "ts-dedent/src",
+  "treeSha256": "e3fade644ee4f9f7d33da5cd6710cadb011beb0c68d816ed3f3019161d685376"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/utrie@1.0.2",
+  "sourceDirectory": "utrie/src",
+  "treeSha256": "66a4f8f2535b63054824edb3786ff3c1f973d26a6702970ab9a34dfa24249d77"
+}

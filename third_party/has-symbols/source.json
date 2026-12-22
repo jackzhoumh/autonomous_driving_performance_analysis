@@ -1,0 +1,13 @@
+{
+  "name": "has-symbols",
+  "version": "1.1.0",
+  "kind": "upstream",
+  "origin": "git://github.com/inspect-js/has-symbols.git",
+  "revision": "270f0a67b5f4cb12715e0a84e672aaee64d1b4f1",
+  "distributions": [
+    "has-symbols/distfiles/has-symbols-1.1.0.tgz"
+  ],
+  "archiveSha256": "a77e16e51d02c25ccc424876d64cb75ee14539b2f4cf4716a4938aef9b2acda4",
+  "archiveUrl": "https://codeload.github.com/inspect-js/has-symbols/tar.gz/270f0a67b5f4cb12715e0a84e672aaee64d1b4f1",
+  "localArchive": "has-symbols/source.tar.gz"
+}

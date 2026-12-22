@@ -1,0 +1,13 @@
+{
+  "name": "call-bind",
+  "version": "1.0.9",
+  "kind": "upstream",
+  "origin": "git+https://github.com/ljharb/call-bind.git",
+  "revision": "8d6a98c3e049fac59e17b9a2399bb39624d7abd7",
+  "distributions": [
+    "call-bind/distfiles/call-bind-1.0.9.tgz"
+  ],
+  "archiveSha256": "dc358f1fbbba564469404150a9de479ec99570918500c3782a4c63b6739a384c",
+  "archiveUrl": "https://codeload.github.com/ljharb/call-bind/tar.gz/8d6a98c3e049fac59e17b9a2399bb39624d7abd7",
+  "localArchive": "call-bind/source.tar.gz"
+}

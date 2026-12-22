@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/fft.js@4.0.4",
+  "sourceDirectory": "fft.js/src",
+  "treeSha256": "cf253663ea0c1894008f666e47b4c185911c6838b47878d6ce0ae074796c5b01"
+}

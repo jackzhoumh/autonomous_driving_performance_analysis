@@ -1,0 +1,15 @@
+{
+  "name": "is-arrayish",
+  "version": "0.3.4",
+  "kind": "upstream",
+  "origin": "https://github.com/qix-/node-is-arrayish",
+  "revision": "db809c0ff45fa21ce3e22c3bbf435614aedad21d",
+  "distributions": [
+    "is-arrayish/distfiles/is-arrayish-0.3.4.tgz"
+  ],
+  "archiveSha256": "da96507b2a6b68218b0e6d7a85e91b544237712a2a281f7dbc4fac2b0c1e3e32",
+  "archiveUrl": "https://codeload.github.com/qix-/node-is-arrayish/tar.gz/db809c0ff45fa21ce3e22c3bbf435614aedad21d",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "is-arrayish/qix--node-is-arrayish-db809c0ff45fa21ce3e22c3bbf435614aedad21d.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

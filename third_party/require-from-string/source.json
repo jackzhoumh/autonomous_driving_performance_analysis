@@ -1,0 +1,15 @@
+{
+  "name": "require-from-string",
+  "version": "2.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/floatdrop/require-from-string",
+  "revision": "d1575a49065eb7a49b86b4de963f04f1a14dfd60",
+  "distributions": [
+    "require-from-string/distfiles/require-from-string-2.0.2.tgz"
+  ],
+  "archiveSha256": "e1661dc52a93c76de3ac9068df04e57dc40e61fa1d755e0ff72b99bce9de4d27",
+  "archiveUrl": "https://codeload.github.com/floatdrop/require-from-string/tar.gz/d1575a49065eb7a49b86b4de963f04f1a14dfd60",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "require-from-string/floatdrop-require-from-string-d1575a49065eb7a49b86b4de963f04f1a14dfd60.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

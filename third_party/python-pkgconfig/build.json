@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-pkgconfig@1.6.0",
+  "sourceDirectory": "python-pkgconfig/src",
+  "treeSha256": "8fe7be99855af89a4635a6ccf5d1c0dca00ab6fdab1a5ad7c5b7ec7139c0eb89"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/ajv@8.20.0",
+  "sourceDirectory": "ajv/src",
+  "treeSha256": "d2cbf79f612b82b1554af25fd5b06dbc199eedca7d809383631868a17b75d7d6"
+}

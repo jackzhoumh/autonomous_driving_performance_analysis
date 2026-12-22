@@ -1,0 +1,15 @@
+{
+  "name": "react-syntax-highlighter",
+  "version": "16.1.2",
+  "kind": "upstream",
+  "origin": "https://github.com/react-syntax-highlighter/react-syntax-highlighter",
+  "revision": "26dbd6c70d917ba6f272d3026d829eb0652232d1",
+  "distributions": [
+    "react-syntax-highlighter/distfiles/react-syntax-highlighter-16.1.2.tgz"
+  ],
+  "archiveSha256": "b80c7d25f1b6d0e9fa7415e01217bd5bdb224025152c7eb98dcff2df7d9d6167",
+  "archiveUrl": "https://codeload.github.com/react-syntax-highlighter/react-syntax-highlighter/tar.gz/26dbd6c70d917ba6f272d3026d829eb0652232d1",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "react-syntax-highlighter/react-syntax-highlighter-react-syntax-highlighter-26dbd6c70d917ba6f272d3026d829eb0652232d1.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/long@5.3.2",
+  "sourceDirectory": "long/src",
+  "treeSha256": "df409d51cc34b568c76b508c714ac471f932643faa1f8840b9f945fd4ed9fd17"
+}

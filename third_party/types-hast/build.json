@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-hast@3.0.5",
+  "sourceDirectory": "types-hast/src",
+  "treeSha256": "30683fe18374b0d8ebc8477fe915cd38af8aa30bebc01403b610e87616b22ce6"
+}

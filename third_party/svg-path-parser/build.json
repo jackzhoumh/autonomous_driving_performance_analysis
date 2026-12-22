@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/svg-path-parser@1.1.0",
+  "sourceDirectory": "svg-path-parser/src",
+  "treeSha256": "adea42f0aa1b1628aab994a7878066b8305ed30c9b3d79b9f307c6937a235133"
+}

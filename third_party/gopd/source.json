@@ -1,0 +1,13 @@
+{
+  "name": "gopd",
+  "version": "1.2.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/ljharb/gopd.git",
+  "revision": "7f867f97d7c895a982a3b631287fd2c36d39c2ff",
+  "distributions": [
+    "gopd/distfiles/gopd-1.2.0.tgz"
+  ],
+  "archiveSha256": "bf4f82629d6162e95bd5beab639e8df62d0da66c35a7db3e3392ef782675b6bf",
+  "archiveUrl": "https://codeload.github.com/ljharb/gopd/tar.gz/7f867f97d7c895a982a3b631287fd2c36d39c2ff",
+  "localArchive": "gopd/source.tar.gz"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "chalk",
+  "version": "4.1.2",
+  "kind": "upstream",
+  "origin": "git+https://github.com/chalk/chalk.git",
+  "revision": "95d74cbe8d3df3674dec1445a4608d3288d8b73c",
+  "distributions": [
+    "chalk/distfiles/chalk-4.1.2.tgz"
+  ],
+  "archiveSha256": "3904fdfdbed8f81ea2ec3e672577115b19cfac03e39b4f642219b329ecf6a458",
+  "archiveUrl": "https://codeload.github.com/chalk/chalk/tar.gz/95d74cbe8d3df3674dec1445a4608d3288d8b73c",
+  "localArchive": "chalk/source.tar.gz"
+}

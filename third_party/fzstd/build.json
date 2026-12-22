@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/fzstd@0.1.1",
+  "sourceDirectory": "fzstd/src",
+  "treeSha256": "d58167d2530c46fe05030bcdb31517893585894444f7e4946b102dae21f65f67"
+}

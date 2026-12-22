@@ -1,0 +1,3 @@
+# 诊断字典刷新草稿与比对临时文件
+*.catalog.tmp.json
+*.catalog.bak

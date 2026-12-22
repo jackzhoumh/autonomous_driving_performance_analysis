@@ -1,0 +1,15 @@
+{
+  "name": "gl-matrix",
+  "version": "3.4.4",
+  "kind": "upstream",
+  "origin": "https://github.com/toji/gl-matrix",
+  "revision": "b2fc422a5e291e1b574ae0d403575b0e602a6084",
+  "distributions": [
+    "gl-matrix/distfiles/gl-matrix-3.4.4.tgz"
+  ],
+  "archiveSha256": "9133ee7a3659664dd5aabad290c028b244c868b1dadf373f4b557ba51a0ab0db",
+  "archiveUrl": "https://codeload.github.com/toji/gl-matrix/tar.gz/b2fc422a5e291e1b574ae0d403575b0e602a6084",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "gl-matrix/toji-gl-matrix-b2fc422a5e291e1b574ae0d403575b0e602a6084.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

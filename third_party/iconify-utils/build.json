@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/utils",
+  "id": "vendor/iconify-utils@3.1.7",
+  "sourceDirectory": "iconify-utils/src",
+  "treeSha256": "3e053e2bd8542b4e2f5ad33345e9bbcf82bdbbcd16e903b381e31f7e81fedca8"
+}

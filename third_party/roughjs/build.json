@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/roughjs@4.6.6",
+  "sourceDirectory": "roughjs/src",
+  "treeSha256": "a569154e29617eaa5df67a5150f58b9b12cff73fe2da9a5ac77eff53a12e7643"
+}

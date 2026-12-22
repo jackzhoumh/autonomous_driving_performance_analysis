@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/cssesc@3.0.0",
+  "sourceDirectory": "cssesc/src",
+  "treeSha256": "83d83be0b8901d7b32a222a62041ffd2b121dda909897eccc9885197297b7a30"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@vercel/style-guide",
+  "version": "4.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/vercel/style-guide",
+  "revision": "2ce10de1092ca91cdaa3b9d8724b6a3f8f7482e3",
+  "archiveSha256": "86b6a35b7b268ac9ce3daf2a4682c7d84a3d939f11353477cbb26eabc8ba4f6b",
+  "archiveUrl": "https://codeload.github.com/vercel/style-guide/tar.gz/2ce10de1092ca91cdaa3b9d8724b6a3f8f7482e3",
+  "npmBuildDependency": true,
+  "distributions": [
+    "vercel-style-guide/distfiles/style-guide-4.0.2.tgz"
+  ],
+  "distIntegrity": "sha512-FroL+oOePzhw7n/I+f7zr4WNroGHT/+2TlW6WH9+CVSjMNsEyu7Qstj2mI5gWIBjT1Y2ZImKPppCzI2cIYmNZw==",
+  "distUrl": "https://registry.npmjs.org/@vercel/style-guide/-/style-guide-4.0.2.tgz",
+  "license": "MPL-2.0",
+  "localArchive": "vercel-style-guide/upstream-2ce10de1092c.tar.gz"
+}

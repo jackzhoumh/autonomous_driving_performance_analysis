@@ -1,0 +1,16 @@
+{
+  "name": "pillow",
+  "version": "13.0.0",
+  "kind": "upstream",
+  "origin": "https://pypi.org/project/pillow",
+  "revision": "13.0.0",
+  "archiveUrl": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz",
+  "archiveSha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+  "localArchive": "python-pillow/pillow-13.0.0.tar.gz",
+  "distributions": [
+    "python-pillow/distfiles/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl",
+    "python-pillow/distfiles/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "python-pillow/distfiles/pillow-13.0.0-cp312-cp312-win_amd64.whl"
+  ],
+  "purpose": "offline solver generation"
+}

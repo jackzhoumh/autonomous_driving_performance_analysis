@@ -1,0 +1,15 @@
+{
+  "name": "@antv/g2",
+  "version": "5.4.8",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/g2",
+  "revision": "c5b1887408f951f59f8263e7e1a306dbdae50660",
+  "distributions": [
+    "antv-g2/distfiles/g2-5.4.8.tgz"
+  ],
+  "archiveSha256": "0cf17a7b4d6b07c1ba042c16de47407a4c406ab62bd526a4289d80dabe8d333c",
+  "archiveUrl": "https://codeload.github.com/antvis/g2/tar.gz/c5b1887408f951f59f8263e7e1a306dbdae50660",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "antv-g2/antvis-g2-c5b1887408f951f59f8263e7e1a306dbdae50660.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

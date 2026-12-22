@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-tour@2.4.1",
+  "sourceDirectory": "rc-component-tour/src",
+  "treeSha256": "84f46c391910958a4db2b03bf8794e43d9d8ab2fb5288cc3c3c157a4553615ce"
+}

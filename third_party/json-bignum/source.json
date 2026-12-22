@@ -1,0 +1,13 @@
+{
+  "name": "json-bignum",
+  "version": "0.0.3",
+  "kind": "published-distribution",
+  "origin": "https://github.com/datalanche/json-bignum.git",
+  "revision": "0.0.3",
+  "distributions": [
+    "json-bignum/distfiles/json-bignum-0.0.3.tgz"
+  ],
+  "archiveSha256": "03ec077e19b0b3445bfbf73dcdfe62660861ea821a832da90d3289f85eae1542",
+  "archiveUrl": "https://registry.npmjs.org/json-bignum/-/json-bignum-0.0.3.tgz",
+  "sourceIssue": "Expanded npm release; independent upstream rebuild not verified."
+}

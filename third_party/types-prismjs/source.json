@@ -1,0 +1,21 @@
+{
+  "name": "@types/prismjs",
+  "version": "1.26.6",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/prismjs",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-prismjs/distfiles/prismjs-1.26.6.tgz"
+  ],
+  "archiveSha256": "9aaf9f3c029fb5fd365ecee927ac7f23ed9cd1bba361713977d506f4e500f6b6",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-prismjs/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-prismjs.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/prismjs",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 4 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

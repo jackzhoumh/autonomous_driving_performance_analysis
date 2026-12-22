@@ -1,0 +1,6 @@
+{
+  "builder": "configure-make",
+  "id": "toolchain/node@22.23.1",
+  "sourceDirectory": "node/src",
+  "treeSha256": "85df51883acbb9b7bb838581cc641dec016d8b02543db06b160f6c75008d3fc1"
+}

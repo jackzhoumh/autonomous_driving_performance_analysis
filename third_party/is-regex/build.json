@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-regex@1.2.1",
+  "sourceDirectory": "is-regex/src",
+  "treeSha256": "9a2a34e2b1ab25934b60a719462a005b746225bcdde9bb226f5ca8a9b1b06ed3"
+}

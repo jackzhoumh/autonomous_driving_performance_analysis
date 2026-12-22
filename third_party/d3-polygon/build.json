@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-polygon@3.0.2",
+  "sourceDirectory": "d3-polygon/src",
+  "treeSha256": "ef72b5a446461d5cf01233a54c2395a81a4d7784793154aac690be980aa6b235"
+}

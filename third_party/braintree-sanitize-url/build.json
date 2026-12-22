@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/braintree-sanitize-url@7.1.2",
+  "sourceDirectory": "braintree-sanitize-url/src",
+  "treeSha256": "f4518c5b87922340b0bdeff5aabfb03ec0e640ec7edf441736b286ff69cb3a36"
+}

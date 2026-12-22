@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-fonttools@4.69.1",
+  "sourceDirectory": "python-fonttools/src",
+  "treeSha256": "0cb5fe50047489f914b8e446569a5f90a9277b3b287df6874b2603c4bca10101"
+}

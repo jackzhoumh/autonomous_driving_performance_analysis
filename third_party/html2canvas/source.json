@@ -1,0 +1,15 @@
+{
+  "name": "html2canvas",
+  "version": "1.4.1",
+  "kind": "upstream",
+  "origin": "https://github.com/niklasvh/html2canvas",
+  "revision": "7c3269bdbeb2097fd9882a3cbda3433d9a4d2476",
+  "distributions": [
+    "html2canvas/distfiles/html2canvas-1.4.1.tgz"
+  ],
+  "archiveSha256": "71a4784f782c965e25e86281acd6251f9ac2f712bb3bfeca4400d5c8f61a5441",
+  "archiveUrl": "https://codeload.github.com/niklasvh/html2canvas/tar.gz/7c3269bdbeb2097fd9882a3cbda3433d9a4d2476",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "html2canvas/niklasvh-html2canvas-7c3269bdbeb2097fd9882a3cbda3433d9a4d2476.tar.gz",
+  "revisionEvidence": "refs/tags/v1.4.1"
+}

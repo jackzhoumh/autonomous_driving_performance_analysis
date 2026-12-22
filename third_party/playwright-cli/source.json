@@ -1,0 +1,13 @@
+{
+  "name": "@playwright/cli",
+  "version": "0.1.24",
+  "kind": "upstream",
+  "origin": "git+https://github.com/microsoft/playwright-cli.git",
+  "revision": "261206400b18cd0629a8b45dd14ea5488fcf261f",
+  "distributions": [
+    "playwright-cli/distfiles/cli-0.1.24.tgz"
+  ],
+  "archiveSha256": "967932c827c752edafa74730d66fcda6657799abb4b1afc0f6c1c30f59b5ec55",
+  "archiveUrl": "https://codeload.github.com/microsoft/playwright-cli/tar.gz/261206400b18cd0629a8b45dd14ea5488fcf261f",
+  "localArchive": "playwright-cli/source.tar.gz"
+}

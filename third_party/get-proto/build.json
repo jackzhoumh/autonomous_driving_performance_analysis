@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/get-proto@1.0.1",
+  "sourceDirectory": "get-proto/src",
+  "treeSha256": "18c13fa4422b387c4868262e8a2179219d0d4a90a35ccdc30da029b7113f1af1"
+}

@@ -1,0 +1,8 @@
+{
+  "builder": "go-binary",
+  "binary": "esbuild",
+  "entry": "./cmd/esbuild",
+  "id": "vendor/esbuild@0.28.2",
+  "sourceDirectory": "esbuild/src",
+  "treeSha256": "6f3f23ffc52ada5baf6e7952452b8f0d27a7d2a572ca4d2c59aad90b4b5e79a2"
+}

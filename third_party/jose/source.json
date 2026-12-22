@@ -1,0 +1,13 @@
+{
+  "name": "jose",
+  "version": "5.10.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/panva/jose.git",
+  "revision": "839b6dad41af850ced40c7a9badf1d725259aefc",
+  "distributions": [
+    "jose/distfiles/jose-5.10.0.tgz"
+  ],
+  "archiveSha256": "f103c7d30c56c641f53d95e34f9f724b37b166ac73f565b6086449b8251fa9d0",
+  "archiveUrl": "https://codeload.github.com/panva/jose/tar.gz/839b6dad41af850ced40c7a9badf1d725259aefc",
+  "localArchive": "jose/source.tar.gz"
+}

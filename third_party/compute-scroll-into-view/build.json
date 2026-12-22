@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/compute-scroll-into-view@3.2.2",
+  "sourceDirectory": "compute-scroll-into-view/src",
+  "treeSha256": "864f6c96fb2feb73ffe06861a2a2d316d6d2d0d253654b514b680a10a4a2c8ba"
+}

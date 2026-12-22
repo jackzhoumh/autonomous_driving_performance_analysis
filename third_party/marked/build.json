@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/marked@16.4.2",
+  "sourceDirectory": "marked/src",
+  "treeSha256": "a71371d53d1fea981b935172aa84b3d6204b2a3534b4a6cb4c58bd742d978a00"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@antv/event-emitter",
+  "version": "0.1.3",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/event-emitter",
+  "revision": "f46ff7712f332ef1c8b7601eb88b5784ad4edaa1",
+  "distributions": [
+    "antv-event-emitter/distfiles/event-emitter-0.1.3.tgz"
+  ],
+  "archiveSha256": "4a72e459f8b09f0a2b06b8f2c9eba707cfd7def165956dfd90d9bac761e7b87b",
+  "archiveUrl": "https://codeload.github.com/antvis/event-emitter/tar.gz/f46ff7712f332ef1c8b7601eb88b5784ad4edaa1",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "licenseSource": {
+    "publisher": "src/package.json",
+    "license": "MIT",
+    "standardText": "https://spdx.org/licenses/MIT.txt",
+    "sha256": "f107fe49a8a7d6ac2c13d4c710ad635c0c52374b28561e413e7fbbee7c610cc1",
+    "note": "The published package has no stand-alone copyright or license file."
+  },
+  "localArchive": "antv-event-emitter/antvis-event-emitter-f46ff7712f332ef1c8b7601eb88b5784ad4edaa1.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

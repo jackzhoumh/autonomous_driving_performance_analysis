@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-segmented@1.4.0",
+  "sourceDirectory": "rc-component-segmented/src",
+  "treeSha256": "c7b6eac0513d37966eb422aabe90646476d40eab49ed84292dbc47c5f28ba926"
+}

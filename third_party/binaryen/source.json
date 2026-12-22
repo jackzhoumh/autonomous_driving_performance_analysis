@@ -1,0 +1,41 @@
+{
+  "kind": "upstream",
+  "name": "binaryen",
+  "version": "a9141c8ccdd082009c61970e715c02a8652a3f6f",
+  "revision": "a9141c8ccdd082009c61970e715c02a8652a3f6f",
+  "archiveSha256": "16bd0846bb00e82ef5afada2f38c6c03c7527d747b6e142e1451827850232ef4",
+  "archiveUrl": "https://codeload.github.com/WebAssembly/binaryen/tar.gz/a9141c8ccdd082009c61970e715c02a8652a3f6f",
+  "origin": "https://codeload.github.com/WebAssembly/binaryen/tar.gz/a9141c8ccdd082009c61970e715c02a8652a3f6f",
+  "distributions": [],
+  "submoduleSources": {
+    "test/spec/testsuite": {
+      "url": "https://github.com/WebAssembly/testsuite.git",
+      "revision": "4b24564c844e3d34bf46dfcb3c774ee5163e31cc",
+      "archiveUrl": "https://codeload.github.com/WebAssembly/testsuite/tar.gz/4b24564c844e3d34bf46dfcb3c774ee5163e31cc",
+      "sha256": "eb0825d6f601b81c70db41aea3c3b35848dc1de7859ecbd01ac89807f8e14891",
+      "localArchive": "binaryen/submodule-test-spec-testsuite.tar.gz"
+    },
+    "third_party/fuzztest": {
+      "url": "https://github.com/google/fuzztest",
+      "revision": "5bbbddfc241c8c87902d4a80cda5697dd8c20199",
+      "archiveUrl": "https://codeload.github.com/google/fuzztest/tar.gz/5bbbddfc241c8c87902d4a80cda5697dd8c20199",
+      "sha256": "0d93b785662a35e190aa774599212f8b93f5570a063ed0c626055867f91b4b05",
+      "localArchive": "binaryen/submodule-third_party-fuzztest.tar.gz"
+    },
+    "third_party/googletest": {
+      "url": "https://github.com/google/googletest.git",
+      "revision": "e2239ee6043f73722e7aa812a459f54a28552929",
+      "archiveUrl": "https://codeload.github.com/google/googletest/tar.gz/e2239ee6043f73722e7aa812a459f54a28552929",
+      "sha256": "2765fbfaa978e90d1c8477bc2f2b9705be65b1b562bb215dbfaa76567d508fe1",
+      "localArchive": "binaryen/submodule-third_party-googletest.tar.gz"
+    },
+    "third_party/mimalloc": {
+      "url": "https://github.com/microsoft/mimalloc.git",
+      "revision": "fbd8b99c2b828428947d70fdc046bb55609be93e",
+      "archiveUrl": "https://codeload.github.com/microsoft/mimalloc/tar.gz/fbd8b99c2b828428947d70fdc046bb55609be93e",
+      "sha256": "083ea3a867ce85d0f552b2333f3629c10f86e29edfdaa944c35e3e0051375b99",
+      "localArchive": "binaryen/submodule-third_party-mimalloc.tar.gz"
+    }
+  },
+  "localArchive": "binaryen/source.tar.gz"
+}

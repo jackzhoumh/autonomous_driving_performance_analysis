@@ -1,0 +1,21 @@
+{
+  "name": "@antv/g-lite",
+  "version": "2.7.2",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/g",
+  "revision": "89b360c95bbc367f96b876ef9c27424e4c565084",
+  "distributions": [
+    "antv-g-lite/distfiles/g-lite-2.7.2.tgz"
+  ],
+  "archiveSha256": "8b76c27668e4e262deced6d815e6d8e266bcfdd62ef4763d61fac0859bd312f3",
+  "archiveUrl": "https://codeload.github.com/antvis/g/tar.gz/89b360c95bbc367f96b876ef9c27424e4c565084",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "licenseSource": {
+    "sameUpstreamProject": "git+https://github.com/antvis/g",
+    "file": "antv-g/LICENSE",
+    "sha256": "7cd9f15ca43ba039aa3503d92cd1a453e4e78ff90abd15c0d471f34b08921d6f"
+  },
+  "localArchive": "antv-g-lite/antvis-g-89b360c95bbc367f96b876ef9c27424e4c565084.tar.gz",
+  "revisionEvidence": "matching package release change in repository history",
+  "subdirectory": "packages/g-lite"
+}

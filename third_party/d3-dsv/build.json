@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-dsv@3.0.2",
+  "sourceDirectory": "d3-dsv/src",
+  "treeSha256": "bf59cc795674516510411803de538d7003efac6f8af71e06d0f65d411c6b806d"
+}

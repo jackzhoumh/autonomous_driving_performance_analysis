@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/postcss-selector-parser@7.1.6",
+  "sourceDirectory": "postcss-selector-parser/src",
+  "treeSha256": "b4d7d289f985ca93864bc6f899e6427c332f8020ac937a5cf09db84f6db79184"
+}

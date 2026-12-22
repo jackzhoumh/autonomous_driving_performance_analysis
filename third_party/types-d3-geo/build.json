@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-d3-geo@3.1.1",
+  "sourceDirectory": "types-d3-geo/src",
+  "treeSha256": "a84b78e4492db5efbd10894bb9c563601ba09267a5b193ada15a7cf9a5f3dc82"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@types/d3-array",
+  "version": "3.2.2",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/d3-array",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-d3-array/distfiles/d3-array-3.2.2.tgz"
+  ],
+  "archiveSha256": "0642964af6236daf563f9c1e6b3ef00074eed74ddcffa539318fdc91f2808564",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-d3-array/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-d3-array.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/d3-array",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

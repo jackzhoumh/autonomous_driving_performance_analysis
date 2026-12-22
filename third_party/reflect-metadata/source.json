@@ -1,0 +1,13 @@
+{
+  "name": "reflect-metadata",
+  "version": "0.2.2",
+  "kind": "upstream",
+  "origin": "git+https://github.com/rbuckton/reflect-metadata.git",
+  "revision": "ca9650a46e3dfa32d0b384936eed539bd9109b12",
+  "distributions": [
+    "reflect-metadata/distfiles/reflect-metadata-0.2.2.tgz"
+  ],
+  "archiveSha256": "33806ba54c4667347dc489c390e2564f5259cebf719d37364a13845b2e822fca",
+  "archiveUrl": "https://codeload.github.com/rbuckton/reflect-metadata/tar.gz/ca9650a46e3dfa32d0b384936eed539bd9109b12",
+  "localArchive": "reflect-metadata/source.tar.gz"
+}

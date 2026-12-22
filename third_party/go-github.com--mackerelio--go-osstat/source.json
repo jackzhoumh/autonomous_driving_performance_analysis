@@ -1,0 +1,13 @@
+{
+  "name": "github.com/mackerelio/go-osstat",
+  "version": "v0.2.7",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/mackerelio/go-osstat@v0.2.7",
+  "revision": "v0.2.7",
+  "goModule": "github.com/mackerelio/go-osstat",
+  "goSum": "h1:TCavZi10wF49bT6iQZ9eT2keGZQpC69MTDfdJej5e94=",
+  "goModSum": "h1:dwpYh5pIPmvk+IEwBKNIWRFMB92mrC08CmXOhDC7nQk=",
+  "archiveSha256": "0caac3de4d3a63829ed97214fccbc0e0eb7e770c037dc4c8c4dec9e91672f01c",
+  "distributions": [],
+  "localArchive": "go-github.com--mackerelio--go-osstat/v0.2.7.zip"
+}

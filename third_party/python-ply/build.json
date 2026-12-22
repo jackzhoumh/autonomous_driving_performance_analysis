@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-ply@3.11",
+  "sourceDirectory": "python-ply/src",
+  "treeSha256": "67aa2b18c802a20f2d113d6c304ebf46420392be13b91a6b15412354e321f752"
+}

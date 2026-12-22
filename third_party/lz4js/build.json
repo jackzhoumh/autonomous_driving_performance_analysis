@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/lz4js@0.2.0",
+  "sourceDirectory": "lz4js/src",
+  "treeSha256": "344c3b849bc24664d4d5ebe4a30740f59a16521b37ffee73b00f18ffcde34f0b"
+}

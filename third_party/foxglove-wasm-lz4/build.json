@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/foxglove-wasm-lz4@1.0.2",
+  "sourceDirectory": "foxglove-wasm-lz4/src",
+  "treeSha256": "edccefcbf9c9fbe56eb277d1cedc7f2049d032241837fb16a8d0aa977dfdb151"
+}

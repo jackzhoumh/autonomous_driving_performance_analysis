@@ -1,0 +1,15 @@
+{
+  "name": "path-data-parser",
+  "version": "0.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/pshihn/path-data-parser",
+  "revision": "93d3fa8448c50d1b6443b06b8c71202ee0967e25",
+  "distributions": [
+    "path-data-parser/distfiles/path-data-parser-0.1.0.tgz"
+  ],
+  "archiveSha256": "afdbc375661c6d1579107c71ab923885c7bfb602c05b3e59be9317a66f64853a",
+  "archiveUrl": "https://codeload.github.com/pshihn/path-data-parser/tar.gz/93d3fa8448c50d1b6443b06b8c71202ee0967e25",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "path-data-parser/pshihn-path-data-parser-93d3fa8448c50d1b6443b06b8c71202ee0967e25.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

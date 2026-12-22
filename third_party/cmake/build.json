@@ -1,0 +1,10 @@
+{
+  "builder": "cmake",
+  "subdirectory": "",
+  "options": [
+    "-DBUILD_TESTING=OFF"
+  ],
+  "id": "toolchain/cmake@3.28.3",
+  "sourceDirectory": "cmake/src",
+  "treeSha256": "56eef3b254e3a05b4456519d7775b0b1451ec6aeca119152b2ed34f0ebb8d740"
+}

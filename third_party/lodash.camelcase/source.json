@@ -1,0 +1,13 @@
+{
+  "name": "lodash.camelcase",
+  "version": "4.3.0",
+  "kind": "published-distribution",
+  "origin": "lodash/lodash",
+  "revision": "4.3.0",
+  "distributions": [
+    "lodash.camelcase/distfiles/lodash.camelcase-4.3.0.tgz"
+  ],
+  "archiveSha256": "5062d835a19e11cf61e255b6476f232e874238dc87dbe68cd2cc2dd88be0674d",
+  "archiveUrl": "https://registry.npmjs.org/lodash.camelcase/-/lodash.camelcase-4.3.0.tgz",
+  "sourceIssue": "Expanded npm release; independent upstream rebuild not verified."
+}

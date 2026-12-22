@@ -1,0 +1,15 @@
+{
+  "name": "command-line-args",
+  "version": "5.2.1",
+  "kind": "upstream",
+  "origin": "https://github.com/75lb/command-line-args",
+  "revision": "bfc3d9dcb5d5cf62ba4d5da2c9dbfe85e8bad8b8",
+  "distributions": [
+    "command-line-args/distfiles/command-line-args-5.2.1.tgz"
+  ],
+  "archiveSha256": "f5ccdc99bb394edbb3b22fd14c350bf07b2251e05bb7203bace02df5ab939460",
+  "archiveUrl": "https://codeload.github.com/75lb/command-line-args/tar.gz/bfc3d9dcb5d5cf62ba4d5da2c9dbfe85e8bad8b8",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "command-line-args/75lb-command-line-args-bfc3d9dcb5d5cf62ba4d5da2c9dbfe85e8bad8b8.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "Expanded npm release; independent upstream rebuild not verified.",
+  "id": "vendor/lodash.camelcase@4.3.0",
+  "sourceDirectory": "lodash.camelcase/src",
+  "treeSha256": "badfca028d5afdf2af878867f14cdb98872dcb49e33bf9a245bfc8eeed186e23"
+}

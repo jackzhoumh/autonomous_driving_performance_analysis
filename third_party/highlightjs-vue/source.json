@@ -1,0 +1,19 @@
+{
+  "name": "highlightjs-vue",
+  "version": "1.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/highlightjs/highlightjs-vue",
+  "revision": "2a0d197ec24ba70e019e12a13bd42f006124506a",
+  "distributions": [
+    "highlightjs-vue/distfiles/highlightjs-vue-1.0.0.tgz"
+  ],
+  "archiveSha256": "b47e2340f65d32728b9a0409f1a44595b224a4c3d4fd80c6e53ee5224b4e7080",
+  "archiveUrl": "https://codeload.github.com/highlightjs/highlightjs-vue/tar.gz/2a0d197ec24ba70e019e12a13bd42f006124506a",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "licenseSource": {
+    "url": "https://raw.githubusercontent.com/highlightjs/highlightjs-vue/fe48d2660f0729d5d1a470bddf9b1455d00b0061/LICENSE",
+    "sha256": "e02de3f1cb136ad72488c7661392e88c5e8c3b7150297cf6fe8eb7851db54fc8"
+  },
+  "localArchive": "highlightjs-vue/highlightjs-highlightjs-vue-2a0d197ec24ba70e019e12a13bd42f006124506a.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

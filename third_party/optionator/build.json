@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/optionator@0.8.3",
+  "sourceDirectory": "optionator/src",
+  "treeSha256": "9107d2eb6582d245463703116540cfb6d8b6c9b7e2db601b9e727d9a453c534a"
+}

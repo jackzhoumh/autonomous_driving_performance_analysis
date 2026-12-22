@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/go-github.com--yuin--goldmark@v1.4.13",
+  "sourceDirectory": "go-github.com--yuin--goldmark/src",
+  "treeSha256": "30e30f7485111420aa52c902840fc6f40fa8bf3d7b53ab61f101f62421895237"
+}

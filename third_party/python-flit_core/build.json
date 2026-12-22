@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-flit_core@4.2.0",
+  "sourceDirectory": "python-flit_core/src",
+  "treeSha256": "d32d60a37916b79b6ede130cf781f93d36ea66132b333fcfb86fd7133143f6fb"
+}

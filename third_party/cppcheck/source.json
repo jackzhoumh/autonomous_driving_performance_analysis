@@ -1,0 +1,11 @@
+{
+  "kind": "upstream",
+  "name": "cppcheck",
+  "version": "2.18.0",
+  "revision": "2.18.0",
+  "archiveSha256": "dc74e300ac59f2ef9f9c05c21d48ae4c8dd1ce17f08914dd30c738ff482e748f",
+  "archiveUrl": "https://codeload.github.com/danmar/cppcheck/tar.gz/2.18.0",
+  "origin": "https://codeload.github.com/danmar/cppcheck/tar.gz/2.18.0",
+  "distributions": [],
+  "localArchive": "cppcheck/source.tar.gz"
+}

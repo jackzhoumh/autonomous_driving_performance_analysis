@@ -1,0 +1,13 @@
+{
+  "name": "object-keys",
+  "version": "1.1.1",
+  "kind": "upstream",
+  "origin": "git://github.com/ljharb/object-keys.git",
+  "revision": "ba2c1989270c7de969aa8498fc3b7c8e677806f3",
+  "distributions": [
+    "object-keys/distfiles/object-keys-1.1.1.tgz"
+  ],
+  "archiveSha256": "fb1a8097ca0b2f109171f115d7847d15babfa327abddce4381ff0da98903cc06",
+  "archiveUrl": "https://codeload.github.com/ljharb/object-keys/tar.gz/ba2c1989270c7de969aa8498fc3b7c8e677806f3",
+  "localArchive": "object-keys/source.tar.gz"
+}

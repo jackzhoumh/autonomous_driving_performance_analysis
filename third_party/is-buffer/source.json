@@ -1,0 +1,13 @@
+{
+  "name": "is-buffer",
+  "version": "2.0.5",
+  "kind": "upstream",
+  "origin": "git://github.com/feross/is-buffer.git",
+  "revision": "ec4bf3415108e8971375e6717ad63dde752faebf",
+  "distributions": [
+    "is-buffer/distfiles/is-buffer-2.0.5.tgz"
+  ],
+  "archiveSha256": "199a5a98b0c7abf713f5c01c62892e1bbc1e351cc5953f1523cfeabfb184d28b",
+  "archiveUrl": "https://codeload.github.com/feross/is-buffer/tar.gz/ec4bf3415108e8971375e6717ad63dde752faebf",
+  "localArchive": "is-buffer/source.tar.gz"
+}

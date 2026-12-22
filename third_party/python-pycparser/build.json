@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-pycparser@3.12",
+  "sourceDirectory": "python-pycparser/src",
+  "treeSha256": "fd908af759aba2b0aa386a0462e94c8a52a6f35bad860e030f65550aff520130"
+}

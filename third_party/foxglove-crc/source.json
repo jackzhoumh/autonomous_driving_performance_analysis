@@ -1,0 +1,13 @@
+{
+  "name": "@foxglove/crc",
+  "version": "1.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/foxglove/crc",
+  "revision": "e4eba29a4eae159bb24001e6fbc4d8661ad233b5",
+  "distributions": [
+    "foxglove-crc/distfiles/crc-1.0.1.tgz"
+  ],
+  "archiveSha256": "94499db37f967a5ba0f68caefa29175ef4eb2e105256845b6c01845e446a9eb4",
+  "archiveUrl": "https://codeload.github.com/foxglove/crc/tar.gz/e4eba29a4eae159bb24001e6fbc4d8661ad233b5",
+  "localArchive": "foxglove-crc/source.tar.gz"
+}

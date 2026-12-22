@@ -1,0 +1,15 @@
+{
+  "name": "d3-timer",
+  "version": "3.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-timer",
+  "revision": "9791611274aa7ab05f2a1015b27e4a0aa7181284",
+  "distributions": [
+    "d3-timer/distfiles/d3-timer-3.0.2.tgz"
+  ],
+  "archiveSha256": "2bafe5bb32f108da253b7b6aec8acd3fcb6e93339b737f07ee12c426d1e796d4",
+  "archiveUrl": "https://codeload.github.com/d3/d3-timer/tar.gz/9791611274aa7ab05f2a1015b27e4a0aa7181284",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-timer/d3-d3-timer-9791611274aa7ab05f2a1015b27e4a0aa7181284.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

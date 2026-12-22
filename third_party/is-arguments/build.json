@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-arguments@1.2.0",
+  "sourceDirectory": "is-arguments/src",
+  "treeSha256": "aacb4ae5ff0378b1aa1dfac4f52824cab40de5bf5ce67b2b855e95b1e1d7033e"
+}

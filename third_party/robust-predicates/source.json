@@ -1,0 +1,15 @@
+{
+  "name": "robust-predicates",
+  "version": "3.0.3",
+  "kind": "upstream",
+  "origin": "https://github.com/mourner/robust-predicates",
+  "revision": "8bed7fadb4284911e1111876e54a6f8acfa445cd",
+  "distributions": [
+    "robust-predicates/distfiles/robust-predicates-3.0.3.tgz"
+  ],
+  "archiveSha256": "3e6f90ef0bc8777bd99669b91e5bb97ed6c19cb5bbde35d5351536404e471a41",
+  "archiveUrl": "https://codeload.github.com/mourner/robust-predicates/tar.gz/8bed7fadb4284911e1111876e54a6f8acfa445cd",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "robust-predicates/mourner-robust-predicates-8bed7fadb4284911e1111876e54a6f8acfa445cd.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

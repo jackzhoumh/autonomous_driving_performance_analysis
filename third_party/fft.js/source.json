@@ -1,0 +1,15 @@
+{
+  "name": "fft.js",
+  "version": "4.0.4",
+  "kind": "upstream",
+  "origin": "https://github.com/indutny/fft.js",
+  "revision": "f8be92e1369f684da3e121e4c5b7fbcc8d50f868",
+  "distributions": [
+    "fft.js/distfiles/fft.js-4.0.4.tgz"
+  ],
+  "archiveSha256": "3b08ceee593e40951887f83364b152a903e0b21277064a0a1c4409ad49ff58b2",
+  "archiveUrl": "https://codeload.github.com/indutny/fft.js/tar.gz/f8be92e1369f684da3e121e4c5b7fbcc8d50f868",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "fft.js/indutny-fft.js-f8be92e1369f684da3e121e4c5b7fbcc8d50f868.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

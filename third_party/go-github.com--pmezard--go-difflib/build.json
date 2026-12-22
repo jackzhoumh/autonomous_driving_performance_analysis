@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/go-github.com--pmezard--go-difflib@v1.0.0",
+  "sourceDirectory": "go-github.com--pmezard--go-difflib/src",
+  "treeSha256": "9651f1521b3ba47d6f28e5f8b5a4f96904c80b111511076465a20e51d7bbf40b"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@types/d3-zoom",
+  "version": "3.0.9",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/d3-zoom",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-d3-zoom/distfiles/d3-zoom-3.0.9.tgz"
+  ],
+  "archiveSha256": "aec3be626c93054497d074866ab4c91471db28c1f8ad3283544b974900f4e463",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-d3-zoom/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-d3-zoom.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/d3-zoom",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

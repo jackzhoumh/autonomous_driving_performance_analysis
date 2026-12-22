@@ -1,0 +1,13 @@
+{
+  "name": "env-paths",
+  "version": "4.0.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/sindresorhus/env-paths.git",
+  "revision": "c3c0dd464c268a99a28feeaec54c54d0a12c4291",
+  "distributions": [
+    "env-paths/distfiles/env-paths-4.0.0.tgz"
+  ],
+  "archiveSha256": "9b649ebc28559cf02e851d1b43b5b10372c0ac77934291469d6e5c7f087f5017",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/env-paths/tar.gz/c3c0dd464c268a99a28feeaec54c54d0a12c4291",
+  "localArchive": "env-paths/source.tar.gz"
+}

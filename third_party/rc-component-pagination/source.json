@@ -1,0 +1,15 @@
+{
+  "name": "@rc-component/pagination",
+  "version": "1.7.0",
+  "kind": "upstream",
+  "origin": "https://github.com/react-component/pagination",
+  "revision": "f71d381edfabb6047ff5f1f3d8a82651f1377fcd",
+  "distributions": [
+    "rc-component-pagination/distfiles/pagination-1.7.0.tgz"
+  ],
+  "archiveSha256": "f5d17a14d9c537578e8593b11d321a42a1183e1b92ec0f7c4aafa39858dbbe4f",
+  "archiveUrl": "https://codeload.github.com/react-component/pagination/tar.gz/f71d381edfabb6047ff5f1f3d8a82651f1377fcd",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "rc-component-pagination/react-component-pagination-f71d381edfabb6047ff5f1f3d8a82651f1377fcd.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

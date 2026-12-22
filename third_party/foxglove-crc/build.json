@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/foxglove-crc@1.0.1",
+  "sourceDirectory": "foxglove-crc/src",
+  "treeSha256": "d6f49cee1e6f5aea5f225e513f0feb220a6fc4e73e145ec22ba858c5d409a1ef"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "node-addon-api",
+  "version": "3.2.1",
+  "kind": "upstream",
+  "origin": "git://github.com/nodejs/node-addon-api.git",
+  "revision": "a0c0492f7ceee6a35de9b272ba2231824a61beca",
+  "distributions": [
+    "node-addon-api/distfiles/node-addon-api-3.2.1.tgz"
+  ],
+  "archiveSha256": "ec6518bdd96a63f70265c27e2b4c64bd135e9de6f13461efba60f7eaa41d71fe",
+  "archiveUrl": "https://codeload.github.com/nodejs/node-addon-api/tar.gz/a0c0492f7ceee6a35de9b272ba2231824a61beca",
+  "localArchive": "node-addon-api/source.tar.gz"
+}

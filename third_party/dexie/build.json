@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/dexie@4.4.7",
+  "sourceDirectory": "dexie/src",
+  "treeSha256": "304f5c96e2fe270a889c4124160763394bad52ff84e3e8c6be0ddd467aa72188"
+}

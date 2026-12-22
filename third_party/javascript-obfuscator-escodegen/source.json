@@ -1,0 +1,13 @@
+{
+  "name": "@javascript-obfuscator/escodegen",
+  "version": "2.4.2",
+  "kind": "upstream",
+  "origin": "git+ssh://git@github.com/estools/escodegen.git",
+  "revision": "f4429e98bc2e3356c9a9adffe40c222948d2711a",
+  "distributions": [
+    "javascript-obfuscator-escodegen/distfiles/escodegen-2.4.2.tgz"
+  ],
+  "archiveSha256": "548fecbf16a42ae99e6242a5e6b9386ff4019b1ae9b7948d3d3924429bea910e",
+  "archiveUrl": "https://codeload.github.com/estools/escodegen/tar.gz/f4429e98bc2e3356c9a9adffe40c222948d2711a",
+  "localArchive": "javascript-obfuscator-escodegen/source.tar.gz"
+}

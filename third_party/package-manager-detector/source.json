@@ -1,0 +1,15 @@
+{
+  "name": "package-manager-detector",
+  "version": "1.9.0",
+  "kind": "upstream",
+  "origin": "https://github.com/antfu-collective/package-manager-detector",
+  "revision": "f64e349132c11133ef64617b56427c7ce65e2ab2",
+  "distributions": [
+    "package-manager-detector/distfiles/package-manager-detector-1.9.0.tgz"
+  ],
+  "archiveSha256": "e68b45870c7d4696d58d48592846ff1db6ec547e4961835d5c85d83f41ab15b1",
+  "archiveUrl": "https://codeload.github.com/antfu-collective/package-manager-detector/tar.gz/f64e349132c11133ef64617b56427c7ce65e2ab2",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "package-manager-detector/antfu-collective-package-manager-detector-f64e349132c11133ef64617b56427c7ce65e2ab2.tar.gz",
+  "revisionEvidence": "refs/tags/v1.9.0"
+}

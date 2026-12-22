@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/lowlight@1.20.0",
+  "sourceDirectory": "lowlight/src",
+  "treeSha256": "88cd5e2f9e98903b161564353ce0e8625ed46eeb701af686888ca205e2444f7c"
+}

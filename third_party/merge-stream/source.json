@@ -1,0 +1,13 @@
+{
+  "name": "merge-stream",
+  "version": "2.0.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/grncdr/merge-stream.git",
+  "revision": "cf3b957fe7937f09c0c95f714b6076436f8516b3",
+  "distributions": [
+    "merge-stream/distfiles/merge-stream-2.0.0.tgz"
+  ],
+  "archiveSha256": "d664b61b71f96e768af186defd74bbcb87cc348a15c7c1997e2fd7c5e8314e58",
+  "archiveUrl": "https://codeload.github.com/grncdr/merge-stream/tar.gz/cf3b957fe7937f09c0c95f714b6076436f8516b3",
+  "localArchive": "merge-stream/source.tar.gz"
+}

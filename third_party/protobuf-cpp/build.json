@@ -1,0 +1,11 @@
+{
+  "builder": "cmake",
+  "subdirectory": "",
+  "options": [
+    "-Dprotobuf_BUILD_TESTS=OFF",
+    "-Dprotobuf_BUILD_PROTOC_BINARIES=OFF"
+  ],
+  "id": "vendor/protobuf-cpp@3.21.12",
+  "sourceDirectory": "protobuf-cpp/src",
+  "treeSha256": "53e6a7b5cde200efaed02d133a32ef87cc3ad29513d8c787e51417722232bde5"
+}

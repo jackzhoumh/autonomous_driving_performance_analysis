@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-pathspec@1.1.1",
+  "sourceDirectory": "python-pathspec/src",
+  "treeSha256": "924f4509d337c4a318715e3474ca939f1f079477b2c0474bf757c3299e9f75c5"
+}

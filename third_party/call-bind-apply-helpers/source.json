@@ -1,0 +1,13 @@
+{
+  "name": "call-bind-apply-helpers",
+  "version": "1.0.2",
+  "kind": "upstream",
+  "origin": "git+https://github.com/ljharb/call-bind-apply-helpers.git",
+  "revision": "7068296a67b98424d5299606599d2f8117ded880",
+  "distributions": [
+    "call-bind-apply-helpers/distfiles/call-bind-apply-helpers-1.0.2.tgz"
+  ],
+  "archiveSha256": "da4af6e6eaa3ba13da5e56b953877a6f8efe599fc0a6b0f14f128e92d8b87c3e",
+  "archiveUrl": "https://codeload.github.com/ljharb/call-bind-apply-helpers/tar.gz/7068296a67b98424d5299606599d2f8117ded880",
+  "localArchive": "call-bind-apply-helpers/source.tar.gz"
+}

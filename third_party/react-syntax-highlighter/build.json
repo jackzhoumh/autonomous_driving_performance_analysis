@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/react-syntax-highlighter@16.1.2",
+  "sourceDirectory": "react-syntax-highlighter/src",
+  "treeSha256": "478cf64e537d10e7d8de2bab25c1a7e60069da4d2697db3f2a8701ed8ce128dc"
+}

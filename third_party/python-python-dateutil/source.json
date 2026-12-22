@@ -1,0 +1,14 @@
+{
+  "name": "python-dateutil",
+  "version": "4.0.0",
+  "kind": "upstream",
+  "origin": "https://pypi.org/project/python-dateutil",
+  "revision": "4.0.0",
+  "archiveUrl": "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz",
+  "archiveSha256": "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06",
+  "localArchive": "python-python-dateutil/python_dateutil-4.0.0.tar.gz",
+  "distributions": [
+    "python-python-dateutil/distfiles/python_dateutil-4.0.0-py3-none-any.whl"
+  ],
+  "purpose": "offline solver generation"
+}

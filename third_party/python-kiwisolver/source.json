@@ -1,0 +1,16 @@
+{
+  "name": "kiwisolver",
+  "version": "1.5.1",
+  "kind": "upstream",
+  "origin": "https://pypi.org/project/kiwisolver",
+  "revision": "1.5.1",
+  "archiveUrl": "https://files.pythonhosted.org/packages/ba/07/bd78e6a8fae171ea041ef5bba3ed21a003522fa088834b069b1909981f30/kiwisolver-1.5.1.tar.gz",
+  "archiveSha256": "f1303ef2eec81262a4b708c3e858afe58d7c75ad91c1c05266eda7673369859a",
+  "localArchive": "python-kiwisolver/kiwisolver-1.5.1.tar.gz",
+  "distributions": [
+    "python-kiwisolver/distfiles/kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl",
+    "python-kiwisolver/distfiles/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "python-kiwisolver/distfiles/kiwisolver-1.5.1-cp312-cp312-win_amd64.whl"
+  ],
+  "purpose": "offline solver generation"
+}

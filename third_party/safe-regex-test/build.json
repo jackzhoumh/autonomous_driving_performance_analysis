@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/safe-regex-test@1.1.0",
+  "sourceDirectory": "safe-regex-test/src",
+  "treeSha256": "86b190c63a7af731878100623f62a452e0583c59f3f58c9cd954a6f88bac9a20"
+}

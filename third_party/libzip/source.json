@@ -1,0 +1,11 @@
+{
+  "name": "libzip",
+  "version": "1.12.1",
+  "kind": "upstream",
+  "origin": "https://github.com/nih-at/libzip",
+  "revision": "v1.12.1",
+  "distributions": [],
+  "archiveUrl": "https://libzip.org/download/libzip-1.12.1.tar.xz",
+  "archiveSha256": "c40062022a1963c80573d48f6070792297cecd7c6bffe3aefcac0d8b9bee8913",
+  "localArchive": "libzip/libzip.tar.xz"
+}

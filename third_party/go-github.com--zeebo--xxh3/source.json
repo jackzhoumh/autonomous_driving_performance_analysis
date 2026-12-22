@@ -1,0 +1,13 @@
+{
+  "name": "github.com/zeebo/xxh3",
+  "version": "v1.1.0",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/zeebo/xxh3@v1.1.0",
+  "revision": "v1.1.0",
+  "goModule": "github.com/zeebo/xxh3",
+  "goSum": "h1:s7DLGDK45Dyfg7++yxI0khrfwq9661w9EN78eP/UZVs=",
+  "goModSum": "h1:IisAie1LELR4xhVinxWS5+zf1lA4p0MW4T+w+W07F5s=",
+  "archiveSha256": "0cd36657902317f81f3d31b217ebaca6f98dfb665f1af611d1db0904a689bcd1",
+  "distributions": [],
+  "localArchive": "go-github.com--zeebo--xxh3/v1.1.0.zip"
+}

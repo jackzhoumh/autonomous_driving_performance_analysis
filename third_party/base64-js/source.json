@@ -1,0 +1,13 @@
+{
+  "name": "base64-js",
+  "version": "1.5.1",
+  "kind": "upstream",
+  "origin": "git://github.com/beatgammit/base64-js.git",
+  "revision": "88957c9943c7e2a0f03cdf73e71d579e433627d3",
+  "distributions": [
+    "base64-js/distfiles/base64-js-1.5.1.tgz"
+  ],
+  "archiveSha256": "91453839eec373cb3b15b7a8765bee53d8acc753de7f5582a6507adafdb1ad40",
+  "archiveUrl": "https://codeload.github.com/beatgammit/base64-js/tar.gz/88957c9943c7e2a0f03cdf73e71d579e433627d3",
+  "localArchive": "base64-js/source.tar.gz"
+}

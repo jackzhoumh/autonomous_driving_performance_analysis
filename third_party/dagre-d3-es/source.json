@@ -1,0 +1,15 @@
+{
+  "name": "dagre-d3-es",
+  "version": "7.0.14",
+  "kind": "upstream",
+  "origin": "https://github.com/tbo47/dagre-es",
+  "revision": "4b95ad0a0bca6ce4cfa4cb83dfa9be19ca740e8f",
+  "distributions": [
+    "dagre-d3-es/distfiles/dagre-d3-es-7.0.14.tgz"
+  ],
+  "archiveSha256": "78f9234e0cc287c0b83f6e4493b1abc0c7c1a854255411dd6ba8c6af38fcd43d",
+  "archiveUrl": "https://codeload.github.com/tbo47/dagre-es/tar.gz/4b95ad0a0bca6ce4cfa4cb83dfa9be19ca740e8f",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "dagre-d3-es/tbo47-dagre-es-4b95ad0a0bca6ce4cfa4cb83dfa9be19ca740e8f.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

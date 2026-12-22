@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/for-each@0.3.5",
+  "sourceDirectory": "for-each/src",
+  "treeSha256": "007a3cadf222eaabac4f64282f5d858579c39da9c49902af2a2e0b595629bce7"
+}

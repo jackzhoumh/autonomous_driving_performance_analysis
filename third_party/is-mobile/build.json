@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-mobile@5.0.0",
+  "sourceDirectory": "is-mobile/src",
+  "treeSha256": "254446f6c304ba90c74f4c25a259310c15867da6390c15d20594de1745afa41a"
+}

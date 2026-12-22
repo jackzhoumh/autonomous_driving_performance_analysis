@@ -1,0 +1,16 @@
+{
+  "name": "@types/node",
+  "version": "26.6.6",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "revision": "abfd87afc9bfead6b07c24babc07d31aa39655ee",
+  "distributions": [
+    "types-node/distfiles/node-26.6.6.tgz"
+  ],
+  "archiveSha256": "e84b588e2ca88c1c6990193dfbfcf6661da3f6ad9054bb4c452c4734b7f3ea6d",
+  "archiveUrl": "https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/abfd87afc9bfead6b07c24babc07d31aa39655ee",
+  "archiveSubdirectory": "types/node",
+  "subdirectory": "",
+  "versionEvidence": "Records the exact upstream revision or verifies every shipped declaration/source file against this revision.",
+  "localArchive": "types-node/source.tar.gz"
+}

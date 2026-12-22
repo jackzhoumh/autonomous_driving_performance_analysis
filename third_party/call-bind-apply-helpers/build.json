@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/call-bind-apply-helpers@1.0.2",
+  "sourceDirectory": "call-bind-apply-helpers/src",
+  "treeSha256": "b8dd881b59d4167f23a6599116e2fe0637d57195a11c18df300f4d80eb446328"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/function-bind@1.1.2",
+  "sourceDirectory": "function-bind/src",
+  "treeSha256": "b9a78cc051d3475bea2974d251e7158d143b6590d1c6c19f48b79ddf5375c8fb"
+}

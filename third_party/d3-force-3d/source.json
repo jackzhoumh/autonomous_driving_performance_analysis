@@ -1,0 +1,15 @@
+{
+  "name": "d3-force-3d",
+  "version": "3.0.6",
+  "kind": "upstream",
+  "origin": "https://github.com/vasturiano/d3-force-3d",
+  "revision": "263b3bfc37578e541a7d7e59dbb32d026d66fa38",
+  "distributions": [
+    "d3-force-3d/distfiles/d3-force-3d-3.0.6.tgz"
+  ],
+  "archiveSha256": "6b6788108ff04e9f46b41085e41484636ee4ae815e7cb96303ec77f677a17106",
+  "archiveUrl": "https://codeload.github.com/vasturiano/d3-force-3d/tar.gz/263b3bfc37578e541a7d7e59dbb32d026d66fa38",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "d3-force-3d/vasturiano-d3-force-3d-263b3bfc37578e541a7d7e59dbb32d026d66fa38.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

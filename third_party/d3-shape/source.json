@@ -1,0 +1,15 @@
+{
+  "name": "d3-shape",
+  "version": "3.2.1",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-shape",
+  "revision": "48978638595cf677f6e6c0bdf195e132568fca58",
+  "distributions": [
+    "d3-shape/distfiles/d3-shape-3.2.1.tgz"
+  ],
+  "archiveSha256": "ce707f76441c42453b7f086e642d5495e633e765230b7ec560d90c4fa400cffc",
+  "archiveUrl": "https://codeload.github.com/d3/d3-shape/tar.gz/48978638595cf677f6e6c0bdf195e132568fca58",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-shape/d3-d3-shape-48978638595cf677f6e6c0bdf195e132568fca58.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "js",
+  "id": "vendor/apache-arrow@17.0.0",
+  "sourceDirectory": "apache-arrow/src",
+  "treeSha256": "5f60d5c39ea0bb10e74f5189bd51379b9fecc7d9b57cc8b412a93ca38afa8ba8"
+}

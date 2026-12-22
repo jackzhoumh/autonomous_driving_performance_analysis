@@ -1,0 +1,12 @@
+# Playwright 临时浏览器配置、录屏追踪与本地回归快照
+test-results/
+playwright-report/
+.user-data-*/
+*.trace.zip
+*.har
+*.webm
+*.png
+*.local-report.json
+*.mcap
+*.record
+*.record.[0-9]*

@@ -1,0 +1,13 @@
+{
+  "name": "stringz",
+  "version": "2.1.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/sallar/stringz.git",
+  "revision": "87bc753df068eb0633c6e85d92e2283053572c30",
+  "distributions": [
+    "stringz/distfiles/stringz-2.1.0.tgz"
+  ],
+  "archiveSha256": "d4ed3df35d1b069cb18485fc6e4df66f973d11ec93a9bfaacec3fba1388d165e",
+  "archiveUrl": "https://codeload.github.com/sallar/stringz/tar.gz/87bc753df068eb0633c6e85d92e2283053572c30",
+  "localArchive": "stringz/source.tar.gz"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tslib",
+  "version": "2.9.1",
+  "kind": "upstream",
+  "origin": "https://github.com/Microsoft/tslib",
+  "revision": "f16778939f07f107f3caa52db371f0a853a96708",
+  "distributions": [
+    "tslib/distfiles/tslib-2.9.1.tgz"
+  ],
+  "archiveSha256": "c9d180f5bcdd77683c05c7550bd2675997ac46ab26f061b960e912fdbf06eb89",
+  "archiveUrl": "https://codeload.github.com/Microsoft/tslib/tar.gz/f16778939f07f107f3caa52db371f0a853a96708",
+  "localArchive": "tslib/source.tar.gz"
+}

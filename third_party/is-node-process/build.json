@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-node-process@1.2.0",
+  "sourceDirectory": "is-node-process/src",
+  "treeSha256": "6c0d60c610b0c9ba8506cee02320f846c94a19aa684b597b533d909d44918ed8"
+}

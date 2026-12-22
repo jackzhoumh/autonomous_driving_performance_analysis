@@ -1,0 +1,34 @@
+{
+  "name": "undici-types",
+  "version": "8.9.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/nodejs/undici.git",
+  "revision": "21a8e1ed1843e74c3004a2926c12bb0ceaca6b71",
+  "distributions": [
+    "undici-types/distfiles/undici-types-8.9.0.tgz"
+  ],
+  "archiveSha256": "42899970f0125dca6bbab5036de91d59ce775bcbb59aba6164f06cec3137b4e0",
+  "archiveUrl": "https://codeload.github.com/nodejs/undici/tar.gz/21a8e1ed1843e74c3004a2926c12bb0ceaca6b71",
+  "submodules": [
+    "submodule.test/web-platform-tests/wpt.path test/web-platform-tests/wpt",
+    "submodule.test/fixtures/cache-tests.path test/fixtures/cache-tests"
+  ],
+  "submoduleSources": {
+    "test/fixtures/cache-tests": {
+      "url": "https://github.com/http-tests/cache-tests",
+      "revision": "1000acb7071ed401a654160f13d27c2a8a0139cc",
+      "archiveUrl": "https://codeload.github.com/http-tests/cache-tests/tar.gz/1000acb7071ed401a654160f13d27c2a8a0139cc",
+      "sha256": "f80c32ca48cf971b4b26e98b6c32dbc6e6f9eac850d3c56d5239be210e3c5455",
+      "localArchive": "undici-types/submodule-test-fixtures-cache-tests.tar.gz"
+    },
+    "test/web-platform-tests/wpt": {
+      "url": "https://github.com/web-platform-tests/wpt.git",
+      "revision": "203f5335c8f9a36f9dd1d87c95fc920866edcd47",
+      "archiveUrl": "https://codeload.github.com/web-platform-tests/wpt/tar.gz/203f5335c8f9a36f9dd1d87c95fc920866edcd47",
+      "sha256": "6ec8b68cce93c91a23685d585472e02102e69933ac2a9aa13f0ce92b0ec43cf0",
+      "localArchive": "undici-types/submodule-test-web-platform-tests-wpt.tar.gz",
+      "downloadOnly": true
+    }
+  },
+  "localArchive": "undici-types/source.tar.gz"
+}

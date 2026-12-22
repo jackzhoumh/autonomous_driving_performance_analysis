@@ -1,0 +1,15 @@
+{
+  "name": "d3-force",
+  "version": "3.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-force",
+  "revision": "6ed9384be17da10b1711a8b01b745948d23751d4",
+  "distributions": [
+    "d3-force/distfiles/d3-force-3.0.1.tgz"
+  ],
+  "archiveSha256": "e61be0beeb9ad296ba439ff85c2fa4ec7059ab400837ba91a140d15edc2d38c5",
+  "archiveUrl": "https://codeload.github.com/d3/d3-force/tar.gz/6ed9384be17da10b1711a8b01b745948d23751d4",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-force/d3-d3-force-6ed9384be17da10b1711a8b01b745948d23751d4.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

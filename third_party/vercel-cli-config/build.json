@@ -1,0 +1,19 @@
+{
+  "builder": "npm-source",
+  "vercelRelease": {
+    "sourceArchive": "upstream-84878e532142.tar",
+    "archiveSha256": "8d90e065a828f88ac8c176e019118bb24f58829f8bd97cea6bd0ddda389fee65",
+    "dependencies": {
+      "@vercel/style-guide": "4.0.2",
+      "xdg-app-paths": "5.5.1",
+      "os-paths": "4.4.0",
+      "xdg-portable": "7.3.0",
+      "zod": "4.1.11"
+    },
+    "patch": "patches/release-0.3.1.patch",
+    "patchSha256": "8aae272244490943cd221e8796235ae30841ed8146c671f96206ead1badbe9b5"
+  },
+  "id": "vendor/vercel-cli-config@0.3.1",
+  "sourceDirectory": "vercel-cli-config/src",
+  "treeSha256": "ca0c83b59012ed40351b8545ffbd3f8cac69ade6db846dac4ef0ad192e9176af"
+}

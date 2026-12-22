@@ -1,0 +1,16 @@
+{
+  "name": "csstype",
+  "version": "3.2.4",
+  "kind": "upstream",
+  "origin": "https://github.com/frenic/csstype",
+  "revision": "d5d747bb385fb1d6554ec43785580fec03e5e558",
+  "distributions": [
+    "csstype/distfiles/csstype-3.2.4.tgz"
+  ],
+  "archiveSha256": "3201252b9209888ab5f09879e1a5d37b54117e95bba9e9d8d060aff3daa6d3c1",
+  "archiveUrl": "https://codeload.github.com/frenic/csstype/tar.gz/d5d747bb385fb1d6554ec43785580fec03e5e558",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "csstype/frenic-csstype-d5d747bb385fb1d6554ec43785580fec03e5e558.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "versionEvidence": "The npm publisher identifies this exact commit; the source package manifest declares 3.2.3."
+}

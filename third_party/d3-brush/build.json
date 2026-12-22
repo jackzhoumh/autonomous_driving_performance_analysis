@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-brush@3.0.1",
+  "sourceDirectory": "d3-brush/src",
+  "treeSha256": "ac1c827ea3708a2c90af440ebe8eb83be4c3917b9739e9cd5050e408dee56750"
+}

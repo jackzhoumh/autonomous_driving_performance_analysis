@@ -1,0 +1,9 @@
+# 配置文件导入/导出调试样例与 Schema 临时产物
+*.profile-export.json
+*.corrupt.json
+*.schema.tmp.*
+
+# 保护 v1 配置 Schema 及随仓生成的独立校验器
+!profile-structure.schema.json
+!profile-structure.generated.mjs
+!profile-structure.generated.d.mts

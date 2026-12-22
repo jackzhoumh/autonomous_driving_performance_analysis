@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-chord@3.0.2",
+  "sourceDirectory": "d3-chord/src",
+  "treeSha256": "e46cd8473b70c8d24502d022b408c16213ff2d639568be1d61fd0544e0b52af4"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/math-intrinsics@1.1.0",
+  "sourceDirectory": "math-intrinsics/src",
+  "treeSha256": "595fee27c74044ceeeaff755f77e011f0719299094c486e93c232fdeca79bfb3"
+}

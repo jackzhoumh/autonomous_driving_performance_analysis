@@ -1,0 +1,16 @@
+{
+  "name": "apache-arrow",
+  "version": "17.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/apache/arrow",
+  "revision": "6a2e19a852b367c72d7b12da4d104456491ed8b7",
+  "distributions": [
+    "apache-arrow/distfiles/apache-arrow-17.0.0.tgz"
+  ],
+  "archiveSha256": "03fe1b971609bdec287c77a5c9c89928a32be19875cb1458c711c1b80e33a7b4",
+  "archiveUrl": "https://codeload.github.com/apache/arrow/tar.gz/6a2e19a852b367c72d7b12da4d104456491ed8b7",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "apache-arrow/apache-arrow-6a2e19a852b367c72d7b12da4d104456491ed8b7.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "js"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "fast-levenshtein",
+  "version": "2.0.6",
+  "kind": "upstream",
+  "origin": "git+https://github.com/hiddentao/fast-levenshtein.git",
+  "revision": "5bffe7151f99fb02f319f70a004e653105a760fb",
+  "distributions": [
+    "fast-levenshtein/distfiles/fast-levenshtein-2.0.6.tgz"
+  ],
+  "archiveSha256": "0405f3b6fff787a2bacda2854b2a84d34ef1e57a9a37e3e2c16b337be52c25fa",
+  "archiveUrl": "https://codeload.github.com/hiddentao/fast-levenshtein/tar.gz/5bffe7151f99fb02f319f70a004e653105a760fb",
+  "localArchive": "fast-levenshtein/source.tar.gz"
+}

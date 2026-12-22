@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/go-github.com--mackerelio--go-osstat@v0.2.7",
+  "sourceDirectory": "go-github.com--mackerelio--go-osstat/src",
+  "treeSha256": "b98b8ea35e59e1b1c8d1aa07b000a99e6632070adce5937706c0004bf52ded53"
+}

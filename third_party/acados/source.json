@@ -1,0 +1,28 @@
+{
+  "name": "acados",
+  "version": "0.6.1",
+  "kind": "upstream",
+  "origin": "https://github.com/acados/acados",
+  "revision": "de42a54bf31d95bcea907ebc280b6ec678c7bd36",
+  "distributions": [],
+  "archiveUrl": "https://codeload.github.com/acados/acados/tar.gz/refs/tags/v0.6.1",
+  "archiveSha256": "f69350cb85d95f0217a26d3f7a16ba507bb58cc16023ff0c277290726a7df9cc",
+  "localArchive": "acados/acados-v0.6.1.tar.gz",
+  "submoduleSources": {
+    "external/blasfeo": {
+      "archiveUrl": "https://codeload.github.com/giaf/blasfeo/tar.gz/0a3df8683c6bf9d98168d616e0c5d05938c9d51c",
+      "revision": "0a3df8683c6bf9d98168d616e0c5d05938c9d51c",
+      "sha256": "731544773c6b1a4d638049a1d79d6dbd0e51a4df5d86467e36abfd67dcb95762",
+      "localArchive": "acados/submodule-external-blasfeo.tar.gz"
+    },
+    "external/hpipm": {
+      "archiveUrl": "https://codeload.github.com/giaf/hpipm/tar.gz/bad1123a96136fce3cdd8bbcbe24b853d012b840",
+      "revision": "bad1123a96136fce3cdd8bbcbe24b853d012b840",
+      "sha256": "d65ae2bab6467dbfc96759833c351ea28ad3f6d74dd668b185ee144001ad8d05",
+      "localArchive": "acados/submodule-external-hpipm.tar.gz",
+      "excludeMembers": [
+        "hpipm-bad1123a96136fce3cdd8bbcbe24b853d012b840/experimental/andrea/notes/syscop.bib"
+      ]
+    }
+  }
+}

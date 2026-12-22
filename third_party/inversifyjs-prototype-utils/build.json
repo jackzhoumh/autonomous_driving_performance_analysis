@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/foundation/libraries/prototype-utils",
+  "id": "vendor/inversifyjs-prototype-utils@0.1.3",
+  "sourceDirectory": "inversifyjs-prototype-utils/src",
+  "treeSha256": "422669fa16a9a7f624bc2e860c547b59d2c1a98974e913b7260d0d7ed0bb9b18"
+}

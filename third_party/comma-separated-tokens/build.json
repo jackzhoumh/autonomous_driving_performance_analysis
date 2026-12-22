@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/comma-separated-tokens@2.0.3",
+  "sourceDirectory": "comma-separated-tokens/src",
+  "treeSha256": "824b9f7f115ee24ec84050883814a8089f523ca606e71089f675a8b01c4d4b16"
+}

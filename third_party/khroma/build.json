@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/khroma@2.1.0",
+  "sourceDirectory": "khroma/src",
+  "treeSha256": "a538230fe1530b5040df4e51d310cc6649a0d787e3b8504f3534b37abce34803"
+}

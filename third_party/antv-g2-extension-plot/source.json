@@ -1,0 +1,16 @@
+{
+  "name": "@antv/g2-extension-plot",
+  "version": "0.2.2",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/g2-extensions",
+  "revision": "f3061e4b99e2ad196ffffe8ebe3f25f41704d1d1",
+  "distributions": [
+    "antv-g2-extension-plot/distfiles/g2-extension-plot-0.2.2.tgz"
+  ],
+  "archiveSha256": "0f93fb8269c919d50238216881fa33215bf8cad23dbc351e18523db762599777",
+  "archiveUrl": "https://codeload.github.com/antvis/g2-extensions/tar.gz/f3061e4b99e2ad196ffffe8ebe3f25f41704d1d1",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "antv-g2-extension-plot/antvis-g2-extensions-f3061e4b99e2ad196ffffe8ebe3f25f41704d1d1.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "plot"
+}

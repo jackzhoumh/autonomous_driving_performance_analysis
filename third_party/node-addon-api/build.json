@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/node-addon-api@3.2.1",
+  "sourceDirectory": "node-addon-api/src",
+  "treeSha256": "b9587c65ececedbe3742bf70047af5de1ab4d8c903a66a6a5a1598ed89ca0e2d"
+}

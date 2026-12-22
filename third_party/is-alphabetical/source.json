@@ -1,0 +1,15 @@
+{
+  "name": "is-alphabetical",
+  "version": "2.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/is-alphabetical",
+  "revision": "d3534699722c6b1b2dd156ed2de102f0df0f0d02",
+  "distributions": [
+    "is-alphabetical/distfiles/is-alphabetical-2.0.1.tgz"
+  ],
+  "archiveSha256": "b555c36eca80b8764e443078a398372897f0c90c2758e0f7fd29ec956bc81022",
+  "archiveUrl": "https://codeload.github.com/wooorm/is-alphabetical/tar.gz/d3534699722c6b1b2dd156ed2de102f0df0f0d02",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "is-alphabetical/wooorm-is-alphabetical-d3534699722c6b1b2dd156ed2de102f0df0f0d02.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

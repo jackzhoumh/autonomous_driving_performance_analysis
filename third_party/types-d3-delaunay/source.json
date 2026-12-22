@@ -1,0 +1,21 @@
+{
+  "name": "@types/d3-delaunay",
+  "version": "6.0.4",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/d3-delaunay",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-d3-delaunay/distfiles/d3-delaunay-6.0.4.tgz"
+  ],
+  "archiveSha256": "d0a83df5589200d2d4ce0c87bad33df60a09541567c14bd8b6f15b5315958929",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-d3-delaunay/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-d3-delaunay.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/d3-delaunay",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

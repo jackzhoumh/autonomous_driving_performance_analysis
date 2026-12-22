@@ -1,0 +1,13 @@
+{
+  "name": "shebang-regex",
+  "version": "3.0.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/sindresorhus/shebang-regex.git",
+  "revision": "27a9a6f0f85c04b9c37a43cf7503fdb58f5ae8d6",
+  "distributions": [
+    "shebang-regex/distfiles/shebang-regex-3.0.0.tgz"
+  ],
+  "archiveSha256": "216926cf46c00b58cb8808650b4068ed2121a93bce6b9dd779be7efd2d973355",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/shebang-regex/tar.gz/27a9a6f0f85c04b9c37a43cf7503fdb58f5ae8d6",
+  "localArchive": "shebang-regex/source.tar.gz"
+}

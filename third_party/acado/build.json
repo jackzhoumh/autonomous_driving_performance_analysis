@@ -1,0 +1,10 @@
+{
+  "builder": "cmake",
+  "subdirectory": "",
+  "options": [
+    "-DACADO_WITH_EXAMPLES=OFF"
+  ],
+  "id": "vendor/acado@1.2.2beta",
+  "sourceDirectory": "acado/src",
+  "treeSha256": "a39222ddf4d5ff7aac8fe34405f076f6ffe5a8b2ccdad4dfc26b640233cf2068"
+}

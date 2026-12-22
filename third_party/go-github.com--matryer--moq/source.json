@@ -1,0 +1,13 @@
+{
+  "name": "github.com/matryer/moq",
+  "version": "v0.7.1",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/matryer/moq@v0.7.1",
+  "revision": "v0.7.1",
+  "goModule": "github.com/matryer/moq",
+  "goSum": "h1:/QaXqMAdOrLqlshW2z7SMS21jDi7aVrbW0wJrR+hhJk=",
+  "goModSum": "h1:IabIiFkaKCyHxej25INgFR+fnOxSZFMv2LYrU+ioyDs=",
+  "archiveSha256": "0f1ef0c5e0dfc6392fe42f50a8cd0fd9e0c5f5a0e3bffbb60fd10e243eaaf1b1",
+  "distributions": [],
+  "localArchive": "go-github.com--matryer--moq/v0.7.1.zip"
+}

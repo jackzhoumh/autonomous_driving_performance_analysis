@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/generator-function@2.0.1",
+  "sourceDirectory": "generator-function/src",
+  "treeSha256": "09e08d46e93a33f506244e4039f7683eb67d011ecf37b3ce417ff812eee0e785"
+}

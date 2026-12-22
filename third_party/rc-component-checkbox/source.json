@@ -1,0 +1,15 @@
+{
+  "name": "@rc-component/checkbox",
+  "version": "2.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/react-component/checkbox",
+  "revision": "28da2ca52bfec62eab214847710c92f50f2a7a84",
+  "distributions": [
+    "rc-component-checkbox/distfiles/checkbox-2.0.0.tgz"
+  ],
+  "archiveSha256": "18ae25ae551905cd893a1e04a46bfbc9a69d1931f5aa65ecf5d5f15cc1ae2227",
+  "archiveUrl": "https://codeload.github.com/react-component/checkbox/tar.gz/28da2ca52bfec62eab214847710c92f50f2a7a84",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "rc-component-checkbox/react-component-checkbox-28da2ca52bfec62eab214847710c92f50f2a7a84.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

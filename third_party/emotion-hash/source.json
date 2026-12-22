@@ -1,0 +1,16 @@
+{
+  "name": "@emotion/hash",
+  "version": "0.8.0",
+  "kind": "upstream",
+  "origin": "https://github.com/emotion-js/emotion",
+  "revision": "870211a6ad23278586b9e4616b158a3ebccf02c7",
+  "distributions": [
+    "emotion-hash/distfiles/hash-0.8.0.tgz"
+  ],
+  "archiveSha256": "695f7521be284bca948cb5408f3a38f998abf95b42f550b303cd8d834beca69a",
+  "archiveUrl": "https://codeload.github.com/emotion-js/emotion/tar.gz/870211a6ad23278586b9e4616b158a3ebccf02c7",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "emotion-hash/emotion-js-emotion-870211a6ad23278586b9e4616b158a3ebccf02c7.tar.gz",
+  "revisionEvidence": "refs/tags/@emotion/hash@0.8.0",
+  "subdirectory": "packages/hash"
+}

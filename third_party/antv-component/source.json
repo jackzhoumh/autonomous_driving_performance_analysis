@@ -1,0 +1,15 @@
+{
+  "name": "@antv/component",
+  "version": "2.1.12",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/component",
+  "revision": "3708417210f370ce66ff48ab8764ee4cdd4a2c61",
+  "distributions": [
+    "antv-component/distfiles/component-2.1.12.tgz"
+  ],
+  "archiveSha256": "8633d6d51db8b3e085c9bee8d22ed5d4d8f920b78e68af3b2d1fd0553149c55a",
+  "archiveUrl": "https://codeload.github.com/antvis/component/tar.gz/3708417210f370ce66ff48ab8764ee4cdd4a2c61",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "antv-component/antvis-component-3708417210f370ce66ff48ab8764ee4cdd4a2c61.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

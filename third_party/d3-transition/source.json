@@ -1,0 +1,15 @@
+{
+  "name": "d3-transition",
+  "version": "3.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-transition",
+  "revision": "3205982958ea2050abbdc558387fbec7a14e6120",
+  "distributions": [
+    "d3-transition/distfiles/d3-transition-3.0.2.tgz"
+  ],
+  "archiveSha256": "f72323602dc288952e1ccaf7fdca11227f338884216832a1e54e164b236c691f",
+  "archiveUrl": "https://codeload.github.com/d3/d3-transition/tar.gz/3205982958ea2050abbdc558387fbec7a14e6120",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-transition/d3-d3-transition-3205982958ea2050abbdc558387fbec7a14e6120.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

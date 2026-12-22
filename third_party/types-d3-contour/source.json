@@ -1,0 +1,21 @@
+{
+  "name": "@types/d3-contour",
+  "version": "3.0.6",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/d3-contour",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-d3-contour/distfiles/d3-contour-3.0.6.tgz"
+  ],
+  "archiveSha256": "1a7a8346581a4ade79bb3f6b13a133f150057efcb472c72c317d72a30e0d95cd",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-d3-contour/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-d3-contour.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/d3-contour",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

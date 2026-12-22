@@ -1,0 +1,19 @@
+{
+  "builder": "npm-source",
+  "tsconfigs": [
+    "tsconfig.json"
+  ],
+  "standaloneTsOptions": {
+    "target": "ES2022",
+    "module": "Node20",
+    "strict": true,
+    "declaration": true,
+    "verbatimModuleSyntax": true,
+    "types": [],
+    "rewriteRelativeImportExtensions": true,
+    "isolatedDeclarations": true
+  },
+  "id": "vendor/noble-hashes@2.4.0",
+  "sourceDirectory": "noble-hashes/src",
+  "treeSha256": "95e00189787868854b1c26e4ab844f6082f42e1141bda01726394eeeeb7a2001"
+}

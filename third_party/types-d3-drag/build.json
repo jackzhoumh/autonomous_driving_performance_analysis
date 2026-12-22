@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-d3-drag@3.0.7",
+  "sourceDirectory": "types-d3-drag/src",
+  "treeSha256": "13cdfb1fb70f8aec7571e73a890345891210e8ca9404f65cb2ff9c3c0b4a1c4a"
+}

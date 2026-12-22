@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-form@1.8.6",
+  "sourceDirectory": "rc-component-form/src",
+  "treeSha256": "f9ecbd72d7bec1fd6305be27092a848695e26d1e660131f1ed7703e3256f97c3"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/retry@0.13.1",
+  "sourceDirectory": "retry/src",
+  "treeSha256": "1392c220b4685d60d4175f168264b65f9960de92f9e7b5f8ec0bbc83791b4146"
+}

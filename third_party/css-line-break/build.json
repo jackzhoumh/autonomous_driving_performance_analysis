@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/css-line-break@2.1.0",
+  "sourceDirectory": "css-line-break/src",
+  "treeSha256": "a675215ceafdc53edd4f7ebfe4294ed7e46c13a57b0ad73416496d72a4cf3748"
+}

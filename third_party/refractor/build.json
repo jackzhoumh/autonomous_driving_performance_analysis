@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/refractor@5.0.0",
+  "sourceDirectory": "refractor/src",
+  "treeSha256": "90f1b8bdb6b0f0945f642f42daf1c0975ed5c436602c9cba01e5a60ca2090b6e"
+}

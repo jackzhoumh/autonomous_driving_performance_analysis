@@ -1,0 +1,15 @@
+{
+  "name": "internmap",
+  "version": "2.0.3",
+  "kind": "upstream",
+  "origin": "https://github.com/mbostock/internmap",
+  "revision": "78db0b387b951c036f7a8d6580d98afd8f416a5e",
+  "distributions": [
+    "internmap/distfiles/internmap-2.0.3.tgz"
+  ],
+  "archiveSha256": "d82fd4d03b05ed66fb99106f95707d3f79b694ffbb4cb70826c65270a4736239",
+  "archiveUrl": "https://codeload.github.com/mbostock/internmap/tar.gz/78db0b387b951c036f7a8d6580d98afd8f416a5e",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "internmap/mbostock-internmap-78db0b387b951c036f7a8d6580d98afd8f416a5e.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

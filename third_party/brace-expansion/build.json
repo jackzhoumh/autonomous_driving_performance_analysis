@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/brace-expansion@5.0.13",
+  "sourceDirectory": "brace-expansion/src",
+  "treeSha256": "3cb46a50bd3f6718c5261eb8aee774629d7ffc558295957612bdca720cc71ec7"
+}

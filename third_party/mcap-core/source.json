@@ -1,0 +1,13 @@
+{
+  "name": "@mcap/core",
+  "version": "2.4.0",
+  "kind": "upstream",
+  "origin": "https://github.com/foxglove/mcap.git",
+  "revision": "5e642387e5c92799c811a96e07937221e70cd34d",
+  "distributions": [
+    "mcap-core/distfiles/core-2.4.0.tgz"
+  ],
+  "archiveSha256": "19aed60bdf2fa38523c3dfa430257c4c772fef4f72ceb64105955243c5e3f8a7",
+  "archiveUrl": "https://codeload.github.com/foxglove/mcap/tar.gz/5e642387e5c92799c811a96e07937221e70cd34d",
+  "localArchive": "mcap-core/source.tar.gz"
+}

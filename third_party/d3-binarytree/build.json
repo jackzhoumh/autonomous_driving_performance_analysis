@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-binarytree@1.0.2",
+  "sourceDirectory": "d3-binarytree/src",
+  "treeSha256": "adb0caa59c3d3d7e86da78cd179c7f484bb1ac973d0f1e535f23a85ce4858744"
+}

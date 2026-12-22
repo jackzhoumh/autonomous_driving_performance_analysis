@@ -1,0 +1,13 @@
+{
+  "name": "zstandard",
+  "version": "1.5.7",
+  "kind": "upstream",
+  "origin": "https://github.com/meta/zstd",
+  "revision": "v1.5.7",
+  "distributions": [
+    null
+  ],
+  "archiveSha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+  "archiveUrl": "https://github.com/meta/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+  "localArchive": "zstandard/source.tar.gz"
+}

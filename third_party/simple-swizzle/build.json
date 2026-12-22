@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/simple-swizzle@0.2.4",
+  "sourceDirectory": "simple-swizzle/src",
+  "treeSha256": "c46626d3b785b0fc0fb20c4c589fdc0a37d3f579187cee19b528fa00713b06cf"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-timer@3.0.2",
+  "sourceDirectory": "d3-timer/src",
+  "treeSha256": "fd478646d1da6706a5002ec361d46bfcbb3f14f9682f80596e768e3023ca2328"
+}

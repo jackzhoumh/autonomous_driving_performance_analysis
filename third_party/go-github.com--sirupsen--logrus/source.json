@@ -1,0 +1,13 @@
+{
+  "name": "github.com/sirupsen/logrus",
+  "version": "v1.9.3",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/sirupsen/logrus@v1.9.3",
+  "revision": "v1.9.3",
+  "goModule": "github.com/sirupsen/logrus",
+  "goSum": "h1:dueUQJ1C2q9oE3F7wvmSGAaVtTmUizReu6fjN8uqzbQ=",
+  "goModSum": "h1:naHLuLoDiP4jHNo9R0sCBMtWGeIprob74mVsIT4qYEQ=",
+  "archiveSha256": "4501f4e6b858bfdd997671fcdd2f647a3178b29b6b4d1344caa7c07517121dd0",
+  "distributions": [],
+  "localArchive": "go-github.com--sirupsen--logrus/v1.9.3.zip"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/import-meta-resolve@4.2.0",
+  "sourceDirectory": "import-meta-resolve/src",
+  "treeSha256": "36dff96ab5b70cffc6b00dab91bc147eb779e320e9018fe87eff6d736a2853b2"
+}

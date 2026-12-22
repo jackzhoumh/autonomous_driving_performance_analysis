@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-command-line-args@5.2.3",
+  "sourceDirectory": "types-command-line-args/src",
+  "treeSha256": "fef8231c6961250ea7b78252412c839295056677cee4ca40870b331f852ed26d"
+}

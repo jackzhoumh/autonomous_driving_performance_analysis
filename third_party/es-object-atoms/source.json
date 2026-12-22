@@ -1,0 +1,13 @@
+{
+  "name": "es-object-atoms",
+  "version": "1.1.2",
+  "kind": "upstream",
+  "origin": "git+https://github.com/ljharb/es-object-atoms.git",
+  "revision": "9e62644a85743af8a51d3e276bc40c3cd4cafcd1",
+  "distributions": [
+    "es-object-atoms/distfiles/es-object-atoms-1.1.2.tgz"
+  ],
+  "archiveSha256": "8b313cd1763329b95806ab012cbc26a98be621a2d1b31ae2e8d2046c3b22db1f",
+  "archiveUrl": "https://codeload.github.com/ljharb/es-object-atoms/tar.gz/9e62644a85743af8a51d3e276bc40c3cd4cafcd1",
+  "localArchive": "es-object-atoms/source.tar.gz"
+}

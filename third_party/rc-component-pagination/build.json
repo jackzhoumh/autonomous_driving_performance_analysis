@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-pagination@1.7.0",
+  "sourceDirectory": "rc-component-pagination/src",
+  "treeSha256": "8061f87ff5e8b963ef4d087d1baab9d83a801a90925cb9301481885b86f71612"
+}

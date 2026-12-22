@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/npm-run-path@4.0.1",
+  "sourceDirectory": "npm-run-path/src",
+  "treeSha256": "86a9612136e003700d0281c4901a33ace72eb7a8a23cd8d3ea4e75ef10dd3337"
+}

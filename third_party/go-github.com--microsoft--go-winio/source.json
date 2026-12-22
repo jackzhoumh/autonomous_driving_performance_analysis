@@ -1,0 +1,13 @@
+{
+  "name": "github.com/Microsoft/go-winio",
+  "version": "v0.6.2",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/Microsoft/go-winio@v0.6.2",
+  "revision": "v0.6.2",
+  "goModule": "github.com/Microsoft/go-winio",
+  "goSum": "h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=",
+  "goModSum": "h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=",
+  "archiveSha256": "cd007bdb877a578efde2780bf5dd2f57dd557b5b08c3614597b820d0369ebb0f",
+  "distributions": [],
+  "localArchive": "go-github.com--microsoft--go-winio/v0.6.2.zip"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@foxglove/wasm-bz2",
+  "version": "0.3.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/foxglove/wasm-bz2.git",
+  "revision": "eb3258759fb18d6c9e018708414cb9858cead601",
+  "distributions": [
+    "foxglove-wasm-bz2/distfiles/wasm-bz2-0.3.0.tgz"
+  ],
+  "archiveSha256": "2e50000574561953a8bde17046434410d8c0fd4d8ead3210c26fd26a3e80272b",
+  "archiveUrl": "https://codeload.github.com/foxglove/wasm-bz2/tar.gz/eb3258759fb18d6c9e018708414cb9858cead601",
+  "localArchive": "foxglove-wasm-bz2/source.tar.gz"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/charenc@0.0.2",
+  "sourceDirectory": "charenc/src",
+  "treeSha256": "c2578e494754da8597c812dd6e469fa27917c9432d0279957124d249f2696d3c"
+}

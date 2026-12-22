@@ -1,0 +1,11 @@
+{
+  "builder": "cmake",
+  "subdirectory": "",
+  "options": [
+    "-DBUILD_TESTS=OFF",
+    "-DENABLE_WERROR=OFF"
+  ],
+  "id": "toolchain/binaryen@a9141c8ccdd082009c61970e715c02a8652a3f6f",
+  "sourceDirectory": "binaryen/src",
+  "treeSha256": "56da3cc1cdede14ba97dedcfdf8821dea38221e37aec5725970346b5e4d9afe8"
+}

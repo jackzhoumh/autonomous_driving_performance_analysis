@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/tsx@4.23.15",
+  "sourceDirectory": "tsx/src",
+  "treeSha256": "d5d7bd38a70e97b8b9b6f99a1aa4e033410a8fa4ae1cfa781910a89697dc4678"
+}

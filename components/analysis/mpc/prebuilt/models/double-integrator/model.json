@@ -1,0 +1,144 @@
+{
+  "model": {
+    "format": 1,
+    "id": "double-integrator",
+    "revision": "1",
+    "states": [
+      {
+        "id": "position",
+        "unit": "m"
+      },
+      {
+        "id": "velocity",
+        "unit": "m/s"
+      }
+    ],
+    "controls": [
+      {
+        "id": "acceleration",
+        "unit": "m/s²"
+      }
+    ],
+    "parameters": [],
+    "stageOutputs": [
+      {
+        "id": "position",
+        "unit": "m"
+      },
+      {
+        "id": "velocity",
+        "unit": "m/s"
+      },
+      {
+        "id": "acceleration",
+        "unit": "m/s²"
+      }
+    ],
+    "terminalOutputs": [
+      {
+        "id": "position",
+        "unit": "m"
+      },
+      {
+        "id": "velocity",
+        "unit": "m/s"
+      }
+    ],
+    "timeGrid": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "recordMapping": "registered-inputs"
+  },
+  "manifestSha256": "4969aec6d99b5a07703076a542288b06181b369a9ab24b9f00e94a65c65e3c4e",
+  "backends": {
+    "acados": {
+      "bridgeSha256": "076867d7fa8062210e9facbe144e95429740d1a9e242db3164b2afe293b10447",
+      "sources": {
+        "acados_solver_ocp_double_integrator_bd83e882.c": "a07c590bdbc3fb16f86eb3f255d080fa43db76181b5a48a6ed743a7b20413cd4",
+        "double_integrator_model/double_integrator_expl_ode_fun.c": "24fe6bab2950ef91f9360a72295c13d6f5aa888286443f9ab7103b7c8fed0c2e",
+        "double_integrator_model/double_integrator_expl_vde_forw.c": "3b52327731fb237b95765e6fa4067235594895f29037042175abb6858fd03cc4",
+        "double_integrator_model/double_integrator_expl_vde_adj.c": "b68ef3ceb72658df1a09a30de8857d27d2ad97b5923344b8efadf1ed40f4819c",
+        "double_integrator_cost/double_integrator_cost_y_0_fun.c": "4427608f3f6c398d83a98f82d8830727a8397c0ab96001b9419e84d97fd21c95",
+        "double_integrator_cost/double_integrator_cost_y_0_fun_jac_ut_xt.c": "7b2505dd64f1260778a4594fd7a468d4e90fecfe833d0d4d6a464e9bd6571abf",
+        "double_integrator_cost/double_integrator_cost_y_fun.c": "d7c8cc1452212f0568326e0876dd75b957e5b22dc4d66fdf19069a263b72ba35",
+        "double_integrator_cost/double_integrator_cost_y_fun_jac_ut_xt.c": "aa463831660217da5246ceb702345be90fc8b2adf21c44fb5f841e3e0f432a9c",
+        "double_integrator_cost/double_integrator_cost_y_e_fun.c": "968a18a2498eb79c440b363bd9cb87e0f0b8aeb61b2041b230f6f5bc9cebf53f",
+        "double_integrator_cost/double_integrator_cost_y_e_fun_jac_ut_xt.c": "9cfb5ecebc9a1b2c7cdc30044fff895610d3f6dc8b647782bcb33fb336190bc3"
+      },
+      "libraries": {
+        "acados": "effc9cfe2e5073117573ddcafb48fe889e6e500807bc1e2537cdd5fd6884bb7c",
+        "hpipm": "9c5e6572b0255271b8d6e37844d86c778ecf63570d549777e15481c3e622c57e",
+        "blasfeo": "c9b08b6df6dffb7475256d150f7467bcc14f79272f515949f3c384efe5f48dbe"
+      },
+      "generatorSha256": "f8f42510d958b09f357e972072fa50dde922932b52d5b1f10e4073d79cfc1722",
+      "rendererSha256": "64a0a0f8d85be0b92234231fd1a9ff50c9d8f13d6208063707e56c9354a976d3",
+      "dimensions": {
+        "N": 8,
+        "n_global_data": 0,
+        "nbu": 1,
+        "nbx": 0,
+        "nbx_0": 2,
+        "nbx_e": 0,
+        "nbxe_0": 2,
+        "ng": 0,
+        "ng_e": 0,
+        "nh": 0,
+        "nh_0": 0,
+        "nh_e": 0,
+        "np": 0,
+        "np_global": 0,
+        "nphi": 0,
+        "nphi_0": 0,
+        "nphi_e": 0,
+        "nr": 0,
+        "nr_0": 0,
+        "nr_e": 0,
+        "ns": 0,
+        "ns_0": 0,
+        "ns_e": 0,
+        "nsbu": 0,
+        "nsbx": 0,
+        "nsbx_e": 0,
+        "nsg": 0,
+        "nsg_e": 0,
+        "nsh": 0,
+        "nsh_0": 0,
+        "nsh_e": 0,
+        "nsphi": 0,
+        "nsphi_0": 0,
+        "nsphi_e": 0,
+        "nu": 1,
+        "nx": 2,
+        "nx_next": 2,
+        "ny": 3,
+        "ny_0": 3,
+        "ny_e": 2,
+        "nz": 0
+      },
+      "solver": "FULL_CONDENSING_HPIPM",
+      "tolerances": [
+        0.000001,
+        0.000001,
+        0.000001,
+        0.000001
+      ],
+      "wasmSha256": "6124f6cffe5ef632fe504ea596d786a203e3d8cc004c4a3d25a0d6ffb6669919",
+      "jsSha256": "ba57bdf94b1f95485188af580a3836eb6f3e6288c742570df6179f429e588a4a"
+    },
+    "acado": {
+      "generatorSha256": "94e996c313e02a507b525b18ed3de6712b74edd6bb4773a42dded3d9f386cc85",
+      "solverSha256": "80f14dc3c11427a8ca68dbca649ab27ef37e064b1735d1d74c7e0e64fcd4a3a6",
+      "integratorSha256": "960865d504f7724b8cce6d850d54bb92be3552fbb84b3f6db52e9a16e7d739f7",
+      "wasmSha256": "497634fda4c45cf8458db1a005c528c4592504656ad9ed60bef73051cf6acc7d",
+      "jsSha256": "194b7a53c6241cf6c7d55a45e3858ceadbdbf0d6d68a849d425a473a7cdf2da3"
+    }
+  }
+}

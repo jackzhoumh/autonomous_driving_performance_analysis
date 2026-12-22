@@ -1,0 +1,13 @@
+{
+  "name": "safe-buffer",
+  "version": "5.2.1",
+  "kind": "upstream",
+  "origin": "git://github.com/feross/safe-buffer.git",
+  "revision": "89d3d5b4abd6308c6008499520373d204ada694b",
+  "distributions": [
+    "safe-buffer/distfiles/safe-buffer-5.2.1.tgz"
+  ],
+  "archiveSha256": "4f5dcff0a50e49035beab8a87861f8009fac732e3f71bfbf70126bab21f8596c",
+  "archiveUrl": "https://codeload.github.com/feross/safe-buffer/tar.gz/89d3d5b4abd6308c6008499520373d204ada694b",
+  "localArchive": "safe-buffer/source.tar.gz"
+}

@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/go-github.com--go-json-experiment--json@v0.0.0-20260623181947-01eb4420fa68",
+  "sourceDirectory": "go-github.com--go-json-experiment--json/src",
+  "treeSha256": "c6d3e920dd4e154cf2cbefb14aa43beed119a00f65cf93ed22bc2cb73435f426"
+}

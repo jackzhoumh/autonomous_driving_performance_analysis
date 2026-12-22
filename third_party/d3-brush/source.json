@@ -1,0 +1,15 @@
+{
+  "name": "d3-brush",
+  "version": "3.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-brush",
+  "revision": "acc296dce40ae40f24ee794025dc0b568ad79a7f",
+  "distributions": [
+    "d3-brush/distfiles/d3-brush-3.0.1.tgz"
+  ],
+  "archiveSha256": "395d1e07ccdffe83685b4b05c0b4a1d38e0864a56dd8d12a896fb4259ad18dbb",
+  "archiveUrl": "https://codeload.github.com/d3/d3-brush/tar.gz/acc296dce40ae40f24ee794025dc0b568ad79a7f",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-brush/d3-d3-brush-acc296dce40ae40f24ee794025dc0b568ad79a7f.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,16 @@
+{
+  "builder": "cmake",
+  "subdirectory": "",
+  "options": [
+    "-DBLASFEO_TARGET=GENERIC",
+    "-DHPIPM_TARGET=GENERIC",
+    "-DACADOS_WITH_OPENMP=OFF"
+  ],
+  "id": "vendor/acados@0.6.1",
+  "sourceDirectory": "acados/src",
+  "treeSha256": "165d7ad9bdd8d241aa9356c460ab720b0861d9fc3f0ef732171229e8034904df",
+  "sourceExcludes": [
+    "interfaces/acados_template/acados_template/__pycache__",
+    "interfaces/acados_template/acados_template/ros2/__pycache__"
+  ]
+}

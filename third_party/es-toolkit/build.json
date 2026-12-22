@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/es-toolkit@1.53.2",
+  "sourceDirectory": "es-toolkit/src",
+  "treeSha256": "e84cd8af7e3297f204fd414fe00b33f25003616cc87d2db6faf44ff59886c3e1"
+}

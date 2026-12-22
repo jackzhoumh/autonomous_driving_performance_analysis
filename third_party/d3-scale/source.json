@@ -1,0 +1,15 @@
+{
+  "name": "d3-scale",
+  "version": "4.0.3",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-scale",
+  "revision": "69056cda92e3d1d72ddd68a84f42246da5b1560d",
+  "distributions": [
+    "d3-scale/distfiles/d3-scale-4.0.3.tgz"
+  ],
+  "archiveSha256": "ceeab5594b87a2ad31758acfb336f541c8ce25f37ed3d40f9b8ea99cd7678fff",
+  "archiveUrl": "https://codeload.github.com/d3/d3-scale/tar.gz/69056cda92e3d1d72ddd68a84f42246da5b1560d",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-scale/d3-d3-scale-69056cda92e3d1d72ddd68a84f42246da5b1560d.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

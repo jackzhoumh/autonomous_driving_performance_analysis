@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/parser",
+  "id": "vendor/mermaid-js-parser@1.2.1",
+  "sourceDirectory": "mermaid-js-parser/src",
+  "treeSha256": "2036e39e67dae42fe03c400c5cb9af31e9826d424800f729cc0d22b25a01d8a7"
+}

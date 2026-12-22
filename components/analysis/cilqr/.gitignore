@@ -1,0 +1,5 @@
+# CiLQR 各轮保留解与 13 项加权代价本地核对转储
+*.cilqr.csv
+*.cilqr.json
+*.iterations-dump.json
+*.cost-diff.csv

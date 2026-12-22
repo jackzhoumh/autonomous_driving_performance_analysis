@@ -1,0 +1,21 @@
+{
+  "name": "@types/d3-hierarchy",
+  "version": "3.1.7",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/d3-hierarchy",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-d3-hierarchy/distfiles/d3-hierarchy-3.1.7.tgz"
+  ],
+  "archiveSha256": "c3560d14bed6eef3c2cced323ea0e66e3658bd1cdf397d176fb40f98de5a9331",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-d3-hierarchy/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-d3-hierarchy.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/d3-hierarchy",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

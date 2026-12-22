@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/fast-uri@3.1.9",
+  "sourceDirectory": "fast-uri/src",
+  "treeSha256": "29d210ab299fa65bcb91d3e92133e3d0acb80f00bfc2f3f2308587fd3da2686c"
+}

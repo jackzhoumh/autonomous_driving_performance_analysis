@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/g-canvas",
+  "id": "vendor/antv-g-canvas@2.2.2",
+  "sourceDirectory": "antv-g-canvas/src",
+  "treeSha256": "87746c0512b3237f2054e0d369adb90ccd732650be4679ad632ed0959cd5c32d"
+}

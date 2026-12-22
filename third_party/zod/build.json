@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/zod@4.6.6",
+  "sourceDirectory": "zod/src",
+  "treeSha256": "f13b4e75d9010b67eb3b84e78461b678549f81ad02e1b2732699ac8f0589ed48"
+}

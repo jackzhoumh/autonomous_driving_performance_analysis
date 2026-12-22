@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-trigger@3.10.1",
+  "sourceDirectory": "rc-component-trigger/src",
+  "treeSha256": "57e791f6c1f155e62affef1b2f3bc8ff6c3e84897dd1d72f19a6d87e47f85a80"
+}

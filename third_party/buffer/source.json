@@ -1,0 +1,13 @@
+{
+  "name": "buffer",
+  "version": "6.0.3",
+  "kind": "upstream",
+  "origin": "git://github.com/feross/buffer.git",
+  "revision": "f52dffd9df0445b93c0c9065c2f8f0f46b2c729a",
+  "distributions": [
+    "buffer/distfiles/buffer-6.0.3.tgz"
+  ],
+  "archiveSha256": "21e75fc0b1a4d596190c9ff4ce01b1088c4ea742fd00aa4f9abae243b473b31c",
+  "archiveUrl": "https://codeload.github.com/feross/buffer/tar.gz/f52dffd9df0445b93c0c9065c2f8f0f46b2c729a",
+  "localArchive": "buffer/source.tar.gz"
+}

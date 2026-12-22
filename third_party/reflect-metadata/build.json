@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/reflect-metadata@0.2.2",
+  "sourceDirectory": "reflect-metadata/src",
+  "treeSha256": "9b57b81daf259e03d357ef48116f17d5c1132ed297be5cfea2b5220600579a99"
+}

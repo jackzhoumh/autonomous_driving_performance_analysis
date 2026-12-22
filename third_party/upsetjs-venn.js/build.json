@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/upsetjs-venn.js@2.0.0",
+  "sourceDirectory": "upsetjs-venn.js/src",
+  "treeSha256": "712094e1b3857117f1b619b916ba7d9ee152a1388cde34491a6e8eb94fe74b1a"
+}

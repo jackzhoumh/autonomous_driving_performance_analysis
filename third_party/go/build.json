@@ -1,0 +1,6 @@
+{
+  "builder": "go-toolchain",
+  "id": "toolchain/go@1.26.1",
+  "sourceDirectory": "go/src",
+  "treeSha256": "11cf1cad0e6540140e1bcf14f1cdc7939175ad9cfe53d30ff82ec4827e15a94f"
+}

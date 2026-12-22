@@ -1,0 +1,13 @@
+{
+  "name": "chance",
+  "version": "1.1.13",
+  "kind": "upstream",
+  "origin": "git+https://github.com/chancejs/chancejs.git",
+  "revision": "bd69becf18edce68e140639400d10167c7173674",
+  "distributions": [
+    "chance/distfiles/chance-1.1.13.tgz"
+  ],
+  "archiveSha256": "5b7c2ab1e219a0a64274cc4d110c6149a26b61a83634fe1f9a2931122478bdd2",
+  "archiveUrl": "https://codeload.github.com/chancejs/chancejs/tar.gz/bd69becf18edce68e140639400d10167c7173674",
+  "localArchive": "chance/source.tar.gz"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/antfu-install-pkg@2.1.0",
+  "sourceDirectory": "antfu-install-pkg/src",
+  "treeSha256": "b965548ef4400915bec1d8681e504100c49a65a30aa912eaaf5c1edf4c27155c"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@antfu/install-pkg",
+  "version": "2.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/antfu-collective/install-pkg",
+  "revision": "2f03c38a9d433f718291993103f4db5c22abc4a1",
+  "distributions": [
+    "antfu-install-pkg/distfiles/install-pkg-2.1.0.tgz"
+  ],
+  "archiveSha256": "bd8cf425ac62bc65da2d11cd6328c3e99d09725d6d6b31c02ef83dd34cb0ae03",
+  "archiveUrl": "https://codeload.github.com/antfu-collective/install-pkg/tar.gz/2f03c38a9d433f718291993103f4db5c22abc4a1",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "antfu-install-pkg/antfu-collective-install-pkg-2f03c38a9d433f718291993103f4db5c22abc4a1.tar.gz",
+  "revisionEvidence": "refs/tags/v2.1.0"
+}

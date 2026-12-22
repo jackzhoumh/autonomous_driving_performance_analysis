@@ -1,0 +1,11 @@
+{
+  "builder": "cmake",
+  "subdirectory": "build/cmake",
+  "options": [
+    "-DZSTD_BUILD_PROGRAMS=OFF",
+    "-DZSTD_BUILD_TESTS=OFF"
+  ],
+  "id": "vendor/zstandard@1.5.7",
+  "sourceDirectory": "zstandard/src",
+  "treeSha256": "20921ad259ab771c8cb05fab5f57f13cec406b6c7d4f4c64950bbf52d7d4c07f"
+}

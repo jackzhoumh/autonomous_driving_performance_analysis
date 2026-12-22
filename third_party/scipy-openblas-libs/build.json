@@ -1,0 +1,13 @@
+{
+  "builder": "cmake",
+  "subdirectory": "OpenBLAS",
+  "options": [
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DBUILD_TESTING=OFF",
+    "-DDYNAMIC_ARCH=ON",
+    "-DINTERFACE64=ON"
+  ],
+  "id": "vendor/scipy-openblas-libs@0.3.33.112.0",
+  "sourceDirectory": "scipy-openblas-libs/src",
+  "treeSha256": "93549dfe92923747e121e208dc34c6f89dccc7be06a9a99545d92dc4e13bf729"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "character-entities",
+  "version": "2.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/character-entities",
+  "revision": "9231d7cd8935db394a8c10af7e069cec9a6743d9",
+  "distributions": [
+    "character-entities/distfiles/character-entities-2.0.2.tgz"
+  ],
+  "archiveSha256": "d2bdf1a9ab874a6bdb21b6f9ec629e91de850a5027b6f5cc56c50f09d3e03042",
+  "archiveUrl": "https://codeload.github.com/wooorm/character-entities/tar.gz/9231d7cd8935db394a8c10af7e069cec9a6743d9",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "character-entities/wooorm-character-entities-9231d7cd8935db394a8c10af7e069cec9a6743d9.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

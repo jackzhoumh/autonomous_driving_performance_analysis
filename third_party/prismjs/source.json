@@ -1,0 +1,16 @@
+{
+  "name": "prismjs",
+  "version": "1.30.0",
+  "kind": "upstream",
+  "origin": "https://github.com/PrismJS/prism",
+  "revision": "93cca40b364215210f23a9e35f085a682a2b8175",
+  "distributions": [
+    "prismjs/distfiles/prismjs-1.30.0.tgz"
+  ],
+  "archiveSha256": "64aca94e0dc4f1bd49490f28d7d1756ad7b69a9ff1617f9e484a1bbe27476c43",
+  "archiveUrl": "https://codeload.github.com/PrismJS/prism/tar.gz/93cca40b364215210f23a9e35f085a682a2b8175",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "prismjs/PrismJS-prism-93cca40b364215210f23a9e35f085a682a2b8175.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "versionEvidence": "The npm publisher identifies this exact commit; the source package manifest declares 1.29.0."
+}

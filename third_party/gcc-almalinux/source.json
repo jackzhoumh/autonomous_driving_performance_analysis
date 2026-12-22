@@ -1,0 +1,12 @@
+{
+  "name": "gcc-almalinux",
+  "version": "8.5.0-28.el8_10.alma.1",
+  "kind": "upstream",
+  "origin": "https://repo.almalinux.org/vault/8.10/BaseOS/Source/",
+  "revision": "8.5.0-28.el8_10.alma.1",
+  "archiveUrl": "https://repo.almalinux.org/vault/8.10/BaseOS/Source/Packages/gcc-8.5.0-28.el8_10.alma.1.src.rpm",
+  "archiveSha256": "c94dbbd2cd6d5d01a5a6822ea18f8ce34942c25a80e17b4682d547d5e652dbd0",
+  "sourceFormat": "source-rpm",
+  "distributions": [],
+  "localArchive": "gcc-almalinux/gcc-8.5.0-28.el8_10.alma.1.src.rpm"
+}

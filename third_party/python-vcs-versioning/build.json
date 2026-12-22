@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-vcs-versioning@2.6.0",
+  "sourceDirectory": "python-vcs-versioning/src",
+  "treeSha256": "d73e194cd1dd85607030fc62c20dbe2ae27e11757faddbe195603db7b060ca70"
+}

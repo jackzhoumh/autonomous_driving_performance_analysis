@@ -1,0 +1,15 @@
+{
+  "name": "points-on-path",
+  "version": "0.2.1",
+  "kind": "upstream",
+  "origin": "https://github.com/pshihn/points-on-path",
+  "revision": "7693ef0c930466b7408ee7082497e0d735f9c646",
+  "distributions": [
+    "points-on-path/distfiles/points-on-path-0.2.1.tgz"
+  ],
+  "archiveSha256": "2fc0b7e923dc7e6dc0a8db07b5b5ed19f754703ade0737ab5011f5ac4c23233f",
+  "archiveUrl": "https://codeload.github.com/pshihn/points-on-path/tar.gz/7693ef0c930466b7408ee7082497e0d735f9c646",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "points-on-path/pshihn-points-on-path-7693ef0c930466b7408ee7082497e0d735f9c646.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

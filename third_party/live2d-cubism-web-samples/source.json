@@ -1,0 +1,11 @@
+{
+  "name": "live2d-cubism-web-samples",
+  "version": "5-r.5",
+  "kind": "upstream",
+  "origin": "https://github.com/Live2D/CubismWebSamples",
+  "revision": "5-r.5",
+  "distributions": [],
+  "archiveUrl": "https://codeload.github.com/Live2D/CubismWebSamples/tar.gz/refs/tags/5-r.5",
+  "archiveSha256": "a2df7e35dd0cc86a0987d80c93a26e7c9c877131d437766a0e149f013ad67507",
+  "localArchive": "live2d-cubism-web-samples/CubismWebSamples-5-r.5.tar.gz"
+}

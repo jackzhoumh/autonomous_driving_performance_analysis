@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/set-function-length@1.2.2",
+  "sourceDirectory": "set-function-length/src",
+  "treeSha256": "69ff097f9f88df11df5279c44ece9fc47d2387c262165ea7b316df509bd4f24c"
+}

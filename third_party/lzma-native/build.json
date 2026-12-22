@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/lzma-native@8.0.6",
+  "sourceDirectory": "lzma-native/src",
+  "treeSha256": "d3bbdae12b350eff91449137157b47c0b484b6b7b73763c62fd0927deca8f20e"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-dispatch@3.0.2",
+  "sourceDirectory": "d3-dispatch/src",
+  "treeSha256": "262273f86687fb3dcf1a43e6cb18bf30acdf759b5b2e63e2606077c2945b645e"
+}

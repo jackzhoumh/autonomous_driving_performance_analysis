@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-checkbox@2.0.0",
+  "sourceDirectory": "rc-component-checkbox/src",
+  "treeSha256": "cefdc018d4aa8abc61a46ad04e5697bcba6e00805117f263fa32abc51cb54650"
+}

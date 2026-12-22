@@ -1,0 +1,15 @@
+{
+  "name": "hast-util-parse-selector",
+  "version": "4.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/syntax-tree/hast-util-parse-selector",
+  "revision": "d61860a994d741af3c7af3a644b6bb03e43cf6f1",
+  "distributions": [
+    "hast-util-parse-selector/distfiles/hast-util-parse-selector-4.0.0.tgz"
+  ],
+  "archiveSha256": "fc1965a0b22a5ce4dff2eeb1758f33f425d8f5091432e5e65f08b3f8118c6f97",
+  "archiveUrl": "https://codeload.github.com/syntax-tree/hast-util-parse-selector/tar.gz/d61860a994d741af3c7af3a644b6bb03e43cf6f1",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "hast-util-parse-selector/syntax-tree-hast-util-parse-selector-d61860a994d741af3c7af3a644b6bb03e43cf6f1.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

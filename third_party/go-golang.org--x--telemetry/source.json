@@ -1,0 +1,13 @@
+{
+  "name": "golang.org/x/telemetry",
+  "version": "v0.0.0-20260625142307-59b4966ccb57",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/golang.org/x/telemetry@v0.0.0-20260625142307-59b4966ccb57",
+  "revision": "v0.0.0-20260625142307-59b4966ccb57",
+  "goModule": "golang.org/x/telemetry",
+  "goSum": "h1:nwGZBCt+FnXUrGsj5vjzAsEmkcaFvd82BbOjECiFYZc=",
+  "goModSum": "h1:3AWMyWHS+caVoiEXpiq6+tzKA40J4vQT3MYr80ZtQpc=",
+  "archiveSha256": "0cac4b203e92822b443d210458e3a0d8a5e72e85018238f75f6db5dfe69c3eca",
+  "distributions": [],
+  "localArchive": "go-golang.org--x--telemetry/v0.0.0-20260625142307-59b4966ccb57.zip"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "d3-polygon",
+  "version": "3.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-polygon",
+  "revision": "cde6c67cb8e8638b3f77219c4316f38457937d34",
+  "distributions": [
+    "d3-polygon/distfiles/d3-polygon-3.0.2.tgz"
+  ],
+  "archiveSha256": "b289f677e11330b510cc1293fd7685f00337b86cd8bab00ef51bbe43a807ca8f",
+  "archiveUrl": "https://codeload.github.com/d3/d3-polygon/tar.gz/cde6c67cb8e8638b3f77219c4316f38457937d34",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-polygon/d3-d3-polygon-cde6c67cb8e8638b3f77219c4316f38457937d34.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

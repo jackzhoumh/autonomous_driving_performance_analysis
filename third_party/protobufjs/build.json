@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/protobufjs@8.8.1",
+  "sourceDirectory": "protobufjs/src",
+  "treeSha256": "c328c5410a5f4c94a046af4402e4be269e53257c030a1d6b8028e8c5456e7957"
+}

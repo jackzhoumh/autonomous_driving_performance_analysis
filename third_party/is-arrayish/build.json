@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-arrayish@0.3.4",
+  "sourceDirectory": "is-arrayish/src",
+  "treeSha256": "1aa2b1557945d80e462be93cc4d9f2fc4a2a33e38d6aa11f54de651cbf6a5767"
+}

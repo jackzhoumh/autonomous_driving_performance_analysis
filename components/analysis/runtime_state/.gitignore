@@ -1,0 +1,6 @@
+# 自定义状态机实验文件与转移证据本地调试转储
+*.custom.mmd
+*.custom.mermaid
+*.fsm-debug.json
+*.state.svg
+*.transitions.csv

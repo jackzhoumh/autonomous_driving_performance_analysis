@@ -1,0 +1,16 @@
+<section id="cilqrCostPage" class="panel page" hidden>
+  <h2>CiLQR分析</h2>
+  <p id="cilqrCostMeta" class="muted" role="status"></p>
+  <div class="row options">
+    <label>迭代轮次 <select id="cilqrIteration" data-jump="迭代轮次"></select></label>
+    <label>分项排序 <select id="cilqrCostSort"><option value="value">本轮代价降序</option><option value="change">变化量绝对值降序</option></select></label>
+    <span id="cilqrIterationState"></span>
+  </div>
+  <div class="row options cost-summary">
+    <span>Total Cost <strong id="cilqrTotal">—</strong></span>
+    <span id="cilqrDeltaSummary" hidden><span>较上一轮</span> <strong id="cilqrTotalDelta"></strong></span>
+    <span id="cilqrFinalSummary" hidden></span>
+  </div>
+  <p id="cilqrCostMismatch" role="status" hidden>分项之和与记录的 Total Cost 不一致。</p>
+  <div class="table-scroll cost-table" id="cilqrCostTable" data-jump="代价分项"></div>
+</section>

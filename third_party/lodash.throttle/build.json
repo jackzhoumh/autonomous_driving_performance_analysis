@@ -1,0 +1,7 @@
+{
+  "builder": "unresolved",
+  "reason": "A matching upstream revision for the standalone lodash.throttle 4.1.1 package was not established. The published package contains its readable index.js and license.",
+  "id": "vendor/lodash.throttle@4.1.1",
+  "sourceDirectory": "lodash.throttle/src",
+  "treeSha256": "5ccc157d9e01564540fb54eae399c1c1d72c422a953a226ef9102af3f18fcfa0"
+}

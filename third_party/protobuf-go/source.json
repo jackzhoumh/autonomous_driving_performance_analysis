@@ -1,0 +1,12 @@
+{
+  "name": "protobuf-go",
+  "version": "v1.36.6",
+  "kind": "upstream",
+  "origin": "https://google.golang.org/protobuf",
+  "revision": "v1.36.6",
+  "goModule": "google.golang.org/protobuf",
+  "distributions": [],
+  "archiveUrl": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.6.zip",
+  "localArchive": "protobuf-go/v1.36.6.zip",
+  "archiveSha256": "3294ac8ea5089b3c231351afaea4f012e8027a9beeb523bbf31dcb383cc0ab99"
+}

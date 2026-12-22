@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/hastscript@9.0.3",
+  "sourceDirectory": "hastscript/src",
+  "treeSha256": "3a2e71bf5dcf5c26ead8fa9b5c61b12975b4b747ba85e593c2de3ccdc0d7b560"
+}

@@ -1,0 +1,6 @@
+{
+  "builder": "source-rpm",
+  "id": "vendor/centos-gcc@4.8.5-44.el7",
+  "sourceDirectory": "centos-gcc/src",
+  "treeSha256": "46acdf5340aaef9afb617e7ff7f68e8de52fee3e6da37f0af4c634b207db4f71"
+}

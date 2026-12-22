@@ -1,0 +1,13 @@
+{
+  "name": "async-retry",
+  "version": "1.3.3",
+  "kind": "upstream",
+  "origin": "git+https://github.com/vercel/async-retry.git",
+  "revision": "9505be1f829ea297e7aff6c731ca3d5bd7052ed7",
+  "distributions": [
+    "async-retry/distfiles/async-retry-1.3.3.tgz"
+  ],
+  "archiveSha256": "3761a5b441f02012ab85a67805a315f0351377450bed3a05809f3f1751eeec5c",
+  "archiveUrl": "https://codeload.github.com/vercel/async-retry/tar.gz/9505be1f829ea297e7aff6c731ca3d5bd7052ed7",
+  "localArchive": "async-retry/source.tar.gz"
+}

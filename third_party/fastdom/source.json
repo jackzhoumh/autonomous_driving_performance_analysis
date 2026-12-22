@@ -1,0 +1,22 @@
+{
+  "name": "fastdom",
+  "version": "1.0.12",
+  "kind": "published-distribution",
+  "origin": "git://github.com/wilsonpage/fastdom.git",
+  "revision": "1.0.12",
+  "distributions": [
+    "fastdom/distfiles/fastdom-1.0.12.tgz"
+  ],
+  "archiveSha256": "15e452be64ae3661c3cc9d736524ebb689c23f162765d60741dcc518ec182265",
+  "archiveUrl": "https://registry.npmjs.org/fastdom/-/fastdom-1.0.12.tgz",
+  "sourceIssue": "The publisher commit returned HTTP 404. The inspected upstream package manifest declared 1.0.11. The distribution includes readable JavaScript.",
+  "licenseSource": {
+    "url": "https://registry.npmjs.org/fastdom/-/fastdom-1.0.12.tgz#README.md",
+    "sha256": "cd934e048592152bc2566009021659db990b707a19a834d902a59ba4a453ecec"
+  },
+  "upstreamCheck": {
+    "repository": "https://github.com/wilsonpage/fastdom",
+    "publisherCommit": "a7b9044d58952b970c8b918dcf0e7c8824ba0ff5",
+    "result": "unverified"
+  }
+}

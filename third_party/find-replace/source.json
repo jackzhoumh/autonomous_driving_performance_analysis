@@ -1,0 +1,15 @@
+{
+  "name": "find-replace",
+  "version": "3.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/75lb/find-replace",
+  "revision": "425934e672b9492ce97683d77884dcd6a46608bf",
+  "distributions": [
+    "find-replace/distfiles/find-replace-3.0.0.tgz"
+  ],
+  "archiveSha256": "c407276c37e47f6eeec98e66be3163edbffd71abddbcdae3bf38387646d0c3ce",
+  "archiveUrl": "https://codeload.github.com/75lb/find-replace/tar.gz/425934e672b9492ce97683d77884dcd6a46608bf",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "find-replace/75lb-find-replace-425934e672b9492ce97683d77884dcd6a46608bf.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

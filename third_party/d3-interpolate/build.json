@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-interpolate@3.0.2",
+  "sourceDirectory": "d3-interpolate/src",
+  "treeSha256": "39a53611143b91b939d73486a953858378649583275c0bab33bc2a9649d5d8d7"
+}

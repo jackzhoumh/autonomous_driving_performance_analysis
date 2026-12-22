@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/signal-exit@3.0.7",
+  "sourceDirectory": "signal-exit/src",
+  "treeSha256": "5404a1109a1b3977ad7f766ad4164c185c38fb2fb95f4fee4b33ca7e35268f96"
+}

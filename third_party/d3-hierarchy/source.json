@@ -1,0 +1,15 @@
+{
+  "name": "d3-hierarchy",
+  "version": "3.1.3",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-hierarchy",
+  "revision": "41f11f82647566c90150272210c50188dec4071b",
+  "distributions": [
+    "d3-hierarchy/distfiles/d3-hierarchy-3.1.3.tgz"
+  ],
+  "archiveSha256": "c33b8ffa3f1159e1c64e26deb7275a5ba8f13d42b8393fa7957b73b29f54e509",
+  "archiveUrl": "https://codeload.github.com/d3/d3-hierarchy/tar.gz/41f11f82647566c90150272210c50188dec4071b",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-hierarchy/d3-d3-hierarchy-41f11f82647566c90150272210c50188dec4071b.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

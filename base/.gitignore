@@ -1,0 +1,5 @@
+# 双语词条校对快照与 CSV 编码临时文件
+*.i18n-diff.json
+*.tmp.csv
+*.bak
+!i18n/product.json

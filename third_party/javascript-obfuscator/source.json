@@ -1,0 +1,13 @@
+{
+  "name": "javascript-obfuscator",
+  "version": "5.10.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/javascript-obfuscator/javascript-obfuscator.git",
+  "revision": "4db5ea3da717f8a4b1aafee6a8fabaeab1804659",
+  "distributions": [
+    "javascript-obfuscator/distfiles/javascript-obfuscator-5.10.1.tgz"
+  ],
+  "archiveSha256": "e7d55bd67985362a1a52c9a1e9952f86466b68a837e16f466c7a681f106658c5",
+  "archiveUrl": "https://codeload.github.com/javascript-obfuscator/javascript-obfuscator/tar.gz/4db5ea3da717f8a4b1aafee6a8fabaeab1804659",
+  "localArchive": "javascript-obfuscator/source.tar.gz"
+}

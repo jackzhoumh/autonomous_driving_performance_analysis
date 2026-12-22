@@ -1,0 +1,41 @@
+{
+  "name": "emscripten",
+  "version": "7.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/emscripten-core/emscripten",
+  "revision": "777e6e5db7b4990bcaeb1b9998ed642cc84e6629",
+  "distributions": [
+    null
+  ],
+  "archiveSha256": "80dc86d6a15382f234688fd491bd30692dc1c9f019c67563ae701176b9964d16",
+  "archiveUrl": "https://codeload.github.com/emscripten-core/emscripten/tar.gz/777e6e5db7b4990bcaeb1b9998ed642cc84e6629",
+  "submodules": [
+    "submodule.test/third_party/posixtestsuite.path test/third_party/posixtestsuite",
+    "submodule.test/third_party/googletest.path test/third_party/googletest",
+    "submodule.test/third_party/wasi-test-suite.path test/third_party/wasi-test-suite"
+  ],
+  "submoduleSources": {
+    "test/third_party/googletest": {
+      "url": "https://github.com/google/googletest",
+      "revision": "52eb8108c5bdec04579160ae17225d66034bd723",
+      "archiveUrl": "https://codeload.github.com/google/googletest/tar.gz/52eb8108c5bdec04579160ae17225d66034bd723",
+      "sha256": "745c55415660044610f7fcd3af7a6420d5de16a7dbb9ebfe2e131275676232be",
+      "localArchive": "emscripten/submodule-test-third_party-googletest.tar.gz"
+    },
+    "test/third_party/posixtestsuite": {
+      "url": "https://github.com/emscripten-core/posixtestsuite",
+      "revision": "85555325079ea362fa680bd2209c843cfe47e670",
+      "archiveUrl": "https://codeload.github.com/emscripten-core/posixtestsuite/tar.gz/85555325079ea362fa680bd2209c843cfe47e670",
+      "sha256": "df74046dc164ae8aa464dfa5fef33346007c1ceb7554f42c8e4aa74c4f42a3b7",
+      "localArchive": "emscripten/submodule-test-third_party-posixtestsuite.tar.gz"
+    },
+    "test/third_party/wasi-test-suite": {
+      "url": "https://github.com/khronosproject/wasi-test-suite",
+      "revision": "ac9371207fc61972a21d7d086074ca690a99d14d",
+      "archiveUrl": "https://codeload.github.com/khronosproject/wasi-test-suite/tar.gz/ac9371207fc61972a21d7d086074ca690a99d14d",
+      "sha256": "ff828004a19da3e8034fff789624a9881d50a9ef004ae5c0baddb3270a4e28a7",
+      "localArchive": "emscripten/submodule-test-third_party-wasi-test-suite.tar.gz"
+    }
+  },
+  "localArchive": "emscripten/source.tar.gz"
+}

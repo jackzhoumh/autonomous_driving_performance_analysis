@@ -1,0 +1,15 @@
+{
+  "name": "character-reference-invalid",
+  "version": "2.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/character-reference-invalid",
+  "revision": "5a7f96aefe96cab92f307d30e339e88822540d99",
+  "distributions": [
+    "character-reference-invalid/distfiles/character-reference-invalid-2.0.1.tgz"
+  ],
+  "archiveSha256": "c7c53e0a48655903fc18606a0c5993f744b164b020b3972345ca4adf9a1e1c81",
+  "archiveUrl": "https://codeload.github.com/wooorm/character-reference-invalid/tar.gz/5a7f96aefe96cab92f307d30e339e88822540d99",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "character-reference-invalid/wooorm-character-reference-invalid-5a7f96aefe96cab92f307d30e339e88822540d99.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

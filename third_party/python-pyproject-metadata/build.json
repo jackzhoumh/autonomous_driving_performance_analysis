@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-pyproject-metadata@0.12.1",
+  "sourceDirectory": "python-pyproject-metadata/src",
+  "treeSha256": "1638c6d64b5a6e05087614f9744bbbb5dd487ca5b8939fcb43d8972e1a8d09d3"
+}

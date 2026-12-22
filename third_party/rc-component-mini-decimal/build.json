@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-mini-decimal@1.1.4",
+  "sourceDirectory": "rc-component-mini-decimal/src",
+  "treeSha256": "42ae6244fc6237fe1220f349430087a513c49c670fb07f7138b89729bc55bf86"
+}

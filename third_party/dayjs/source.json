@@ -1,0 +1,16 @@
+{
+  "name": "dayjs",
+  "version": "1.11.23",
+  "kind": "upstream",
+  "origin": "https://github.com/iamkun/dayjs",
+  "revision": "4549b8d03307891143e8a50d39fcdab1f16f77cf",
+  "distributions": [
+    "dayjs/distfiles/dayjs-1.11.23.tgz"
+  ],
+  "archiveSha256": "7a1064a080ba9fdacb479f508c4e3dc5ed74cf4f20118d897c71bda345cb263c",
+  "archiveUrl": "https://codeload.github.com/iamkun/dayjs/tar.gz/4549b8d03307891143e8a50d39fcdab1f16f77cf",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "dayjs/iamkun-dayjs-4549b8d03307891143e8a50d39fcdab1f16f77cf.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "versionEvidence": "The npm publisher identifies this exact commit; the source package manifest declares 0.0.0-development."
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-progress@1.1.0",
+  "sourceDirectory": "rc-component-progress/src",
+  "treeSha256": "8be3ba9ebb52523dcfbb0d9b535bc9938c52e5c78043601b0d20dce962add82e"
+}

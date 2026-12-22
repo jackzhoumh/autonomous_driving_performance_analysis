@@ -1,0 +1,14 @@
+<section id="trajectoryPage" class="panel page"><div class="row"><h2>不同求解时刻的轨迹预览</h2><div class="row"><button id="pin">加入当前周期</button><button id="clearPins">清空叠加</button></div></div>
+  <div class="series-switches" data-jump="轨迹曲线选择">
+    <label class="series-item"><input id="fullPlanning" type="checkbox"><span class="series-name">显示完整规划（含历史拼接段）</span></label>
+    <label class="series-item"><input id="trajPlanning" type="checkbox" checked><span class="series-name">规划期望轨迹</span></label>
+    <label class="series-item"><input id="trajReference" type="checkbox" checked><span class="series-name">控制参考轨迹</span></label>
+    <label class="series-item"><input id="trajTarget" type="checkbox" checked><span class="series-name">控制目标轨迹</span></label>
+  </div>
+  <div id="pinList" data-jump="叠加周期" data-jump-content class="chips"></div><svg id="trajectoryChart" data-jump="平面轨迹图" aria-label="平面轨迹图"></svg><div id="trajectoryHover" class="hover">悬停查看轨迹点坐标。</div><div id="trajectoryLegend" class="legend"></div><div class="exports"><button id="trajectoryCsv">导出轨迹 CSV</button><button id="trajectorySvg">导出轨迹 SVG</button></div>
+  <section id="trajectoryComparison" aria-labelledby="trajectoryComparisonTitle" hidden>
+    <h3 id="trajectoryComparisonTitle">轨迹一致性比较</h3>
+    <p id="trajectoryComparisonScope" class="muted"></p>
+    <div class="table-scroll" role="region" aria-labelledby="trajectoryComparisonTitle" tabindex="0"><table><thead><tr><th scope="col">叠加周期</th><th scope="col">轨迹来源</th><th scope="col">主选 / 叠加来源质量</th><th scope="col">有效重叠时长（s）</th><th scope="col">有效时刻数</th><th scope="col">位置偏差 RMS（m）</th><th scope="col">最大位置偏差（m）</th></tr></thead><tbody id="trajectoryComparisonRows"></tbody></table></div>
+  </section>
+</section>

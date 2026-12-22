@@ -1,0 +1,13 @@
+{
+  "name": "heap-js",
+  "version": "2.7.1",
+  "kind": "upstream",
+  "origin": "git+ssh://git@github.com/ignlg/heap-js.git",
+  "revision": "41206f64eea8c771fb58c93b3c151e6ba627619b",
+  "distributions": [
+    "heap-js/distfiles/heap-js-2.7.1.tgz"
+  ],
+  "archiveSha256": "cd4dd8615f07570c4f1bf95f4394ba9154cba4298dff4787ac75784fe67ae0d3",
+  "archiveUrl": "https://codeload.github.com/ignlg/heap-js/tar.gz/41206f64eea8c771fb58c93b3c151e6ba627619b",
+  "localArchive": "heap-js/source.tar.gz"
+}

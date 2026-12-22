@@ -1,0 +1,13 @@
+{
+  "name": "is-callable",
+  "version": "1.2.7",
+  "kind": "upstream",
+  "origin": "git://github.com/inspect-js/is-callable.git",
+  "revision": "f23584dd25c26473e702e80a5e8e7e79e2a89aee",
+  "distributions": [
+    "is-callable/distfiles/is-callable-1.2.7.tgz"
+  ],
+  "archiveSha256": "b97b2d24766ca856e387b8126062463a30f854f61f3adf35bd00a04eb34a212c",
+  "archiveUrl": "https://codeload.github.com/inspect-js/is-callable/tar.gz/f23584dd25c26473e702e80a5e8e7e79e2a89aee",
+  "localArchive": "is-callable/source.tar.gz"
+}

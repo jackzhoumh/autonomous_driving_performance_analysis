@@ -1,0 +1,17 @@
+{
+  "name": "@antv/g-math",
+  "version": "3.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/antvis/g",
+  "revision": "89a517f161e783e64278a4f0d800850db6b5b420",
+  "distributions": [
+    "antv-g-math/distfiles/g-math-3.1.0.tgz"
+  ],
+  "archiveSha256": "4fab00aa74c831b816934945d26bd9a069fa79d9887ab3c26752f1cd33ec8ab9",
+  "archiveUrl": "https://codeload.github.com/antvis/g/tar.gz/89a517f161e783e64278a4f0d800850db6b5b420",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "antv-g-math/antvis-g-89a517f161e783e64278a4f0d800850db6b5b420.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "packages/g-math",
+  "versionEvidence": "The npm publisher identifies this exact commit; the source package manifest declares 1.2.0."
+}

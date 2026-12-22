@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/go-golang.org--x--telemetry@v0.0.0-20260625142307-59b4966ccb57",
+  "sourceDirectory": "go-golang.org--x--telemetry/src",
+  "treeSha256": "7ea18f2fb58aa3c9a9e503929eff4d4d137d8e8a27579e087f3022b73ca4a2e9"
+}

@@ -1,0 +1,6 @@
+{
+  "builder": "npm-source",
+  "id": "vendor/foxglove-tsconfig@3.2.0",
+  "sourceDirectory": "foxglove-tsconfig/src",
+  "treeSha256": "b686af6c976d9af8cf3b5229d17b11c12267dc7c39a02a55fd6d07d8f0dcc2ac"
+}

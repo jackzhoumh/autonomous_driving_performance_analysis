@@ -1,0 +1,15 @@
+{
+  "name": "zrender",
+  "version": "6.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/ecomfe/zrender",
+  "revision": "32b6686724832dcea026e9443d056ea216ed0ab2",
+  "distributions": [
+    "zrender/distfiles/zrender-6.1.0.tgz"
+  ],
+  "archiveSha256": "5767c553a5e3d914601bd6c50b16edc24981e45a78439f9b3f954403105ee439",
+  "archiveUrl": "https://codeload.github.com/ecomfe/zrender/tar.gz/32b6686724832dcea026e9443d056ea216ed0ab2",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "zrender/ecomfe-zrender-32b6686724832dcea026e9443d056ea216ed0ab2.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

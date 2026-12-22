@@ -1,0 +1,6 @@
+# 统计分析页区间误差、时序与频谱本地导出快照
+*.statistics.csv
+*.statistics.json
+*.spectrum.svg
+*.debug.svg
+!page.html

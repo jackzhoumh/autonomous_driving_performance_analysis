@@ -1,0 +1,17 @@
+{
+  "name": "@foxglove/tsconfig",
+  "version": "3.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/foxglove/tsconfig",
+  "revision": "6adc3b252e57a2274c341a90ced15671a8f8c89a",
+  "archiveUrl": "https://codeload.github.com/foxglove/tsconfig/tar.gz/6adc3b252e57a2274c341a90ced15671a8f8c89a",
+  "archiveSha256": "a81d8c7e22b4a15688eba7109f05e1309505d7fde3502ca670dfdc5fe0358f31",
+  "npmBuildDependency": true,
+  "distIntegrity": "sha512-oXSaL5bsvfCRB/3RJ3oQuIpVnvlc/RFNJAgVhZTKeUKGqS9z45/+bmBO5G/8MDZfb6Idoe+DXtkHHM0o2Gm6JA==",
+  "distUrl": "https://registry.npmjs.org/@foxglove/tsconfig/-/tsconfig-3.2.0.tgz",
+  "distributions": [
+    "foxglove-tsconfig/distfiles/tsconfig-3.2.0.tgz"
+  ],
+  "license": "MIT",
+  "localArchive": "foxglove-tsconfig/source.tar.gz"
+}

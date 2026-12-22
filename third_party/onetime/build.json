@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/onetime@5.1.2",
+  "sourceDirectory": "onetime/src",
+  "treeSha256": "4c30cb61f213da745ec3c34de7423eef1dd7f9c6f0c173210981522b08b980d3"
+}

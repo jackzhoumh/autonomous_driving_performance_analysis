@@ -1,0 +1,13 @@
+{
+  "name": "define-properties",
+  "version": "1.2.1",
+  "kind": "upstream",
+  "origin": "git://github.com/ljharb/define-properties.git",
+  "revision": "d7a4db30214eb06d3997dc3e662c11dfe95b25bd",
+  "distributions": [
+    "define-properties/distfiles/define-properties-1.2.1.tgz"
+  ],
+  "archiveSha256": "8c1f491ec60f357c3cb6cc8a736dde82678e4948218809354c9bd09c8e57bfb5",
+  "archiveUrl": "https://codeload.github.com/ljharb/define-properties/tar.gz/d7a4db30214eb06d3997dc3e662c11dfe95b25bd",
+  "localArchive": "define-properties/source.tar.gz"
+}

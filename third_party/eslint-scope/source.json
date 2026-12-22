@@ -1,0 +1,13 @@
+{
+  "name": "eslint-scope",
+  "version": "8.4.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/eslint/js.git",
+  "revision": "ab3d59382b03d03a4e57def3742f94da16d88738",
+  "distributions": [
+    "eslint-scope/distfiles/eslint-scope-8.4.0.tgz"
+  ],
+  "archiveSha256": "dfb930ff999b4712021442a3f252b700e352cb3e67e5653b4651001f9315b88d",
+  "archiveUrl": "https://codeload.github.com/eslint/js/tar.gz/ab3d59382b03d03a4e57def3742f94da16d88738",
+  "localArchive": "eslint-scope/source.tar.gz"
+}

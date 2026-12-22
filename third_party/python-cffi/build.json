@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-cffi@1.17.1",
+  "sourceDirectory": "python-cffi/src",
+  "treeSha256": "11d59af68f268eead75a5eb88e8e7c350353339f423ddb9c2e1185de8be361a0"
+}

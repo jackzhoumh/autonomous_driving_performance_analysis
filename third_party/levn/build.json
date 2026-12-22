@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/levn@0.3.0",
+  "sourceDirectory": "levn/src",
+  "treeSha256": "3edc563300a3d81cf06be8e68e653adc05a8bd026c1d1248897f61620840f8ca"
+}

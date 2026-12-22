@@ -1,0 +1,15 @@
+{
+  "name": "d3-chord",
+  "version": "3.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-chord",
+  "revision": "487069552ef1c0c21c8b663a0d9f1f13ab9a8041",
+  "distributions": [
+    "d3-chord/distfiles/d3-chord-3.0.2.tgz"
+  ],
+  "archiveSha256": "461b38170bdf219cf3c7c90f4de5bfadd081af7eac2d8fec06059de7a211e568",
+  "archiveUrl": "https://codeload.github.com/d3/d3-chord/tar.gz/487069552ef1c0c21c8b663a0d9f1f13ab9a8041",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-chord/d3-d3-chord-487069552ef1c0c21c8b663a0d9f1f13ab9a8041.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

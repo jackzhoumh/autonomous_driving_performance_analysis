@@ -1,0 +1,13 @@
+{
+  "name": "github.com/go-json-experiment/json",
+  "version": "v0.0.0-20260623181947-01eb4420fa68",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/github.com/go-json-experiment/json@v0.0.0-20260623181947-01eb4420fa68",
+  "revision": "v0.0.0-20260623181947-01eb4420fa68",
+  "goModule": "github.com/go-json-experiment/json",
+  "goSum": "h1:KZaTBSyshWX3MP5jukJcNSuXDQTO+rNpt0J564dX/eg=",
+  "goModSum": "h1:tphK2c80bpPhMOI4v6bIc2xWywPfbqi1Z06+RcrMkDg=",
+  "archiveSha256": "54e45770eb951a295e9c4613e8ab8dba929fe0e2b404a07d1f63447a895f750a",
+  "distributions": [],
+  "localArchive": "go-github.com--go-json-experiment--json/v0.0.0-20260623181947-01eb4420fa68.zip"
+}

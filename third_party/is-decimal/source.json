@@ -1,0 +1,15 @@
+{
+  "name": "is-decimal",
+  "version": "2.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/is-decimal",
+  "revision": "6ebcbb7ca2b61486f276c813ff4d7b6ab99b1961",
+  "distributions": [
+    "is-decimal/distfiles/is-decimal-2.0.1.tgz"
+  ],
+  "archiveSha256": "e02f44cdd189281d998f9e2192e5ec6a27c318c1aafbe6115a8b932c7c4c82f3",
+  "archiveUrl": "https://codeload.github.com/wooorm/is-decimal/tar.gz/6ebcbb7ca2b61486f276c813ff4d7b6ab99b1961",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "is-decimal/wooorm-is-decimal-6ebcbb7ca2b61486f276c813ff4d7b6ab99b1961.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

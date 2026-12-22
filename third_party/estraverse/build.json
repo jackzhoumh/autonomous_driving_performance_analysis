@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/estraverse@5.3.0",
+  "sourceDirectory": "estraverse/src",
+  "treeSha256": "1784162ccbd81725daaad3ac7b5dd7046bd415586d5df81cab12b9065a469195"
+}

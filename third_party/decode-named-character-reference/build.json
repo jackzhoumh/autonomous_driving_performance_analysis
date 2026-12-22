@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/decode-named-character-reference@1.3.0",
+  "sourceDirectory": "decode-named-character-reference/src",
+  "treeSha256": "702330e877c4646d637923894745b94df9e90089453a1f22b69060e6704dba8a"
+}

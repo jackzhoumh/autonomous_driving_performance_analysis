@@ -1,0 +1,15 @@
+{
+  "name": "d3-array",
+  "version": "3.2.5",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-array",
+  "revision": "24c015e4d894ee44af6cf6a2cc9e300b1885b0d9",
+  "distributions": [
+    "d3-array/distfiles/d3-array-3.2.5.tgz"
+  ],
+  "archiveSha256": "e73327fbf2279f9f7ae308a6c424fda23a0bfee4b2581a00c1c8aebdf8cbf4ad",
+  "archiveUrl": "https://codeload.github.com/d3/d3-array/tar.gz/24c015e4d894ee44af6cf6a2cc9e300b1885b0d9",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-array/d3-d3-array-24c015e4d894ee44af6cf6a2cc9e300b1885b0d9.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

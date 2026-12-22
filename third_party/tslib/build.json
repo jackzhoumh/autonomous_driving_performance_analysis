@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/tslib@2.9.1",
+  "sourceDirectory": "tslib/src",
+  "treeSha256": "b3de05e8feed0034594d4b2dd769105dc853aab941422dbabbf8c15aae6ba1c8"
+}

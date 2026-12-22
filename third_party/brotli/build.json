@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/brotli@2.1.0",
+  "sourceDirectory": "brotli/src",
+  "treeSha256": "0eb9c3ce8a0804567749da681b69144a8f729d3ca5f2e9b76b7ed0c633e14801"
+}

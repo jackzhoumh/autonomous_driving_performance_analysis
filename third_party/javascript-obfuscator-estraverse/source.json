@@ -1,0 +1,13 @@
+{
+  "name": "@javascript-obfuscator/estraverse",
+  "version": "5.4.0",
+  "kind": "upstream",
+  "origin": "git+ssh://git@github.com/estools/estraverse.git",
+  "revision": "0adc9e4977d30aae93c87bcd57b9f99c1b3e209b",
+  "distributions": [
+    "javascript-obfuscator-estraverse/distfiles/estraverse-5.4.0.tgz"
+  ],
+  "archiveSha256": "6bd6ac0c0c450b01e67d8fc2be7302b8b577c441cf032c6fba3def83b671912d",
+  "archiveUrl": "https://codeload.github.com/estools/estraverse/tar.gz/0adc9e4977d30aae93c87bcd57b9f99c1b3e209b",
+  "localArchive": "javascript-obfuscator-estraverse/source.tar.gz"
+}

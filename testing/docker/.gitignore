@@ -1,0 +1,19 @@
+# 跨平台验证容器本地镜像归档、Windows 评估 ISO/虚拟磁盘与回放可执行文件
+__pycache__/
+*.py[cod]
+*.iso
+*.qcow2
+*.img
+*.raw
+*.vfd
+*.vhd
+*.vhdx
+*.tar.zst
+inputs.zip
+inputs.json
+ADPAIN.TAG
+*.credentials*
+*.passwd*
+solver-replay
+solver-replay.exe
+!windows-unattend.xml

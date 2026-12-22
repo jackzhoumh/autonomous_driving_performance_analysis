@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-wrapt@1.17.3",
+  "sourceDirectory": "python-wrapt/src",
+  "treeSha256": "91fb6665b16cb10aafa7cec970aaf2efd241a3ba78969789e916d86a516086be"
+}

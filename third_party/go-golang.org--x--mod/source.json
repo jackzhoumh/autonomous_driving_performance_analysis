@@ -1,0 +1,13 @@
+{
+  "name": "golang.org/x/mod",
+  "version": "v0.37.0",
+  "kind": "upstream",
+  "origin": "https://pkg.go.dev/golang.org/x/mod@v0.37.0",
+  "revision": "v0.37.0",
+  "goModule": "golang.org/x/mod",
+  "goSum": "h1:vF1DjpVEshcIqoEaauuHebaLk1O1forxjxBaVn884JQ=",
+  "goModSum": "h1:m8S8VeM9r4dzDwjrKO0a1sZP3YjeMamRRlD+fmR2Q/0=",
+  "archiveSha256": "91e8e4e9b74a8706dae808b66538d4ab22befd00c11f34134eb97ff572d52e85",
+  "distributions": [],
+  "localArchive": "go-golang.org--x--mod/v0.37.0.zip"
+}

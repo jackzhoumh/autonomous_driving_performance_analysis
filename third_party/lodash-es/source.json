@@ -1,0 +1,15 @@
+{
+  "name": "lodash-es",
+  "version": "4.18.1",
+  "kind": "upstream",
+  "origin": "https://github.com/lodash/lodash",
+  "revision": "d85490ebfb8f49ddc1eab84892aa33a3ef547894",
+  "distributions": [
+    "lodash-es/distfiles/lodash-es-4.18.1.tgz"
+  ],
+  "archiveSha256": "7675816b884b2d53aee1b31f09693dea0d4d8ca181138b20c8c44269fc6a4db1",
+  "archiveUrl": "https://codeload.github.com/lodash/lodash/tar.gz/d85490ebfb8f49ddc1eab84892aa33a3ef547894",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "lodash-es/lodash-lodash-d85490ebfb8f49ddc1eab84892aa33a3ef547894.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

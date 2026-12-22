@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/shebang-command@2.0.0",
+  "sourceDirectory": "shebang-command/src",
+  "treeSha256": "66ef459b82c89ba9295c552fea826d6827fc954d2504a89df96aeb62163a6d5d"
+}

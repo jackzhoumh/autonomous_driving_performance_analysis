@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/container/libraries/common",
+  "id": "vendor/inversifyjs-common@1.5.2",
+  "sourceDirectory": "inversifyjs-common/src",
+  "treeSha256": "0d01ba200aec1e65b85a98acef31f2d9a86eb072789cb6b7761f825bbd430eb3"
+}

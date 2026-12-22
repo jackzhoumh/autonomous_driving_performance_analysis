@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-protobuf@5.29.6",
+  "sourceDirectory": "python-protobuf/src",
+  "treeSha256": "3696fe056d9c0b797d8cbd40d009fef1450fc0f9bfe7c0fd9905a7ccf773913f"
+}

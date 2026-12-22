@@ -1,0 +1,16 @@
+{
+  "name": "hachure-fill",
+  "version": "0.5.2",
+  "kind": "upstream",
+  "origin": "https://github.com/pshihn/hachure-fill",
+  "revision": "2083be6f7e6c814dc6a8c2c88a7823827566504e",
+  "distributions": [
+    "hachure-fill/distfiles/hachure-fill-0.5.2.tgz"
+  ],
+  "archiveSha256": "3612e2d5970bde550458b8e6b55082d2a46c263f256eb02337a050e865f33f76",
+  "archiveUrl": "https://codeload.github.com/pshihn/hachure-fill/tar.gz/2083be6f7e6c814dc6a8c2c88a7823827566504e",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "hachure-fill/pshihn-hachure-fill-2083be6f7e6c814dc6a8c2c88a7823827566504e.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "versionEvidence": "The npm publisher identifies this exact commit; the source package manifest declares 0.5.1."
+}

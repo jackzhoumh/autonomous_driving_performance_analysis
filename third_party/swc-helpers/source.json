@@ -1,0 +1,13 @@
+{
+  "name": "@swc/helpers",
+  "version": "0.5.24",
+  "kind": "published-distribution",
+  "origin": "git+https://github.com/swc-project/swc.git",
+  "revision": "0.5.24",
+  "distributions": [
+    "swc-helpers/distfiles/helpers-0.5.24.tgz"
+  ],
+  "archiveSha256": "2b71d8e442125cbbd03acde46127674fbe36a22358440f96181e2c8213e50e32",
+  "archiveUrl": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.24.tgz",
+  "sourceIssue": "Expanded npm release; independent upstream rebuild not verified."
+}

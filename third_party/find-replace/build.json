@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/find-replace@3.0.0",
+  "sourceDirectory": "find-replace/src",
+  "treeSha256": "56ac45ed03a29f68feda511b59d4baefebcd0fc036c1490d510fe27850cc8b0f"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "pyparsing",
+  "version": "3.3.3",
+  "kind": "upstream",
+  "origin": "https://pypi.org/project/pyparsing",
+  "revision": "3.3.3",
+  "archiveUrl": "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz",
+  "archiveSha256": "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36",
+  "localArchive": "python-pyparsing/pyparsing-3.3.3.tar.gz",
+  "distributions": [
+    "python-pyparsing/distfiles/pyparsing-3.3.3-py3-none-any.whl"
+  ],
+  "purpose": "offline solver generation"
+}

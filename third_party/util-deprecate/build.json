@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/util-deprecate@1.0.2",
+  "sourceDirectory": "util-deprecate/src",
+  "treeSha256": "a2692753789a9ff416a93dc947dc9ac78e16190e15d876f9212f2c0f5522eef3"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "mimic-fn",
+  "version": "2.1.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/sindresorhus/mimic-fn.git",
+  "revision": "d29f5387f4c19814a042d03a780ff4481ceac5a3",
+  "distributions": [
+    "mimic-fn/distfiles/mimic-fn-2.1.0.tgz"
+  ],
+  "archiveSha256": "dc4e706d460f6dedd34319c24262ed1b07312f73b082be8b8ab31d666b635b99",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/mimic-fn/tar.gz/d29f5387f4c19814a042d03a780ff4481ceac5a3",
+  "localArchive": "mimic-fn/source.tar.gz"
+}

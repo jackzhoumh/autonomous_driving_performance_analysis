@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/flatbuffers@24.12.23",
+  "sourceDirectory": "flatbuffers/src",
+  "treeSha256": "69df5d03f733ce4a1f4aa9d5fa52b3e3ba939d79448ad54500e8303de320443c"
+}

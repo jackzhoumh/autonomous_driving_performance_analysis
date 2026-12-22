@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/typical@7.3.0",
+  "sourceDirectory": "typical/src",
+  "treeSha256": "199b5c8a03da40dbbf29315e542beb43ea44cc9ddd74149eb805a932eb61e169"
+}

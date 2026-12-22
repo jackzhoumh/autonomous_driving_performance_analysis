@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-beniget@0.4.2.post1",
+  "sourceDirectory": "python-beniget/src",
+  "treeSha256": "f06e707c019bb5d08b55f6ef272c9b97e35bf8cd83c477f2b118ce49c2f7abf4"
+}

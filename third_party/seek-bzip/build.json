@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/seek-bzip@2.0.0",
+  "sourceDirectory": "seek-bzip/src",
+  "treeSha256": "c18f8b4f593813a83238f6c89b3c0274f93f7cc34ccd80981a5afb2d08434c47"
+}

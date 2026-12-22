@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/protobuf",
+  "id": "vendor/bufbuild-protobuf@2.17.0",
+  "sourceDirectory": "bufbuild-protobuf/src",
+  "treeSha256": "9f768a2195f4184893cb1b7358057fd75b736c3094c3fc272b06eca87ceaffa8"
+}

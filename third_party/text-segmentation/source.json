@@ -1,0 +1,15 @@
+{
+  "name": "text-segmentation",
+  "version": "1.0.3",
+  "kind": "upstream",
+  "origin": "https://github.com/niklasvh/text-segmentation",
+  "revision": "07df57329c2a5ce53a10d7a6e57752f5b59e1c02",
+  "distributions": [
+    "text-segmentation/distfiles/text-segmentation-1.0.3.tgz"
+  ],
+  "archiveSha256": "b658e2429aebeac44aecdef290e2ea7ae3f765a9ab1959af63afd6c2cdd8dbad",
+  "archiveUrl": "https://codeload.github.com/niklasvh/text-segmentation/tar.gz/07df57329c2a5ce53a10d7a6e57752f5b59e1c02",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "text-segmentation/niklasvh-text-segmentation-07df57329c2a5ce53a10d7a6e57752f5b59e1c02.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

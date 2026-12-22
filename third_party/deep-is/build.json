@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/deep-is@0.1.4",
+  "sourceDirectory": "deep-is/src",
+  "treeSha256": "b7c8de93ba9ae7359acb129c2a0910cec1b5cd160155266372b917282de26d09"
+}

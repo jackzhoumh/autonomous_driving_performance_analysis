@@ -1,0 +1,20 @@
+{
+  "kind": "upstream",
+  "name": "scipy-openblas-libs",
+  "version": "0.3.33.112.0",
+  "revision": "befbe32a3783db3e9cfd1a9e68f5d8212a1bf8de",
+  "archiveSha256": "def9341f6d5947a7361c3fe95e999628910196727dfe187cea29aa424aad9801",
+  "archiveUrl": "https://codeload.github.com/MacPython/openblas-libs/tar.gz/befbe32a3783db3e9cfd1a9e68f5d8212a1bf8de",
+  "origin": "https://codeload.github.com/MacPython/openblas-libs/tar.gz/befbe32a3783db3e9cfd1a9e68f5d8212a1bf8de",
+  "distributions": [],
+  "submoduleSources": {
+    "OpenBLAS": {
+      "url": "https://github.com/xianyi/OpenBLAS.git",
+      "revision": "9bdf051b96e956f848dfcef89c23e1993b0e1b3e",
+      "archiveUrl": "https://codeload.github.com/xianyi/OpenBLAS/tar.gz/9bdf051b96e956f848dfcef89c23e1993b0e1b3e",
+      "sha256": "c2cb4ccf65724f363b58bc96e9b68f661a56ea6da048fdb5dbe65997f48d2ac4",
+      "localArchive": "scipy-openblas-libs/submodule-OpenBLAS.tar.gz"
+    }
+  },
+  "localArchive": "scipy-openblas-libs/source.tar.gz"
+}

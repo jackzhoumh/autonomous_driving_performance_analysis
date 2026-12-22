@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-casadi@3.7.2",
+  "sourceDirectory": "python-casadi/src",
+  "treeSha256": "b173294ca93a035fd6746e52ed356574a86862dd3bfde10ca86a3754647f0747"
+}

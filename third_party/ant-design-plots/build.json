@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/plots",
+  "id": "vendor/ant-design-plots@2.6.8",
+  "sourceDirectory": "ant-design-plots/src",
+  "treeSha256": "9006e22f38896e990659da4441767b18f20d8b5eaa1824952488d07371c06759"
+}

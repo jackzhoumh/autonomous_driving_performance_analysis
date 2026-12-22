@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/flru@1.0.2",
+  "sourceDirectory": "flru/src",
+  "treeSha256": "bcfc08d2eca974e515509d328307faf0e5ca4964a8869f84ef4c966ae7a48633"
+}

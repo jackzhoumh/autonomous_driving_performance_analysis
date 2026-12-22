@@ -1,0 +1,15 @@
+{
+  "name": "d3-scale-chromatic",
+  "version": "3.1.1",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-scale-chromatic",
+  "revision": "cce6eb39317f0bb71a1b243ef6a4861cd5ce4733",
+  "distributions": [
+    "d3-scale-chromatic/distfiles/d3-scale-chromatic-3.1.1.tgz"
+  ],
+  "archiveSha256": "86e7474d8c3a255bce828082904c90d2fb71b27eab9784706466a18f70c7aec7",
+  "archiveUrl": "https://codeload.github.com/d3/d3-scale-chromatic/tar.gz/cce6eb39317f0bb71a1b243ef6a4861cd5ce4733",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-scale-chromatic/d3-d3-scale-chromatic-cce6eb39317f0bb71a1b243ef6a4861cd5ce4733.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

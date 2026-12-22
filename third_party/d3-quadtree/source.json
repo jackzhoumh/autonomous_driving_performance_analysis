@@ -1,0 +1,15 @@
+{
+  "name": "d3-quadtree",
+  "version": "3.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-quadtree",
+  "revision": "3dcc6fa10198186ad60e7460c56190c37b45863d",
+  "distributions": [
+    "d3-quadtree/distfiles/d3-quadtree-3.0.2.tgz"
+  ],
+  "archiveSha256": "624be7e7f09d7dc70533444ef947abc35f92f851e0480b7a986c90f6ff772abe",
+  "archiveUrl": "https://codeload.github.com/d3/d3-quadtree/tar.gz/3dcc6fa10198186ad60e7460c56190c37b45863d",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-quadtree/d3-d3-quadtree-3dcc6fa10198186ad60e7460c56190c37b45863d.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

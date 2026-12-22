@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/core",
+  "id": "vendor/dnd-kit-core@6.3.1",
+  "sourceDirectory": "dnd-kit-core/src",
+  "treeSha256": "c95f9189a8576b00fdaff5f67c6fff05552e15e537bed24253e4bd553c670174"
+}

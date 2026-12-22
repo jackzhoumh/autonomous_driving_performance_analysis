@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/balanced-match@4.0.4",
+  "sourceDirectory": "balanced-match/src",
+  "treeSha256": "3342a8178afe3aade7d3f1ad6dcecdae4a94ddf3f7ef889a6b3ff3edfe2ec2c2"
+}

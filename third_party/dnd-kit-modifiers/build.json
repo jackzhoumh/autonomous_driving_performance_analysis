@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/modifiers",
+  "id": "vendor/dnd-kit-modifiers@9.0.0",
+  "sourceDirectory": "dnd-kit-modifiers/src",
+  "treeSha256": "d69afd516225a18da253bf28cd1a79f9310f05ded208a82e98270c32c1aaf74b"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@ant-design/plots",
+  "version": "2.6.8",
+  "kind": "upstream",
+  "origin": "https://github.com/ant-design/ant-design-charts",
+  "revision": "e2e29557f65bfc4c091d5e72c2c9e515096c0160",
+  "distributions": [
+    "ant-design-plots/distfiles/plots-2.6.8.tgz"
+  ],
+  "archiveSha256": "13028faa41501ed0b738ed884ea16d9c725aa7f591d505daaafe15028f58296e",
+  "archiveUrl": "https://codeload.github.com/ant-design/ant-design-charts/tar.gz/e2e29557f65bfc4c091d5e72c2c9e515096c0160",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "licenseSource": {
+    "sameUpstreamProject": "git+https://github.com/ant-design/ant-design-charts",
+    "file": "ant-design-charts-util/LICENSE",
+    "sha256": "e8b861daa8ac239e48e37de3cff89a04be7aed1f0ea2f7b30256fbe93b33697b"
+  },
+  "localArchive": "ant-design-plots/ant-design-ant-design-charts-e2e29557f65bfc4c091d5e72c2c9e515096c0160.tar.gz",
+  "revisionEvidence": "release commit bumping package.json to 2.6.8",
+  "subdirectory": "packages/plots"
+}

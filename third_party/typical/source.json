@@ -1,0 +1,15 @@
+{
+  "name": "typical",
+  "version": "7.3.0",
+  "kind": "upstream",
+  "origin": "https://github.com/75lb/typical",
+  "revision": "4e9e9e2f50c25d880f5bf265761605330e17d9e0",
+  "distributions": [
+    "typical/distfiles/typical-7.3.0.tgz"
+  ],
+  "archiveSha256": "af4808ab8f335767a043ecc8bd54dbe91a8e086a35559d249b45ca72e850a20b",
+  "archiveUrl": "https://codeload.github.com/75lb/typical/tar.gz/4e9e9e2f50c25d880f5bf265761605330e17d9e0",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "typical/75lb-typical-4e9e9e2f50c25d880f5bf265761605330e17d9e0.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

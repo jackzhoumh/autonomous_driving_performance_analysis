@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/which@2.0.2",
+  "sourceDirectory": "which/src",
+  "treeSha256": "9e814e1c13c2ba9bbf9801902b514825152eee2cc9be8aaffb0b625b9d44b34b"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "eventemitter3",
+  "version": "5.0.4",
+  "kind": "upstream",
+  "origin": "https://github.com/primus/eventemitter3",
+  "revision": "b0144e940ace8add8f335a8adfbed9284eb419f3",
+  "distributions": [
+    "eventemitter3/distfiles/eventemitter3-5.0.4.tgz"
+  ],
+  "archiveSha256": "0b2f6eba57fb6224bcb90d3ed38d9c1804df8279e7d670eca54f55fcff9da3b4",
+  "archiveUrl": "https://codeload.github.com/primus/eventemitter3/tar.gz/b0144e940ace8add8f335a8adfbed9284eb419f3",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "eventemitter3/primus-eventemitter3-b0144e940ace8add8f335a8adfbed9284eb419f3.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

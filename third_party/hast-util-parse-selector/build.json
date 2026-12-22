@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/hast-util-parse-selector@4.0.0",
+  "sourceDirectory": "hast-util-parse-selector/src",
+  "treeSha256": "6fcb8c94c48030bd2779d35c9af4a43450b982623a235d8f8ee33076d0a6c047"
+}

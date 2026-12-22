@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-kiwisolver@1.5.1",
+  "sourceDirectory": "python-kiwisolver/src",
+  "treeSha256": "879815f07de1bb2daef68262df924ee08e6ce6c53d3fb75b8e6b98c5e822cf2e"
+}

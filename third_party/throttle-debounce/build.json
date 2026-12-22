@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/throttle-debounce@5.0.2",
+  "sourceDirectory": "throttle-debounce/src",
+  "treeSha256": "198805a03747f72dd325ded133f36d017f3d6d68541cbe67531faa7df8bc670c"
+}

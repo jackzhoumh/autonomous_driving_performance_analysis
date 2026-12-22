@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/layout-base@2.0.1",
+  "sourceDirectory": "layout-base/src",
+  "treeSha256": "ea9d6670fbe73d0701b78798beffcb0077001559ef197d1571787a3ee0b8c217"
+}

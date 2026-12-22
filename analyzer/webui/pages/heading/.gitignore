@@ -1,0 +1,5 @@
+# 航向序列页八条航向曲线本地导出快照
+*.heading.csv
+*.heading.svg
+*.debug.svg
+!page.html

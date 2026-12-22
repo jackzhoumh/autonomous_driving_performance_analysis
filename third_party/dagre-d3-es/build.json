@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/dagre-d3-es@7.0.14",
+  "sourceDirectory": "dagre-d3-es/src",
+  "treeSha256": "9a8b7596538a6d54fed348b2dce22062ab91105884334e908015052271229f05"
+}

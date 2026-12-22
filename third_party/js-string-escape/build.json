@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/js-string-escape@1.0.1",
+  "sourceDirectory": "js-string-escape/src",
+  "treeSha256": "2da2c82a9231c6d690dacb4cec7f9a20f1ac75d94fc013f26a937007f4e33e53"
+}

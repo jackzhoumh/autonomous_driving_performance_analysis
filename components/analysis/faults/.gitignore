@@ -1,0 +1,6 @@
+# 分级 MPC 诊断槽位、阻断筛选与消息树本地导出快照
+*.faults.csv
+*.faults.json
+*.diagnostics-dump.json
+*.tree-dump.json
+*.tmp.csv

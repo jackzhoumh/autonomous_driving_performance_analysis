@@ -1,0 +1,15 @@
+{
+  "name": "uuid",
+  "version": "14.0.3",
+  "kind": "upstream",
+  "origin": "https://github.com/uuidjs/uuid",
+  "revision": "993ff7b64a289ef7f921ccafc8bb98ef9461d214",
+  "distributions": [
+    "uuid/distfiles/uuid-14.0.3.tgz"
+  ],
+  "archiveSha256": "51f07a48d4f185451e55322d25d63d9cd740f19b90c4c302f8103c730fae0baf",
+  "archiveUrl": "https://codeload.github.com/uuidjs/uuid/tar.gz/993ff7b64a289ef7f921ccafc8bb98ef9461d214",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "uuid/uuidjs-uuid-993ff7b64a289ef7f921ccafc8bb98ef9461d214.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

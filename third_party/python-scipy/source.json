@@ -1,0 +1,19 @@
+{
+  "name": "scipy",
+  "version": "1.18.0",
+  "kind": "upstream",
+  "origin": {
+    "documentation": "https://docs.scipy.org/doc/scipy/",
+    "download": "https://github.com/scipy/scipy/releases",
+    "homepage": "https://scipy.org/",
+    "source": "https://github.com/scipy/scipy",
+    "tracker": "https://github.com/scipy/scipy/issues"
+  },
+  "revision": null,
+  "distributions": [
+    "python-scipy/distfiles/scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  ],
+  "archiveSha256": "67b2ad2ad54c72ca6d04975a9b2df8c3638c34ddd5b28738e94fc2b57929d378",
+  "archiveUrl": "https://files.pythonhosted.org/packages/a7/25/c2700dfaf6442b4effaa91af24ebce5dc9d31bb4a69706313aae70d72cd0/scipy-1.18.0.tar.gz",
+  "localArchive": "python-scipy/scipy-1.18.0.tar.gz"
+}

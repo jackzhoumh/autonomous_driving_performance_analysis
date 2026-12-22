@@ -1,0 +1,15 @@
+{
+  "name": "refractor",
+  "version": "5.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/refractor",
+  "revision": "ed824ac801ef4bb5b25f73a4bcd6ce46b7eec8c9",
+  "distributions": [
+    "refractor/distfiles/refractor-5.0.0.tgz"
+  ],
+  "archiveSha256": "5c1786ae03fc6fe09b68a9f2a5501dd5093f5cd5b6675824ad1b3c53146f52fc",
+  "archiveUrl": "https://codeload.github.com/wooorm/refractor/tar.gz/ed824ac801ef4bb5b25f73a4bcd6ce46b7eec8c9",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "refractor/wooorm-refractor-ed824ac801ef4bb5b25f73a4bcd6ce46b7eec8c9.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

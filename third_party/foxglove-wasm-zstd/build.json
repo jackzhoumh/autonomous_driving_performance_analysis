@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "wasmZstd": true,
+  "id": "vendor/foxglove-wasm-zstd@1.0.1",
+  "sourceDirectory": "foxglove-wasm-zstd/src",
+  "treeSha256": "508d3720bdb0640b5728ea6f8f1fcd602b1cead0f78517e8950580947f91fa7e"
+}

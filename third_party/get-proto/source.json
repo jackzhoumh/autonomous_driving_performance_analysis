@@ -1,0 +1,13 @@
+{
+  "name": "get-proto",
+  "version": "1.0.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/ljharb/get-proto.git",
+  "revision": "1b92a72e80c026d391589a807272c50469d37c43",
+  "distributions": [
+    "get-proto/distfiles/get-proto-1.0.1.tgz"
+  ],
+  "archiveSha256": "b6ec7df180792eac1e5d6c35a944bd29090d49d2d6068a1137347b9c4f68485d",
+  "archiveUrl": "https://codeload.github.com/ljharb/get-proto/tar.gz/1b92a72e80c026d391589a807272c50469d37c43",
+  "localArchive": "get-proto/source.tar.gz"
+}

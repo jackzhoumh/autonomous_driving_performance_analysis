@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "vendor/python-lz4@4.4.5",
+  "sourceDirectory": "python-lz4/src",
+  "treeSha256": "7c28168a38bbfaa02cc5acd0984d0272830f0873ea567c497832405efde858ed"
+}

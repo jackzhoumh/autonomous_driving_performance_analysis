@@ -1,0 +1,13 @@
+{
+  "name": "has-tostringtag",
+  "version": "1.0.2",
+  "kind": "upstream",
+  "origin": "git+https://github.com/inspect-js/has-tostringtag.git",
+  "revision": "690da6a3afbddcf018aa162c42869dcf4f8375f1",
+  "distributions": [
+    "has-tostringtag/distfiles/has-tostringtag-1.0.2.tgz"
+  ],
+  "archiveSha256": "d119bb6849b7a8dbba5cd0f95b5bea1e80a0fe83ae9bda480c58d79dd1238971",
+  "archiveUrl": "https://codeload.github.com/inspect-js/has-tostringtag/tar.gz/690da6a3afbddcf018aa162c42869dcf4f8375f1",
+  "localArchive": "has-tostringtag/source.tar.gz"
+}

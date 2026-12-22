@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/wordwrapjs@5.1.1",
+  "sourceDirectory": "wordwrapjs/src",
+  "treeSha256": "e3457bd795d48252fe5a2d39889dd71ba7fe7633b9bf00f83f4c683101e31110"
+}

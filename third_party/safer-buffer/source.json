@@ -1,0 +1,15 @@
+{
+  "name": "safer-buffer",
+  "version": "2.1.2",
+  "kind": "upstream",
+  "origin": "https://github.com/ChALkeR/safer-buffer",
+  "revision": "e8ac214944eda30e1e6c6b7d7e7f6a21cf7dce7c",
+  "distributions": [
+    "safer-buffer/distfiles/safer-buffer-2.1.2.tgz"
+  ],
+  "archiveSha256": "cf79502a0beeed72025333b14c355b60441a1ae51ef2d8a112aeb4859664c741",
+  "archiveUrl": "https://codeload.github.com/ChALkeR/safer-buffer/tar.gz/e8ac214944eda30e1e6c6b7d7e7f6a21cf7dce7c",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "safer-buffer/ChALkeR-safer-buffer-e8ac214944eda30e1e6c6b7d7e7f6a21cf7dce7c.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

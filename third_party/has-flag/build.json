@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/has-flag@4.0.0",
+  "sourceDirectory": "has-flag/src",
+  "treeSha256": "f3690361afe38c908779dd55e6eb8201ae7b73b9c37ee8e0b68cee4296dfa55f"
+}

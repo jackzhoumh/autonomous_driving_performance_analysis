@@ -1,0 +1,23 @@
+<section id="headingPage" class="panel page" hidden>
+  <div class="row">
+    <h2>当前周期的完整航向序列</h2>
+    <div class="row">
+      <button id="showAll">全部显示</button><button id="hideAll">全部关闭</button>
+      <button id="bodyOnly">仅车身</button><button id="travelOnly">仅轨迹</button><button id="roadOnly">仅道路</button>
+    </div>
+  </div>
+  <div id="seriesSwitches" data-jump="航向曲线选择" class="series-switches"></div>
+  <div id="roadMapControls" class="road-controls">
+    <input id="roadMapFile" type="file" accept=".bin" hidden aria-label="导入地图">
+    <div class="row"><button id="roadImport">导入地图</button><button id="roadRemove">移除地图</button></div>
+    <span id="roadMapStatus" class="muted" role="status"></span>
+  </div>
+  <label id="roadMethodControls" class="road-controls">参考线取值方式
+    <select id="roadMethod"><option value="start">规划段首取值</option><option value="interpolate">连续角度插值</option></select>
+  </label>
+  <label class="xy-fill"><input id="estimateTargetTravel" type="checkbox">用平面轨迹切线补齐缺失节点</label>
+  <svg id="headingChart" data-jump="航向序列图" aria-label="航向序列图"></svg>
+  <div id="headingHover" class="hover"></div>
+  <div class="row exports"><button id="headingCsv">导出全部序列 CSV</button><button id="headingSvg">导出可见曲线 SVG</button></div>
+  <div id="notes" data-jump="航向来源说明" data-jump-content class="notes"></div>
+</section>

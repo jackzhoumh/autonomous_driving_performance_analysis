@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/xz-decompress@0.2.3",
+  "sourceDirectory": "xz-decompress/src",
+  "treeSha256": "7dc1f479ef63cb639e7c6a758e2db7146381b47ac2a86d6b0987c7636e6f586f"
+}

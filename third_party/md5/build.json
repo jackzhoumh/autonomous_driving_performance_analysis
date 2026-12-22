@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/md5@2.3.0",
+  "sourceDirectory": "md5/src",
+  "treeSha256": "c7eba4ea97a10c5fc074fdf027d2c75baf1e1db5631ea08ec7d9bd19692cb87c"
+}

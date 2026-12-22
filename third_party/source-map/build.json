@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/source-map@0.6.1",
+  "sourceDirectory": "source-map/src",
+  "treeSha256": "8a7e90bc5d0b145d08eed5a85e74e4d23379cfa16a9c1dd0b4755732ed7b362c"
+}

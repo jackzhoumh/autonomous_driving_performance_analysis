@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/picocolors@1.1.1",
+  "sourceDirectory": "picocolors/src",
+  "treeSha256": "3f88f4ce8bc340057a4909c66de010b6ed0bf6ba490d1b0a1b11dd596a5861d1"
+}

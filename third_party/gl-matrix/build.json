@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/gl-matrix@3.4.4",
+  "sourceDirectory": "gl-matrix/src",
+  "treeSha256": "f0a5b9bd3b237c22fd002d3452d32c900023116b33c191fbdb1d4bc87c20cbd8"
+}

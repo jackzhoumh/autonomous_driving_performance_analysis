@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/katex@0.18.2",
+  "sourceDirectory": "katex/src",
+  "treeSha256": "b7569b8de19adecac73f816edf8942ada21addf4e3b2dd2a3e7317426407d02e"
+}

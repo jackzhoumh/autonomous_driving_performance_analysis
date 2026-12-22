@@ -1,0 +1,15 @@
+{
+  "name": "simple-swizzle",
+  "version": "0.2.4",
+  "kind": "upstream",
+  "origin": "https://github.com/qix-/node-simple-swizzle",
+  "revision": "eb4f9b11182126927dcdc90149a41126c4b846c2",
+  "distributions": [
+    "simple-swizzle/distfiles/simple-swizzle-0.2.4.tgz"
+  ],
+  "archiveSha256": "7fa50d0c683fa7682f8b6bcc384f8bc3594b429df8fc5135a9eb387a35f90297",
+  "archiveUrl": "https://codeload.github.com/qix-/node-simple-swizzle/tar.gz/eb4f9b11182126927dcdc90149a41126c4b846c2",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "simple-swizzle/qix--node-simple-swizzle-eb4f9b11182126927dcdc90149a41126c4b846c2.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

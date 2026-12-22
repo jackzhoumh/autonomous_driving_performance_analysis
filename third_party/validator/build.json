@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/validator@13.15.35",
+  "sourceDirectory": "validator/src",
+  "treeSha256": "c24742c2935c35a8add807048a0a4ff5cff1195857dad67c0110c817553dcc5a"
+}

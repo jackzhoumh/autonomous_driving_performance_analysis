@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/color-convert@2.0.1",
+  "sourceDirectory": "color-convert/src",
+  "treeSha256": "b5b95a46962fd79da254753adf96a9b1070923291f59337ff3bf3b053104faa9"
+}

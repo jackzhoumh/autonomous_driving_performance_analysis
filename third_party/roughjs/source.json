@@ -1,0 +1,15 @@
+{
+  "name": "roughjs",
+  "version": "4.6.6",
+  "kind": "upstream",
+  "origin": "https://github.com/pshihn/rough",
+  "revision": "56a2762171b1294d643501e8d14f120db6b27bd7",
+  "distributions": [
+    "roughjs/distfiles/roughjs-4.6.6.tgz"
+  ],
+  "archiveSha256": "9b2ed54f794d3f5f74f675b15ced161f9cb7e4e2ea000ed5eccb55c75e2bac67",
+  "archiveUrl": "https://codeload.github.com/pshihn/rough/tar.gz/56a2762171b1294d643501e8d14f120db6b27bd7",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "roughjs/pshihn-rough-56a2762171b1294d643501e8d14f120db6b27bd7.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

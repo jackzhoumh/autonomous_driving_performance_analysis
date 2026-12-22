@@ -1,0 +1,5 @@
+# 启动自检、双域授权与主入口本地打包调试产物
+*.bundle.js
+*.obfuscated.js
+*.integrity-dump.html
+*.js.map

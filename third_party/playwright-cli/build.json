@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/playwright-cli@0.1.24",
+  "sourceDirectory": "playwright-cli/src",
+  "treeSha256": "0dcaa65a4d28f6b83ca4b865bb80a65fb74c7429ccae36d3321cc52824b50ac8"
+}

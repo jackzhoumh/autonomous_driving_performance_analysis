@@ -1,0 +1,16 @@
+{
+  "name": "@dnd-kit/utilities",
+  "version": "3.2.2",
+  "kind": "upstream",
+  "origin": "https://github.com/clauderic/dnd-kit",
+  "revision": "694dcc2f62e5269541fc941fa6c9af46ccd682ad",
+  "distributions": [
+    "dnd-kit-utilities/distfiles/utilities-3.2.2.tgz"
+  ],
+  "archiveSha256": "9e582989e4e2c1619a5d24026bbe813f7cccafe3475ffc459c6a3dda15e72cb4",
+  "archiveUrl": "https://codeload.github.com/clauderic/dnd-kit/tar.gz/694dcc2f62e5269541fc941fa6c9af46ccd682ad",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "dnd-kit-utilities/clauderic-dnd-kit-694dcc2f62e5269541fc941fa6c9af46ccd682ad.tar.gz",
+  "revisionEvidence": "refs/tags/@dnd-kit/utilities@3.2.2",
+  "subdirectory": "packages/utilities"
+}

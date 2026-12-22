@@ -1,0 +1,16 @@
+{
+  "name": "contourpy",
+  "version": "1.4.0",
+  "kind": "upstream",
+  "origin": "https://pypi.org/project/contourpy",
+  "revision": "1.4.0",
+  "archiveUrl": "https://files.pythonhosted.org/packages/83/5a/a55177dd22553a277388e8a1b3220e92de91bacb28356cdc73caa240121d/contourpy-1.4.0.tar.gz",
+  "archiveSha256": "20156f5a1ac4f8ce02656e39a61e82164a3d359796dc8026f75b062783d500e1",
+  "localArchive": "python-contourpy/contourpy-1.4.0.tar.gz",
+  "distributions": [
+    "python-contourpy/distfiles/contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl",
+    "python-contourpy/distfiles/contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "python-contourpy/distfiles/contourpy-1.4.0-cp312-cp312-win_amd64.whl"
+  ],
+  "purpose": "offline solver generation"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "strictdom",
+  "version": "1.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/wilsonpage/strictdom",
+  "revision": "a3bbf19013ecc9c9d165dd4ed89e94757161443e",
+  "distributions": [
+    "strictdom/distfiles/strictdom-1.0.1.tgz"
+  ],
+  "archiveSha256": "bd2158b9ad0eb9053371bce97b240138caac726c86b24e73a542cb01607dfb56",
+  "archiveUrl": "https://codeload.github.com/wilsonpage/strictdom/tar.gz/a3bbf19013ecc9c9d165dd4ed89e94757161443e",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "licenseSource": {
+    "url": "https://registry.npmjs.org/strictdom/-/strictdom-1.0.1.tgz#README.md",
+    "sha256": "b8aaac0ed56f932beb615c9fc219a59890a5a6fe843683e65184b9edb4f4ee29"
+  },
+  "localArchive": "strictdom/wilsonpage-strictdom-a3bbf19013ecc9c9d165dd4ed89e94757161443e.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "char-regex",
+  "version": "1.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/Richienb/char-regex",
+  "revision": "09b0922cc5dbce14f61747eb35c3ed449209603c",
+  "distributions": [
+    "char-regex/distfiles/char-regex-1.0.2.tgz"
+  ],
+  "archiveSha256": "567e12700fd4da3081470795b23675000adad428a1400c332b32f96290fcbabe",
+  "archiveUrl": "https://codeload.github.com/Richienb/char-regex/tar.gz/09b0922cc5dbce14f61747eb35c3ed449209603c",
+  "localArchive": "char-regex/source.tar.gz"
+}

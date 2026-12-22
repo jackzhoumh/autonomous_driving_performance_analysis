@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/d3-fetch@3.0.2",
+  "sourceDirectory": "d3-fetch/src",
+  "treeSha256": "ad005ce930db51a2d9ab8c7885332a642e2cd2f16c6d3f645aa86d8d4b54f30c"
+}

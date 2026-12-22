@@ -1,0 +1,19 @@
+{
+  "builder": "npm-source",
+  "tsconfigs": [
+    "tsconfig.json"
+  ],
+  "standaloneTsOptions": {
+    "target": "ES2022",
+    "module": "Node20",
+    "strict": true,
+    "declaration": true,
+    "verbatimModuleSyntax": true,
+    "types": [],
+    "rewriteRelativeImportExtensions": true,
+    "isolatedDeclarations": true
+  },
+  "id": "vendor/noble-ciphers@2.4.0",
+  "sourceDirectory": "noble-ciphers/src",
+  "treeSha256": "9f6cd59683e91b12832a9dfb876a51e1ae0a3e0d72928a47e7b6b7d31e1a97e0"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "comma-separated-tokens",
+  "version": "2.0.3",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/comma-separated-tokens",
+  "revision": "1c089f821008a95b4c001b5c288fa705506ea784",
+  "distributions": [
+    "comma-separated-tokens/distfiles/comma-separated-tokens-2.0.3.tgz"
+  ],
+  "archiveSha256": "5175deb48facd8c0c191fd41cd3529f27fe86d2fda185197287848e228600e85",
+  "archiveUrl": "https://codeload.github.com/wooorm/comma-separated-tokens/tar.gz/1c089f821008a95b4c001b5c288fa705506ea784",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "comma-separated-tokens/wooorm-comma-separated-tokens-1c089f821008a95b4c001b5c288fa705506ea784.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

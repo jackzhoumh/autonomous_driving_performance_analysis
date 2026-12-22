@@ -1,0 +1,13 @@
+{
+  "name": "safe-regex-test",
+  "version": "1.1.0",
+  "kind": "upstream",
+  "origin": "git+https://github.com/ljharb/safe-regex-test.git",
+  "revision": "ea4173e88d68d8e9a95717fa5548a3ea524c2dc9",
+  "distributions": [
+    "safe-regex-test/distfiles/safe-regex-test-1.1.0.tgz"
+  ],
+  "archiveSha256": "e8bd84eb33b1268b81b99c59a4334e12da53be3c2969fabe0513ac34f831ecce",
+  "archiveUrl": "https://codeload.github.com/ljharb/safe-regex-test/tar.gz/ea4173e88d68d8e9a95717fa5548a3ea524c2dc9",
+  "localArchive": "safe-regex-test/source.tar.gz"
+}

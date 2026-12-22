@@ -1,0 +1,15 @@
+{
+  "name": "lodash",
+  "version": "4.18.1",
+  "kind": "upstream",
+  "origin": "https://github.com/lodash/lodash",
+  "revision": "4f0b76e2eca13de1c1fe8b4305abc1f7d63f4b86",
+  "distributions": [
+    "lodash/distfiles/lodash-4.18.1.tgz"
+  ],
+  "archiveSha256": "ab6eeea34d3e08cae382c0dff81843aa4dd4fc4e387a98e59a5440c9942f41bc",
+  "archiveUrl": "https://codeload.github.com/lodash/lodash/tar.gz/4f0b76e2eca13de1c1fe8b4305abc1f7d63f4b86",
+  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
+  "localArchive": "lodash/lodash-lodash-4f0b76e2eca13de1c1fe8b4305abc1f7d63f4b86.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

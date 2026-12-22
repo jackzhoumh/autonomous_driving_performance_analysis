@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/string-convert@0.2.1",
+  "sourceDirectory": "string-convert/src",
+  "treeSha256": "258c25e9ace95080de02a8fab766b3cf1a81bcf936cdef71b95f4852a313dee0"
+}

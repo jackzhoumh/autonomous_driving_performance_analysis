@@ -1,0 +1,13 @@
+{
+  "name": "playwright",
+  "version": "1.66.0-alpha-1794252756000",
+  "kind": "upstream",
+  "origin": "git+https://github.com/microsoft/playwright.git",
+  "revision": "95e5dca31981bcd0970165853fcc713269d2433a",
+  "distributions": [
+    "playwright/distfiles/playwright-1.66.0-alpha-1794252756000.tgz"
+  ],
+  "archiveSha256": "de34f5d013cf3db891d2500005433004c785ee81f1d140c4f5fd2652b7193dec",
+  "archiveUrl": "https://codeload.github.com/microsoft/playwright/tar.gz/95e5dca31981bcd0970165853fcc713269d2433a",
+  "localArchive": "playwright/source.tar.gz"
+}

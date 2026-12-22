@@ -1,0 +1,5 @@
+# 控制误差页导出和调试快照
+*.control-errors.csv
+*.control-errors.svg
+*.debug.svg
+!page.html

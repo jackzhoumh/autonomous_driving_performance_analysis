@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/ant-design-colors@8.0.1",
+  "sourceDirectory": "ant-design-colors/src",
+  "treeSha256": "1e97f6c040626431e067e02657284414ae007f8325b389ce72ca8de18e0d5103"
+}

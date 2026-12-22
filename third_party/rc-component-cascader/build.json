@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-cascader@1.26.0",
+  "sourceDirectory": "rc-component-cascader/src",
+  "treeSha256": "6e5216ebec75cfbfa5341b01ce6d212a0864cb7838bcb11e5c2b7e6a31f73bd9"
+}

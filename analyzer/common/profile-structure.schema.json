@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["version", "name", "sources", "bindings", "faults", "dictionaries", "defaults"],
+  "properties": {
+    "version": {"const": 1},
+    "name": {"type": "string"},
+    "sources": {"type": "object", "required": ["control"], "additionalProperties": {"type": "object"}},
+    "bindings": {"type": "object", "additionalProperties": {"type": "object"}},
+    "faults": {"type": "array", "items": {"type": "object"}},
+    "dictionaries": {"type": "object"},
+    "obstacleInspection": {"type": "object"},
+    "defaults": {"type": "object"}
+  }
+}

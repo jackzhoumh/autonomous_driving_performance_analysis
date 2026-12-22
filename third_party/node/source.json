@@ -1,0 +1,14 @@
+{
+  "name": "node",
+  "version": "22.23.1",
+  "kind": "upstream",
+  "origin": "https://github.com/nodejs/node",
+  "revision": "v22.23.1",
+  "distributions": [
+    null
+  ],
+  "archiveSha256": "081eb03e8dbb4bdc16f10a9c549bcb8d70e97d4ca9fb161cf51707478a30d5d9",
+  "archiveUrl": "https://codeload.github.com/nodejs/node/tar.gz/v22.23.1",
+  "localArchive": "node/source.tar.gz",
+  "downloadOnly": true
+}

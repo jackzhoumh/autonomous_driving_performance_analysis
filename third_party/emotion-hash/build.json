@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/hash",
+  "id": "vendor/emotion-hash@0.8.0",
+  "sourceDirectory": "emotion-hash/src",
+  "treeSha256": "35b797b93b0571172f8f3e2884acf78c48a9dd152881b9f090dd8f91af1f400b"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@types/trusted-types",
+  "version": "2.0.7",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/trusted-types",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-trusted-types/distfiles/trusted-types-2.0.7.tgz"
+  ],
+  "archiveSha256": "16a77b49f6877669a103e2b72d6c5e6b79908ea337ec00bf6e494fdedb9cf0b8",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-trusted-types/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-trusted-types.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/trusted-types",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 2 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

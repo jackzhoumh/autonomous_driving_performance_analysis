@@ -1,0 +1,14 @@
+{
+  "builder": "cmake",
+  "subdirectory": "",
+  "options": [
+    "-DBUILD_TESTING=OFF",
+    "-DWITH_GFLAGS=OFF",
+    "-DWITH_GTEST=OFF",
+    "-DWITH_UNWIND=none",
+    "-DBUILD_SHARED_LIBS=OFF"
+  ],
+  "id": "vendor/glog@0.7.1",
+  "sourceDirectory": "glog/src",
+  "treeSha256": "4104e1cf5730fb89208b134396e3ae6e5a14e2fb3dae42fbcb60aab00015e941"
+}

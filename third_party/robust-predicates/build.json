@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/robust-predicates@3.0.3",
+  "sourceDirectory": "robust-predicates/src",
+  "treeSha256": "947ebcab7bdced2b7af0f1393068f5f39d6d43bd5c9f7da208cda333d5820687"
+}

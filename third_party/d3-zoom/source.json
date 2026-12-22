@@ -1,0 +1,15 @@
+{
+  "name": "d3-zoom",
+  "version": "3.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-zoom",
+  "revision": "6072b76679f94f3ca009b0001f56a9f71add1b4d",
+  "distributions": [
+    "d3-zoom/distfiles/d3-zoom-3.0.1.tgz"
+  ],
+  "archiveSha256": "8e5006104364521e1269581b64d2f962fd532dc8bde1dc26c7d700589646d0d0",
+  "archiveUrl": "https://codeload.github.com/d3/d3-zoom/tar.gz/6072b76679f94f3ca009b0001f56a9f71add1b4d",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-zoom/d3-d3-zoom-6072b76679f94f3ca009b0001f56a9f71add1b4d.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "d3-drag",
+  "version": "3.0.1",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3-drag",
+  "revision": "b994b118d4d761e0d764133bea8f18c15025f45d",
+  "distributions": [
+    "d3-drag/distfiles/d3-drag-3.0.1.tgz"
+  ],
+  "archiveSha256": "9c590c7e818b59ada6be390a0d24b17ca8d15d7ab94d9a839e2f7f3f9a73553c",
+  "archiveUrl": "https://codeload.github.com/d3/d3-drag/tar.gz/b994b118d4d761e0d764133bea8f18c15025f45d",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3-drag/d3-d3-drag-b994b118d4d761e0d764133bea8f18c15025f45d.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

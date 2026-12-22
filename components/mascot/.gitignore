@@ -1,0 +1,4 @@
+# Local mascot debug snapshots and temporary imported test packages.
+*.mascot-debug.json
+*.live2d-test.zip
+*.webgl-frame.png

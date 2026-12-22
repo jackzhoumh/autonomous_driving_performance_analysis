@@ -1,0 +1,13 @@
+{
+  "name": "eslint-visitor-keys",
+  "version": "4.2.1",
+  "kind": "upstream",
+  "origin": "git+https://github.com/eslint/js.git",
+  "revision": "ab3d59382b03d03a4e57def3742f94da16d88738",
+  "distributions": [
+    "eslint-visitor-keys/distfiles/eslint-visitor-keys-4.2.1.tgz"
+  ],
+  "archiveSha256": "dfb930ff999b4712021442a3f252b700e352cb3e67e5653b4651001f9315b88d",
+  "archiveUrl": "https://codeload.github.com/eslint/js/tar.gz/ab3d59382b03d03a4e57def3742f94da16d88738",
+  "localArchive": "eslint-visitor-keys/source.tar.gz"
+}

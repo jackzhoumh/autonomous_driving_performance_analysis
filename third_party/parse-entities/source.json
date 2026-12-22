@@ -1,0 +1,15 @@
+{
+  "name": "parse-entities",
+  "version": "4.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/wooorm/parse-entities",
+  "revision": "f95cbc9d8b383ca94996e7abcacf78a2eee66546",
+  "distributions": [
+    "parse-entities/distfiles/parse-entities-4.0.2.tgz"
+  ],
+  "archiveSha256": "8fe476a4ec55dd8c3ce081e4563128b627009cc25ffde2aed618851e39ce4726",
+  "archiveUrl": "https://codeload.github.com/wooorm/parse-entities/tar.gz/f95cbc9d8b383ca94996e7abcacf78a2eee66546",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "parse-entities/wooorm-parse-entities-f95cbc9d8b383ca94996e7abcacf78a2eee66546.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/hachure-fill@0.5.2",
+  "sourceDirectory": "hachure-fill/src",
+  "treeSha256": "4b7f0e287a499cd0c7ad6ec30e153ba79a9f6b3ae42d10ac744032628cc46d66"
+}

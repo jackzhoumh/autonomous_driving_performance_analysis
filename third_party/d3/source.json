@@ -1,0 +1,15 @@
+{
+  "name": "d3",
+  "version": "7.9.2",
+  "kind": "upstream",
+  "origin": "https://github.com/d3/d3",
+  "revision": "db118c93a429e82b83f091dbaa18fd0a82c06130",
+  "distributions": [
+    "d3/distfiles/d3-7.9.2.tgz"
+  ],
+  "archiveSha256": "68154b017ad9d30ac55070bc632adc29d558e1f9982ce0945864182699e9cffd",
+  "archiveUrl": "https://codeload.github.com/d3/d3/tar.gz/db118c93a429e82b83f091dbaa18fd0a82c06130",
+  "sourceIssue": "An independent package build from this revision has not been verified.",
+  "localArchive": "d3/d3-d3-db118c93a429e82b83f091dbaa18fd0a82c06130.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

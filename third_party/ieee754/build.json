@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/ieee754@1.2.1",
+  "sourceDirectory": "ieee754/src",
+  "treeSha256": "e80930fa89dab1737f3191f7390dab06fb1534cea4b9e65ee0d16dfb6b7a5628"
+}

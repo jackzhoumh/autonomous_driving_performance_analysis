@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/rc-component-menu@1.6.3",
+  "sourceDirectory": "rc-component-menu/src",
+  "treeSha256": "fdae15fbb7e4470ef1ddf9aaa59d537c7c78d372734311e387596039c449a5c6"
+}

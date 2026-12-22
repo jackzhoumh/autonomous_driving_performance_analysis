@@ -1,0 +1,30 @@
+{
+  "kind": "upstream",
+  "name": "typescript",
+  "version": "7.0.2",
+  "revision": "2bd066d87f5bafd315be9f40889d0a60b9e58e0b",
+  "archiveSha256": "5ccb47dbb3f68cd0da58b71e6f445eee36a50bd3e9f9f330cc23a97b88500119",
+  "archiveUrl": "https://codeload.github.com/microsoft/typescript-go/tar.gz/2bd066d87f5bafd315be9f40889d0a60b9e58e0b",
+  "origin": "https://codeload.github.com/microsoft/typescript-go/tar.gz/2bd066d87f5bafd315be9f40889d0a60b9e58e0b",
+  "distributions": [],
+  "goSumAdditions": [
+    "github.com/sirupsen/logrus v1.9.3 h1:dueUQJ1C2q9oE3F7wvmSGAaVtTmUizReu6fjN8uqzbQ=",
+    "github.com/sirupsen/logrus v1.9.3/go.mod h1:naHLuLoDiP4jHNo9R0sCBMtWGeIprob74mVsIT4qYEQ=",
+    "github.com/yuin/goldmark v1.4.13 h1:fVcFKWvrslecOb/tg+Cc05dkeYx540o0FuFt3nUVDoE=",
+    "github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=",
+    "golang.org/x/net v0.56.0 h1:Rw8j/hFzGvJUZwNBXnAtf5sVDVt+65SK2C7IxCxZt5o=",
+    "golang.org/x/net v0.56.0/go.mod h1:D3Ku6r+V6JROoZK144D2XfMHFcMq/0zSfLelVTCFKec=",
+    "golang.org/x/telemetry v0.0.0-20260625142307-59b4966ccb57 h1:nwGZBCt+FnXUrGsj5vjzAsEmkcaFvd82BbOjECiFYZc=",
+    "golang.org/x/telemetry v0.0.0-20260625142307-59b4966ccb57/go.mod h1:3AWMyWHS+caVoiEXpiq6+tzKA40J4vQT3MYr80ZtQpc="
+  ],
+  "submoduleSources": {
+    "_submodules/TypeScript": {
+      "url": "https://github.com/microsoft/TypeScript.git",
+      "revision": "4d4f005c8541e0255a9d8791205fdce326e462bc",
+      "archiveUrl": "https://codeload.github.com/microsoft/TypeScript/tar.gz/4d4f005c8541e0255a9d8791205fdce326e462bc",
+      "sha256": "99cbcb9abf5308b15e90b991919b3f897918f5c19c13dce3a4d3cab618c64bf9",
+      "localArchive": "typescript/submodule-_submodules-TypeScript.tar.gz"
+    }
+  },
+  "localArchive": "typescript/source.tar.gz"
+}

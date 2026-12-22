@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/call-bind@1.0.9",
+  "sourceDirectory": "call-bind/src",
+  "treeSha256": "86c57243e93dc71e05591cf251ecdcb9c13b36e03cbf76b638e97b33b8845694"
+}

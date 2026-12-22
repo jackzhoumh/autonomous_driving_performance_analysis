@@ -1,0 +1,13 @@
+{
+  "name": "readable-stream",
+  "version": "3.6.2",
+  "kind": "upstream",
+  "origin": "git://github.com/nodejs/readable-stream.git",
+  "revision": "6c32003bd8607da54f8ca1b096c4411778b060bc",
+  "distributions": [
+    "readable-stream/distfiles/readable-stream-3.6.2.tgz"
+  ],
+  "archiveSha256": "28e74e65e57613b005b545908755edd548f79b2418808c8d580f27175880151f",
+  "archiveUrl": "https://codeload.github.com/nodejs/readable-stream/tar.gz/6c32003bd8607da54f8ca1b096c4411778b060bc",
+  "localArchive": "readable-stream/source.tar.gz"
+}

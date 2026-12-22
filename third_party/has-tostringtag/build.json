@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/has-tostringtag@1.0.2",
+  "sourceDirectory": "has-tostringtag/src",
+  "treeSha256": "c91466c9151084a6563e49411a2ddad8ebd171cb889d7d801d944e0c92b0c113"
+}

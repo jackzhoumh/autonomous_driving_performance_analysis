@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/esprima@4.0.1",
+  "sourceDirectory": "esprima/src",
+  "treeSha256": "8cd2bc53c202591861a98a455a49ae9efd6a4319d6ffd2d9df3d437e79ba491a"
+}

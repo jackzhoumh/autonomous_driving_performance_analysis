@@ -1,0 +1,21 @@
+{
+  "name": "@types/d3-scale-chromatic",
+  "version": "3.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/d3-scale-chromatic",
+  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "distributions": [
+    "types-d3-scale-chromatic/distfiles/d3-scale-chromatic-3.1.0.tgz"
+  ],
+  "archiveSha256": "c7ffb630300f237c66a89e33f7a311d626ff0d6350ac8b68e03473dfd2735d47",
+  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
+  "localArchive": "types-d3-scale-chromatic/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-d3-scale-chromatic.tar.gz",
+  "gitArchive": {
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+    "directory": "types/d3-scale-chromatic",
+    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
+  },
+  "revisionEvidence": "All 1 published declaration files match this upstream directory byte for byte.",
+  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+}

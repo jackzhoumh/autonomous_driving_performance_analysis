@@ -1,0 +1,4 @@
+# 自举工具链发行件与模型 Python 环境锁文件
+/seeds/
+.install.lock
+.model-wheels-verified

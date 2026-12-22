@@ -1,0 +1,13 @@
+{
+  "name": "ieee754",
+  "version": "1.2.1",
+  "kind": "upstream",
+  "origin": "git://github.com/feross/ieee754.git",
+  "revision": "b60d148be9cad718f9ff007c211c2427cdc180a4",
+  "distributions": [
+    "ieee754/distfiles/ieee754-1.2.1.tgz"
+  ],
+  "archiveSha256": "580b51ad22757e071f915143b5d2154e5829ab846c944843b3adfcffa799d64b",
+  "archiveUrl": "https://codeload.github.com/feross/ieee754/tar.gz/b60d148be9cad718f9ff007c211c2427cdc180a4",
+  "localArchive": "ieee754/source.tar.gz"
+}

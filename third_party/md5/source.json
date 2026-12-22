@@ -1,0 +1,13 @@
+{
+  "name": "md5",
+  "version": "2.3.0",
+  "kind": "upstream",
+  "origin": "git://github.com/pvorb/node-md5.git",
+  "revision": "2788bbf53f29d9f7df822c1bb08c74184b50f147",
+  "distributions": [
+    "md5/distfiles/md5-2.3.0.tgz"
+  ],
+  "archiveSha256": "12ec12892f9e47c1dc87d14178e0c632ac15ec92ec2bc390f8f68bb50963f5ad",
+  "archiveUrl": "https://codeload.github.com/pvorb/node-md5/tar.gz/2788bbf53f29d9f7df822c1bb08c74184b50f147",
+  "localArchive": "md5/source.tar.gz"
+}

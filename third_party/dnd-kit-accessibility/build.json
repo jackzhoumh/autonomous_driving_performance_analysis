@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "packages/accessibility",
+  "id": "vendor/dnd-kit-accessibility@3.1.1",
+  "sourceDirectory": "dnd-kit-accessibility/src",
+  "treeSha256": "32fe0880fbd7e78da130ee9a1ef7bf17e59883aeaee362e5ca0d44dd24be0303"
+}

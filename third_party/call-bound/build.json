@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/call-bound@1.0.4",
+  "sourceDirectory": "call-bound/src",
+  "treeSha256": "457498e86e08395f5dd0103830928a9061083b964d867b33719a64f6e4514d8a"
+}
