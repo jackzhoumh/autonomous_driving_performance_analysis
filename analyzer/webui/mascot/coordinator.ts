@@ -17,7 +17,7 @@ import {
 import type { MascotPauseReason } from '../../../components/mascot/lifecycle';
 import type {MascotModelRepository} from '../../../components/mascot/model-store';
 import {accessOperation, requireAccess} from '../../../components/security/access';
-import { message } from '../../../base/i18n/i18n';
+import {message, t} from '../../../base/i18n/i18n';
 import { recordLog, logFailure } from '../../../components/logging/runtime-log';
 import {
   loadBuiltinMascotModel,
@@ -51,8 +51,11 @@ export class MascotHostCoordinator {
   private generation = 0;
   private library?: MascotModelRepository;
   private libraryWrites?: AbortController;
+  private restorePending = false;
+  private folderButton?: HTMLButtonElement;
   private readonly modelStore: MascotLibraryHost['modelStore'] = create => {
-    this.library ??= create(() => {
+    if (this.library) return this.library;
+    const library = this.library = create(() => {
       requireAccess('settings');
       const signal = (this.libraryWrites ??= new AbortController()).signal;
       return {signal, check() {
@@ -60,12 +63,59 @@ export class MascotHostCoordinator {
         signal.throwIfAborted();
       }};
     });
-    return this.library;
+    // Both lazy modules use this same store, regardless of which one opened it first.
+    let last = library.folderSnapshot().result;
+    library.subscribeFolder(() => {
+      this.updateFolderStatus();
+      const {result, busy} = library.folderSnapshot();
+      if (busy || last === result) return;
+      last = result;
+      if (this.applied.enabled && result?.changedIds.includes(this.applied.activeModelId)) {
+        void this.syncRuntime(this.applied, true).catch(error => logFailure(error, {operation: 'mascotRuntime'}));
+      }
+    });
+    return library;
   };
 
   cancelLibraryWrites(): void {
+    if (this.applied.enabled && this.library?.folderSnapshot().busy) this.restorePending = true;
+    this.library?.cancelDirectorySync();
     this.libraryWrites?.abort();
     this.libraryWrites = undefined;
+  }
+
+  private resumeDirectorySync() {
+    if (!this.restorePending || !this.applied.enabled || !this.library ||
+        !window.centuryAccess.allowed('settings')) return;
+    this.restorePending = false;
+    void this.library.syncDirectory(undefined, this.applied.activeModelId, true).catch(error => {
+      if (error?.name !== 'AbortError') logFailure(error, {operation: 'mascotFolder'});
+    });
+  }
+
+  private updateFolderStatus() {
+    if (!this.stageHost) return;
+    const snapshot = this.library?.folderSnapshot();
+    const permission = snapshot?.permission;
+    const blocked = permission === 'denied' || permission === 'prompt';
+    const failed = snapshot?.directory && (snapshot.error || permission === 'unavailable' && snapshot.directory.handle ||
+      (snapshot.result && !snapshot.result.records.length));
+    const state = !this.applied.enabled ? 'off' : snapshot?.busy ? 'scanning' :
+      blocked ? 'permission' : failed ? 'error' : snapshot?.directory?.handle ? 'ready' : 'idle';
+    this.stageHost.dataset.mascotFolder = state;
+    if (state !== 'error' && state !== 'permission') {
+      this.folderButton?.remove();
+      return;
+    }
+    if (!this.folderButton) {
+      this.folderButton = document.createElement('button');
+      this.folderButton.type = 'button';
+      this.folderButton.className = 'mascot-folder-status';
+      this.folderButton.dataset.help = 'mascotReloadFolderBtn';
+      this.folderButton.onclick = () => this.callbacks.onOpenMascotSettings();
+    }
+    this.folderButton.textContent = blocked ? t('模型文件夹需要授权') : t('查看模型加载问题');
+    if (!this.folderButton.isConnected) this.stageHost.append(this.folderButton);
   }
 
   constructor(
@@ -116,13 +166,18 @@ export class MascotHostCoordinator {
     document.addEventListener('resume', () => this.setPauseReason('background', document.hidden));
 
     if (this.applied.enabled) {
-      void this.syncRuntime(this.applied);
+      // Draw the last committed model first. Never open a picker during startup.
+      void this.syncRuntime(this.applied).then(() => {
+        this.restorePending = this.applied.enabled;
+        this.resumeDirectorySync();
+      }).catch(error => logFailure(error, {operation: 'mascotRuntime'}));
     }
   }
 
   /** Lazily loads and mounts the mascot settings UI only when the user visits Settings -> Mascot. */
   async openSettingsPanel(container: HTMLElement): Promise<void> {
     if (!this.available) return;
+    this.resumeDirectorySync();
     if (this.panelController) {
       this.panelController.render();
       return;
@@ -183,12 +238,14 @@ export class MascotHostCoordinator {
     else this.pauseReasons.delete(reason);
     if (reason === 'locked' && this.stageHost) {
       this.stageHost.hidden = paused || !this.applied.enabled;
+      if (!paused) this.resumeDirectorySync();
     }
     this.runtimeController?.setPaused(reason, paused);
     this.updateStageAttributes();
   }
 
   refreshLanguage(): void {
+    this.updateFolderStatus();
     this.panelController?.refreshLanguage();
     this.runtimeController?.refreshLanguage();
   }
@@ -257,9 +314,11 @@ export class MascotHostCoordinator {
     return this.runtimeLoading;
   }
 
-  private async syncRuntime(config: MascotConfig): Promise<void> {
+  private async syncRuntime(config: MascotConfig, reloadModel = false): Promise<void> {
     const token = ++this.generation;
     if (!config.enabled) {
+      this.restorePending = false;
+      this.library?.cancelDirectorySync();
       if (this.runtimeController) {
         this.runtimeController.dispose();
         this.runtimeController = undefined;
@@ -272,7 +331,8 @@ export class MascotHostCoordinator {
     }
 
     const controller = await this.ensureRuntime();
-    if (token !== this.generation || !this.applied.enabled) {
+    if (token !== this.generation && this.applied.enabled) return;
+    if (!this.applied.enabled) {
       controller.dispose();
       if (this.runtimeController === controller) {
         this.runtimeController = undefined;
@@ -286,7 +346,7 @@ export class MascotHostCoordinator {
     if (this.stageHost) {
       this.stageHost.hidden = this.pauseReasons.has('locked');
     }
-    await controller.applyConfig(config);
+    await controller.applyConfig(config, reloadModel);
     this.updateStageAttributes();
   }
 
@@ -295,5 +355,6 @@ export class MascotHostCoordinator {
     this.stageHost.dataset.mascotPanelLoaded = String(this.panelLoaded);
     this.stageHost.dataset.mascotRuntimeLoaded = String(this.runtimeLoaded);
     this.stageHost.dataset.mascotEnabled = String(this.applied.enabled);
+    this.updateFolderStatus();
   }
 }

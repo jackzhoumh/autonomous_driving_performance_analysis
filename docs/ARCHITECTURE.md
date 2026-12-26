@@ -33,8 +33,8 @@ config/  docs/                 发布配置、开发约束、审查和交付验�
 docs/features/                 分析页、设置页及跨页面功能的设计与源码入口
 out/<平台>/release/            targets、libraries、full 和 code-review
 artifacts/  output/playwright/ 验收数据、审查索引和浏览器证据
-index.html                    离线网页入口
-dist/                         index.html 与项目同名 HTML，均与根入口逐字节相同
+index.html                    公开双免密网页，无看板娘
+dist/                         同次构建的两个相同入口，本地默认含看板娘
 ```
 
 `.gitignore` 与 `.gitattributes` 管理构建输出、发行件和缓存。每个第三方库使用 `third_party/<库>/`。归档达到 90 MiB 时由构建按需准备到 `out/vendor-cache/`。缺少已校验缓存时优先联网下载，离线包可用于在断网环境恢复。[忽略规则校验](../tools/review/gitignore.test.ts)
@@ -123,7 +123,7 @@ npm run build:all -- --check
 npm run build:all
 ```
 
-模块产物以内容摘要命名，`current.json` 指向该目标最后一次成功构建。TS 模块单独检查类型并生成 ESM，安全组件在启动壳、授权、工作区和转换 Worker 中按编译选项选择原生或 JavaScript 策略。@noble 的两个 2.4.0 源码目标使用归档的 TypeScript 7.0.2 和项目控制的编译选项，记录重新生成的产物摘要。入口缓存签名含实际生效的看板娘与 Web Crypto 选项，启动入口签名还包含完整性检查组合和启动诊断默认值。十一个浏览器入口（含独立的曲线图、时间轴事件轨、状态图以及按需加载的 `entry/mascot-panel` 与 `entry/mascot-runtime`）复用正式发布的编译配置。WebAssembly 目标使用同一 Emscripten 7.0.0、LLVM 和 Binaryen 修订。外部 `ANALYSIS_EMCC` 须通过修订校验。编译期可通过 `config/build-options.json`、`ANALYSIS_INCLUDE_MASCOT=0|1` 或 `--no-mascot` / `--with-mascot`（`npm run build:no-mascot`）决定是否打包看板娘，默认打包。求解器将 qpOASES 先编译成静态库，再链接生成模型和桥接。路径映射保留已发布诊断中的源文件名。可用 `ANALYSIS_OUT` 指定有足够空间的编译磁盘。快速构建从一次加密结果生成三份交付 HTML。
+模块产物以内容摘要命名，`current.json` 指向该目标最后一次成功构建。TS 模块单独检查类型并生成 ESM，安全组件在启动壳、授权、工作区和转换 Worker 中按编译选项选择原生或 JavaScript 策略。@noble 的两个 2.4.0 源码目标使用归档的 TypeScript 7.0.2 和项目控制的编译选项，记录重新生成的产物摘要。入口缓存签名含实际生效的看板娘与 Web Crypto 选项，启动入口签名还包含完整性检查组合和启动诊断默认值。十一个浏览器入口（含独立的曲线图、时间轴事件轨、状态图以及按需加载的 `entry/mascot-panel` 与 `entry/mascot-runtime`）复用正式发布的编译配置。WebAssembly 目标使用同一 Emscripten 7.0.0、LLVM 和 Binaryen 修订。外部 `ANALYSIS_EMCC` 须通过修订校验。编译期可通过 `config/build-options.json`、`ANALYSIS_INCLUDE_MASCOT=0|1` 或 `--no-mascot` / `--with-mascot`（`npm run build:no-mascot`）决定是否打包看板娘，本地默认打包，CI 自动模式默认关闭。求解器将 qpOASES 先编译成静态库，再链接生成模型和桥接。路径映射保留已发布诊断中的源文件名。可用 `ANALYSIS_OUT` 指定有足够空间的编译磁盘。同一次加密结果写入 `dist/` 下的两个入口。仅双免密公开构建同时更新根目录首页。[输出路径与副本校验](../build/release-files.ts)
 
 `third_party/manifest.json` 锁定离线安装制品，`catalog.json` 索引展开源码、独立构建方法及状态。一个上游修订可对应多个平台分发包。每个版本的 `source.json` 记录已取得的来源，`build.json` 记录源码树摘要及配方。仅取得发布内容的目录标为 `published-distribution`。同一库的原生源码、包装层和已发布的二进制分别核验。受控标准文库和组织审查记录由项目方提供。[第三方规范](https://chromium.googlesource.com/chromium/src/+/main/docs/adding_to_third_party.md) · [审查说明](review/README.md)
 

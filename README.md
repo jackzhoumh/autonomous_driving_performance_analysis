@@ -7,7 +7,7 @@
 - **本地使用**　下载仓库根目录的 `index.html`，用桌面 Chrome 或 Edge 打开即可离线使用。也可把这个文件放在静态服务器上，通过 HTTPS 或局域网 HTTP 访问。仓库随附的网页和设置均免密。看到「添加录包」按钮即表示工作区已就绪。[离线网页](index.html)
 - **GitHub Pages**　在仓库的「Settings → Pages」中将来源设为「GitHub Actions」，推送到默认分支 `main` 后，从 `github-pages` 部署环境打开站点。[GitHub 发布工作流](.github/workflows/pages.yml)
 - **GitLab Pages**　在项目中启用 Pages 并配置能运行 Ubuntu 24.04 镜像的 Linux x86-64 Runner。推送到默认分支后，从「Deploy → Pages」打开站点。自管实例使用 GitLab 17.10 或以上版本。[GitLab 流水线](.gitlab-ci.yml)
-- **从源码构建**　准备 Node.js 22.x（22.15 或以上）、npm 和带 venv 的 CPython 3.12，在工程根目录运行 `npm run build`。本地默认启用 Live2D，按[运行环境说明](docs/features/mascot.md)准备 Core 后打开 `out/local-mascot/autonomous_driving_performance_analysis.html`。GitHub Actions 和 GitLab CI 默认关闭 Live2D。本地生成公开网页请运行 `npm run build:no-mascot`，双免密时更新根首页和 `dist/index.html`。离线依赖、流水线口令和成品登记见[构建与发布说明](docs/BUILD.md)。
+- **从源码构建**　准备 Node.js 22.x（22.15 或以上）、npm 和带 venv 的 CPython 3.12。按[运行环境说明](docs/features/mascot.md)准备 Core 后，在工程根目录运行 `npm run build`。本地默认编入看板娘功能，打开 `dist/index.html` 或内容相同的 `dist/autonomous_driving_performance_analysis.html`。根目录首页保留公开版。GitHub Actions 和 GitLab CI 默认关闭 Live2D。运行 `npm run build:no-mascot` 会把两份 `dist/` 网页替换为公开版，双免密时也更新根首页。详见[构建与发布说明](docs/BUILD.md)。
 
 ## 基本使用
 

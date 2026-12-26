@@ -51,7 +51,7 @@ export interface MascotStageCallbacks extends MascotLibraryHost {
 }
 
 export interface MascotRuntimeController {
-  applyConfig(config: MascotConfig): Promise<void>;
+  applyConfig(config: MascotConfig, reloadModel?: boolean): Promise<void>;
   setPaused(reason: MascotPauseReason, paused: boolean): void;
   refreshLanguage(): void;
   telemetry(): MascotRuntimeTelemetry;

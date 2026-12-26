@@ -1,5 +1,6 @@
 import {translate} from '../../../base/i18n/i18n';
 import {defaultInspection, parameterNames, ruleNames, type Parameter, type Rule} from '../../../components/analysis/obstacles/model';
+import {folderImportHelp, zipImportHelp} from '../mascot/import-help';
 
 export type HelpRow = [actions:string, zhTitle:string, enTitle:string, zh:string, en:string];
 const inspections:Record<Parameter,[string,string]>={
@@ -50,6 +51,11 @@ export function controlReference(chapter:string):HelpRow[] {
     case 'obstacles':return inspectionRows();
     case 'mascot':return [
       ['mascotEnabledSwitch','启用网页看板娘','Enable the mascot','应用后在分析工作区创建角色画布，关闭时释放显示资源。','Create the character canvas when applied. Disabling releases display resources.'],
+      ['mascotImportZipBtn','导入 ZIP 压缩包','Import ZIP archive',...zipImportHelp],
+      ['mascotImportFolderBtn','导入模型文件夹','Import model folder',...folderImportHelp],
+      ['mascotReloadFolderBtn','重新加载','Reload','重新读取上次授权的文件夹。更新同一来源的资源，补回磁盘上仍存在的模型，保留磁盘已移除的缓存模型。','Scan the last authorized folder again. Refresh changed resources, restore models still on disk and keep cached models missing from disk.'],
+      ['mascotAuthorizeFolderBtn','重新授权','Restore access','向浏览器申请上次文件夹的只读权限，获准后立即重新加载。拒绝时继续使用缓存。','Request read-only access to the last folder and rescan if granted. Cached models remain available if access is denied.'],
+      ['mascotForgetFolderBtn','忘记文件夹','Forget folder','立即移除本机保存的目录授权记录，停止自动加载。已导入的模型和磁盘文件保持不变。','Remove the saved folder from this browser and stop automatic scans. Keep imported models and files on disk.'],
       ['mascot-size mascotWidth mascotHeight','画布尺寸','Canvas size','选择尺寸预设或分别以 CSS 像素设置宽、高。模型缩放在画布内生效。','Choose a preset or enter width and height in CSS pixels. Model scaling operates inside this canvas.'],
       ['mascot-scale','模型缩放倍率','Model scale','在既定画布中成比例放大或缩小角色。','Scale the character uniformly within the configured canvas.'],
       ['mascot-offsetX mascot-offsetY','画布内偏移','Canvas offsets','调整模型在画布内的水平或垂直位置。','Shift the character horizontally or vertically within the canvas.'],

@@ -260,7 +260,7 @@ export class MascotStageController implements MascotRuntimeController {
     throw new Error(`Unable to load local Live2D model ${modelId}`);
   }
 
-  async applyConfig(nextConfig: MascotConfig): Promise<void> {
+  async applyConfig(nextConfig: MascotConfig, reloadModel = false): Promise<void> {
     if (this.disposed) return;
     const clamped = clampMascotPosition(
       nextConfig.position,
@@ -279,7 +279,7 @@ export class MascotStageController implements MascotRuntimeController {
     this.applyPositionStyle(clamped.right, clamped.bottom);
 
     const needsInit = !this.canvas || !this.webglActive;
-    const needsModel = needsInit || this.loadedModelId !== config.activeModelId;
+    const needsModel = reloadModel || needsInit || this.loadedModelId !== config.activeModelId;
     const renderOpts = renderOptionsFromConfig(config);
 
     if (!needsModel) {

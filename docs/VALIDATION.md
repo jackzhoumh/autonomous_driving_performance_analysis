@@ -4,11 +4,69 @@
 
 ## 当前交付文件
 
-公开版的大小和 SHA-512 以 [Pages 登记清单](../deploy/pages/manifest.json) 为准。本地 `npm run build` 使用自动模式，含看板娘的文件仅写入 `out/local-mascot/`。本地构建和公开网页分别验收，不能混用摘要。公开版在七个设置标签中显示第三方许可和重新链接说明。
+本地执行 `npm run build` 后，直接打开 `dist/index.html` 或 `dist/autonomous_driving_performance_analysis.html`。两份网页来自同一次封装。根目录的双免密 `index.html` 继续供公开发布，登记信息见 [Pages 清单](../deploy/pages/manifest.json)。下文历史验收中的路径和摘要对应各自当时的版本。
 
-- 本地构建从已有 SDK 生成空角色库，桌面文件夹、ZIP 和窄屏 ZIP 导入通过，验证了切换、恢复、移除和离线渲染。原始 Core 与角色不进入公开版。
-- 使用 `GITHUB_ACTIONS=true`、`GITLAB_CI=true` 分别在本机执行标准构建，指定不存在的 Core 目录，两次都未编入 Live2D。未设置 CI 标记时，自动启用本地运行时。
-- 类型检查、265 项单元测试、依赖归档核验及中英文桌面和窄屏工作台回归通过。用合成录包检查控制统计、混合流、无效周期和双位姿。下列历史测量保留当时的输入与成品标识。
+### 本地双入口验收（2026-12-26）
+
+Linux x86-64、Node.js 22.23.1、Edge 159.0.4402.72、WebKit 27.2。默认构建显示 `auto:local`，两份成品逐字节相同，均含看板娘面板和运行时，角色库初始为空，网页和设置均免密。原版 Live2D Core 的两处运算符优先级警告仍存在。核对旧文件摘要后清理了旧默认副本和空目录。
+
+| 成品 | 每份字节数 | 整文件 SHA-512 |
+| --- | ---: | --- |
+| `dist/` 两个入口 | 14,985,404 | `067ec831487c61c5f260a02d06cba6e841ae2de080d581538096d9ca06e0c64d82d81356e7201dfc85f1a6c726bca2527752bf5e1bc9824183ae1b80f6323f73` |
+| 公开根首页，构建前后相同 | 14,374,024 | `baa142c77367db98ee8cb14ea029057e2e7ae443031a19b0578fb58050498b914a55413a9fd2707452df37ee518a49083f42eca76ceac4b4b31accd6cdab7b07` |
+
+- **构建与失败恢复**　`npm run check` 和 `npm test`（281/281）通过。模拟第二个文件替换失败后，两份旧文件均恢复。隔离工程运行 `build:local-mascot` 时给两个授权域分别设置临时口令，两个入口内容相同，均能输入对应口令并打开看板娘设置。缺少 SDK 或尝试将本地版写至根首页时构建失败，原文件未变。[输出规则回归](../build/release-files.test.ts)
+- **本地网页**　`npm run test:mascot` 分别从 `dist/index.html` 的中文桌面和项目同名文件的英文窄屏入口验证多包拖放、导入、离线渲染与恢复，两个入口均无页面异常或外部请求。目录持久化回归使用真实 OPFS 句柄及模拟授权。`npm run test:settings-cache` 与 `npm run test:web-crypto` 通过，测试专用的受保护文件独立输出。
+- **启动与预览**　两种浏览器均通过 `test:startup` 和 `test:preview`，覆盖原始页面、飞书与金山预览结构、内容修改拒绝及启动故障。飞书和金山结果来自本地结构回放，未在宿主真机验证。
+- **独立编译核对**　分别构建 `native/mpc` 和 `native/logging`，运行 `node --import tsx analyzer/test/integration/block-release.mjs`。含看板娘面板、运行时在内的 11 个入口脚本以及 4 个原生资源均与交付版本一致。未执行 Docker 跨平台矩阵。
+- **公开版隔离**　隔离工程在无 Core 的环境下运行 `build:no-mascot`，根首页与两份 `dist/` 网页逐字节相同。Pages 的 `prepare` 重建结果不含 Live2D。仓库根首页通过 `node --import tsx tools/pages/release.mjs verify`。未修改 Pages 登记清单。
+
+## 看板娘整窗拖放与 ZIP 多选验收（2026-12-26）
+
+Linux x86-64、Node.js 22.23.1、离线 Edge 159.0.4402.72。`npm run build:local-mascot` 生成 `out/local-mascot/autonomous_driving_performance_analysis.html`，共 14,985,482 字节，SHA-512 为 `0e90cb467c4f57e71b4027269666e15d91703113acad5c84c91d1e5119be50bf6d8b3092a657474f503aee74e2fe9e0eaed70e35321be1c33e3a34d765cee1ea`。网页和设置均免密。原版 Live2D Core 的两处构建警告仍存在。
+
+旧版在外观开关上松开 ZIP 没有反馈，在模型库拖入两个 ZIP 会提示找不到清单。新版在中文浅色 1440 × 1000 和英文深色 390 × 844 验证了以下操作。
+
+| 输入和操作 | 实测结果 |
+| --- | --- |
+| 拖放到标题栏、标签导航、外观开关、模型卡片、导入区和底部操作栏 | 全窗口显示虚线及文字提示，浮层不捕获指针。每次有效松开只提交一批。重复模型不增加卡片数量，滚动后仍能在视窗内看到结果。 |
+| 用 Edge 的浏览器拖放接口把磁盘上的两个 Mark 变体 ZIP 拖到正文空白边距 | 在本地文件入口一次新增两个模型，未设置文件夹关联。 |
+| 同批拖入两个有效 ZIP、一个损坏 ZIP 和一个 7z，随后用 Enter 激活导入按钮并多选两个有效 ZIP | 首次新增 2、失败 2，展开可核对失败文件和原因。再次多选报告重复 2。 |
+| 拖出、切换标签、打开帮助或退出确认框、在读取暂停时再次拖放 | 提示收起，未产生额外的模型库写入。退出设置后，工作区和数据转换窗口仍能分别接收 MCAP。 |
+| 临时口令版的设置授权在标题栏拖入 ZIP 后到期 | 读取中断未写入数据。另一次在真实写入期间到期的事务已回滚，重新授权后写入 1 个模型及 12 个资源。 |
+
+`npm run check`、`npm test`（276/276）和 `npm run test:mascot` 通过。单元测试覆盖 ZIP 与散文件混合、坏包隔离、整批超限拒绝、保留上次目录及去重。公开首页经 `node --import tsx tools/pages/release.mjs verify` 校验通过。[整窗拖放回归](../analyzer/test/browser/mascot-drop.mjs) · [容量与去重用例](../components/mascot/mascot.test.ts) · [使用方法](features/mascot.md#模型导入容量与超限处理)
+
+## 看板娘文件夹同步验收（2026-12-26）
+
+Linux x86-64、Node.js 22.23.1、离线 Edge 159.0.4402.72。用 `npm run build:local-mascot` 生成双免密本地版 `out/local-mascot/autonomous_driving_performance_analysis.html`，共 14,982,614 字节，SHA-512 为 `18adf1b23551b25fa0325a89d9c777743be16d4d6572b63ae7e05ebce761269772ba7b02d6c720aa32daa1f52db956865db6a46a2ab877794a699e940095046d`。根目录和 `dist/` 的 HTML 保持不变。构建仍有下节记录的两处 SDK 警告。
+
+| 入口与输入 | 结果 |
+| --- | --- |
+| 离线文件入口，普通目录选择器 | 临时目录包含 Mark 目录、根目录同内容 `copy.ZIP`、子目录 `skip.zip` 和损坏的 `broken.zip`。结果为新增 1、重复 1、跳过 1、失败 1，页面提示需手动重选。 |
+| 浏览器目录句柄与旧库升级 | 在测试页面预置结构版本 1 的 Mark 模型和资源，清单文件已改名。升级后重复导入复用原 ID 和缓存路径。手动重命名、取消另选目录后，关闭状态下刷新未查询目录权限。启用后连续刷新 3 次，每次自动检查一次，模型标识、名称、资源数和字节数均不变。 |
+| 同一根目录 ZIP 更换内容 | 去掉待机动作后刷新，保留自定义名称和 ID，删除失效动作资源，渲染策略从 `motion-first` 变为 `motion-fallback`，同一舞台只有一个画布。 |
+| 目录需重新授权、移除来源和忘记目录 | 刷新时未主动申请权限，保留缓存角色。点击「重新授权」后加载新 ZIP，模型数增至 2。删除磁盘上的新 ZIP 后重载仍有 2 个，忘记目录后刷新不再查询权限，缓存继续可用。 |
+| 中文桌面、英文窄屏、限制存储和临时设置口令 | `npm run test:mascot` 通过。两种布局均无外部请求或页面异常，读取中到期会取消，写入中到期会回滚，重新授权后可导入。公开版仍有 7 个设置标签。 |
+
+**实测边界**　普通目录测试使用磁盘临时文件和 `webkitdirectory`。跨刷新测试由 Playwright 将本地成品映射到离线回环地址，使用真实 OPFS 目录句柄和 IndexedDB，模拟系统目录选择与浏览器授权决定。未通过操作系统弹窗验证 `file://` 对本机磁盘目录的长期授权。能否免交互重读取决于浏览器保存的权限。[浏览器用例](../analyzer/test/browser/mascot-directory.mjs) · [目录行为](features/mascot.md#记住文件夹与刷新同步)
+
+`npm run check` 和 `npm test`（274/274）通过。[单测](../components/mascot/mascot.test.ts)覆盖混合批次等于 512 MiB 及多 1 字节、同名资源隔离、来源分化与交换、手动移除后的补回、目录切换和并发重命名。分别执行 `npm run test:settings-cache` 及指定 `SETTINGS_CACHE_HTML=out/local-mascot/autonomous_driving_performance_analysis.html` 的同一测试，验证公开版忽略旧看板娘配置、本地版迁移旧配置，以及缓存降级与跨标签页合并。公开首页经 `node --import tsx tools/pages/release.mjs verify` 校验通过。
+
+## 看板娘大模型导入验收（2026-12-26）
+
+Linux x86-64、Node.js 22.23.1、离线 Edge 159.0.4402.72。使用 `npm run build:local-mascot` 生成 `out/local-mascot/autonomous_driving_performance_analysis.html`，网页及设置均免密，共 14,957,502 字节。整文件 SHA-512 为 `3231bb10ee8e7e039ee49410bc449c44919ee8dceb66f31e8e8d1bf0a6dd669b5ebc9f62c31368c84085224c8299b11dd0cf4a719d997a4eb4bec96012b80968`。根首页及 `dist/` 两份 HTML 的摘要与改动前一致。
+
+| 输入和操作 | 实测结果 |
+| --- | --- |
+| 「设置 → 看板娘 → 导入 ZIP 压缩包」导入本地 Cubism 5 运行包，59 个条目，解压共 92,442,751 字节 | 旧版拒绝 47,452,873 字节的 `texture_00.png`。新版直接导入 1 个模型，保存 55 个资源，共 92,396,310 字节，含两张 8192 × 8192 贴图，解析警告为 0。启用并应用后及刷新后同一模型均进入 `running`，SwiftShader WebGL 画布已绘制，无页面异常或外部请求。 |
+| 已有模型时再导入同一角色的编辑工程 ZIP | 66.66 MiB 的 `.cmo3` 通过容量预检，随后 244.69 MiB 的 PSD 超过单项限制。首次和刷新后均提示 PSD 路径、声明大小及 128 MiB 上限，原模型与 55 个资源保持不变。 |
+| Node.js 通过 Blob 读取 4 个各 128 MiB 的 Deflate 文件 | 实际解压 536,870,912 字节。追加 1 字节后报告累计 536,870,913 字节和触发文件。[单元测试](../components/mascot/mascot.test.ts)另用目录声明检查预检顺序、单项多 1 字节、Store 和 Deflate 长度不一致。 |
+| Edge 选择 Mark 文件夹，附加一个 200 MiB 文件并填充到 512 MiB | 多 1 字节时拒绝，模型和资源计数均为 0。缩回 512 MiB 后成功导入 1 个模型，仅保存引用的 12 个资源。 |
+| Edge 在导入区用 `DataTransfer` 模拟多文件拖放 | 合成清单、模型头、贴图占位和填充文件共 536,870,913 字节时，提示触发文件 `last.bin`，库内计数为 0。移除该文件后仍包含单个 200 MiB 文件，导入 1 个模型和 3 个引用资源。此用例只验证导入。 |
+| `npm run test:mascot`，中文浅色 1440 × 1000、英文深色 390 × 844，并用临时设置口令版复测 | [浏览器用例](../analyzer/test/browser/mascot.mjs)核对键盘提示、帮助、长路径和中英文超限消息，含刷新后由渲染模块先打开模型库的情况。连续两次拖放和一次选择仅导入一个模型。授权在读取或写入时到期均未留下数据，重新授权后写入 1 个模型和 12 个资源。公开首页仍为 7 个设置标签。 |
+
+`npm run check`、`npm test`（268/268）及以上回归通过。构建时原版 Live2D Core 报出两处 `!e instanceof` 运算符优先级警告。未修改 SDK。实测覆盖本机导入与渲染，512 MiB 的文件容量限制不代表浏览器峰值内存或设备纹理容量。[导入规则](features/mascot.md#模型导入容量与超限处理)
 
 ## 跨页面优化阶段的交付文件
 

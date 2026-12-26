@@ -5,15 +5,19 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { deflateRawSync } from 'node:zlib';
 import { chromium } from 'playwright-core';
-import { projectDir, releaseFilename, productReleaseFilename } from '../../../build/paths.ts';
+import {projectDir, releaseFilename} from '../../../build/paths.ts';
+import {readBuiltRelease} from '../../../build/release-files.ts';
 import { sealProfileFile } from '../../common/profile-file.ts';
 import { DEFAULT_PROFILE } from '../../common/profile.ts';
 import {MAX_AGE} from '../../../components/security/format.ts';
 import { chooseLanguage } from './choose-option.mjs';
 import { unlock } from './login.mjs';
 import {settingsRecord} from './settings-record.mjs';
+import {verifyMascotDirectory} from './mascot-directory.mjs';
+import {verifyMascotDrop} from './mascot-drop.mjs';
 
-const localHTML = path.join(projectDir, 'out/local-mascot', productReleaseFilename);
+const {primary: localHTML, alternate: namedHTML, release} = await readBuiltRelease();
+assert(release.mascot?.importOnly, 'Run npm run build:local-mascot before testing the dist files');
 const SAMPLES_ROOT = process.env.MASCOT_TEST_RESOURCES || path.join(projectDir, 'third_party/live2d-cubism-web-samples/src/Samples/Resources');
 const SHOTS = path.join(projectDir, 'output/playwright');
 const EVIDENCE = path.join(projectDir, 'artifacts/mascot-validation');
@@ -44,7 +48,7 @@ function buildZip(entries) {
     cdh.writeUInt16LE(0x0800, 8);
     cdh.writeUInt16LE(method, 10);
     cdh.writeUInt32LE(payload.length, 20);
-    cdh.writeUInt32LE(entry.data.length, 24);
+    cdh.writeUInt32LE(entry.declaredSize ?? entry.data.length, 24);
     cdh.writeUInt16LE(nameBytes.length, 28);
     cdh.writeUInt32LE(offset, 42);
     nameBytes.copy(cdh, 46);
@@ -99,6 +103,31 @@ const browser = await chromium.launch({
 
 const summary = [];
 
+async function verifyImportLimits(page, locale) {
+  const panel = page.locator('#settings-mascot');
+  const input = page.locator('#mascotImportZipInput');
+  const cards = panel.locator('[data-model-origin="imported"]');
+  const existing = await cards.count();
+  const limit = 128 * 1024 * 1024;
+  const zh = locale === 'zh-CN';
+  for (const [sizes, title, amount, cap] of [
+    [[limit + 1], zh ? 'ZIP 条目超过单项解压上限' : 'ZIP entry exceeds the per-file extraction limit', 134217729, 128],
+    [[limit, limit, limit, limit, 1], zh ? 'ZIP 条目累计超过总解压上限' : 'ZIP entries exceed the total extraction limit', 536870913, 512],
+  ]) {
+    const entries = sizes.map((declaredSize, i) => ({
+      name: `model/${'texture'.repeat(12)}_${i}.png`, data: Buffer.alloc(0), compress: true, declaredSize,
+    }));
+    await input.setInputFiles({name: 'limits.zip', mimeType: 'application/zip', buffer: buildZip(entries)});
+    const alert = panel.getByRole('alert').filter({hasText: entries.at(-1).name});
+    const text = await alert.innerText();
+    assert(text.startsWith(title), text);
+    assert(text.includes(`${amount} B`) && text.includes(`${cap} MiB`), text);
+    assert(await alert.evaluate(node => node.scrollWidth <= node.clientWidth));
+    assert.equal(await cards.count(), existing);
+    assert(await page.locator('#mascotImportZipBtn').isEnabled());
+  }
+}
+
 async function verifySessionModel() {
   const context = await browser.newContext({offline: true, viewport: {width: 1440, height: 960}});
   try {
@@ -111,11 +140,21 @@ async function verifySessionModel() {
     await page.locator('#settings').click();
     await unlock(page, 'settings');
     await page.locator('#settings-tab-mascot').click();
-    await page.locator('#mascotImportZipInput').setInputFiles({name: 'Mark.zip', mimeType: 'application/zip', buffer: markIdleZip});
+    const zipInput = page.locator('#mascotImportZipInput');
+    // Send two drops and the normal change event in the same turn.
+    await zipInput.evaluate(input => input.addEventListener('change', () => {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(input.files[0]);
+      for (let i = 0; i < 2; i++) {
+        input.dispatchEvent(new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer}));
+      }
+    }, {once: true}));
+    await zipInput.setInputFiles({name: 'Mark.zip', mimeType: 'application/zip', buffer: markIdleZip});
     const card = page.locator('#mascotImportedGrid [data-model-origin="imported"]').first();
     await card.waitFor();
     const id = await card.getAttribute('data-model-id');
     await card.getByRole('button', {name: '已选用'}).waitFor();
+    assert.equal(await page.locator('#mascotImportedGrid [data-model-origin="imported"]').count(), 1);
     await page.locator('#mascotEnabledSwitch').click();
     await page.locator('#profileApply').click();
     await page.waitForFunction(model => {
@@ -136,7 +175,7 @@ async function verifyLibraryExpiry(html, password) {
     await page.locator('#settings').click();
     await unlock(page, 'settings', password);
     await page.locator('#settings-tab-mascot').click();
-    await page.locator('#mascotBuiltinGrid').waitFor();
+    await page.locator('#mascotImportZipBtn').waitFor();
     const input = page.locator('#mascotImportZipInput');
     const zip = {name: 'library-check.zip', mimeType: 'application/zip', buffer: markIdleZip};
     const counts = () => page.evaluate(async () => {
@@ -168,7 +207,7 @@ async function verifyLibraryExpiry(html, password) {
         return part;
       };
     });
-    await input.setInputFiles(zip);
+    await page.locator('#settingsTitle').drop({files: [zip]});
     await page.waitForFunction(() => typeof window.finishModelRead === 'function');
     await page.evaluate(age => {
       window.libraryClock += age; window.dispatchEvent(new Event('pageshow')); window.finishModelRead();
@@ -207,11 +246,15 @@ async function verifyLibraryExpiry(html, password) {
 }
 try {
   await Promise.all([fs.mkdir(SHOTS, { recursive: true }), fs.mkdir(EVIDENCE, { recursive: true })]);
+  for (const narrow of [false, true]) {
+    summary.push(await verifyMascotDrop(browser, narrow ? namedHTML : localHTML, markIdleZip, markNoIdleZip, SHOTS, narrow));
+  }
+  summary.push(await verifyMascotDirectory(browser, localHTML, markIdleZip, markNoIdleZip));
 
   // Exercise both layouts on the isolated, user-provided SDK build.
-  for (const [directory, locale, width, height, fullMatrix] of [
-    ['out/local-mascot', 'zh-CN', 1440, 1000, true],
-    ['out/local-mascot', 'en', 390, 844, false],
+  for (const [entry, locale, width, height, fullMatrix] of [
+    [localHTML, 'zh-CN', 1440, 1000, true],
+    [namedHTML, 'en', 390, 844, false],
   ]) {
     const context = await browser.newContext({ viewport: { width, height }, offline: true, hasTouch: width < 600 });
     try {
@@ -223,7 +266,7 @@ try {
         if (/^https?:/.test(req.url())) network.push(req.url());
       });
 
-      const targetUrl = pathToFileURL(localHTML).href;
+      const targetUrl = pathToFileURL(entry).href;
       await page.goto(targetUrl);
       await unlock(page, 'page');
       if (locale === 'en') {
@@ -253,6 +296,24 @@ try {
 
       // Check zero horizontal overflow on narrow mobile viewport inside Mascot settings
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      const zone = page.locator('.mascot-import-zone');
+      assert.match(await zone.innerText(), /2048.*128 MiB.*512 MiB.*512 MiB/s);
+      await page.locator('#mascotImportFolderBtn').focus();
+      await page.keyboard.press('Tab');
+      const tip = page.getByRole('tooltip');
+      await tip.filter({hasText: '128 MiB'}).waitFor();
+      assert.match(await tip.innerText(), /2048.*128 MiB.*512 MiB/s);
+      await page.keyboard.press('Shift+Tab');
+      await tip.filter({hasText: fullMatrix ? '每批合计' : 'Each batch'}).waitFor();
+      assert.match(await tip.innerText(), /512 MiB/);
+      await page.keyboard.press('Escape');
+      await verifyImportLimits(page, locale);
+      await page.locator('[data-guide-open="settings"]').click();
+      const manual = page.locator('[data-guide-reading]');
+      await manual.waitFor();
+      assert.match(await manual.innerText(), /2048.*128 MiB.*512 MiB.*512 MiB/s);
+      await page.keyboard.press('Escape');
+      await manual.waitFor({state:'hidden'});
 
       if (fullMatrix) {
         // Screenshot mascot settings panel in OFF state
@@ -268,8 +329,20 @@ try {
         assert.equal(await page.locator('#mascotImportedGrid [data-model-origin="imported"]').count(), 0);
 
         // Import Mark with Idle motion & Mark without Idle motion while mascot is OFF
-        await page.locator('#mascotImportFolderInput').setInputFiles(path.join(SAMPLES_ROOT, 'Mark'));
+        const collection = path.join(temp, 'models');
+        await fs.cp(path.join(SAMPLES_ROOT, 'Mark'), path.join(collection, 'Mark'), {recursive: true});
+        await fs.writeFile(path.join(collection, 'copy.ZIP'), markIdleZip);
+        await fs.writeFile(path.join(collection, 'Mark', 'skip.zip'), markNoIdleZip);
+        await fs.writeFile(path.join(collection, 'broken.zip'), 'invalid');
+        await page.evaluate(() => Object.defineProperty(window, 'showDirectoryPicker', {value: undefined}));
+        const [picker] = await Promise.all([
+          page.waitForEvent('filechooser'), page.locator('#mascotImportFolderBtn').click(),
+        ]);
+        await picker.setFiles(collection);
         await page.locator('#mascotImportedGrid [data-model-origin="imported"]').first().waitFor({ state: 'visible' });
+        const report = page.locator('[data-mascot-directory]');
+        assert.match(await report.textContent(), /新增 1.*重复 1.*跳过 1.*失败 1/s);
+        assert.match(await report.textContent(), /无法自动读取/);
         await page.locator('#mascotImportZipInput').setInputFiles({
           name: 'mark-no-idle.zip',
           mimeType: 'application/zip',
@@ -388,6 +461,15 @@ try {
       assert.equal(Number(await stage.getAttribute('data-mascot-right')), draggedRight);
       assert.equal(Number(await stage.getAttribute('data-mascot-bottom')), draggedBottom);
 
+      // After reload the renderer creates the shared store before the settings panel.
+      await page.locator('#settings').click();
+      await unlock(page, 'settings');
+      await page.locator('#settings-tab-mascot').click();
+      await page.locator('#mascotImportedGrid [data-model-origin="imported"]').first().waitFor();
+      await verifyImportLimits(page, locale);
+      await page.locator('#profileCancel').click();
+      await page.locator('#settingsDialog').waitFor({state: 'hidden'});
+
       const testedBuiltins = [];
       let importedMotionStrategy = null;
       let importedFallbackStrategy = null;
@@ -494,7 +576,7 @@ try {
       assert.deepEqual(network, []);
       summary.push({
         mode: 'with-mascot',
-        directory: directory || '.',
+        file: path.relative(projectDir, entry),
         locale,
         viewport: `${width}x${height}`,
         testedBuiltins,

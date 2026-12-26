@@ -3,13 +3,32 @@
  * from directory uploads, ZIP archives, and stevenjoezhang/live2d-widget-style multi-model collections.
  */
 
-import { message, UiError } from '../../base/i18n/i18n';
+import {errorNotice, message, UiError, type UiMessage} from '../../base/i18n/i18n';
+import {formatImportSize, MAX_MODEL_IMPORT_BYTES} from './import-limits';
 import { type MascotModelRecord, resolveIdleMotionGroup } from './types';
-import { readZipEntries, sanitizeArchivePath, type ZipInput } from './zip-reader';
+import {inspectZip, readZipEntries, sanitizeArchivePath, type InspectedZip, type ZipInput} from './zip-reader';
 
 export interface ParsedModelPackage {
+  readonly manifestPath: string;
+  readonly archive?: string;
   readonly record: MascotModelRecord;
   readonly files: ReadonlyMap<string, Uint8Array<ArrayBuffer>>;
+}
+
+export interface ModelInputFile {
+  readonly path: string;
+  readonly file: File;
+}
+
+export interface ModelImportIssue {
+  readonly path: string;
+  readonly reason: UiMessage;
+}
+
+export interface ModelBatch {
+  packages: ParsedModelPackage[];
+  skipped: number;
+  issues: ModelImportIssue[];
 }
 
 interface RawFileEntry {
@@ -312,7 +331,7 @@ function parseSingleModel3(
     warnings,
     importedAt: now,
   };
-  return { record, files: bundleFiles };
+  return {manifestPath: entryPath, record, files: bundleFiles};
 }
 
 /** Parses one or more Cubism 3/4/5/6 models from an array of normalized path/byte entries. */
@@ -320,6 +339,7 @@ export function parseModelEntries(
   entries: readonly RawFileEntry[],
   customName?: string,
   now = Date.now(),
+  issues?: ModelImportIssue[],
 ): ParsedModelPackage[] {
   const fileMap = new Map<string, Uint8Array<ArrayBuffer>>();
   const lowerLookup = new Map<string, string>();
@@ -344,10 +364,11 @@ export function parseModelEntries(
       const nameOverride = ordered.length === 1 ? customName : undefined;
       packages.push(parseSingleModel3(entryPath, fileMap, lowerLookup, nameOverride, now + packages.length));
     } catch (error) {
+      issues?.push({path: entryPath, reason: errorNotice(error)});
       errors.push(`${entryPath}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
-  if (!packages.length) {
+  if (!packages.length && !issues) {
     throw new UiError({
       ...message('未能成功导入任何 Cubism 3 / 4 / 5 / 6 模型。'),
       detail: errors.join('\n'),
@@ -367,29 +388,142 @@ export async function parseModelZip(
   return parseModelEntries(entries, customName);
 }
 
-/** Imports one or more models from a directory / multi-file browser selection. */
+/** Strip only the picker-supplied root. A ZIP in a subdirectory must stay nested. */
+export function selectedFiles(files: readonly File[]): ModelInputFile[] {
+  return files.map(file => ({
+    file, path: file.webkitRelativePath?.replace(/^[^/]+\//, '') || file.name,
+  }));
+}
+
+function checkTotal(path: string, total: number) {
+  if (total > MAX_MODEL_IMPORT_BYTES) {
+    throw new UiError(message('模型文件总大小超过上限\n{0}\n计入此文件后累计大小 {1}，上限 {2}。',
+      path, formatImportSize(total), formatImportSize(MAX_MODEL_IMPORT_BYTES)));
+  }
+}
+
+/** Each root archive has its own namespace. All sources share a single expansion budget. */
+export async function parseModelBatch(inputs: readonly ModelInputFile[], signal?: AbortSignal): Promise<ModelBatch> {
+  const batch: ModelBatch = {packages: [], skipped: 0, issues: []};
+  const loose: ModelInputFile[] = [];
+  const archives: {path: string; zip: InspectedZip}[] = [];
+  let total = 0;
+  for (const input of inputs) {
+    signal?.throwIfAborted();
+    const {path, file} = input;
+    if (!/\.zip$/i.test(path)) {
+      loose.push(input);
+      total += file.size;
+    } else if (path.includes('/')) {
+      batch.skipped++;
+      continue;
+    } else {
+      let zip: InspectedZip;
+      try {
+        // Enforce the total below, outside the per-archive failure handler.
+        zip = await inspectZip(file, {maxTotalBytes: Number.MAX_SAFE_INTEGER}, signal);
+      } catch (error) {
+        signal?.throwIfAborted();
+        batch.issues.push({path, reason: errorNotice(error)});
+        continue;
+      }
+      total += zip.declaredTotal;
+      archives.push({path, zip});
+    }
+    checkTotal(path, total);
+  }
+
+  function collect(entries: RawFileEntry[], archive?: string) {
+    const issues: ModelImportIssue[] = [];
+    const packages = parseModelEntries(entries, archive?.replace(/\.zip$/i, ''), Date.now(), issues);
+    for (const item of packages) batch.packages.push({...item, archive});
+    for (const issue of issues) {
+      batch.issues.push({...issue, path: archive ? `${archive}/${issue.path}` : issue.path});
+    }
+  }
+
+  if (loose.some(({path}) => /\.model3\.json$/i.test(path))) {
+    const entries: RawFileEntry[] = [];
+    for (const {path, file} of loose) {
+      signal?.throwIfAborted();
+      try {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        if (bytes.length !== file.size) throw new UiError(message('模型文件大小已变化，请重新加载。'));
+        entries.push({path, bytes});
+      } catch (error) {
+        signal?.throwIfAborted();
+        batch.issues.push({path, reason: errorNotice(error)});
+      }
+    }
+    signal?.throwIfAborted();
+    if (entries.length) {
+      try { collect(entries); }
+      catch (error) { batch.issues.push({path: '.', reason: errorNotice(error)}); }
+    }
+  }
+  for (const {path, zip} of archives) {
+    signal?.throwIfAborted();
+    try { collect(await zip.extract(), path); }
+    catch (error) {
+      signal?.throwIfAborted();
+      batch.issues.push({path, reason: errorNotice(error)});
+    }
+  }
+  signal?.throwIfAborted();
+  if (!batch.packages.length && !batch.issues.length) {
+    batch.issues.push({path: '.', reason: message('未在所选内容中找到有效的 .model3.json 模型清单文件。')});
+  }
+  return batch;
+}
+
+/** A direct file selection or drop never grants directory access. */
+export async function parseModelSelection(
+  files: readonly File[],
+  customName?: string,
+  signal?: AbortSignal,
+): Promise<ModelBatch> {
+  signal?.throwIfAborted();
+  if (!files.length) throw new UiError(message('未选择任何模型文件。'));
+  const batch: ModelBatch = {packages: [], skipped: 0, issues: []};
+  const supported = files.filter(file => {
+    if (!/\.(?:rar|7z|tar|gz|tgz|bz2|tbz2?|xz|txz|zst|zipx|cab|lz4|lzma)$/i.test(file.name)) return true;
+    batch.issues.push({path: file.name, reason: message('不支持此压缩格式，请使用 ZIP 压缩包。')});
+    return false;
+  });
+  if (!supported.length) return batch;
+  if (supported.some(file => /\.zip$/i.test(file.name))) {
+    if (files.length === 1 && !files[0]!.webkitRelativePath) {
+      const fallbackName = customName?.trim() || files[0]!.name.replace(/\.zip$/i, '');
+      batch.packages = await parseModelZip(files[0]!, fallbackName, signal);
+      return batch;
+    }
+    const mixed = await parseModelBatch(selectedFiles(supported), signal);
+    mixed.issues.unshift(...batch.issues);
+    return mixed;
+  }
+  let totalBytes = 0;
+  for (const file of supported) {
+    signal?.throwIfAborted();
+    totalBytes += file.size;
+    checkTotal(file.webkitRelativePath || file.name, totalBytes);
+  }
+  const rawEntries: RawFileEntry[] = [];
+  for (const file of supported) {
+    signal?.throwIfAborted();
+    rawEntries.push({ path: file.webkitRelativePath || file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
+  }
+  signal?.throwIfAborted();
+  batch.packages = parseModelEntries(rawEntries, customName);
+  return batch;
+}
+
+/** Preserve the package-only interface for callers that do not display per-file reports. */
 export async function parseModelFileList(
   files: readonly File[],
   customName?: string,
   signal?: AbortSignal,
 ): Promise<ParsedModelPackage[]> {
-  signal?.throwIfAborted();
-  if (!files.length) throw new UiError(message('未选择任何模型文件。'));
-  if (files.length === 1 && files[0]!.name.toLowerCase().endsWith('.zip')) {
-    const fallbackName = customName?.trim() || files[0]!.name.replace(/\.zip$/i, '');
-    return parseModelZip(files[0]!, fallbackName, signal);
-  }
-  const rawEntries: RawFileEntry[] = [];
-  let totalBytes = 0;
-  for (const file of files) {
-    signal?.throwIfAborted();
-    const rel = (file as File & { webkitRelativePath?: string }).webkitRelativePath || file.name;
-    totalBytes += file.size;
-    if (totalBytes > 128 * 1024 * 1024) {
-      throw new UiError(message('模型文件总大小超过 128 MiB 上限。'));
-    }
-    rawEntries.push({ path: rel, bytes: new Uint8Array(await file.arrayBuffer()) });
-  }
-  signal?.throwIfAborted();
-  return parseModelEntries(rawEntries, customName);
+  const batch = await parseModelSelection(files, customName, signal);
+  if (!batch.packages.length) throw new UiError(batch.issues[0]!.reason);
+  return batch.packages;
 }

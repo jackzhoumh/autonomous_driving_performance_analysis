@@ -28,7 +28,7 @@
 | 消息源与时间关联 | `sources` | 话题与类型、有效期、项目 Proto、目录授权 | [消息源与项目 Proto](sources-and-proto.md) |
 | 信号映射 | `signals` | 逻辑绑定、字段树、单位、坐标系、样本原始值 | [信号映射](signal-mapping.md) |
 | 标签页显示 | `display` | 启动页、标签排序与显隐、快速跳转、语言和主题 | [标签布局与工作区导航](workspace-layout.md) |
-| 看板娘 | `mascot` | 本地版 Live2D 开关、自备角色导入、拖拽与释放 | [网页 Live2D 看板娘](mascot.md) |
+| 看板娘 | `mascot` | 本地版 Live2D 开关、整窗拖放与多选 ZIP、文件夹混合导入、刷新同步、拖拽与释放 | [网页 Live2D 看板娘](mascot.md) · [模型导入](mascot.md#模型导入容量与超限处理) · [记住文件夹](mascot.md#记住文件夹与刷新同步) |
 | 高级配置 | `advanced` | JSON 草稿、三个积分起点、悬停延迟、旧配置迁移 | [高级配置](advanced-settings.md) |
 | 日志 | `logs` | 操作耗时、显示等级、glog、压缩会话、日志浮窗 | [运行日志](runtime-logs.md) |
 | 第三方组件与许可 | `licenses` | 实际打包依赖、同名多版本、许可原文 | [第三方组件与许可](third-party-licenses.md) |

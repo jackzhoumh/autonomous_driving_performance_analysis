@@ -4,8 +4,11 @@
  */
 
 import Dexie, { type Table } from 'dexie';
-import { message, UiError } from '../../base/i18n/i18n';
-import { parseModelFileList, parseModelZip, type ParsedModelPackage } from './model-package';
+import {errorNotice, message, UiError} from '../../base/i18n/i18n';
+import {parseModelSelection, parseModelZip, type ModelBatch} from './model-package';
+import {directoryPermission, identifyDirectory, readModelDirectory, type FolderInput, type FolderSnapshot,
+  type ModelDirectory, type ModelSyncResult} from './model-directory';
+import {mergeModels, type StoredModel} from './model-merge';
 import type { MascotModelRecord, ModelAssetBundle } from './types';
 import type {ZipInput} from './zip-reader';
 
@@ -21,8 +24,15 @@ interface StoredModelBlob {
   readonly blob: Blob;
 }
 
+interface LibraryState {
+  key: 'library';
+  revision: number;
+  directory?: ModelDirectory;
+}
+
 class MascotDatabase extends Dexie {
-  models!: Table<MascotModelRecord, string>;
+  state!: Table<LibraryState, string>;
+  models!: Table<StoredModel, string>;
   blobs!: Table<StoredModelBlob, string>;
 
   constructor(name: string) {
@@ -31,14 +41,22 @@ class MascotDatabase extends Dexie {
       models: '&id, importedAt, name',
       blobs: '&key, modelId',
     });
+    this.version(2).stores({state: '&key'});
   }
 }
 
 export interface MascotModelRepository {
   readonly persistent: boolean;
+  folderSnapshot(): FolderSnapshot;
+  subscribeFolder(listener: () => void): () => void;
+  restoreDirectory(): Promise<void>;
+  syncDirectory(input: FolderInput | undefined, activeId: string, automatic?: boolean): Promise<ModelSyncResult | undefined>;
+  cancelDirectorySync(): void;
+  forgetDirectory(): Promise<void>;
   listImported(): Promise<MascotModelRecord[]>;
   getImported(id: string): Promise<MascotModelRecord | undefined>;
-  importFiles(files: readonly File[], customName?: string): Promise<MascotModelRecord[]>;
+  importFiles(files: readonly File[], customName?: string, activeId?: string): Promise<MascotModelRecord[]>;
+  importFileBatch(files: readonly File[], activeId: string, customName?: string): Promise<ModelSyncResult>;
   importZip(data: ZipInput, customName?: string): Promise<MascotModelRecord[]>;
   renameImported(id: string, name: string): Promise<MascotModelRecord>;
   deleteImported(id: string): Promise<void>;
@@ -57,9 +75,13 @@ function mimeForPath(filePath: string): string {
 }
 
 export class IndexedDbModelStore implements MascotModelRepository {
-  private db?: MascotDatabase;
+  private opening?: Promise<MascotDatabase | null>;
+  private folder: FolderSnapshot = {busy: false};
+  private readonly listeners = new Set<() => void>();
+  private scan?: AbortController;
+  private memoryState: LibraryState = {key: 'library', revision: 0};
   private memoryOnly = false;
-  private readonly memModels = new Map<string, MascotModelRecord>();
+  private readonly memModels = new Map<string, StoredModel>();
   private readonly memBlobs = new Map<string, Map<string, Uint8Array<ArrayBuffer>>>();
 
   constructor(private readonly beginWrite: () => ModelWriteAccess,
@@ -71,7 +93,10 @@ export class IndexedDbModelStore implements MascotModelRepository {
 
   private async ensureDb(): Promise<MascotDatabase | null> {
     if (this.memoryOnly) return null;
-    if (this.db) return this.db;
+    return this.opening ??= this.openDb();
+  }
+
+  private async openDb() {
     try {
       if (typeof indexedDB === 'undefined') {
         this.memoryOnly = true;
@@ -79,7 +104,6 @@ export class IndexedDbModelStore implements MascotModelRepository {
       }
       const db = new MascotDatabase(this.dbName);
       await db.open();
-      this.db = db;
       return db;
     } catch {
       this.memoryOnly = true;
@@ -110,17 +134,37 @@ export class IndexedDbModelStore implements MascotModelRepository {
     }
   }
 
+  private async state(): Promise<LibraryState> {
+    const db = await this.ensureDb();
+    if (!db) return this.memoryState;
+    return await db.state.get('library') ?? {key: 'library', revision: 0};
+  }
+
   private async write<T>(access: ModelWriteAccess, memory: () => T,
-    persist: (db: MascotDatabase) => Promise<T>): Promise<T> {
+    persist: (db: MascotDatabase) => Promise<T>, expected?: number, directory?: ModelDirectory | null): Promise<T> {
     const db = await this.ensureDb();
     access.check();
-    if (!db) return memory();
+    const next = (state: LibraryState): LibraryState => {
+      if (expected !== undefined && state.revision !== expected) {
+        throw new UiError(message('模型库已在其他操作中更新，请重新加载。'));
+      }
+      return {key: 'library', revision: state.revision + 1,
+        directory: directory === undefined ? state.directory : directory ?? undefined};
+    };
+    if (!db) {
+      const state = next(this.memoryState);
+      const value = memory();
+      this.memoryState = state;
+      return value;
+    }
     let abortTransaction: (() => void) | undefined;
     try {
-      return await db.transaction('rw', db.models, db.blobs, async transaction => {
+      return await db.transaction('rw', db.state, db.models, db.blobs, async transaction => {
         abortTransaction = () => transaction.abort();
         access.signal.addEventListener('abort', abortTransaction, {once: true});
         access.check();
+        const state = next(await db.state.get('library') ?? {key: 'library', revision: 0});
+        await db.state.put(state);
         const value = await persist(db);
         access.check();
         return value;
@@ -130,48 +174,181 @@ export class IndexedDbModelStore implements MascotModelRepository {
     }
   }
 
-  private async savePackages(packages: ParsedModelPackage[], access: ModelWriteAccess) {
-    try {
-      await this.write(access, () => {
-        const staged = packages.map(pkg => ({
-          record: structuredClone(pkg.record),
-          files: new Map([...pkg.files].map(([path, bytes]) => [path, bytes.slice()] as const)),
-        }));
+  private async saveBatch(batch: ModelBatch, state: LibraryState, access: ModelWriteAccess,
+    activeId: string, directory?: ModelDirectory): Promise<ModelSyncResult> {
+    if (!batch.packages.length) {
+      return {records: [], changedIds: [], added: 0, updated: 0, duplicates: 0,
+        skipped: batch.skipped, failed: batch.issues.length, issues: batch.issues};
+    }
+    const db = await this.ensureDb();
+    const existing = db ? await db.models.toArray() : [...this.memModels.values()];
+    const changes = await mergeModels(existing, batch, directory?.handle ? directory.id : undefined, activeId,
+      id => this.loadImportedBundle(id), access.signal);
+    const {records, resources, removed, result} = changes;
+    if (directory) {
+      const {added, updated, duplicates, skipped, failed} = result;
+      directory.last = {added, updated, duplicates, skipped, failed};
+    }
+    const commit = () => this.write(access, () => {
+      const staged = new Map<string, Map<string, Uint8Array<ArrayBuffer>>>();
+      for (const [id, files] of resources) {
+        staged.set(id, new Map([...files].map(([path, bytes]) => [path, bytes.slice()] as const)));
+      }
+      const copies = structuredClone(records);
+      access.check();
+      for (const id of removed) { this.memModels.delete(id); this.memBlobs.delete(id); }
+      for (const record of copies) this.memModels.set(record.id, record);
+      for (const [id, files] of staged) this.memBlobs.set(id, files);
+    }, async database => {
+      for (const id of removed) await database.models.delete(id);
+      for (const id of [...removed, ...resources.keys()]) {
+        await database.blobs.where('modelId').equals(id).delete();
+      }
+      for (const record of records) {
         access.check();
-        for (const {record, files} of staged) {
-          this.memModels.set(record.id, record);
-          this.memBlobs.set(record.id, files);
-        }
-      }, async db => {
-        for (const {record, files} of packages) {
-          access.check();
-          await db.models.put(record);
-          const rows = [...files].map(([path, bytes]) => ({
-            key: `${record.id}::${path}`, modelId: record.id, path,
-            blob: new Blob([bytes], {type: mimeForPath(path)}),
-          }));
-          await db.blobs.bulkPut(rows);
-        }
-      });
+        await database.models.put(record);
+        const files = resources.get(record.id);
+        if (!files) continue;
+        const rows = [...files].map(([path, bytes]) => ({
+          key: `${record.id}::${path}`, modelId: record.id, path,
+          blob: new Blob([bytes], {type: mimeForPath(path)}),
+        }));
+        await database.blobs.bulkPut(rows);
+      }
+    }, state.revision, directory);
+    try {
+      try { await commit(); }
+      catch (error) {
+        if (!directory?.handle || !(error instanceof Error) || error.name !== 'DataCloneError') throw error;
+        // Some hosts allow selection but cannot persist a native handle.
+        delete directory.handle;
+        await commit();
+      }
     } catch (error) {
       if (error instanceof Error && error.name === 'QuotaExceededError') {
         throw new UiError(message('浏览器本地存储空间不足，无法保存此模型。请清理旧模型后重试。'));
       }
       throw error;
     }
-    return packages.map(pkg => pkg.record);
+    return result;
   }
 
-  async importFiles(files: readonly File[], customName?: string) {
+  readonly folderSnapshot = () => this.folder;
+
+  readonly subscribeFolder = (listener: () => void) => {
+    this.listeners.add(listener);
+    return () => { this.listeners.delete(listener); };
+  };
+
+  private publish(snapshot: FolderSnapshot) {
+    this.folder = snapshot;
+    for (const listener of this.listeners) listener();
+  }
+
+  async restoreDirectory() {
+    const before = this.folder;
+    if (before.busy) return;
+    const {directory} = await this.state();
+    if (before !== this.folder) return;
+    if (directory?.id !== before.directory?.id) this.publish({directory, busy: false});
+  }
+
+  cancelDirectorySync() {
+    this.scan?.abort();
+    this.scan = undefined;
+    if (this.folder.busy) this.publish({...this.folder, busy: false});
+  }
+
+  async forgetDirectory() {
+    this.cancelDirectorySync();
     const access = this.beginWrite();
-    const packages = await parseModelFileList(files, customName, access.signal);
-    return this.savePackages(packages, access);
+    const state = await this.state();
+    if (state.directory?.id !== this.folder.directory?.id) {
+      await this.restoreDirectory();
+      throw new UiError(message('模型库已在其他操作中更新，请重新加载。'));
+    }
+    await this.write(access, () => {
+      for (const record of this.memModels.values()) delete record.sources;
+    }, async db => {
+      await db.models.toCollection().modify(record => { delete record.sources; });
+    }, state.revision, null);
+    this.publish({busy: false});
+  }
+
+  async syncDirectory(input: FolderInput | undefined, activeId: string, automatic = false) {
+    if (automatic && this.scan) return;
+    this.cancelDirectorySync();
+    const grant = this.beginWrite();
+    const scan = this.scan = new AbortController();
+    const signal = AbortSignal.any([grant.signal, scan.signal]);
+    const access = {signal, check() { signal.throwIfAborted(); grant.check(); }};
+    this.publish({...this.folder, busy: true, error: undefined});
+    try {
+      const state = await this.state();
+      access.check();
+      const previous = state.directory;
+      if (this.folder.directory?.id !== previous?.id) {
+        this.publish({directory: previous, busy: true});
+      }
+      const directory = input ? await identifyDirectory(input, previous) : previous && {...previous};
+      if (!directory || (!input && !directory.handle)) {
+        this.publish({directory, busy: false});
+        return;
+      }
+      if (directory.handle) {
+        const permission = await directoryPermission(directory.handle);
+        access.check();
+        if (permission !== 'granted') {
+          if (input) throw new UiError(message('无法读取所选文件夹，请重新选择。'));
+          this.publish({directory, permission, busy: false});
+          return;
+        }
+      }
+      const batch = await readModelDirectory(input ?? directory.handle!, signal);
+      access.check();
+      const result = await this.saveBatch(batch, state, access, activeId, directory);
+      access.check();
+      if (!result.records.length) this.publish({...this.folder, directory: previous, busy: false, result});
+      else this.publish({directory, busy: false, result, permission: directory.handle ? 'granted' : 'unavailable'});
+      return result;
+    } catch (error) {
+      if (signal.aborted) return;
+      const denied = error instanceof DOMException && error.name === 'NotAllowedError';
+      const reason = error instanceof DOMException && ['NotAllowedError', 'NotFoundError'].includes(error.name)
+        ? message('无法读取所选文件夹，请重新选择。') : errorNotice(error);
+      this.publish({...this.folder, error: reason, busy: false,
+        permission: denied && !input ? 'denied' : this.folder.permission});
+      return;
+    } finally {
+      if (this.scan === scan) {
+        this.scan = undefined;
+        if (this.folder.busy) this.publish({...this.folder, busy: false});
+      }
+    }
+  }
+
+  async importFiles(files: readonly File[], customName?: string, activeId = '') {
+    if (files.some(file => file.webkitRelativePath)) {
+      return (await this.syncDirectory(files, activeId))?.records ?? [];
+    }
+    const result = await this.importFileBatch(files, activeId, customName);
+    if (!result.records.length) throw new UiError(result.issues[0]!.reason);
+    return result.records;
+  }
+
+  async importFileBatch(files: readonly File[], activeId: string, customName?: string) {
+    const access = this.beginWrite();
+    const state = await this.state();
+    const batch = await parseModelSelection(files, customName, access.signal);
+    access.check();
+    return this.saveBatch(batch, state, access, activeId);
   }
 
   async importZip(data: ZipInput, customName?: string) {
     const access = this.beginWrite();
+    const state = await this.state();
     const packages = await parseModelZip(data, customName, access.signal);
-    return this.savePackages(packages, access);
+    return (await this.saveBatch({packages, skipped: 0, issues: []}, state, access, '')).records;
   }
 
   async renameImported(id: string, name: string) {

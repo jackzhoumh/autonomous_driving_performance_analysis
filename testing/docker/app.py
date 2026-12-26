@@ -184,7 +184,7 @@ def main():
         call("modules", [node, "--import", "tsx", win(driver) if windows else driver,
                          win(receipts) if windows else receipts], 420)
     release = stage / "build/build.mjs"
-    call("release", [node, "--import", "tsx", win(release) if windows else release], 420)
+    call("release", [node, "--import", "tsx", win(release) if windows else release, "--no-mascot"], 420)
     html = stage / FILE
     assert html.is_file() and html.read_bytes() == (stage / "dist" /
                                                     FILE).read_bytes()

@@ -4,16 +4,16 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {outputRoot, root} from '../../../buildtools/host.mjs';
 import {compileTarget,targets} from '../../../build/targets.mjs';
-import {releaseFilename} from '../../../build/paths.ts';
+import {readBuiltRelease} from '../../../build/release-files.ts';
 import {expand} from '../../../components/security/xz.ts';
 import {decode91, readMascotPanel} from '../../../components/security/release-payload.ts';
 import {decryptPayload,decryptSealedSection,matchesCredential,passwordMaterial,unwrapContentKey} from '../../../components/security/format.ts';
 import {testPassword} from '../browser/login.mjs';
 
-const source=await fs.readFile(path.join(root,releaseFilename),'utf8');
+const {source, release} = await readBuiltRelease();
 const contents=/<script id="[^"]+" type="application\/json">([^<]+)<\/script><script>([\s\S]+?)<\/script><\/body>/.exec(source);
 assert(contents);
-const {gate,gateBytes,gatePackedBytes,release}=JSON.parse(contents[1]);
+const {gate,gateBytes,gatePackedBytes}=JSON.parse(contents[1]);
 const credential=release.credentials.page;
 const material=await passwordMaterial(credential.passwordless?'':await testPassword('page'),credential.salt);
 assert(await matchesCredential('page',credential,material));
@@ -29,7 +29,7 @@ if (release.mascot) {
 const hashes={};
 for (const [name,published] of Object.entries(expected)) {
   const id='entry/'+name;
-  await compileTarget(id,registry.get(id));
+  await compileTarget(id,registry.get(id), [release.mascot ? '--with-mascot' : '--no-mascot']);
   const dir=path.join(outputRoot,'targets',id);
   const receipt=JSON.parse(await fs.readFile(path.join(dir,'current.json'),'utf8'));
   const script=await fs.readFile(path.join(dir,receipt.directory,'entry.js'),'utf8');
