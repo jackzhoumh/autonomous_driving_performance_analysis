@@ -10,6 +10,7 @@ import {
   CubismFramework,
   CubismLook,
   CubismMatrix44,
+  CubismMoc,
   CubismModelSettingJson,
   CubismMotion,
   CubismShaderManager_WebGL,
@@ -47,6 +48,8 @@ export interface ModelRenderOptions {
 }
 
 export interface LoadedModelTelemetry {
+  readonly canvasWidth: number;
+  readonly canvasHeight: number;
   readonly strategyKind: 'breath-blink' | 'motion-first' | 'motion-fallback';
   readonly idleMotionGroup: string | null;
   readonly breathParams: readonly string[];
@@ -57,7 +60,7 @@ export interface LoadedModelTelemetry {
 
 export interface ILive2DEngineAdapter {
   initialize(canvas: HTMLCanvasElement, maxDpr: number): Promise<void>;
-  loadModel(bundle: ModelAssetBundle, options: ModelRenderOptions): Promise<LoadedModelTelemetry>;
+  loadModel(bundle: ModelAssetBundle, options: ModelRenderOptions, current?: () => boolean): Promise<LoadedModelTelemetry>;
   resize(cssWidth: number, cssHeight: number, maxDpr: number): void;
   setPointer(normX: number, normY: number): void;
   clearPointer(): void;
@@ -126,9 +129,33 @@ let frameworkStarted = false;
 async function ensureFrameworkInitialized(): Promise<void> {
   await ensureCubismCoreReady();
   if (!frameworkStarted) {
-    CubismFramework.startUp({ logFunction: () => {}, loggingLevel: 5 });
+    // The two framework scopes share one Core. Registering a second log
+    // callback would exhaust its fixed WebAssembly function table.
+    CubismFramework.startUp();
     CubismFramework.initialize();
     frameworkStarted = true;
+  }
+}
+
+/** Inspect the native canvas without a renderer, texture decoding or an animation loop. */
+export async function measureModelCanvas(bytes: Uint8Array<ArrayBuffer>) {
+  await ensureFrameworkInitialized();
+  const moc = CubismMoc.create(toArrayBuffer(bytes), true);
+  if (!moc) throw Error('Invalid Cubism model');
+  try {
+    const model = moc.createModel();
+    if (!model) throw Error('Cannot read the Cubism canvas');
+    try {
+      const unit = model.getPixelsPerUnit();
+      const width = model.getCanvasWidth() * unit;
+      const height = model.getCanvasHeight() * unit;
+      if (!(width > 0 && height > 0 && Number.isFinite(width + height))) throw Error('Invalid canvas size');
+      return {width, height};
+    } finally {
+      moc.deleteModel(model);
+    }
+  } finally {
+    moc.release();
   }
 }
 
@@ -180,6 +207,7 @@ class OfflineCubismModel extends CubismUserModel {
     options: ModelRenderOptions,
     canvasWidth: number,
     canvasHeight: number,
+    check: () => void,
   ): Promise<LoadedModelTelemetry> {
     this.gl = gl;
     this.origin = bundle.origin;
@@ -279,6 +307,7 @@ class OfflineCubismModel extends CubismUserModel {
 
     // Wait for CubismShader_WebGL's microtask-based inlined shader registration to finish
     await this.waitForShadersReady(gl);
+    check();
 
     const textureCount = setting.getTextureCount();
     for (let i = 0; i < textureCount; i++) {
@@ -287,17 +316,24 @@ class OfflineCubismModel extends CubismUserModel {
       const bytes = resolveBundleEntry(bundle.files, file);
       if (!bytes) throw new Error(`Missing model texture ${file}`);
       const image = await decodeImageFromBytes(bytes, file);
-      const tex = this.uploadTexture(gl, image);
-      if ('close' in image && typeof image.close === 'function') image.close();
-      this.textures.push(tex);
-      renderer.bindTexture(i, tex);
+      try {
+        check();
+        const tex = this.uploadTexture(gl, image);
+        this.textures.push(tex);
+        renderer.bindTexture(i, tex);
+      } finally {
+        if ('close' in image && typeof image.close === 'function') image.close();
+      }
     }
 
     this.reconfigureIdleAndEffects(options);
     this.setInitialized(true);
     this.setUpdating(false);
 
+    const model = this.getModel();
     return {
+      canvasWidth: model.getCanvasWidth() * model.getPixelsPerUnit(),
+      canvasHeight: model.getCanvasHeight() * model.getPixelsPerUnit(),
       strategyKind: this.plan.kind,
       idleMotionGroup: this.plan.idleMotionGroup,
       breathParams: this.plan.breathChannels.map(ch => ch.parameterId),
@@ -572,6 +608,7 @@ class OfflineCubismModel extends CubismUserModel {
 }
 
 export class CubismWebAdapter implements ILive2DEngineAdapter {
+  private version = 0;
   private canvas: HTMLCanvasElement | null = null;
   private gl: WebGL2RenderingContext | WebGLRenderingContext | null = null;
   private model: OfflineCubismModel | null = null;
@@ -580,7 +617,9 @@ export class CubismWebAdapter implements ILive2DEngineAdapter {
   private maxDpr = 2;
 
   async initialize(canvas: HTMLCanvasElement, maxDpr: number): Promise<void> {
+    const version = ++this.version;
     await ensureFrameworkInitialized();
+    if (version !== this.version) throw new DOMException('Cancelled', 'AbortError');
     this.canvas = canvas;
     this.maxDpr = maxDpr;
     const attrs: WebGLContextAttributes = {
@@ -601,20 +640,27 @@ export class CubismWebAdapter implements ILive2DEngineAdapter {
     gl.clear(gl.COLOR_BUFFER_BIT);
   }
 
-  async loadModel(bundle: ModelAssetBundle, options: ModelRenderOptions): Promise<LoadedModelTelemetry> {
+  async loadModel(bundle: ModelAssetBundle, options: ModelRenderOptions, current = () => true): Promise<LoadedModelTelemetry> {
     if (!this.gl || !this.canvas) throw new Error('CubismWebAdapter not initialized');
-    this.model?.disposeModel();
-    this.model = null;
+    const version = ++this.version;
+    const check = () => {
+      if (version !== this.version || !current()) throw new DOMException('Cancelled', 'AbortError');
+    };
+    // Keep the last valid model until its replacement has all its textures.
     const next = new OfflineCubismModel();
-    const telemetry = await next.loadFromBundle(
-      this.gl,
-      bundle,
-      options,
-      this.canvas.width || Math.round(this.cssWidth * this.effectiveDpr()),
-      this.canvas.height || Math.round(this.cssHeight * this.effectiveDpr()),
-    );
-    this.model = next;
-    return telemetry;
+    try {
+      const telemetry = await next.loadFromBundle(
+        this.gl, bundle, options,
+        this.canvas.width || Math.round(this.cssWidth * this.effectiveDpr()),
+        this.canvas.height || Math.round(this.cssHeight * this.effectiveDpr()), check);
+      check();
+      this.model?.disposeModel();
+      this.model = next;
+      return telemetry;
+    } catch (error) {
+      next.disposeModel();
+      throw error;
+    }
   }
 
   private effectiveDpr(): number {
@@ -676,6 +722,7 @@ export class CubismWebAdapter implements ILive2DEngineAdapter {
   }
 
   dispose(): void {
+    this.version++;
     this.model?.disposeModel();
     this.model = null;
     if (this.gl) {

@@ -182,6 +182,7 @@ export class Settings {
   private async exportProfile() {
     const action = currentButton();
     try {
+      await this.mascot?.prepareForSave();
       const { profile, tabLayout } = this.readDraft(false);
       const payload = this.mascot?.available
         ? { ...profile, tabLayout, mascot: this.mascot.getDraft() }
@@ -282,6 +283,7 @@ export class Settings {
     try {
       const { profile, tabLayout, mascot: jsonMascot } = this.readDraft(true);
       const directory = await this.proto.selection();
+      await this.mascot?.prepareForSave();
       operation.signal.throwIfAborted(); requireAccess('settings');
       const changedTabs = json(tabLayout, 0) !== json(analysisTabLayout(), 0);
       const editingLayout = changedTabs || !$('settings-display').hidden;
@@ -318,7 +320,10 @@ export class Settings {
         after: {...(changedTabs ? tabLayout : {}),
           ...(diagnosticsChanged && diagnostics !== undefined ? {startupDiagnostics: diagnostics} : {})},
       });
-      if (mascotDraft && this.mascot) changes.push({group: 'mascot', before: this.mascot.getApplied(), after: mascotDraft});
+      if (mascotDraft && this.mascot) {
+        // The live stage can have measured a model since the last persisted snapshot.
+        changes.push({group: 'mascot', before: settingsCache.read('mascot') ?? this.mascot.getApplied(), after: mascotDraft});
+      }
       const access = accessOperation('settings');
       const save = () => settingsCache.save(changes, access);
       const commitLocal = () => {

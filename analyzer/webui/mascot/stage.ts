@@ -5,9 +5,10 @@
  */
 
 import { t } from '../../../base/i18n/i18n';
+import {fitViewport, type CanvasSize} from '../../../components/mascot/canvas-size';
 import { CubismWebAdapter, renderOptionsFromConfig } from '../../../components/mascot/cubism-web-adapter';
 import { createMascotLifecycleMachine, type MascotPauseReason } from '../../../components/mascot/lifecycle';
-import { IndexedDbModelStore } from '../../../components/mascot/model-store';
+import {IndexedDbModelStore, type MascotModelRepository} from '../../../components/mascot/model-store';
 import {
   clampMascotPosition,
   isBuiltinModelId,
@@ -20,12 +21,14 @@ import type { MascotRuntimeController, MascotStageCallbacks } from './protocol';
 const DRAG_THRESHOLD_PX = 4;
 
 export class MascotStageController implements MascotRuntimeController {
+  private readonly store: MascotModelRepository;
   private readonly lifecycle = createMascotLifecycleMachine();
   private readonly adapter = new CubismWebAdapter();
   private canvas: HTMLCanvasElement | null = null;
   private settingsBtn: HTMLButtonElement | null = null;
   private closeBtn: HTMLButtonElement | null = null;
   private config: MascotConfig | null = null;
+  private requestedSize: CanvasSize | null = null;
   private loadedModelId: string | null = null;
   private strategyKind: MascotRuntimeTelemetry['activeStrategy'] = null;
   private idleMotionGroup: string | null = null;
@@ -80,17 +83,18 @@ export class MascotStageController implements MascotRuntimeController {
     if (!this.disposed) this.adapter.clearPointer();
   };
 
+  private layout(next: MascotConfig): MascotConfig {
+    const size = fitViewport(this.requestedSize ?? next, window.innerWidth, window.innerHeight);
+    const position = clampMascotPosition(next.position, size.width, size.height, window.innerWidth, window.innerHeight);
+    this.host.style.width = `${size.width}px`;
+    this.host.style.height = `${size.height}px`;
+    this.applyPositionStyle(position.right, position.bottom);
+    return {...next, ...size, position};
+  }
+
   private readonly onWindowResize = () => {
     if (this.disposed || !this.config) return;
-    const clamped = clampMascotPosition(
-      this.config.position,
-      this.config.width,
-      this.config.height,
-      window.innerWidth,
-      window.innerHeight,
-    );
-    this.config = { ...this.config, position: clamped };
-    this.applyPositionStyle(clamped.right, clamped.bottom);
+    this.config = this.layout(this.config);
     this.adapter.resize(this.config.width, this.config.height, this.config.maxDpr);
   };
 
@@ -184,7 +188,7 @@ export class MascotStageController implements MascotRuntimeController {
     this.setPaused('contextLost', false);
     if (this.config && !this.disposed) {
       this.loadedModelId = null;
-      void this.applyConfig(this.config);
+      void this.applyConfig({...this.config, ...this.requestedSize});
     }
   };
 
@@ -192,6 +196,7 @@ export class MascotStageController implements MascotRuntimeController {
     private readonly host: HTMLElement,
     private readonly callbacks: MascotStageCallbacks,
   ) {
+    this.store = callbacks.modelStore(beginWrite => new IndexedDbModelStore(beginWrite));
     this.host.tabIndex = 0;
     this.host.setAttribute('role', 'region');
     this.host.setAttribute('aria-label', t('看板娘'));
@@ -248,54 +253,45 @@ export class MascotStageController implements MascotRuntimeController {
     this.host.dataset.mascotBottom = String(bottom);
   }
 
-  private async resolveModelBundle(modelId: string): Promise<ModelAssetBundle> {
+  private async resolveModelBundle(modelId: string, current: () => boolean): Promise<ModelAssetBundle> {
     if (isBuiltinModelId(modelId)) {
       const builtin = await this.callbacks.loadBuiltinBundle(modelId);
       if (builtin) return builtin;
     } else {
-      const store = this.callbacks.modelStore(beginWrite => new IndexedDbModelStore(beginWrite));
-      const imported = await store.loadImportedBundle(modelId);
+      const imported = await this.store.loadImportedBundle(modelId, current);
       if (imported) return imported;
     }
     throw new Error(`Unable to load local Live2D model ${modelId}`);
   }
 
-  async applyConfig(nextConfig: MascotConfig): Promise<void> {
-    if (this.disposed) return;
-    const clamped = clampMascotPosition(
-      nextConfig.position,
-      nextConfig.width,
-      nextConfig.height,
-      window.innerWidth,
-      window.innerHeight,
-    );
-    const config: MascotConfig = { ...nextConfig, position: clamped };
-    this.config = config;
+  private display(next: MascotConfig) {
+    this.requestedSize = {width: next.width, height: next.height};
+    this.config = this.layout(next);
+    this.host.style.opacity = String(next.opacity);
+    this.host.dataset.mascotDraggable = String(next.draggable);
+    this.adapter.resize(this.config.width, this.config.height, this.config.maxDpr);
+  }
 
-    this.host.style.width = `${config.width}px`;
-    this.host.style.height = `${config.height}px`;
-    this.host.style.opacity = String(config.opacity);
-    this.host.dataset.mascotDraggable = String(config.draggable);
-    this.applyPositionStyle(clamped.right, clamped.bottom);
-
+  async applyConfig(config: MascotConfig, reloadModel = false, current = () => true): Promise<boolean> {
+    if (this.disposed || !current()) return false;
+    const token = ++this.loadSerial;
+    const valid = () => !this.disposed && token === this.loadSerial && current();
     const needsInit = !this.canvas || !this.webglActive;
-    const needsModel = needsInit || this.loadedModelId !== config.activeModelId;
     const renderOpts = renderOptionsFromConfig(config);
-
-    if (!needsModel) {
-      this.adapter.resize(config.width, config.height, config.maxDpr);
+    if (!reloadModel && !needsInit && this.loadedModelId === config.activeModelId) {
+      this.display(config);
       this.adapter.applyOptions(renderOpts);
+      if (this.lifecycle.getSnapshot().value === 'loadingRuntime') this.lifecycle.send({type: 'RUNTIME_READY'});
       this.syncLoop();
       this.syncDataAttributes();
-      return;
+      return true;
     }
 
-    const token = ++this.loadSerial;
     const snapshot = this.lifecycle.getSnapshot().value;
     if (snapshot === 'unloaded' || snapshot === 'settingsOnly') {
-      this.lifecycle.send({ type: 'ENABLE', modelId: config.activeModelId });
+      this.lifecycle.send({type: 'ENABLE', modelId: config.activeModelId});
     } else {
-      this.lifecycle.send({ type: 'SWITCH_MODEL', modelId: config.activeModelId });
+      this.lifecycle.send({type: 'SWITCH_MODEL', modelId: config.activeModelId});
     }
     this.stopLoop();
     this.syncDataAttributes();
@@ -306,33 +302,37 @@ export class MascotStageController implements MascotRuntimeController {
         await this.adapter.initialize(canvas, config.maxDpr);
         this.webglActive = true;
       }
-      if (this.disposed || token !== this.loadSerial) return;
-      this.adapter.resize(config.width, config.height, config.maxDpr);
-      const bundle = await this.resolveModelBundle(config.activeModelId);
-      if (this.disposed || token !== this.loadSerial) return;
-      const loaded = await this.adapter.loadModel(bundle, renderOpts);
-      if (this.disposed || token !== this.loadSerial) return;
-
+      if (!valid()) throw new DOMException('Cancelled', 'AbortError');
+      const bundle = await this.resolveModelBundle(config.activeModelId, valid);
+      if (!valid()) throw new DOMException('Cancelled', 'AbortError');
+      const loaded = await this.adapter.loadModel(bundle, renderOpts, valid);
+      if (!valid()) throw new DOMException('Cancelled', 'AbortError');
+      this.display(config);
       this.loadedModelId = bundle.id;
       this.strategyKind = loaded.strategyKind;
       this.idleMotionGroup = loaded.idleMotionGroup;
       this.breathParams = loaded.breathParams;
       this.eyeBlinkParams = loaded.eyeBlinkParams;
-
-      this.lifecycle.send({ type: 'RUNTIME_READY' });
-      // Render one clean initial frame immediately so first paint is populated.
+      this.lifecycle.send({type: 'RUNTIME_READY'});
       this.adapter.update(1 / 60);
       this.adapter.render();
       this.frameCount++;
       this.syncLoop();
       this.syncDataAttributes();
+      return true;
     } catch (error) {
       if (!this.disposed && token === this.loadSerial) {
-        this.lifecycle.send({ type: 'RUNTIME_FAILED' });
-        this.lifecycle.send({ type: 'DISPOSED' });
-        this.callbacks.onStatusError(error);
+        if (this.loadedModelId && this.config) {
+          this.lifecycle.send({type: 'RUNTIME_READY'});
+          this.syncLoop();
+        } else {
+          this.lifecycle.send({type: 'RUNTIME_FAILED'});
+          this.lifecycle.send({type: 'DISPOSED'});
+        }
+        if (current()) this.callbacks.onStatusError(error);
         this.syncDataAttributes();
       }
+      return false;
     }
   }
 

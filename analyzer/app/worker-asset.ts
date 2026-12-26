@@ -34,7 +34,9 @@ const files = assets.binaries?.map(({id,tools,bytes})=>({id,tools,blob:new Blob(
 delete assets.binaries;
 
 let panelCache: Promise<{ api: MascotPanelModuleApi; catalog: MascotModelRecord[] }> | undefined;
-let runtimeCache: Promise<MascotRuntimeModuleApi> | undefined;
+// The SDK's shader manager is a module singleton. Use the same signed code in
+// two module scopes so releasing a preview cannot delete the stage's shaders.
+const runtimeCache = new Map<'stage' | 'preview', Promise<MascotRuntimeModuleApi>>();
 
 function executeInlineBundle<T>(source: string, withReact: boolean): T {
   let registered: T | undefined;
@@ -70,19 +72,23 @@ export function loadMascotPanelModule(): Promise<{ api: MascotPanelModuleApi; ca
   return panelCache;
 }
 
-export function loadMascotRuntimeModule(): Promise<MascotRuntimeModuleApi> {
-  requireAccess('page');
+export function loadMascotRuntimeModule(target: 'stage' | 'preview' = 'stage'): Promise<MascotRuntimeModuleApi> {
+  const scope = target === 'preview' ? 'settings' : 'page';
+  requireAccess(scope);
   if (!mascotBridge) return Promise.reject(Error('Mascot feature is not bundled in this build'));
-  if (!runtimeCache) {
-    runtimeCache = (async () => {
+  let entry = runtimeCache.get(target);
+  if (!entry) {
+    entry = (async () => {
       const js = await mascotBridge.decryptRuntime();
+      requireAccess(scope);
       return executeInlineBundle<MascotRuntimeModuleApi>(js, false);
     })().catch(error => {
-      runtimeCache = undefined;
+      runtimeCache.delete(target);
       throw error;
     });
+    runtimeCache.set(target, entry);
   }
-  return runtimeCache;
+  return entry;
 }
 
 export async function loadBuiltinMascotModel(id: string): Promise<ModelAssetBundle | undefined> {

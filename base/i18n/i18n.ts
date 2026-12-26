@@ -36,12 +36,16 @@ export function t(key: string, ...args: UiMessage['args']): string {
   return args.length ? translate(message(key, ...args)) : translate(key);
 }
 
+// The lazy renderer and settings panel share one model store but bundle distinct UiError classes.
+const uiErrorTag = Symbol.for('adpa.i18n.UiError');
+
 export class UiError extends Error {
+  readonly [uiErrorTag] = true;
   constructor(readonly notice: UiMessage) { super(translate(notice, 'zh-CN')); }
 }
 
 export function errorNotice(error: unknown): UiMessage {
-  if (error instanceof UiError) return error.notice;
+  if (error instanceof Error && uiErrorTag in error) return (error as UiError).notice;
   const detail = error instanceof Error ? error.message : String(error);
   if (Object.hasOwn(english, detail)) return message(detail);
   return { ...message('操作失败。原始错误见提示。'), detail };

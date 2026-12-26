@@ -2,7 +2,7 @@ import {createHash, randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {releaseFilename} from '../build/paths.ts';
+import {distReleaseFiles, releaseFilename} from '../build/paths.ts';
 import {host, outputRoot, pythonCommand, root, supportedHosts} from './host.mjs';
 
 const checkOnly = process.argv.length === 3 && process.argv[2] === '--check';
@@ -176,10 +176,12 @@ async function fullBuild() {
   }
   npm('run','check');
   npm('test');
-  npm('run','build','--','--no-cross-platform-validation');
+  npm('run','build:no-mascot','--','--no-cross-platform-validation');
   const release = path.join(stage, releaseFilename);
   const html = await fs.readFile(release);
-  if (!html.equals(await fs.readFile(path.join(stage, 'dist', releaseFilename)))) throw Error('Release copies disagree');
+  for (const file of distReleaseFiles(stage)) {
+    if (!html.equals(await fs.readFile(file))) throw Error('Release copies disagree: ' + file);
+  }
   report.release = {file:release,bytes:html.length,sha512:createHash('sha512').update(html).digest('hex')};
   report.complete=true;
 }

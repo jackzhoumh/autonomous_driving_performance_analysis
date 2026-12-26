@@ -4,6 +4,7 @@
  */
 
 import {message, UiError} from '../../base/i18n/i18n';
+import {formatImportSize, MAX_MODEL_IMPORT_BYTES, MAX_ZIP_ENTRIES, MAX_ZIP_ENTRY_BYTES} from './import-limits';
 
 export interface ZipEntryData {
   readonly path: string;
@@ -16,9 +17,13 @@ export interface ZipReadLimits {
   readonly maxTotalBytes?: number;
 }
 
-const DEFAULT_MAX_ENTRIES = 2048;
-const DEFAULT_MAX_FILE_BYTES = 32 * 1024 * 1024;
-const DEFAULT_MAX_TOTAL_BYTES = 128 * 1024 * 1024;
+interface ZipEntryHeader {
+  readonly path: string;
+  readonly method: number;
+  readonly compressedSize: number;
+  readonly expectedSize: number;
+  readonly localOffset: number;
+}
 
 const EOCD_SIGNATURE = 0x06054b50;
 const CD_SIGNATURE = 0x02014b50;
@@ -106,12 +111,17 @@ function findEocdOffset(bytes: Uint8Array, view: DataView): number {
   return -1;
 }
 
-/** Only selected headers, file names and bounded payload slices enter memory. */
-export async function readZipEntries(
+export interface InspectedZip {
+  readonly declaredTotal: number;
+  extract(): Promise<ZipEntryData[]>;
+}
+
+/** Inspect all declarations without inflating data. The caller can budget multiple archives. */
+export async function inspectZip(
   input: ZipInput,
   limits: ZipReadLimits = {},
   signal?: AbortSignal,
-): Promise<ZipEntryData[]> {
+): Promise<InspectedZip> {
   const source = input instanceof ArrayBuffer ? new Uint8Array(input) : input;
   const size = source instanceof Blob ? source.size : source.byteLength;
   async function read(offset: number, length: number): Promise<Uint8Array<ArrayBuffer>> {
@@ -129,22 +139,25 @@ export async function readZipEntries(
   const view = asView(tail);
   const eocd = findEocdOffset(tail, view);
   if (eocd < 0) throw new Error('Invalid ZIP archive: end of central directory not found');
-  const maxEntries = limits.maxEntries ?? DEFAULT_MAX_ENTRIES;
-  const maxFileBytes = limits.maxFileBytes ?? DEFAULT_MAX_FILE_BYTES;
-  const maxTotalBytes = limits.maxTotalBytes ?? DEFAULT_MAX_TOTAL_BYTES;
+  const maxEntries = limits.maxEntries ?? MAX_ZIP_ENTRIES;
+  const maxFileBytes = limits.maxFileBytes ?? MAX_ZIP_ENTRY_BYTES;
+  const maxTotalBytes = limits.maxTotalBytes ?? MAX_MODEL_IMPORT_BYTES;
   const entryCount = view.getUint16(eocd + 10, true);
   const cdSize = view.getUint32(eocd + 12, true);
   const cdOffset = view.getUint32(eocd + 16, true);
   if (entryCount === 0xffff || cdOffset === 0xffffffff || cdSize === 0xffffffff) {
     throw new Error('ZIP64 archives are not supported');
   }
-  if (entryCount > maxEntries) throw new Error(`ZIP archive contains too many entries (${entryCount} > ${maxEntries})`);
+  if (entryCount > maxEntries) {
+    throw new UiError(message('ZIP 条目数量超过上限，共 {0} 项，最多允许 {1} 项。', entryCount, maxEntries));
+  }
   const cdEnd = cdOffset + cdSize;
   if (cdEnd > tailStart + eocd) throw new Error('Corrupted ZIP central directory');
 
-  const results: ZipEntryData[] = [];
+  // Reject an oversized batch before allocating even the first file's output buffer.
+  const headers: ZipEntryHeader[] = [];
   let cursor = cdOffset;
-  let totalExtracted = 0;
+  let declaredTotal = 0;
   for (let i = 0; i < entryCount; i++) {
     if (cursor + 46 > cdEnd) throw new Error('Truncated ZIP central directory entry');
     const header = asView(await read(cursor, 46));
@@ -162,38 +175,62 @@ export async function readZipEntries(
     const path = sanitizeArchivePath(decodeZipFilename(await read(nameStart, nameLen), (flags & 0x0800) !== 0));
     if (!path) continue;
     if (flags & 1) throw new Error(`Encrypted ZIP entries are not supported: ${path}`);
-    if (expectedSize > maxFileBytes) throw new UiError(message('ZIP 条目超过单项解压上限：{0}', path));
-    if (expectedSize > maxTotalBytes - totalExtracted) throw new UiError(message('ZIP 条目累计超过总解压上限。'));
-
-    const localOffset = header.getUint32(42, true);
-    if (localOffset + 30 > cdOffset) throw new Error(`Invalid ZIP local header: ${path}`);
-    const local = asView(await read(localOffset, 30));
-    if (local.getUint32(0, true) !== LFH_SIGNATURE) throw new Error(`Invalid ZIP local header: ${path}`);
-    const start = localOffset + 30 + local.getUint16(26, true) + local.getUint16(28, true);
-    const end = start + compressedSize;
-    if (end > cdOffset) throw new Error(`Truncated ZIP entry payload: ${path}`);
-
-    let bytes: Uint8Array<ArrayBuffer>;
-    if (method === 0) {
-      if (compressedSize !== expectedSize) throw new UiError(message('ZIP 条目实际长度与声明不一致。'));
-      const payload = await read(start, expectedSize);
-      bytes = source instanceof Blob ? payload : payload.slice();
-    } else if (method === 8) {
-      let position = start;
-      const stream = new ReadableStream<Uint8Array<ArrayBuffer>>({
-        async pull(controller) {
-          if (position === end) { controller.close(); return; }
-          const chunk = await read(position, Math.min(readChunkBytes, end - position));
-          position += chunk.length;
-          controller.enqueue(chunk);
-        },
-      });
-      bytes = await inflateRaw(stream, expectedSize, signal);
-    } else {
-      throw new Error(`Unsupported ZIP compression method ${method} for ${path}`);
+    if (expectedSize > maxFileBytes) {
+      throw new UiError(message('ZIP 条目超过单项解压上限\n{0}\n声明解压大小 {1}，单项上限 {2}。',
+        path, formatImportSize(expectedSize), formatImportSize(maxFileBytes)));
     }
-    totalExtracted += bytes.length;
-    results.push({path, bytes});
+    declaredTotal += expectedSize;
+    if (declaredTotal > maxTotalBytes) {
+      throw new UiError(message('ZIP 条目累计超过总解压上限\n{0}\n计入此文件后累计解压大小 {1}，上限 {2}。',
+        path, formatImportSize(declaredTotal), formatImportSize(maxTotalBytes)));
+    }
+    if (method !== 0 && method !== 8) throw new Error(`Unsupported ZIP compression method ${method} for ${path}`);
+    if (method === 0 && compressedSize !== expectedSize) {
+      throw new UiError(message('ZIP 条目实际长度与声明不一致。'));
+    }
+    headers.push({path, method, compressedSize, expectedSize, localOffset: header.getUint32(42, true)});
   }
-  return results;
+
+  return {declaredTotal, extract};
+
+  async function extract(): Promise<ZipEntryData[]> {
+    // Store and Deflate must each produce exactly the size counted above.
+    const results: ZipEntryData[] = [];
+    for (const {path, method, compressedSize, expectedSize, localOffset} of headers) {
+      if (localOffset + 30 > cdOffset) throw new Error(`Invalid ZIP local header: ${path}`);
+      const local = asView(await read(localOffset, 30));
+      if (local.getUint32(0, true) !== LFH_SIGNATURE) throw new Error(`Invalid ZIP local header: ${path}`);
+      const start = localOffset + 30 + local.getUint16(26, true) + local.getUint16(28, true);
+      const end = start + compressedSize;
+      if (end > cdOffset) throw new Error(`Truncated ZIP entry payload: ${path}`);
+
+      let bytes: Uint8Array<ArrayBuffer>;
+      if (method === 0) {
+        const payload = await read(start, expectedSize);
+        bytes = source instanceof Blob ? payload : payload.slice();
+      } else {
+        let position = start;
+        const stream = new ReadableStream<Uint8Array<ArrayBuffer>>({
+          async pull(controller) {
+            if (position === end) { controller.close(); return; }
+            const chunk = await read(position, Math.min(readChunkBytes, end - position));
+            position += chunk.length;
+            controller.enqueue(chunk);
+          },
+        });
+        bytes = await inflateRaw(stream, expectedSize, signal);
+      }
+      results.push({path, bytes});
+    }
+    return results;
+  }
+}
+
+export async function readZipEntries(
+  input: ZipInput,
+  limits: ZipReadLimits = {},
+  signal?: AbortSignal,
+): Promise<ZipEntryData[]> {
+  const archive = await inspectZip(input, limits, signal);
+  return archive.extract();
 }

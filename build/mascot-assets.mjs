@@ -80,6 +80,7 @@ export { CubismFramework } from ${fw('live2dcubismframework.ts')};
 export { CubismModelSettingJson } from ${fw('cubismmodelsettingjson.ts')};
 export { CubismUserModel } from ${fw('model/cubismusermodel.ts')};
 export { CubismModel } from ${fw('model/cubismmodel.ts')};
+export { CubismMoc } from ${fw('model/cubismmoc.ts')};
 export { CubismMatrix44 } from ${fw('math/cubismmatrix44.ts')};
 export { CubismModelMatrix } from ${fw('math/cubismmodelmatrix.ts')};
 export { CubismTargetPoint } from ${fw('math/cubismtargetpoint.ts')};

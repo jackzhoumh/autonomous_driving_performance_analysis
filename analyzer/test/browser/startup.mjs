@@ -5,7 +5,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chromium, webkit} from 'playwright-core';
 import {attachmentGuide, startupErrors, startupSteps, startupWaiting} from '../../../base/i18n/startup.ts';
-import {productReleaseFilename, projectDir, releaseFilename} from '../../../build/paths.ts';
+import {releaseFilename} from '../../../build/paths.ts';
+import {readBuiltRelease} from '../../../build/release-files.ts';
 import {protectBusiness} from '../../../build/protect-build.mjs';
 import {clearContentKey, openSection} from '../../../components/security/auth-crypto.ts';
 import {MAX_AGE, matchesCredential, passwordMaterial, payloadCipher, resourceCipher, unhex, unwrapContentKey} from '../../../components/security/format.ts';
@@ -25,14 +26,7 @@ const screenshots = option('--screenshots');
 if (screenshots) await fs.mkdir(screenshots, {recursive: true});
 const release = option('--release');
 const diagnosticsRelease = option('--diagnostics-release');
-const root = release ? path.resolve(release) : path.join(projectDir, releaseFilename);
-const dist = release ? root : path.join(projectDir, 'dist', releaseFilename);
-const source = await fs.readFile(root, 'utf8');
-if (!release) {
-  assert(source === await fs.readFile(dist, 'utf8'), 'Release copies differ');
-  const namedRelease = path.join(projectDir, 'dist', productReleaseFilename);
-  assert(source === await fs.readFile(namedRelease, 'utf8'), 'Project-named HTML differs from index.html');
-}
+const {primary, alternate, source} = await readBuiltRelease(release);
 const hashes = /script-src ((?:'sha512-[^']+' )+)/.exec(source)[1].trim().split(' ');
 const releaseDigest = html => /name="release-sha512" content="v4:([0-9a-f]{128}):/.exec(html)[1];
 const full = releaseDigest(source);
@@ -249,7 +243,7 @@ async function checkStages(html, options, details) {
 }
 
 try {
-  for (const options of [{js: false, file: root}, {js: false, file: dist, narrow: true},
+  for (const options of [{js: false, file: primary}, {js: false, file: alternate, narrow: true},
     {policy: "script-src 'none'", narrow: true}]) {
     await run(source, options, async page => {
       const line = page.getByRole('status').filter({hasText: startupWaiting[0]});
@@ -286,7 +280,7 @@ try {
     await checkStages(enabled, {}, true);
     await checkStages(enabled, {diagnostics: false}, false);
   }
-  if (engine === 'chromium') await run(source,{file:root,mode:'resourceRetry'},async page=>{
+  if (engine === 'chromium') await run(source,{file:primary,mode:'resourceRetry'},async page=>{
     await ready(page);
     assert.deepEqual((await state(page)).resources,[]);
     const fixture = {name: 'resource-retry.mcap', mimeType: 'application/octet-stream', buffer: await headingMcap()};

@@ -22,10 +22,10 @@ Tera 渲染器 v0.2.1 未附再分发许可，仅保留[来源与校验值](../t
 
 | 场景 | 命令 | 默认结果 |
 | --- | --- | --- |
-| 开发机 | `npm run build` | 带 Live2D 的页面，仅在 `out/local-mascot/` 生成 |
+| 开发机 | `npm run build` | 默认编入 Live2D，同时写入 `dist/index.html` 和 `dist/autonomous_driving_performance_analysis.html` |
 | GitHub Actions 或 GitLab CI | `npm run build` | 不含 Live2D 的公开网页 |
 | 任意环境的公开版 | `npm run build:no-mascot` | 生成发布副本，双免密时更新根首页 |
-| 具备 Core 的开发环境 | `npm run build:local-mascot` | 强制启用本地运行时，不写入公开目录 |
+| 具备 Core 的开发环境 | `npm run build:local-mascot` | 强制编入 Live2D，写入同一对 `dist/` 文件，保留根首页 |
 
 `mascot.enabled` 默认是 `"auto"`。本地按摘要核验 Web Framework，可从上游取得或由 `LIVE2D_FRAMEWORK_ARCHIVE` 指定。Core 由使用者提供，设置 `LIVE2D_CORE_DIR` 指向官方 Core 所在目录，或使用已校验的本地缓存。详见[运行时准备与开关优先级](features/mascot.md)。站点登记和预演一律使用公开版。
 
@@ -33,7 +33,11 @@ Tera 渲染器 v0.2.1 未附再分发许可，仅保留[来源与校验值](../t
 
 `npm run build` 在交互终端分别读取网页和设置口令，输入时关闭回显。直接回车即将该入口设为免密。非交互构建可通过 `CONTROL_ANALYSIS_PAGE_PASSWORD` 和 `CONTROL_ANALYSIS_SETTINGS_PASSWORD` 提供口令。变量未设置时，有效的免密记录及无记录的新检出默认使用空值，已登记非空口令的入口要求显式提供对应变量。构建将盐与验证值保存在 Git 忽略的 `out/auth-credentials.json`，用于同一口令的后续构建。
 
-公开版双免密构建生成逐字节相同的 `index.html`、`dist/index.html` 和 `dist/autonomous_driving_performance_analysis.html`。任一口令非空时，本机构建输出到 Git 忽略的 `dist/`，也可通过 `--out` 指定交付文件。仓库根目录的 `index.html` 专用于双免密版本，登记发布前会验证两个授权域。
+**本地完整版**在一次构建中完成一次编译、加密与启动摘要封装，随后将同一份 HTML 写入 `dist/index.html` 和 `dist/autonomous_driving_performance_analysis.html`。两份文件使用相同的网页和设置口令，可以用 `cmp dist/index.html dist/autonomous_driving_performance_analysis.html` 比较。两次独立构建的密文和摘要可以不同。默认构建不再写入旧的 `out/local-mascot/` 副本，也不会覆盖根首页、同步至 Century 或发布到 Pages。缺少 Core 时构建失败，保留原成品。
+
+**公开构建**显式运行 `npm run build:no-mascot` 会替换这两个 `dist/` 文件。双免密时还会更新根目录 `index.html`，三份文件逐字节相同。任一口令非空时保留原根首页。要恢复本地完整版，再执行 `npm run build`。公开发布前请确认选用不含 Live2D 的构建，登记时会核验两个授权域。
+
+指定 `--out` 可隔离临时测试。含看板娘的单文件测试用 `npm run build:local-mascot -- --out out/local-mascot/check.html`，显式指定任一标准 `dist/` 文件仍会成对更新。无看板娘的自定义输出沿用原规则。测试命令 `test:startup`、`test:preview` 默认检查两份 `dist/` 网页，遇到双免密公开构建时同时核对根首页。用 `--release <文件>` 单独验收指定成品。[输出规则](../build/release-files.ts) · [发布与回滚测试](../build/release-files.test.ts)
 
 需要同步到 Century 工具目录时，先通过 `CENTURY_ROOT` 指定其源码检出目录。从独立目录运行 `npm run build:century` 会把同一次加密生成的 HTML 同步到 Century 工具目录及其 `dist/` 中原有的产品同名文件，以及本机映射 `legacy-output` 指定目录中的两个分析入口。未配置该目录时只更新工具目录和它的 `dist/`。在 Century 原工具目录构建时也会同步这些入口。[构建脚本](../build/build.mjs)
 

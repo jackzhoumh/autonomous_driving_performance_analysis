@@ -1,5 +1,6 @@
 import {translate} from '../../../base/i18n/i18n';
 import {defaultInspection, parameterNames, ruleNames, type Parameter, type Rule} from '../../../components/analysis/obstacles/model';
+import {folderImportHelp, zipImportHelp} from '../mascot/import-help';
 
 export type HelpRow = [actions:string, zhTitle:string, enTitle:string, zh:string, en:string];
 const inspections:Record<Parameter,[string,string]>={
@@ -49,8 +50,24 @@ export function controlReference(chapter:string):HelpRow[] {
   switch (chapter) {
     case 'obstacles':return inspectionRows();
     case 'mascot':return [
+      ['mascot-preview','模型动态预览','Live model preview','在模型详情中点击开始预览，可暂停和继续。预览按原始比例适配当前窗口，不切换工作区角色或保存设置。','Start, pause or resume the idle animation in model details. The preview fits the window at the original ratio without selecting a character or saving settings.'],
+      ['mascot-preview-stop','停止预览','Stop preview','停止预览或收起详情会释放预览画布和纹理。工作区角色不受影响。','Stop the preview or collapse details to release its canvas and textures. The workspace character keeps running.'],
+      ['mascot-rotation mascotRotationEnabled','启用轮播','Enable rotation','默认关闭。开启看板娘并应用后，按每个角色的显示时长切换。设置与名单在本机保存，可随配置导出。','Off by default. Enable the mascot and apply settings to switch by duration. Save the list and settings locally or export them with your profile.'],
+      ['mascot-rotation-mode','播放模式','Playback mode','顺序播放按名单循环。随机播放每轮打乱一次，所有角色各出现一次，跨轮避免连续重复。','Sequential mode follows the list. Shuffle plays each character once per round and avoids consecutive repeats between rounds.'],
+      ['mascot-retry','重试轮播','Retry rotation','修复模型资源后，按已保存的名单重试。尚未应用的设置保持不变。','After fixing the model files, retry with the saved list. Pending edits are preserved.'],
+      ['mascot-members','参与范围','Participating characters','全部角色会纳入新导入的模型。自定义名单仅播放已勾选的角色，按模型标识保存。','All characters includes new imports. A custom list uses only the checked characters and stores their model IDs.'],
+      ['mascot-order','轮播顺序','Rotation order','拖动手柄或用上移、下移按钮排序。调整后按自定义名单播放，应用并保存后生效。','Drag a handle or use the move buttons to reorder the custom list. Apply and save for the change to take effect.'],
+      ['mascot-duration','单角色显示时长','Time per character','每个角色默认 1 小时，可设 1 分钟至 48 小时，精确到分钟。应用后生效。后台与关闭期间也计时，返回时最多切换一次。','Each character defaults to one hour. Set 1 minute to 48 hours in whole minutes, then apply. Time continues in the background or while closed. At most one switch occurs on return.'],
       ['mascotEnabledSwitch','启用网页看板娘','Enable the mascot','应用后在分析工作区创建角色画布，关闭时释放显示资源。','Create the character canvas when applied. Disabling releases display resources.'],
-      ['mascot-size mascotWidth mascotHeight','画布尺寸','Canvas size','选择尺寸预设或分别以 CSS 像素设置宽、高。模型缩放在画布内生效。','Choose a preset or enter width and height in CSS pixels. Model scaling operates inside this canvas.'],
+      ['mascotImportZipBtn','导入 ZIP 压缩包','Import ZIP archive',...zipImportHelp],
+      ['mascotImportFolderBtn','导入模型文件夹','Import model folder',...folderImportHelp],
+      ['mascotReloadFolderBtn','重新加载','Reload','重新读取上次授权的文件夹。更新同一来源的资源，补回磁盘上仍存在的模型，保留磁盘已移除的缓存模型。','Scan the last authorized folder again. Refresh changed resources, restore models still on disk and keep cached models missing from disk.'],
+      ['mascotAuthorizeFolderBtn','重新授权','Restore access','向浏览器申请上次文件夹的只读权限，获准后立即重新加载。拒绝时继续使用缓存。','Request read-only access to the last folder and rescan if granted. Cached models remain available if access is denied.'],
+      ['mascotForgetFolderBtn','忘记文件夹','Forget folder','立即移除本机保存的目录授权记录，停止自动加载。已导入的模型和磁盘文件保持不变。','Remove the saved folder from this browser and stop automatic scans. Keep imported models and files on disk.'],
+      ['mascot-size','尺寸预设','Size preset','小、中、大分别按模型原始比例适配 180 × 225、240 × 300、320 × 400 px 的范围，必要时等比放大到最小宽高。选择自定义以当前画布为 1.0×。每个角色独立保存。','Fit the original model ratio into a 180 × 225, 240 × 300 or 320 × 400 px box, expanding uniformly if needed to meet the minimum dimensions. Custom uses the current canvas as 1.0×. Settings are saved per character.'],
+      ['mascot-width mascot-height mascotWidth mascotHeight','画布宽高','Canvas dimensions','宽度 120～640 px，高度 140～800 px。修改任一边会切换到自定义模式，并把新尺寸设为 1.0×。锁定时两边联动。','Width is 120–640 px and height is 140–800 px. Editing either dimension sets a custom 1.0× base. Locked dimensions change together.'],
+      ['mascot-aspect mascotAspectLock','锁定宽高比','Lock aspect ratio','默认按模型原始画布比例联动宽高。关闭后可分别修改，再次开启时锁定当前比例。重新选择预设可恢复模型比例。','Link width and height using the original model canvas ratio by default. Unlock to edit independently and lock again to keep the current ratio. Choose a preset to restore the model ratio.'],
+      ['mascot-canvas-scale mascotCanvasScale','画布缩放倍率','Canvas scale','按 0.1× 步进同时调整宽高，解锁后仍可使用。可调范围由两边的尺寸限制共同决定。应用并保存后生效，不改变模型缩放倍率。','Resize both dimensions in 0.1× steps even when unlocked. The allowed range respects both size limits. Apply and save to resize the canvas. Model scale stays unchanged.'],
       ['mascot-scale','模型缩放倍率','Model scale','在既定画布中成比例放大或缩小角色。','Scale the character uniformly within the configured canvas.'],
       ['mascot-offsetX mascot-offsetY','画布内偏移','Canvas offsets','调整模型在画布内的水平或垂直位置。','Shift the character horizontally or vertically within the canvas.'],
       ['mascot-opacity','不透明度','Opacity','调整角色画布的可见程度，百分比越大越不透明。','Adjust canvas visibility. A higher percentage is more opaque.'],

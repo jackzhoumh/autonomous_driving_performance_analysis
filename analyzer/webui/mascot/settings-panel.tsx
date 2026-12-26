@@ -1,7 +1,6 @@
 /**
  * Ant Design Mascot settings panel (lazy-loaded via entry/mascot-panel).
- * Fully functional while mascot is disabled so users can organize built-in and imported models
- * without creating any WebGL context or running animation frames.
+ * The optional details preview has a separate lifecycle from the workspace character.
  */
 
 import {
@@ -22,7 +21,6 @@ import {
   Input,
   InputNumber,
   Popconfirm,
-  Segmented,
   Select,
   Slider,
   Space,
@@ -30,18 +28,29 @@ import {
   Tag,
   Typography,
 } from 'antd';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore} from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { errorNotice, setLanguage, t, translate } from '../../../base/i18n/i18n';
 import { IndexedDbModelStore, type MascotModelRepository } from '../../../components/mascot/model-store';
+import type {ModelDirectoryHandle, ModelSyncResult} from '../../../components/mascot/model-directory';
+import {accessOperation} from '../../../components/security/access';
 import {
+  activeCanvas,
+  selectMascot,
+  withCanvas,
   BUILTIN_CHARACTER_SPECS,
   DEFAULT_MASCOT_CONFIG,
   type MascotConfig,
   type MascotModelRecord,
 } from '../../../components/mascot/types';
 import { AntProvider } from '../../../ui/ant-provider';
+import {folderImportHelp, zipImportHelp} from './import-help';
+import {FolderStatus, ImportIssues} from './folder-status';
+import {ModelDrop} from './model-drop';
+import {CanvasControls} from './canvas-controls';
+import {ModelPreview} from './model-preview';
+import {RotationControls} from './rotation-controls';
 import type { MascotPanelController, MascotPanelHostCallbacks } from './protocol';
 
 function syncLocaleFromDocument(): 'zh-CN' | 'en' {
@@ -64,12 +73,6 @@ function displayModelName(record: MascotModelRecord, locale: 'zh-CN' | 'en'): st
   return record.name;
 }
 
-const SIZE_PRESETS: Readonly<Record<string, { width: number; height: number }>> = {
-  small: { width: 180, height: 225 },
-  medium: { width: 240, height: 300 },
-  large: { width: 320, height: 400 },
-};
-
 interface MascotSettingsAppProps {
   readonly container: HTMLElement;
   readonly builtinCatalog: readonly MascotModelRecord[];
@@ -91,18 +94,30 @@ function MascotSettingsApp({
 }: MascotSettingsAppProps) {
   const [imported, setImported] = useState<MascotModelRecord[]>([]);
   const [storageBytes, setStorageBytes] = useState(0);
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<{ kind: 'success' | 'error' | 'info'; text: string; detail?: string } | null>(null);
+  const folder = useSyncExternalStore(store.subscribeFolder, store.folderSnapshot);
+  const [importBusy, setBusy] = useState(false);
+  const busy = importBusy || folder.busy;
+  const [notice, setNotice] = useState<{
+    kind: 'success' | 'error' | 'info' | 'warning'; text: string; detail?: string; result?: ModelSyncResult;
+  } | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState('');
   const [inspectedId, setInspectedId] = useState<string | null>(null);
-  const [dropActive, setDropActive] = useState(false);
+  const details = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (inspectedId) details.current?.scrollIntoView({block: 'start'});
+  }, [inspectedId]);
 
   const folderInputRef = useRef<HTMLInputElement>(null);
   const zipInputRef = useRef<HTMLInputElement>(null);
+  const importing = useRef(false);
+  const fallbackPicker = useRef(false);
+  const listRevision = useRef(0);
 
   const refreshLibrary = useCallback(async () => {
+    const revision = ++listRevision.current;
     const list = await store.listImported();
+    if (revision !== listRevision.current) return;
     setImported(list);
     setStorageBytes(list.reduce((sum, item) => sum + item.totalBytes, 0));
     callbacks.onCatalogUpdated(list);
@@ -110,7 +125,14 @@ function MascotSettingsApp({
 
   useEffect(() => {
     void refreshLibrary();
-  }, [refreshLibrary]);
+  }, [refreshLibrary, folder.result]);
+
+  useEffect(() => {
+    void store.restoreDirectory().catch(error => {
+      const parsed = errorNotice(error);
+      setNotice({kind: 'error', text: translate(parsed, locale), detail: parsed.detail});
+    });
+  }, [store, locale]);
 
   useEffect(() => {
     callbacks.onSyncNavigation();
@@ -138,29 +160,71 @@ function MascotSettingsApp({
     updateDraft({ modelOverrides: nextOverrides });
   };
 
-  const sizePreset = useMemo(() => {
-    for (const [key, size] of Object.entries(SIZE_PRESETS)) {
-      if (draft.width === size.width && draft.height === size.height) return key;
+  type FolderAction = 'choose' | 'reload' | 'authorize' | 'forget' | {folderFiles: File[]};
+  const handleImportFiles = async (source: File[] | FolderAction) => {
+    // A second drop can arrive before React renders the loading state.
+    if ((Array.isArray(source) && !source.length) || importing.current || store.folderSnapshot().busy) return;
+    const picker = (window as Window & {showDirectoryPicker?: (options: {
+      mode: 'read'; id: string;
+    }) => Promise<ModelDirectoryHandle>}).showDirectoryPicker;
+    if (source === 'choose' && (!picker || fallbackPicker.current)) {
+      folderInputRef.current?.click();
+      return;
     }
-    return 'custom';
-  }, [draft.width, draft.height]);
-
-  const handleImportFiles = async (files: File[]) => {
-    if (!files.length) return;
+    importing.current = true;
     setBusy(true);
     setNotice(null);
     try {
-      const added = await store.importFiles(files);
-      await refreshLibrary();
-      if (!selectedModel && added.length) updateDraft({ activeModelId: added[0]!.id });
-      setNotice({
-        kind: 'success',
-        text: t('已导入 {0} 个外部模型。', added.length),
-      });
+      const access = accessOperation('settings');
+      if (source === 'forget') {
+        await store.forgetDirectory();
+        setNotice({kind: 'info', text: t('已忘记文件夹，已导入的模型仍保留。')});
+        return;
+      }
+      let added: MascotModelRecord[];
+      if (!Array.isArray(source)) {
+        let input: ModelDirectoryHandle | File[] | undefined;
+        if (source === 'choose') {
+          try {
+            input = await picker!.call(window, {mode: 'read', id: 'adpa-mascot-models'});
+          } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') return;
+            fallbackPicker.current = true;
+            setNotice({kind: 'info', text: t('目录授权不可用，再次选择可手动导入文件夹。')});
+            return;
+          }
+        } else if (source === 'authorize') {
+          await folder.directory?.handle?.requestPermission({mode: 'read'});
+        } else if (typeof source === 'object') {
+          input = source.folderFiles;
+        }
+        access.check();
+        const result = await store.syncDirectory(input, callbacks.getApplied().activeModelId || draft.activeModelId);
+        if (!result?.records.length) return;
+        added = result.records;
+      } else {
+        const result = await store.importFileBatch(source, callbacks.getApplied().activeModelId || draft.activeModelId);
+        added = result.records;
+        if (added.length) await refreshLibrary();
+        access.check();
+        setNotice({
+          kind: !added.length ? 'error' : result.failed ? 'warning' : 'success',
+          text: t('本次导入：新增 {0}，重复 {1}，跳过 {2}，失败 {3}。',
+            result.added, result.duplicates, result.skipped, result.failed),
+          result,
+        });
+      }
+      access.check();
+      const latest = callbacks.getDraft();
+      if (!selectedModel && added.length && latest.activeModelId === draft.activeModelId) {
+        callbacks.onDraftChange(selectMascot(latest, added[0]!.id));
+      }
     } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
       const parsed = errorNotice(error);
       setNotice({ kind: 'error', text: translate(parsed, locale), detail: parsed.detail });
     } finally {
+      importing.current = false;
       setBusy(false);
     }
   };
@@ -184,7 +248,7 @@ function MascotSettingsApp({
     try {
       await store.deleteImported(id);
       if (inspectedId === id) setInspectedId(null);
-      await callbacks.onModelDeleted(id);
+      await callbacks.onModelsDeleted([id]);
       await refreshLibrary();
       setNotice({ kind: 'info', text: t('已删除外部模型。') });
     } catch (error) {
@@ -198,7 +262,7 @@ function MascotSettingsApp({
       const existing = await store.listImported();
       await store.clearImported();
       setInspectedId(null);
-      for (const item of existing) await callbacks.onModelDeleted(item.id);
+      await callbacks.onModelsDeleted(existing.map(item => item.id));
       await refreshLibrary();
       setNotice({ kind: 'info', text: t('已清空全部外部导入模型。') });
     } catch (error) {
@@ -212,6 +276,20 @@ function MascotSettingsApp({
   return (
     <AntProvider container={container} language={locale}>
       <div className="mascot-settings-root">
+        <ModelDrop container={container} busy={busy} onFiles={files => void handleImportFiles(files)}/>
+        {(notice || importBusy) && (
+          <div className="mascot-import-notice" data-mascot-import-notice="">
+            <Alert
+              type={notice?.kind ?? 'info'}
+              showIcon
+              closable={!importBusy}
+              onClose={() => setNotice(null)}
+              title={notice?.text ?? t('正在导入模型…')}
+              description={notice?.result?.issues.length
+                ? <ImportIssues result={notice.result} locale={locale}/> : notice?.detail}
+            />
+          </div>
+        )}
         {!store.persistent && (
           <Alert
             type="warning"
@@ -226,15 +304,15 @@ function MascotSettingsApp({
               <Space align="center" size={10}>
                 <Switch
                   id="mascotEnabledSwitch"
-                  disabled={!selectedModel}
-                  checked={Boolean(selectedModel) && draft.enabled}
+                  disabled={!selectedModel && !draft.enabled && !(draft.rotation.enabled && imported.length)}
+                  checked={draft.enabled}
                   onChange={checked => updateDraft({ enabled: checked })}
                 />
                 <label htmlFor="mascotEnabledSwitch">
                   <strong>{t('启用网页 Live2D 看板娘')}</strong>
                 </label>
                 <Tag color={applied.enabled ? 'green' : 'default'}>
-                  {applied.enabled ? t('当前运行中') : t('当前未启用（零 WebGL 开销）')}
+                  {applied.enabled ? (callbacks.playback().current ? t('当前运行中') : t('等待可用角色')) : t('工作区未启用')}
                 </Tag>
               </Space>
             </div>
@@ -242,49 +320,10 @@ function MascotSettingsApp({
               {t('请先从本地导入有权使用的模型，选定角色后启用并应用。所有分析页面共用这个角色。')}
             </Typography.Text>
 
+            <CanvasControls value={activeCanvas(draft)} status={callbacks.canvasStatus()}
+              onChange={canvas => callbacks.onDraftChange(withCanvas(draft, canvas))}/>
+
             <div className="mascot-grid">
-              <label className="mascot-control" data-help="mascot-size">
-                <span>{t('尺寸预设')}</span>
-                <Segmented
-                  size="small"
-                  value={sizePreset}
-                  options={[
-                    { label: t('小'), value: 'small' },
-                    { label: t('中'), value: 'medium' },
-                    { label: t('大'), value: 'large' },
-                    { label: t('自定义'), value: 'custom', disabled: true },
-                  ]}
-                  onChange={value => {
-                    const preset = SIZE_PRESETS[String(value)];
-                    if (preset) updateDraft({ width: preset.width, height: preset.height });
-                  }}
-                />
-              </label>
-
-              <label className="mascot-control" data-help="mascot-width">
-                <span>{t('画布宽度（px）')}</span>
-                <InputNumber
-                  id="mascotWidth"
-                  min={120}
-                  max={640}
-                  step={10}
-                  value={draft.width}
-                  onChange={v => { if (typeof v === 'number') updateDraft({ width: v }); }}
-                />
-              </label>
-
-              <label className="mascot-control" data-help="mascot-height">
-                <span>{t('画布高度（px）')}</span>
-                <InputNumber
-                  id="mascotHeight"
-                  min={140}
-                  max={800}
-                  step={10}
-                  value={draft.height}
-                  onChange={v => { if (typeof v === 'number') updateDraft({ height: v }); }}
-                />
-              </label>
-
               <label className="mascot-control" data-help="mascot-scale">
                 <span>{t('模型缩放倍率')} ({draft.scale.toFixed(2)}×)</span>
                 <Slider tooltip={{open:false}}
@@ -499,6 +538,8 @@ function MascotSettingsApp({
           </Space>
         </Card>
 
+        <RotationControls key={callbacks.draftVersion()} config={draft} models={imported} callbacks={callbacks}/>
+
         <Card size="small" title={t('模型库管理')} data-jump="模型库管理" data-help="mascot-library">
           <Space orientation="vertical" size={14} style={{ width: '100%' }}>
             <Typography.Text type="secondary">
@@ -506,17 +547,6 @@ function MascotSettingsApp({
               {' · '}
               {t('优先播放模型自带的待机动作。')}
             </Typography.Text>
-
-            {notice && (
-              <Alert
-                type={notice.kind}
-                showIcon
-                closable
-                onClose={() => setNotice(null)}
-                title={notice.text}
-                description={notice.detail}
-              />
-            )}
 
             {builtinCatalog.length > 0 && <div>
               <h4 className="mascot-subheading">{t('官方内置角色（{0}）', builtinCatalog.length)}</h4>
@@ -552,7 +582,7 @@ function MascotSettingsApp({
                           size="small"
                           type={active ? 'primary' : 'default'}
                           disabled={active}
-                          onClick={() => updateDraft({ activeModelId: model.id })}
+                          onClick={() => callbacks.onDraftChange(selectMascot(draft, model.id))}
                         >
                           {active ? t('已选用') : t('设为当前角色')}
                         </Button>
@@ -570,21 +600,7 @@ function MascotSettingsApp({
               </div>
             </div>}
 
-            <div
-              className={`mascot-import-zone${dropActive ? ' drag' : ''}`}
-              onDragOver={event => {
-                event.preventDefault();
-                event.stopPropagation();
-                setDropActive(true);
-              }}
-              onDragLeave={() => setDropActive(false)}
-              onDrop={event => {
-                event.preventDefault();
-                event.stopPropagation();
-                setDropActive(false);
-                void handleImportFiles([...(event.dataTransfer?.files ?? [])]);
-              }}
-            >
+            <div className="mascot-import-zone" aria-busy={busy}>
               <div className="mascot-import-header">
                 <h4 className="mascot-subheading">
                   {t('外部导入角色（{0}）', imported.length)}
@@ -601,13 +617,14 @@ function MascotSettingsApp({
                     onChange={event => {
                       const list = [...(event.target.files ?? [])];
                       event.target.value = '';
-                      void handleImportFiles(list);
+                      if (list.length) void handleImportFiles({folderFiles: list});
                     }}
                   />
                   <input
                     ref={zipInputRef}
                     id="mascotImportZipInput"
                     type="file"
+                    multiple
                     accept=".zip"
                     hidden
                     onChange={event => {
@@ -619,15 +636,17 @@ function MascotSettingsApp({
                   <Button
                     id="mascotImportFolderBtn"
                     size="small"
+                    disabled={busy}
                     loading={busy}
                     icon={<FolderOpenOutlined aria-hidden />}
-                    onClick={() => folderInputRef.current?.click()}
+                    onClick={() => void handleImportFiles('choose')}
                   >
                     {t('导入模型文件夹')}
                   </Button>
                   <Button
                     id="mascotImportZipBtn"
                     size="small"
+                    disabled={busy}
                     loading={busy}
                     icon={<FileZipOutlined aria-hidden />}
                     onClick={() => zipInputRef.current?.click()}
@@ -641,15 +660,23 @@ function MascotSettingsApp({
                       cancelText={t('取消')}
                       onConfirm={() => void handleClearImported()}
                     >
-                      <Button id="mascotClearImportedBtn" size="small" danger icon={<DeleteOutlined aria-hidden />}>
+                      <Button id="mascotClearImportedBtn" size="small" disabled={busy} danger icon={<DeleteOutlined aria-hidden />}>
                         {t('清空外部模型')}
                       </Button>
                     </Popconfirm>
                   )}
                 </Space>
               </div>
+              <FolderStatus snapshot={folder} locale={locale} busy={busy} persistent={store.persistent}
+                onReload={() => void handleImportFiles('reload')}
+                onAuthorize={() => void handleImportFiles('authorize')}
+                onForget={() => void handleImportFiles('forget')}/>
               <Typography.Text type="secondary">
-                {t('支持离线导入 Cubism 3 / 4 / 5 / 6（.model3.json + .moc3）模型文件夹或 ZIP 压缩包，亦支持包含多子模型或 model_list.json 的合集包；不支持旧版 Cubism 2（.moc）。')}
+                {t('支持 Cubism 3 / 4 / 5 / 6 运行模型（.model3.json、.moc3 和贴图）及多模型合集（含 model_list.json）。不支持 Cubism 2（.moc）或编辑工程。')}
+                <br />
+                {zipImportHelp[locale === 'en' ? 1 : 0]}
+                <br />
+                {folderImportHelp[locale === 'en' ? 1 : 0]}
               </Typography.Text>
 
               {imported.length === 0 ? (
@@ -659,6 +686,10 @@ function MascotSettingsApp({
                   {imported.map(model => {
                     const active = draft.activeModelId === model.id;
                     const isEditing = editingId === model.id;
+                    const playing = callbacks.playback().current;
+                    const restart = active && draft.rotation.enabled && playing && playing !== model.id &&
+                      !callbacks.pendingSelection() &&
+                      (draft.rotation.scope === 'all' || draft.rotation.order.includes(model.id));
                     return (
                       <div
                         key={model.id}
@@ -714,13 +745,15 @@ function MascotSettingsApp({
                           <Button
                             size="small"
                             type={active ? 'primary' : 'default'}
-                            disabled={active}
-                            onClick={() => updateDraft({ activeModelId: model.id })}
+                            disabled={active && !restart}
+                            data-help="mascot-playback"
+                            onClick={() => callbacks.onDraftChange(selectMascot(draft, model.id), true)}
                           >
-                            {active ? t('已选用') : t('设为当前角色')}
+                            {restart ? t('从此角色开始') : active ? t('已选用') : t('设为当前角色')}
                           </Button>
                           <Button
                             size="small"
+                            disabled={busy}
                             icon={<EditOutlined aria-hidden />}
                             onClick={() => {
                               setEditingId(model.id);
@@ -732,6 +765,7 @@ function MascotSettingsApp({
                           <Button
                             size="small"
                             icon={<EyeOutlined aria-hidden />}
+                            data-help="mascot-details"
                             onClick={() => setInspectedId(inspectedId === model.id ? null : model.id)}
                           >
                             {t('详情')}
@@ -742,7 +776,7 @@ function MascotSettingsApp({
                             cancelText={t('取消')}
                             onConfirm={() => void handleDeleteModel(model.id)}
                           >
-                            <Button size="small" danger icon={<DeleteOutlined aria-hidden />}>
+                            <Button size="small" disabled={busy} danger icon={<DeleteOutlined aria-hidden />}>
                               {t('删除')}
                             </Button>
                           </Popconfirm>
@@ -764,7 +798,10 @@ function MascotSettingsApp({
                   </Button>
                 }
               >
-                <Descriptions size="small" column={{ xs: 1, sm: 2 }} bordered>
+                <div className="mascot-details" data-model-details="" ref={details}>
+                <ModelPreview key={inspectedModel.id + ':' + inspectedModel.contentHash}
+                  model={inspectedModel} callbacks={callbacks} store={store}/>
+                <Descriptions size="small" column={1} bordered>
                   <Descriptions.Item label={t('模型标识')}>
                     <code>{inspectedModel.id}</code>
                   </Descriptions.Item>
@@ -787,7 +824,7 @@ function MascotSettingsApp({
                   <Descriptions.Item label={t('待机动作组')}>
                     <code>{inspectedModel.idleMotionGroups.join(', ') || t('无')}</code>
                   </Descriptions.Item>
-                  <Descriptions.Item label={t('全部动作组')} span={2}>
+                  <Descriptions.Item label={t('全部动作组')}>
                     <code>
                       {inspectedModel.allMotionGroups.length
                         ? inspectedModel.allMotionGroups.map(g => `${g}(${inspectedModel.motionCounts[g] ?? 0})`).join(', ')
@@ -795,21 +832,22 @@ function MascotSettingsApp({
                     </code>
                   </Descriptions.Item>
                   {inspectedModel.expressions.length > 0 && (
-                    <Descriptions.Item label={t('可用表情')} span={2}>
+                    <Descriptions.Item label={t('可用表情')}>
                       <code>{inspectedModel.expressions.join(', ')}</code>
                     </Descriptions.Item>
                   )}
                   {inspectedModel.licenseNote && (
-                    <Descriptions.Item label={t('许可说明')} span={2}>
+                    <Descriptions.Item label={t('许可说明')}>
                       {inspectedModel.licenseNote}
                     </Descriptions.Item>
                   )}
                   {inspectedModel.warnings.length > 0 && (
-                    <Descriptions.Item label={t('校验提示')} span={2}>
+                    <Descriptions.Item label={t('校验提示')}>
                       <pre style={{ margin: 0 }}>{inspectedModel.warnings.join('\n')}</pre>
                     </Descriptions.Item>
                   )}
                 </Descriptions>
+                </div>
               </Card>
             )}
           </Space>
@@ -830,22 +868,22 @@ export function mountMascotSettingsPanel(
   const render = () => {
     if (!root) return;
     const locale = syncLocaleFromDocument();
-    flushSync(() => {
-      root!.render(
-        <MascotSettingsApp
-          container={container}
-          builtinCatalog={builtinCatalog}
-          store={store}
-          callbacks={callbacks}
-          draft={callbacks.getDraft()}
-          applied={callbacks.getApplied()}
-          locale={locale}
-        />,
-      );
-    });
+    root.render(
+      <MascotSettingsApp
+        container={container}
+        builtinCatalog={builtinCatalog}
+        store={store}
+        callbacks={callbacks}
+        draft={callbacks.getDraft()}
+        applied={callbacks.getApplied()}
+        locale={locale}
+      />,
+    );
   };
 
-  render();
+  // Only the first mount must be synchronous for settings navigation. Let
+  // InputNumber finish its blur/Enter validation before committing the next value.
+  flushSync(render);
 
   return {
     render,

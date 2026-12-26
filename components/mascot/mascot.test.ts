@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { deflateRawSync } from 'node:zlib';
+import {errorNotice, translate} from '../../base/i18n/i18n';
 import {
   createIdleStrategy,
   MotionFirstIdleStrategy,
@@ -8,7 +9,8 @@ import {
   type ModelParameterDescriptor,
 } from './idle-strategy';
 import { createMascotLifecycleMachine } from './lifecycle';
-import { parseModelEntries, parseModelZip } from './model-package';
+import {parseModelBatch, parseModelEntries, parseModelFileList, parseModelZip} from './model-package';
+import type {ModelDirectoryHandle} from './model-directory';
 import {IndexedDbModelStore} from './model-store';
 import {
   BUILTIN_CHARACTER_SPECS,
@@ -39,7 +41,7 @@ test('model ZIP reads Blob slices within a shared output budget', async () => {
 
 /** Minimal ZIP builder (Store or Deflate) for deterministic unit tests. */
 function buildZip(
-  entries: { name: string; data: Uint8Array; compress?: boolean; externalAttr?: number; utf8?: boolean }[],
+  entries: { name: string; data: Uint8Array; compress?: boolean; externalAttr?: number; utf8?: boolean; declaredSize?: number }[],
 ): Uint8Array<ArrayBuffer> {
   const localParts: Uint8Array[] = [];
   const centralParts: Uint8Array[] = [];
@@ -68,7 +70,7 @@ function buildZip(
     cdh.writeUInt16LE(flags, 8);
     cdh.writeUInt16LE(method, 10);
     cdh.writeUInt32LE(payload.length, 20);
-    cdh.writeUInt32LE(entry.data.length, 24);
+    cdh.writeUInt32LE(entry.declaredSize ?? entry.data.length, 24);
     cdh.writeUInt16LE(nameBytes.length, 28);
     cdh.writeUInt32LE((entry.externalAttr ?? 0) >>> 0, 38);
     cdh.writeUInt32LE(offset, 42);
@@ -90,6 +92,67 @@ function buildZip(
   const out = Buffer.concat([...localParts, cdBuf, eocd]);
   return new Uint8Array(out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength));
 }
+
+const mib = 1024 * 1024;
+
+test('ZIP preflights every declaration before extracting any entry, including at the default limits', async () => {
+  // Stop at the first local header so 512 MiB of test data never has to be allocated.
+  class DirectoryOnlyZip extends Blob {
+    override slice(start?: number, end?: number) {
+      if (start === 0 && end === 30) throw Error('reached extraction');
+      return super.slice(start, end);
+    }
+  }
+  const zip = (...sizes: number[]) => new DirectoryOnlyZip([buildZip(sizes.map((declaredSize, i) => ({
+    name: `model/texture_${i}.png`, data: new Uint8Array(), compress: true, declaredSize,
+  })))]);
+  const entry = 128 * mib;
+  await assert.rejects(readZipEntries(zip(entry, entry, entry, entry)), /reached extraction/);
+  await assert.rejects(readZipEntries(zip(1, entry + 1)), error => {
+    const notice = errorNotice(error);
+    assert.match(translate(notice, 'zh-CN'), /单项解压上限.*model\/texture_1.png.*134217729.*128 MiB/s);
+    assert.match(translate(notice, 'en'), /per-file.*model\/texture_1.png.*134217729.*128 MiB/s);
+    return true;
+  });
+  await assert.rejects(readZipEntries(zip(entry, entry, entry, entry, 1)), error => {
+    const notice = errorNotice(error);
+    assert.match(translate(notice, 'zh-CN'), /总解压上限.*texture_4.png.*536870913.*512 MiB/s);
+    assert.match(translate(notice, 'en'), /total.*texture_4.png.*536870913.*512 MiB/s);
+    return true;
+  });
+  await assert.rejects(readZipEntries(zip(1, 2), {maxFileBytes: 1}), /texture_1.png.*2 B.*1 B/s);
+});
+
+test('Store and Deflate still reject mismatched output, including declared empty entries', async () => {
+  for (const compress of [false, true]) {
+    for (const declaredSize of [0, 2]) {
+      const data = buildZip([{name: 'invalid', data: Uint8Array.of(1), compress, declaredSize}]);
+      await assert.rejects(readZipEntries(data), /实际长度与声明不一致/);
+    }
+  }
+});
+
+test('folder and loose file imports preflight only the batch size before reading any file', async () => {
+  let reads = 0;
+  function input(name: string, size: number, relativePath = '') {
+    return Object.defineProperties(new File([], name), {
+      webkitRelativePath: {value: relativePath},
+      size: {value: size},
+      arrayBuffer: {value: async () => { reads++; throw Error('reached file read'); }},
+    });
+  }
+  const first = input('big.png', 200 * mib);
+  const last = input('last.png', 312 * mib, 'model/last.png');
+  await assert.rejects(parseModelFileList([first, last]), /reached file read/);
+  assert.equal(reads, 1);
+  await assert.rejects(parseModelFileList([first, input('extra', 1), last]), error => {
+    const notice = errorNotice(error);
+    assert.match(translate(notice, 'zh-CN'), /模型文件.*model\/last.png.*536870913.*512 MiB/s);
+    assert.match(translate(notice, 'en'), /model files.*model\/last.png.*536870913.*512 MiB/is);
+    return true;
+  });
+  assert.equal(reads, 1);
+});
 
 function parserFixture(name: string, prefix = '') {
   const entry = (file: string, bytes: Uint8Array<ArrayBuffer>) =>
@@ -122,14 +185,194 @@ test('an interrupted in-memory model batch leaves the existing library intact', 
     }};
   });
   const [original] = await store.importZip(zipped(files));
-  const manifest = files.find(f => f.path.endsWith('.model3.json'))!;
-  const batch = zipped([...files, {path: 'Second.model3.json', bytes: manifest.bytes}]);
+  const batch = zipped([1, 2].flatMap(index => parserFixture('Mark', String(index)).map(item =>
+    item.path.endsWith('texture.png') ? {...item, bytes: Uint8Array.of(index)} : item)));
   cancelAtCommit = true;
   await assert.rejects(store.importZip(batch), {name: 'AbortError'});
   assert.deepEqual((await store.listImported()).map(m => m.id), [original!.id]);
   cancelAtCommit = false;
   assert.equal((await store.importZip(batch)).length, 2);
   assert.equal((await store.listImported()).length, 3);
+});
+
+function modelArchive(texture: number, name = 'model.ZIP') {
+  return new File([buildZip(parserFixture('Mark', 'package').map(({path, bytes}) => ({
+    name: path, data: path.endsWith('texture.png') ? Uint8Array.of(texture) : bytes, compress: true,
+  })))], name);
+}
+
+function directoryFixture(files: File[], name = 'models') {
+  return {
+    kind: 'directory', name,
+    async queryPermission() { return 'granted'; },
+    async isSameEntry(other: ModelDirectoryHandle) { return this === other; },
+    async *entries() {
+      for (const file of files) yield [file.name, {kind: 'file', getFile: async () => file}];
+    },
+  } as unknown as ModelDirectoryHandle;
+}
+
+function memoryLibrary() {
+  return new IndexedDbModelStore(() => ({signal: new AbortController().signal, check() {}}));
+}
+
+test('root ZIPs have isolated paths, nested ZIPs are skipped and invalid archives are reported', async () => {
+  const tooLarge = buildZip([{name: 'editor.psd', data: new Uint8Array(), compress: true, declaredSize: 129 * mib}]);
+  const archives = [modelArchive(1), modelArchive(2, 'next.zip'), new File(['broken'], 'bad.zip'),
+    new File([tooLarge], 'editor.zip'), modelArchive(3, 'nested.zip')];
+  const inputs = archives.map(file => ({file, path: file.name === 'nested.zip' ? 'sub/nested.zip' : file.name}));
+  const batch = await parseModelBatch(inputs);
+  assert.equal(batch.skipped, 1);
+  assert.deepEqual(batch.issues.map(item => item.path), ['bad.zip', 'editor.zip']);
+  assert.match(translate(batch.issues[1]!.reason, 'en'), /editor.psd.*128 MiB/s);
+  assert.deepEqual(batch.packages.map(pkg => pkg.files.get('texture.png')?.[0]), [1, 2]);
+  const picked = inputs.map(({file, path}) => Object.defineProperty(file, 'webkitRelativePath', {value: 'models/' + path}));
+  assert.equal((await parseModelFileList(picked)).length, 2);
+  await assert.rejects(parseModelFileList([picked.at(-1)!]), /model3.json/);
+});
+
+test('flat ZIP selections expand multiple archives and combine them with loose models', async () => {
+  const archives = [modelArchive(1), modelArchive(2, 'second.zip')];
+  const loose = parserFixture('Loose').map(({path, bytes}) => new File([bytes], path));
+  const textures = async (files: File[]) => (await parseModelFileList(files))
+    .map(pkg => pkg.files.get('texture.png')?.[0]);
+  assert.deepEqual(await textures(archives), [1, 2]);
+  assert.deepEqual(await textures([...loose, ...archives]), [0, 1, 2]);
+  await assert.rejects(parseModelFileList([new File(['unsupported'], 'model.7Z')]), /ZIP/);
+});
+
+test('direct imports report duplicates and bad archives without replacing the remembered folder', async () => {
+  const store = memoryLibrary();
+  const original = await store.syncDirectory(directoryFixture([modelArchive(1)]), '');
+  const before = store.folderSnapshot();
+  const id = original!.records[0]!.id;
+  const oversized = buildZip([{name: 'big.bin', data: new Uint8Array(), compress: true, declaredSize: 128 * mib + 1}]);
+  const result = await store.importFileBatch([
+    modelArchive(1, 'copy.zip'), modelArchive(2), modelArchive(2, 'same.zip'),
+    new File([oversized], 'big.zip'), new File(['invalid'], 'bad.zip'), new File([], 'wrong.rar'),
+  ], id);
+  assert.deepEqual([result.added, result.duplicates, result.failed], [1, 2, 3]);
+  assert.deepEqual(result.issues.map(issue => issue.path).sort(), ['bad.zip', 'big.zip', 'wrong.rar']);
+  assert.match(translate(result.issues.find(issue => issue.path === 'big.zip')!.reason, 'en'), /big.bin.*128 MiB/s);
+  assert.equal((await store.listImported()).length, 2);
+  const full = buildZip(Array.from({length: 4}, (_, index) => ({
+    name: String(index), data: new Uint8Array(), compress: true, declaredSize: 128 * mib,
+  })));
+  await assert.rejects(store.importFileBatch([modelArchive(3), new File([full], 'overflow.ZIP')], id),
+    /总大小超过上限.*overflow.ZIP.*512 MiB/s);
+  const failed = await store.importFileBatch([new File([], 'one.zip'), new File([], 'two.zip')], id);
+  assert.equal(failed.failed, 2);
+  assert.equal(failed.records.length, 0);
+  assert.equal((await store.listImported()).length, 2);
+  assert.equal(store.folderSnapshot(), before);
+  assert.deepEqual((await store.syncDirectory(undefined, id, true))?.changedIds, []);
+});
+
+test('mixed imports count loose bytes and expanded ZIP sizes once before reading any content', async () => {
+  const zip = modelArchive(0);
+  const raw = await readZipEntries(zip);
+  const expanded = raw.reduce((sum, entry) => sum + entry.bytes.byteLength, 0);
+  let reads = 0;
+  const loose = (extra: number) => Object.defineProperties(new File([], 'padding'), {
+    size: {value: 512 * mib - 2 * expanded + extra},
+    arrayBuffer: {value: async () => { reads++; throw Error('unexpected source read'); }},
+  });
+  const inputs = (extra: number) => [{file: loose(extra), path: 'padding'}, {file: zip, path: 'first.zip'},
+    {file: modelArchive(1), path: 'second.zip'}];
+  assert.equal((await parseModelBatch(inputs(0))).packages.length, 2);
+  await assert.rejects(parseModelBatch(inputs(1)), /second.zip.*536870913 B/s);
+  assert.equal(reads, 0);
+});
+
+test('remembered directory refresh updates a stable model, splits aliases and restores deletions', async () => {
+  const store = memoryLibrary();
+  const files = [modelArchive(1), modelArchive(1, 'copy.zip')];
+  const handle = directoryFixture(files);
+  const first = await store.syncDirectory(handle, '');
+  assert.equal(first?.added, 1);
+  assert.equal(first?.duplicates, 1);
+  const id = first!.records[0]!.id;
+  await store.renameImported(id, 'Custom name');
+  const bytes = await store.storageUsageBytes();
+  const again = await store.syncDirectory(undefined, id, true);
+  assert.deepEqual(again?.changedIds, []);
+  assert.equal(await store.storageUsageBytes(), bytes);
+  files[0] = modelArchive(2);
+  files[1] = modelArchive(2, 'copy.zip');
+  const updated = await store.syncDirectory(undefined, id, true);
+  assert.deepEqual(updated?.changedIds, [id]);
+  assert.equal((await store.getImported(id))!.name, 'Custom name');
+  assert.equal((await store.loadImportedBundle(id))!.files.get('texture.png')![0], 2);
+  files[1] = modelArchive(3, 'copy.zip');
+  const split = await store.syncDirectory(undefined, id, true);
+  assert.equal(split?.added, 1);
+  assert.equal((await store.listImported()).length, 2);
+  files.pop();
+  await store.syncDirectory(undefined, id, true);
+  assert.equal((await store.listImported()).length, 2);
+  await store.deleteImported(id);
+  assert.equal((await store.syncDirectory(undefined, '', true))?.added, 1);
+  await store.clearImported();
+  assert.equal((await store.syncDirectory(undefined, '', true))?.added, 1);
+  await store.forgetDirectory();
+  assert.equal(await store.syncDirectory(undefined, '', true), undefined);
+  assert.equal((await store.listImported()).length, 1);
+});
+
+test('failed, unauthorized or superseded scans cannot overwrite the last successful directory', async () => {
+  const store = memoryLibrary();
+  const first = directoryFixture([modelArchive(1)], 'original');
+  await store.syncDirectory(first, '');
+  await store.syncDirectory(directoryFixture([new File(['oops'], 'bad.zip')], 'broken'), '');
+  assert.equal(store.folderSnapshot().directory?.name, 'original');
+  first.queryPermission = async () => 'prompt';
+  first.entries = async function*() { throw Error('read without permission'); };
+  assert.equal(await store.syncDirectory(undefined, '', true), undefined);
+  assert.equal(store.folderSnapshot().permission, 'prompt');
+  const late = directoryFixture([], 'late');
+  let release!: () => void;
+  let started!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  const reading = new Promise<void>(resolve => { started = resolve; });
+  late.entries = async function*() { started(); await pending; return undefined; };
+  const stale = store.syncDirectory(late, '');
+  await reading;
+  await store.syncDirectory(directoryFixture([modelArchive(2)], 'latest'), '');
+  release();
+  await stale;
+  assert.equal(store.folderSnapshot().directory?.name, 'latest');
+  assert.equal((await store.listImported()).length, 2);
+});
+
+test('a concurrent rename prevents an older folder snapshot from committing', async () => {
+  const store = memoryLibrary();
+  const initial = await store.syncDirectory(directoryFixture([modelArchive(1)]), '');
+  const id = initial!.records[0]!.id;
+  const candidate = directoryFixture([modelArchive(2)], 'replacement');
+  candidate.queryPermission = async () => {
+    await store.renameImported(id, 'New name');
+    return 'granted';
+  };
+  await store.syncDirectory(candidate, id);
+  assert.match(translate(store.folderSnapshot().error!, 'en'), /Another operation/);
+  assert.equal(store.folderSnapshot().directory?.name, 'models');
+  assert.deepEqual((await store.listImported()).map(record => record.name), ['New name']);
+  assert.equal((await store.loadImportedBundle(id))!.files.get('texture.png')![0], 1);
+});
+
+test('exchanging two ZIP payloads preserves each source ID and the selected label', async () => {
+  const store = memoryLibrary();
+  const files = [modelArchive(1, 'a.zip'), modelArchive(2, 'b.zip')];
+  const initial = await store.syncDirectory(directoryFixture(files), '');
+  const [a, b] = initial!.records;
+  await store.renameImported(a!.id, 'Pinned A');
+  files[0] = modelArchive(2, 'a.zip');
+  files[1] = modelArchive(1, 'b.zip');
+  const swapped = await store.syncDirectory(undefined, a!.id, true);
+  assert.equal(swapped?.updated, 2);
+  assert.equal((await store.getImported(a!.id))!.name, 'Pinned A');
+  assert.equal((await store.loadImportedBundle(a!.id))!.files.get('texture.png')![0], 2);
+  assert.equal((await store.loadImportedBundle(b!.id))!.files.get('texture.png')![0], 1);
 });
 
 test('normalizeMascotConfig clamps fields, defaults to an empty local library, and preserves overrides', () => {
@@ -208,7 +451,7 @@ test('readZipEntries handles Store, Deflate, CJK filenames, and blocks traversal
     { name: 'a.txt', data: Buffer.from('1') },
     { name: 'b.txt', data: Buffer.from('2') },
   ]);
-  await assert.rejects(() => readZipEntries(overCountZip, { maxEntries: 1 }), /too many entries/);
+  await assert.rejects(() => readZipEntries(overCountZip, { maxEntries: 1 }), /条目数量超过上限.*2.*1/);
 
   const overSizeZip = buildZip([{ name: 'big.bin', data: Buffer.alloc(1024), compress: true }]);
   await assert.rejects(() => readZipEntries(overSizeZip, { maxFileBytes: 512 }), /单项解压上限/);

@@ -1,6 +1,7 @@
 import {randomUuid} from '../../components/security/crypto-platform';
 import type {AnalysisProfile} from '../../components/contracts/types';
 import type {MascotConfig} from '../../components/mascot/types';
+import type {Playback} from '../../components/mascot/rotation';
 import type {TabLayout} from './tab-layout';
 
 export const settingsDatabase = 'adpa-settings-v1';
@@ -16,6 +17,7 @@ interface SettingsValues {
   appearance: Partial<TabLayout & {locale: 'zh-CN' | 'en'; theme: 'light' | 'dark'; startupDiagnostics: boolean}>;
   profile: AnalysisProfile;
   mascot: MascotConfig;
+  mascotPlayback: Playback;
 }
 type Group = keyof SettingsValues;
 type Fields = Record<string, unknown>;
@@ -283,7 +285,8 @@ export class SettingsCache {
     const reconcile = (group: Group, raw: unknown, committed: Record<string, number>) => {
       const stored = this.valid(group, raw);
       const local = candidate[group];
-      const baseline = stored ?? local?.value ?? this.valid(group, readJson(() => localStorage, legacyKeys[group]));
+      const baseline = stored ?? local?.value ??
+        (group === 'mascotPlayback' ? undefined : this.valid(group, readJson(() => localStorage, legacyKeys[group])));
       if (!baseline) return false;
       const paths = local ? pendingPaths(local, committed) : [];
       const value = local && stored ? withPaths(stored, local.value, paths) : baseline;

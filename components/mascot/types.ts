@@ -1,4 +1,7 @@
 /** Declarative contracts, built-in character catalog metadata, and normalization for Live2D mascot. */
+import {canvasPixels, legacyCanvas, MAX_SIZE, MIN_SIZE, normalizeCanvas, presetCanvas,
+  SIZE_PRESETS, type CanvasSettings} from './canvas-size';
+import {DEFAULT_ROTATION, normalizeRotation, validMinutes, type RotationConfig} from './rotation';
 
 export type MascotModelOrigin = 'builtin' | 'imported';
 
@@ -11,6 +14,8 @@ export interface MascotPosition {
 }
 
 export interface ModelOverride {
+  durationMinutes?: number;
+  canvas?: CanvasSettings;
   idleMotionGroup?: string;
   expression?: string;
   scale?: number;
@@ -19,10 +24,12 @@ export interface ModelOverride {
 }
 
 export interface MascotConfig {
+  rotation: RotationConfig;
   enabled: boolean;
   activeModelId: string;
   width: number;
   height: number;
+  unselectedCanvas?: CanvasSettings;
   scale: number;
   offsetX: number;
   offsetY: number;
@@ -44,6 +51,7 @@ export interface MascotConfig {
 
 export interface MascotModelRecord {
   id: string;
+  contentHash?: string;
   name: string;
   origin: MascotModelOrigin;
   cubismVersion: string;
@@ -185,10 +193,10 @@ export const DEFAULT_BUILTIN_MODEL_ID = '';
 export const MASCOT_STORAGE_KEY = 'century-control-analysis-mascot-v1';
 
 export const DEFAULT_MASCOT_CONFIG: MascotConfig = {
+  rotation: DEFAULT_ROTATION,
   enabled: false,
   activeModelId: DEFAULT_BUILTIN_MODEL_ID,
-  width: 240,
-  height: 300,
+  ...SIZE_PRESETS.medium,
   scale: 1,
   offsetX: 0,
   offsetY: 0,
@@ -218,6 +226,9 @@ function normalizeOverride(raw: unknown): ModelOverride | undefined {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
   const item = raw as Record<string, unknown>;
   const result: ModelOverride = {};
+  if (validMinutes(item.durationMinutes)) result.durationMinutes = item.durationMinutes;
+  const canvas = normalizeCanvas(item.canvas);
+  if (canvas) result.canvas = canvas;
   if (typeof item.idleMotionGroup === 'string' && item.idleMotionGroup.trim()) {
     result.idleMotionGroup = item.idleMotionGroup.trim().slice(0, 128);
   }
@@ -256,11 +267,18 @@ export function normalizeMascotConfig(raw: unknown): MascotConfig {
     : DEFAULT_BUILTIN_MODEL_ID;
   const maxFpsRaw = clampNumber(src.maxFps, DEFAULT_MASCOT_CONFIG.maxFps, 15, 120);
   const maxDprRaw = clampNumber(src.maxDpr, DEFAULT_MASCOT_CONFIG.maxDpr, 1, 3);
+  const unselectedCanvas = normalizeCanvas(src.unselectedCanvas);
+  const canvas = activeModelId ? modelOverrides[activeModelId]?.canvas : unselectedCanvas;
+  const rotation = normalizeRotation(src.rotation);
   return {
-    enabled: Boolean(activeModelId) && src.enabled === true,
+    rotation,
+    enabled: (Boolean(activeModelId) || rotation.enabled) && src.enabled === true,
     activeModelId,
-    width: Math.round(clampNumber(src.width, DEFAULT_MASCOT_CONFIG.width, 120, 640)),
-    height: Math.round(clampNumber(src.height, DEFAULT_MASCOT_CONFIG.height, 140, 800)),
+    ...(unselectedCanvas && {unselectedCanvas}),
+    ...(canvas ? canvasPixels(canvas) : {
+      width: Math.round(clampNumber(src.width, DEFAULT_MASCOT_CONFIG.width, MIN_SIZE.width, MAX_SIZE.width)),
+      height: Math.round(clampNumber(src.height, DEFAULT_MASCOT_CONFIG.height, MIN_SIZE.height, MAX_SIZE.height)),
+    }),
     scale: Number(clampNumber(src.scale, DEFAULT_MASCOT_CONFIG.scale, 0.3, 3).toFixed(2)),
     offsetX: Number(clampNumber(src.offsetX, DEFAULT_MASCOT_CONFIG.offsetX, -1, 1).toFixed(2)),
     offsetY: Number(clampNumber(src.offsetY, DEFAULT_MASCOT_CONFIG.offsetY, -1, 1).toFixed(2)),
@@ -287,6 +305,28 @@ export function normalizeMascotConfig(raw: unknown): MascotConfig {
     maxDpr: Number(maxDprRaw.toFixed(2)),
     modelOverrides,
   };
+}
+
+export function activeCanvas(config: MascotConfig): CanvasSettings {
+  const selected = config.activeModelId ? config.modelOverrides[config.activeModelId]?.canvas : config.unselectedCanvas;
+  return selected ?? legacyCanvas(config);
+}
+
+/** Keep width and height as the effective CSS size for the stage and legacy readers. */
+export function withCanvas(config: MascotConfig, canvas: CanvasSettings): MascotConfig {
+  const id = config.activeModelId;
+  const size = canvasPixels(canvas);
+  if (!id) return {...config, ...size, unselectedCanvas: canvas};
+  return {...config, ...size, modelOverrides: {
+    ...config.modelOverrides, [id]: {...config.modelOverrides[id], canvas},
+  }};
+}
+
+export function selectMascot(config: MascotConfig, id: string): MascotConfig {
+  if (config.activeModelId === id) return config;
+  const previous = withCanvas(config, activeCanvas(config));
+  const canvas = id ? previous.modelOverrides[id]?.canvas : previous.unselectedCanvas;
+  return withCanvas({...previous, activeModelId: id}, canvas ?? presetCanvas());
 }
 
 /** Clamps bottom-right anchored mascot offsets so the stage stays completely inside the viewport. */

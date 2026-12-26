@@ -8,7 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chromium} from 'playwright-core';
-import {analysisPython, projectDir, releaseFilename} from '../../../build/paths.ts';
+import {analysisPython, projectDir} from '../../../build/paths.ts';
+import {readBuiltRelease} from '../../../build/release-files.ts';
 import {evidenceRecording} from '../../../testing/fixtures/conversion.ts';
 import {openProfileFile} from '../../common/profile-file.ts';
 import {MAX_AGE} from '../../../components/security/format.ts';
@@ -20,6 +21,7 @@ import {downloadConversionZip} from './conversion-zip.mjs';
 
 useReleaseSelectors(import.meta.url);
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'adpa-web-crypto-'));
+const privateFixture = path.join(projectDir, 'out', 'local-mascot', `web-crypto-${randomUUID()}.html`);
 
 async function fixtures() {
   const [locked, forced] = process.argv.slice(2);
@@ -33,7 +35,7 @@ async function fixtures() {
   delete env.CENTURY_ROOT;
   const result = {page, settings};
   for (const [name, flags] of [['locked', ['--with-web-crypto', '--no-mascot']], ['forced', ['--no-web-crypto', '--with-mascot']]]) {
-    result[name] = path.join(temp, name + '.html');
+    result[name] = name === 'forced' ? privateFixture : path.join(temp, name + '.html');
     const build = spawnSync(process.execPath, ['--import', 'tsx', 'build/build.mjs', ...flags, '--out', result[name]],
       {cwd: projectDir, env, stdio: 'inherit'});
     assert.equal(build.status, 0);
@@ -141,8 +143,11 @@ async function checkMode(browser, mode, url, files, incomingProfile) {
     assert.match(await page.locator('#thirdPartyLicenses').textContent(), /@noble\/hashes 2\.4\.0/);
     if (mode === 'forced') {
       await page.locator('#settings-tab-mascot').click();
-      await page.locator('#mascotBuiltinGrid [data-model-origin="builtin"]').first().waitFor();
-      assert.equal(await page.locator('#mascotBuiltinGrid [data-model-origin="builtin"]').count(), 8);
+      const resources = process.env.MASCOT_TEST_RESOURCES ||
+        path.join(projectDir, 'third_party/live2d-cubism-web-samples/src/Samples/Resources');
+      await page.locator('#mascotImportFolderInput').setInputFiles(path.join(resources, 'Mark'));
+      await page.locator('#mascotImportedGrid [data-model-origin="imported"]').waitFor();
+      assert.equal(await page.locator('#mascotBuiltinGrid [data-model-origin="builtin"]').count(), 0);
       await page.locator('#mascotEnabledSwitch').click();
       await page.locator('#profileApply').click();
       await page.waitForFunction(() => document.querySelector('#mascotStage')?.dataset.mascotState === 'running');
@@ -185,9 +190,8 @@ async function checkMode(browser, mode, url, files, incomingProfile) {
 let browser, server;
 try {
   const files = await fixtures();
-  const release = path.join(projectDir, 'dist', releaseFilename);
+  const {primary: release, source: original} = await readBuiltRelease();
   const damaged = path.join(temp, 'damaged.html');
-  const original = await fs.readFile(release, 'utf8');
   const changed = original.replace('<title>', '<title> ');
   assert(changed !== original, 'The integrity fixture must modify the delivered title');
   await fs.writeFile(damaged, changed);
@@ -230,5 +234,6 @@ try {
 } finally {
   await browser?.close();
   if (server?.listening) await new Promise(resolve => server.close(resolve));
+  await fs.rm(privateFixture, {force: true});
   await fs.rm(temp, {recursive:true, force:true});
 }

@@ -2,7 +2,6 @@ import {spawnSync} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {releaseFilename} from '../build/paths.ts';
 import {host, root, supportedHosts} from '../buildtools/host.mjs';
 
 const [baseline] = process.argv.slice(2);
@@ -20,10 +19,17 @@ await fs.mkdir(destination,{recursive:true});
 let hashes;
 const localBuild = ['--', '--no-cross-platform-validation'];
 if (check('deps:offline') && check('check') && check('test') && check('build', localBuild)) {
-  const a=await fs.readFile(path.join(root,releaseFilename));
-  const b=await fs.readFile(path.join(root,'dist',releaseFilename));
-  hashes={bytes:a.length,sha512:createHash('sha512').update(a).digest('hex'),identical:a.equals(b)};
-  check('test:equivalence',['--',path.resolve(baseline)]);
+  // tsx is available only after the offline dependency installation above.
+  const {tsImport} = await import('tsx/esm/api');
+  const {readBuiltRelease} = await tsImport('../build/release-files.ts', import.meta.url);
+  try {
+    const {source, primary} = await readBuiltRelease();
+    hashes={bytes:Buffer.byteLength(source),sha512:createHash('sha512').update(source).digest('hex'),identical:true};
+    check('test:equivalence',['--',path.resolve(baseline),primary]);
+  } catch (error) {
+    hashes = {identical: false, error: error.message};
+    console.error(error.message);
+  }
   check('test:auth');
   check('test:proto');
   check('test:conversion');
