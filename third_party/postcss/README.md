@@ -1,11 +1,11 @@
-# postcss 8.5.23
+# postcss 8.5.35
 
 | Item | Recorded value |
 | --- | --- |
 | Name | postcss |
-| Version | 8.5.23 |
-| URL | git+https://github.com/postcss/postcss.git |
-| Revision | eb9e1fe793740bb3280bdf5bf98147f857f011bd |
+| Version | 8.5.35 |
+| URL | https://github.com/postcss/postcss |
+| Revision | 7c6320aa2e0b538be78d7a10e1c0668d167df1b8 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/postcss@8.5.23
-npm run review -- --target vendor/postcss@8.5.23
+npm run build:target -- vendor/postcss@8.5.35
+npm run review -- --target vendor/postcss@8.5.35
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

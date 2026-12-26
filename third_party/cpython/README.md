@@ -1,11 +1,11 @@
-# cpython 3.12.3
+# cpython 3.15.3
 
 | Item | Recorded value |
 | --- | --- |
 | Name | cpython |
-| Version | 3.12.3 |
+| Version | 3.15.3 |
 | URL | https://github.com/python/cpython |
-| Revision | v3.12.3 |
+| Revision | v3.15.3 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- toolchain/cpython@3.12.3
-npm run review -- --target toolchain/cpython@3.12.3
+npm run build:target -- toolchain/cpython@3.15.3
+npm run review -- --target toolchain/cpython@3.15.3
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

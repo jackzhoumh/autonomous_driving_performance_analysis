@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/listy",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "kind": "upstream",
   "origin": "https://github.com/react-component/listy",
-  "revision": "58c41349e204d9d8116fd2535d0db18918118bec",
+  "revision": "be261937b9598931f7c1f46ebbefc67e9481dc75",
   "distributions": [
-    "rc-component-listy/distfiles/listy-1.4.0.tgz"
+    "rc-component-listy/distfiles/listy-1.5.0.tgz"
   ],
-  "archiveSha256": "77a6b2541581c24a82a0434a050916e20e218a2f5bee30e7b720ee534d84bbe4",
-  "archiveUrl": "https://codeload.github.com/react-component/listy/tar.gz/58c41349e204d9d8116fd2535d0db18918118bec",
-  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
-  "localArchive": "rc-component-listy/react-component-listy-58c41349e204d9d8116fd2535d0db18918118bec.tar.gz",
+  "archiveSha256": "591d10ec58f878a5731b35c5102a7e3ef4f1cc99acf7f6471a2730f7e8928abe",
+  "archiveUrl": "https://codeload.github.com/react-component/listy/tar.gz/be261937b9598931f7c1f46ebbefc67e9481dc75",
+  "localArchive": "rc-component-listy/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

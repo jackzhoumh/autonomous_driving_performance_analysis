@@ -1,14 +1,14 @@
 {
   "name": "postcss",
-  "version": "8.5.23",
+  "version": "8.5.35",
   "kind": "upstream",
-  "origin": "git+https://github.com/postcss/postcss.git",
-  "revision": "eb9e1fe793740bb3280bdf5bf98147f857f011bd",
+  "origin": "https://github.com/postcss/postcss",
+  "revision": "7c6320aa2e0b538be78d7a10e1c0668d167df1b8",
   "distributions": [
-    "postcss/distfiles/postcss-8.5.23.tgz"
+    "postcss/distfiles/postcss-8.5.35.tgz"
   ],
-  "archiveSha256": "45aeecfbeafd5a0fc1c6cd4f9d868bc0acf91707a3cfb45dc1368bc196bfa07f",
-  "archiveUrl": "https://codeload.github.com/postcss/postcss/tar.gz/eb9e1fe793740bb3280bdf5bf98147f857f011bd",
+  "archiveSha256": "6a7bd10857416f083cd30a17df5fddd887d83323362894217265c2e196a6db4d",
+  "archiveUrl": "https://codeload.github.com/postcss/postcss/tar.gz/7c6320aa2e0b538be78d7a10e1c0668d167df1b8",
   "localArchive": "postcss/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

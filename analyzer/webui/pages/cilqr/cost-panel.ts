@@ -1,3 +1,4 @@
+import {chartFor} from '../../../../ui/chart';
 import { trackButtonWork } from '../../logging/button-timing';
 import type { CycleView, LoadState } from '../../../../components/contracts/types';
 import { t } from '../../../../base/i18n/i18n';
@@ -6,6 +7,9 @@ import { clearCostTable, costAmount, renderCostRows } from '../../../../ui/cost-
 import { costTerms, inconsistentCost, selectableCostIterations, type CostFrame } from '../../../../components/analysis/cilqr/cost';
 
 export class CilqrCostPanel {
+  private readonly trace=chartFor('costTrace',270);
+  private rendered?: CostFrame;
+  private traceLabel='';
   private readonly iteration = selectById('cilqrIteration');
   private readonly sort = selectById('cilqrCostSort');
   private key?: string;
@@ -79,6 +83,24 @@ export class CilqrCostPanel {
     this.iteration.disabled = selected === undefined;
     this.iteration.value = selected === undefined ? '' : String(selected);
     const row = selected === undefined ? undefined : frame?.rows[selected];
+    const label=t('各轮总代价');
+    if (this.rendered!==frame || this.traceLabel!==label) {
+      this.rendered=frame;
+      this.traceLabel=label;
+      const points=indices.map(x=>{
+        const item=frame!.rows[x];
+        return {x,y:item?.conflict ? NaN : item?.total ?? NaN,note:item && t(item.status)};
+      });
+      $('costPath').hidden=!points.some(p=>Number.isFinite(p.y));
+      this.trace.reading={context:frame,clock:'iteration',unit:'',onPick:(_,point)=>{
+        if (this.frame!==frame || point.x===this.selected) return;
+        this.selected=point.x;
+        this.draw(frame);
+      }};
+      this.trace.set(points.length ? [{id:'total',label,color:'var(--blue)',points,
+        provenance:t('实录各轮总代价，缺失或冲突时断开。')}] : [],[t('迭代轮次'),'Total Cost']);
+    }
+    this.trace.setCursor(selected);
     const previous = selected === undefined ? undefined : frame?.rows[selected - 1];
     $('cilqrIterationState').textContent = selected === undefined ? '' : t(row?.conflict ? '同轮代价记录冲突，已停用差值' : row?.status ?? '已尝试，明细未记录');
     $('cilqrIterationState').title = row?.conflict ? JSON.stringify(row.conflict) : '';

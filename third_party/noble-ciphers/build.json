@@ -13,7 +13,7 @@
     "rewriteRelativeImportExtensions": true,
     "isolatedDeclarations": true
   },
-  "id": "vendor/noble-ciphers@2.4.0",
+  "id": "vendor/noble-ciphers@2.5.0",
   "sourceDirectory": "noble-ciphers/src",
-  "treeSha256": "9f6cd59683e91b12832a9dfb876a51e1ae0a3e0d72928a47e7b6b7d31e1a97e0"
+  "treeSha256": "2005d84c544c9ee0f4de2f26c10c761d3a7683bc96d760d5c4c81b05a713ef05"
 }

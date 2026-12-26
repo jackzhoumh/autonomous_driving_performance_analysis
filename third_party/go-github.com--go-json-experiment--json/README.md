@@ -1,11 +1,11 @@
-# github.com/go-json-experiment/json v0.0.0-20260623181947-01eb4420fa68
+# github.com/go-json-experiment/json v1.27.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | github.com/go-json-experiment/json |
-| Version | v0.0.0-20260623181947-01eb4420fa68 |
-| URL | https://pkg.go.dev/github.com/go-json-experiment/json@v0.0.0-20260623181947-01eb4420fa68 |
-| Revision | v0.0.0-20260623181947-01eb4420fa68 |
+| Version | v1.27.2 |
+| URL | https://pkg.go.dev/github.com/go-json-experiment/json@v1.27.2 |
+| Revision | v1.27.2 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/go-github.com--go-json-experiment--json@v0.0.0-20260623181947-01eb4420fa68
-npm run review -- --target vendor/go-github.com--go-json-experiment--json@v0.0.0-20260623181947-01eb4420fa68
+npm run build:target -- vendor/go-github.com--go-json-experiment--json@v1.27.2
+npm run review -- --target vendor/go-github.com--go-json-experiment--json@v1.27.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

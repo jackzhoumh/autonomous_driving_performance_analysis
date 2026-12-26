@@ -1,3 +1,4 @@
+import {ChartComparison} from '../../../../ui/chart-comparison';
 import {signalContract, type SpectrumStream} from '../../../../components/analysis/statistics/signals';
 import {bindingPaths, sourceText} from '../../curve-source';
 import {errorInputs} from '../../../../components/analysis/statistics/control-errors';
@@ -24,8 +25,10 @@ export function createStatisticsPanel(state: PageState, xyFill: () => Map<number
   let groups: {stream:SpectrumStream; indices:number[]}[] = [];
   const spectrumSelect = selectById('spectrumSource');
   function exportsEnabled() {
-    buttonById('statsExport').disabled = !rangeResult;
-    for (const id of ['statsCsv','statsSvg']) buttonById(id).disabled = !rangeResult?.samples.length;
+    // Custom intervals survive a seek, but their ego-heading columns require a committed origin.
+    const missingOrigin = selection.frame==='ego' && selection.primary!==null && !state.cycle;
+    buttonById('statsExport').disabled = missingOrigin || !rangeResult;
+    for (const id of ['statsCsv','statsSvg']) buttonById(id).disabled = missingOrigin || !rangeResult?.samples.length;
   }
   exportsEnabled();
   function spectrumLabel() {
@@ -83,6 +86,14 @@ export function createStatisticsPanel(state: PageState, xyFill: () => Map<number
     { chart: spectrum, title: '误差频谱' }, { chart: bands, title: '5～20 Hz 带内分量' },
   ];
 
+  const comparison = new ChartComparison($('rangeStats'),[
+    {chart:errorTime,label:()=>t('航向与转角误差'),legend:$('errorTimeLegend')},
+    {chart:bodyTime,label:()=>t('车身参考与状态'),legend:$('bodyTimeLegend')},
+    {chart:wheelTime,label:()=>t('轮角参考、最终命令与反馈'),legend:$('timeSeriesLegend')},
+    ...unitFigures.map(f=>({chart:f.chart,label:()=>t(f.title),legend:$(f.legend)})),
+    {chart:spectrum,label:()=>t('误差频谱'),legend:$('spectrumLegend')},
+    {chart:bands,label:()=>t('5～20 Hz 带内分量'),legend:$('bandLegend')},
+  ]);
   function updatePoses() {
     const cycle = rangeResult?.samples.some((s: RangeHeadingRow) => s.id === state.cycle?.meta.id) ? state.cycle : undefined;
     for (const chart of [errorTime, bodyTime, wheelTime, ...unitFigures.map(f => f.chart)]) chart.setPoses(cycle, selection.frame);
@@ -100,6 +111,7 @@ export function createStatisticsPanel(state: PageState, xyFill: () => Map<number
     bands.set([], [t('时间（s）'), t('5–20 Hz 分量（°）')]);
   }
   function clearRangeView() {
+    comparison.stop();
     rangeResult = undefined; rangeRender = undefined; groups = [];
     $('spectrumField').hidden = true;
     $('spectrumStatus').replaceChildren();
@@ -115,6 +127,7 @@ export function createStatisticsPanel(state: PageState, xyFill: () => Map<number
     return table;
   }
   function renderStatistics() {
+    comparison.refresh();
     updatePoses();
     if (!state.cycle) {
       $('horizonStats').replaceChildren(text('p',t('当前时刻无有效控制周期'),'muted'));
@@ -281,6 +294,7 @@ export function createStatisticsPanel(state: PageState, xyFill: () => Map<number
     wheelTime.reading={context:rangeResult,clock:'record',unit:'°'};
     wheelTime.set(wheels, [t(recordTime), t('轮角（°）')], false, reset);
     renderLegend($('timeSeriesLegend'), wheels);
+    comparison.refresh();
     renderReferenceUpdates();
     const palette: Record<string, string> = { bodyError: metricColors[0], travelError: metricColors[4], bodyReference: signalColor.reference, bodyState: signalColor.state };
     const spectralDetails=(s:any,band:boolean):Curve['details']=>(p,i,add)=>{
@@ -315,7 +329,8 @@ export function createStatisticsPanel(state: PageState, xyFill: () => Map<number
     container.replaceChildren();
     if (!rangeResult || !details.open || selection.tab !== 'statistics') { updateLoadStatus(); return; }
     const rows = rangeResult.referenceUpdates ?? [], table = document.createElement('table'), header = table.insertRow();
-    appendHeaders(header, ['时间（s）', '控制序号', '旧规划序号', '新规划序号', '参考变化（°）', '初始航向变化（°）', '发布误差变化（°）']);
+    const streams = new Map(groups.map(({stream})=>[stream.id,stream]));
+    appendHeaders(header, [...(streams.size > 1 ? ['来源'] : []), '时间（s）', '控制序号', '旧规划序号', '新规划序号', '参考变化（°）', '初始航向变化（°）', '发布误差变化（°）']);
     container.append(table);
     let index = 0;
     const drawRows = () => {
@@ -324,6 +339,14 @@ export function createStatisticsPanel(state: PageState, xyFill: () => Map<number
       const stop = Math.min(rows.length, index + 128), batch = document.createDocumentFragment();
       for (; index < stop; index++) {
         const row = rows[index], tr = document.createElement('tr');
+        tr.dataset.controlId = row.controlId;
+        if (streams.size > 1) {
+          const stream = streams.get(row.streamId);
+          const origin = tr.insertCell();
+          origin.textContent = stream ? 'F'+(stream.file+1)+' · '+stream.channel : row.streamId;
+          origin.tabIndex = 0;
+          origin.dataset.curveSource = [stream && streamText(stream), row.controlId].filter(Boolean).join(' · ');
+        }
         for (const key of ['time', 'control', 'oldPlanning', 'newPlanning', 'referenceDeltaDeg', 'stateDeltaDeg', 'publishedErrorDeltaDeg']) {
           tr.append(text('td', key.includes('Planning') || key === 'control' ? String(row[key]) : numberText(row[key], 6)));
         }
@@ -383,5 +406,5 @@ export function createStatisticsPanel(state: PageState, xyFill: () => Map<number
     if (rangeRender !== undefined) renderRangeResult(rangeRender);
     else if ($('referenceUpdates').closest('details')!.open) renderReferenceUpdates();
   }
-  return {sameRange,applyRange, bindExports, clearRangeView, emptyRangeCharts, refreshChartLanguage, renderRangeResult, renderReferenceUpdates, renderStatistics, showPendingRange, get pendingRows() { return updateFrame !== 0; }, get hasRange() { return !!rangeResult; }};
+  return {exportsEnabled,sameRange,applyRange, bindExports, clearRangeView, emptyRangeCharts, refreshChartLanguage, renderRangeResult, renderReferenceUpdates, renderStatistics, showPendingRange, get pendingRows() { return updateFrame !== 0; }, get hasRange() { return !!rangeResult; }};
 }

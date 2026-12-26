@@ -1,13 +1,14 @@
 {
   "name": "tsx",
-  "version": "4.23.15",
+  "version": "4.23.16",
   "kind": "upstream",
-  "origin": "git+https://github.com/privatenumber/tsx.git",
-  "revision": "ca66105a17a2a4c6503fe3a12b5b9ec408286011",
+  "origin": "https://github.com/privatenumber/tsx",
+  "revision": "1cf040bd70669f726953ca2029d376b1756e8906",
   "distributions": [
-    "tsx/distfiles/tsx-4.23.15.tgz"
+    "tsx/distfiles/tsx-4.23.16.tgz"
   ],
-  "archiveSha256": "14ae8fdba3d86a1ef305b21427e3f5435907cb090cc980a3b472cb08a3f68c93",
-  "archiveUrl": "https://codeload.github.com/privatenumber/tsx/tar.gz/ca66105a17a2a4c6503fe3a12b5b9ec408286011",
-  "localArchive": "tsx/source.tar.gz"
+  "archiveSha256": "a6f8dcb7a68af70792662be9d84f92d59ec5987126c98c2773cf675646fde500",
+  "archiveUrl": "https://codeload.github.com/privatenumber/tsx/tar.gz/1cf040bd70669f726953ca2029d376b1756e8906",
+  "localArchive": "tsx/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

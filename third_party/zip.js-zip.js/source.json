@@ -1,13 +1,17 @@
 {
   "name": "@zip.js/zip.js",
-  "version": "2.15.0",
+  "version": "2.31.0",
   "kind": "upstream",
   "origin": "git+https://github.com/gildas-lormeau/zip.js.git",
-  "revision": "307b756c663ca8855093d4c33b32728b4a3779c8",
+  "revision": "e9914e5c3c4b84e47220c7b63d7da79d306d43c8",
   "distributions": [
-    "zip.js-zip.js/distfiles/zip.js-2.15.0.tgz"
+    "zip.js-zip.js/distfiles/zip.js-2.31.0.tgz"
   ],
-  "archiveSha256": "fd63d4c776336e3d39becee016726f506ac838cfbf2de04dc07319227309eb29",
-  "archiveUrl": "https://codeload.github.com/gildas-lormeau/zip.js/tar.gz/307b756c663ca8855093d4c33b32728b4a3779c8",
-  "localArchive": "zip.js-zip.js/source.tar.gz"
+  "archiveSha256": "75a49a4aac820883ac347b4fe2f39271d343d618a4631ac7233e0eda7472069f",
+  "archiveUrl": "https://codeload.github.com/gildas-lormeau/zip.js/tar.gz/e9914e5c3c4b84e47220c7b63d7da79d306d43c8",
+  "localArchive": "zip.js-zip.js/source.tar.gz",
+  "distUrl": "https://registry.npmjs.org/@zip.js/zip.js/-/zip.js-2.31.0.tgz",
+  "distIntegrity": "sha512-Tt3ofH04l309hTLpFWtoLdo51b2lGz1/x6hWCgXtG09II+/5IVU0tWtODgzxwjuaD4RiypsWb9J6FjPW91zeiw==",
+  "license": "BSD-3-Clause",
+  "purpose": "standalone ZIP library"
 }

@@ -1,0 +1,14 @@
+{
+  "name": "semver",
+  "version": "7.8.6",
+  "kind": "upstream",
+  "origin": "https://github.com/npm/node-semver",
+  "revision": "b37b033b585ad5e575afeccadb426ea41bc6cea4",
+  "distributions": [
+    "semver/distfiles/semver-7.8.6.tgz"
+  ],
+  "archiveSha256": "f278856493545caf88d1e7acf43afd3bc211cfd7b976c8ebe2e0086f1a2ae64e",
+  "archiveUrl": "https://codeload.github.com/npm/node-semver/tar.gz/b37b033b585ad5e575afeccadb426ea41bc6cea4",
+  "localArchive": "semver/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

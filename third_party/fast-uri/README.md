@@ -1,11 +1,11 @@
-# fast-uri 3.1.9
+# fast-uri 4.2.4
 
 | Item | Recorded value |
 | --- | --- |
 | Name | fast-uri |
-| Version | 3.1.9 |
+| Version | 4.2.4 |
 | URL | https://github.com/fastify/fast-uri |
-| Revision | 0def70338a0fa2f12a10c83ae8eafc2139ae9a07 |
+| Revision | 821fd7094f0950e01b4d2897a568ee809a91d9fd |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | BSD-3-Clause |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/fast-uri@3.1.9
-npm run review -- --target vendor/fast-uri@3.1.9
+npm run build:target -- vendor/fast-uri@4.2.4
+npm run review -- --target vendor/fast-uri@4.2.4
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: Independent rebuild from this revision awaits its upstream build dependencies.

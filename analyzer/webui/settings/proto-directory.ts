@@ -1,3 +1,4 @@
+import {directoryVersion,listProtos} from '../../../components/recording/proto-directory';
 import { chooseButtonFile, pickerTime, selectedButtonFile, trackButtonWork } from '../logging/button-timing';
 import { showStatus } from '../appearance';
 import { message } from '../../../base/i18n/i18n';
@@ -81,6 +82,16 @@ export class ProtoDirectory {
     const source = useDraft ? selection : this.active;
     if (!source || !('handle' in source) || await canRead(source.handle)) return source;
     return { name: source.name, issue: message('项目目录需要重新授权，使用录包定义。') };
+  }
+
+  async changedOnDisk(version:string|undefined,signal:AbortSignal) {
+    const active=this.active;
+    if (!active || !('handle' in active)) return false;
+    if (!await canRead(active.handle)) return version!==undefined;
+    if (version===undefined) return true;
+    const files=await listProtos(active,{name:active.name,files:0,issues:[]},()=>signal.aborted);
+    signal.throwIfAborted();
+    return version!==directoryVersion(files);
   }
 
   refreshRequired(selection?: ProtoDirectorySelection) { return !!(selection || this.active); }

@@ -1,11 +1,11 @@
-# github.com/matryer/moq v0.7.1
+# github.com/matryer/moq v0.8.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | github.com/matryer/moq |
-| Version | v0.7.1 |
-| URL | https://pkg.go.dev/github.com/matryer/moq@v0.7.1 |
-| Revision | v0.7.1 |
+| Version | v0.8.1 |
+| URL | https://pkg.go.dev/github.com/matryer/moq@v0.8.1 |
+| Revision | v0.8.1 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/go-github.com--matryer--moq@v0.7.1
-npm run review -- --target vendor/go-github.com--matryer--moq@v0.7.1
+npm run build:target -- vendor/go-github.com--matryer--moq@v0.8.1
+npm run review -- --target vendor/go-github.com--matryer--moq@v0.8.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

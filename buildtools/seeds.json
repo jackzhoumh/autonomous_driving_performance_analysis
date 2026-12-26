@@ -3,91 +3,91 @@
   "platforms": {
     "linux-x64": {
       "go": {
-        "version": "1.26.1",
-        "url": "https://dl.google.com/go/go1.26.1.linux-amd64.tar.gz",
-        "sha256": "031f088e5d955bab8657ede27ad4e3bc5b7c1ba281f05f245bcc304f327c987a",
-        "executableSha256": "548e61b2d08ae52043be2f1924ed3c1d2b2c41967e360f3e317667f6fa912fc2",
-        "archive": "buildtools/seeds/linux-x64/go1.26.1.linux-amd64.tar.gz"
+        "version": "1.27.5",
+        "url": "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz",
+        "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+        "archive": "buildtools/seeds/linux-x64/go1.27.5.linux-amd64.tar.gz",
+        "executableSha256": "309fc42328fbde1e2e57f9f464c0114f7c2a87cd9096c054ea7fb258894168c9"
       },
       "node": {
-        "version": "22.23.1",
-        "url": "https://nodejs.org/dist/v22.23.1/node-v22.23.1-linux-x64.tar.xz",
-        "sha256": "9749e988f437343b7fa832c69ded82a312e41a03116d766797ac14f6f9eee578",
-        "archive": "buildtools/seeds/linux-x64/node-v22.23.1-linux-x64.tar.xz"
+        "version": "26.15.1",
+        "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.xz",
+        "sha256": "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae",
+        "archive": "buildtools/seeds/linux-x64/node-v26.15.1-linux-x64.tar.xz"
       },
-      "pythonVersion": "3.12",
+      "pythonVersion": "3.15",
       "nativeTools": [
         {
           "name": "cc",
-          "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
-          "version": "x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+          "sha256": "9a8c9b16867ff836fb4612990ae4001af366698c801a53bf97166df6716391a0",
+          "version": "gcc (GCC) 16.2.0"
         },
         {
           "name": "c++",
-          "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
-          "version": "x86_64-linux-gnu-g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+          "sha256": "590f4d63d529d84386cb231d10b530f3adfc86ac5e8358ba6c6f945332e0efda",
+          "version": "c++ (GCC) 16.2.0"
         },
         {
           "name": "make",
-          "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
-          "version": "GNU Make 4.3"
+          "sha256": "f46eac7fd011f60f3d8b430999a38154219c95b5fd8825f75d630e7d56ec377b",
+          "version": "GNU Make 4.4.1"
         },
         {
           "name": "cmake",
-          "sha256": "1c5227af4edd22d8d689def545e18ee458260c0fd579eba2187967f38817e638",
-          "version": "cmake version 3.28.3"
+          "sha256": "5ecfd4c422a8d0648831089b7856f20e30e6ed93095d209647ec0e5f0fb918e2",
+          "version": "cmake version 4.5.2"
         },
         {
           "name": "python3",
-          "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
-          "version": "Python 3.12.3"
+          "sha256": "b69a2b412b6519724295298ac3d218e25e9f1d50ddffffdc8e14b03e2b5365c8",
+          "version": "Python 3.15.3"
         },
         {
           "name": "node",
-          "sha256": "93956de2e59480474a7b46571da1651180b1a050cdf32641ebec4ce6e478e068",
-          "version": "v22.23.1"
+          "sha256": "6ed25b3b5f44fc7cc4802bd4e71535b0a55a0b693f4d60c7f134b0ee06042a33",
+          "version": "v26.15.1"
         }
       ]
     },
     "win32-x64": {
       "go": {
-        "version": "1.26.1",
-        "url": "https://dl.google.com/go/go1.26.1.windows-amd64.zip",
-        "sha256": "9b68112c913f45b7aebbf13c036721264bbba7e03a642f8f7490c561eebd1ecc",
-        "archive": "buildtools/seeds/win32-x64/go1.26.1.windows-amd64.zip",
-        "executableSha256": "a8f114f8a0a7e057fee64152b76ac50c7289981de2a76455b4baee1a034734fa"
+        "version": "1.27.5",
+        "url": "https://dl.google.com/go/go1.27.5.windows-amd64.zip",
+        "sha256": "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
+        "archive": "buildtools/seeds/win32-x64/go1.27.5.windows-amd64.zip",
+        "executableSha256": "cd2b16395b939317e74e2237612ebd7a95cca6d423427f71905fb26341cdb109"
       },
       "node": {
-        "version": "22.23.1",
-        "url": "https://nodejs.org/dist/v22.23.1/node-v22.23.1-win-x64.zip",
-        "sha256": "7df0bc9375723f4a86b3aa1b7cc73342423d9677a8df4538aca31a049e309c29",
-        "archive": "buildtools/seeds/win32-x64/node-v22.23.1-win-x64.zip"
+        "version": "26.15.1",
+        "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip",
+        "sha256": "d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e",
+        "archive": "buildtools/seeds/win32-x64/node-v26.15.1-win-x64.zip"
       },
-      "pythonVersion": "3.12",
+      "pythonVersion": "3.15",
       "nativeTools": [],
       "embeddedPython": {
-        "url": "https://www.python.org/ftp/python/3.12.3/python-3.12.3-embed-amd64.zip",
-        "sha256": "38b265fc0612027a126ae54d2485101f041b61893e41ef4f421dee6ac618a99e",
-        "version": "3.12.3",
-        "archive": "buildtools/seeds/win32-x64/python-3.12.3-embed-amd64.zip",
-        "signature": "buildtools/seed-attestations/python-3.12.3-embed-amd64.zip.sigstore"
+        "url": "https://www.python.org/ftp/python/3.15.3/python-3.15.3-embed-amd64.zip",
+        "sha256": "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50",
+        "version": "3.15.3",
+        "archive": "buildtools/seeds/win32-x64/python-3.15.3-embed-amd64.zip",
+        "signature": "buildtools/seed-attestations/python-3.15.3-embed-amd64.zip.sigstore"
       }
     },
     "darwin-arm64": {
       "go": {
-        "version": "1.26.1",
-        "url": "https://dl.google.com/go/go1.26.1.darwin-arm64.tar.gz",
-        "sha256": "353df43a7811ce284c8938b5f3c7df40b7bfb6f56cb165b150bc40b5e2dd541f",
-        "archive": "buildtools/seeds/darwin-arm64/go1.26.1.darwin-arm64.tar.gz",
-        "executableSha256": "e22f7267b6aa79b1d460e509eff04806401b84e11c2cd772d967c93fc7bb556f"
+        "version": "1.27.5",
+        "url": "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz",
+        "sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
+        "archive": "buildtools/seeds/darwin-arm64/go1.27.5.darwin-arm64.tar.gz",
+        "executableSha256": "36596af896fb5cf4601a7a061e2df0df2a9367179692a0bf11a230908ffbf972"
       },
       "node": {
-        "version": "22.23.1",
-        "url": "https://nodejs.org/dist/v22.23.1/node-v22.23.1-darwin-arm64.tar.gz",
-        "sha256": "ef28d8fab2c0e4314522d4bb1b7173270aa3937e93b92cb7de79c112ac1fa953",
-        "archive": "buildtools/seeds/darwin-arm64/node-v22.23.1-darwin-arm64.tar.gz"
+        "version": "26.15.1",
+        "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz",
+        "sha256": "61736b6519adcc3142aba5a7cffe0763cd750f96b58a27ea4c95f109d9fe6515",
+        "archive": "buildtools/seeds/darwin-arm64/node-v26.15.1-darwin-arm64.tar.gz"
       },
-      "pythonVersion": "3.12",
+      "pythonVersion": "3.15",
       "nativeTools": []
     }
   }

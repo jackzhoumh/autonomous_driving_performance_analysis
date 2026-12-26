@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/class-validator@0.14.3",
+  "id": "vendor/class-validator@0.15.1",
   "sourceDirectory": "class-validator/src",
-  "treeSha256": "6b35c975b335e524f50f8017d0011fd0ee42b6e7e75e08ddd8e0b3427e923396"
+  "treeSha256": "a595a1be517d8ece53c3d337cb53e1f6437e163f95bd1f7e4a31d6dcbe8442f7"
 }

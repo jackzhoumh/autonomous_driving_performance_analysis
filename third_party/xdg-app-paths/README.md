@@ -1,11 +1,11 @@
-# xdg-app-paths 5.5.1
+# xdg-app-paths 8.3.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | xdg-app-paths |
-| Version | 5.5.1 |
-| URL | git+https://github.com/rivy/js.xdg-app-paths.git |
-| Revision | 4798e7f49be3e3978e988768ab6ea4b21608a8dd |
+| Version | 8.3.0 |
+| URL | https://github.com/rivy/js.xdg-app-paths |
+| Revision | 625c9f1ca0693c2c047dfb503affa486ea325b87 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/xdg-app-paths@5.5.1
-npm run review -- --target vendor/xdg-app-paths@5.5.1
+npm run build:target -- vendor/xdg-app-paths@8.3.0
+npm run review -- --target vendor/xdg-app-paths@8.3.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

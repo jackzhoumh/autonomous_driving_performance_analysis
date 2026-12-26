@@ -74,6 +74,7 @@ def verify_format(binary, host):
 
 
 def prepare_go_modfile(compiler, dependencies, source, libraries, modfile, env):
+    env["GOWORK"] = "off"
     shutil.copyfile(source / "go.mod", modfile)
     shutil.copyfile(source / "go.sum", modfile.with_suffix(".sum"))
     options = ["-modfile", modfile]
@@ -112,12 +113,14 @@ def compile_go(host, directory):
     results = {}
     for library, binary in (("esbuild", "esbuild"), ("typescript", "tsgo")):
         src = DEPS / library / "src"
+        recipe = json.loads((DEPS / library / "build.json").read_text(encoding="utf-8"))
+        src = src / recipe.get("subdirectory", "")
         modfile = directory / (binary + ".mod")
         prepare_go_modfile(GO, DEPS, src, libraries, modfile, env)
         output = directory / (binary + (".exe" if host == "win32-x64" else ""))
         execute([
             GO, "build", "-mod=readonly", "-modfile", modfile, "-trimpath",
-            "-buildvcs=false", "-o", output, "./cmd/" + binary
+            "-buildvcs=false", "-o", output, recipe["entry"]
         ],
                 cwd=src,
                 env=env)

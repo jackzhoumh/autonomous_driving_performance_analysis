@@ -10,6 +10,11 @@ export const releaseBasename = product.en.toLowerCase().replaceAll(' ', '_');
 export const releaseFilename = 'index.html';
 export const productReleaseFilename = releaseBasename + '.html';
 
+/** Both names are published from the same sealed HTML. */
+export function distReleaseFiles(root = projectDir): [string, string] {
+  return [path.join(root, 'dist', releaseFilename), path.join(root, 'dist', productReleaseFilename)];
+}
+
 export function centuryRoot(required: true): string;
 export function centuryRoot(required?: false): string | undefined;
 export function centuryRoot(required = false) {

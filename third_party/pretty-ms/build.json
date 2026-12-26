@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/pretty-ms@10.0.0",
+  "sourceDirectory": "pretty-ms/src",
+  "treeSha256": "a3473544564a8c89bf56aaa8cf571e59370b6d9df720f7ebe44b4100f27d2449"
+}

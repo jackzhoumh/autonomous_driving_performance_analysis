@@ -1,11 +1,11 @@
-# @vercel/style-guide 4.0.2
+# @vercel/style-guide 6.0.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @vercel/style-guide |
-| Version | 4.0.2 |
+| Version | 6.0.0 |
 | URL | https://github.com/vercel/style-guide |
-| Revision | 2ce10de1092ca91cdaa3b9d8724b6a3f8f7482e3 |
+| Revision | 1377fa3bedafe60954d20f80a455e3a0597bb354 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MPL-2.0 |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/vercel-style-guide@4.0.2
-npm run review -- --target vendor/vercel-style-guide@4.0.2
+npm run build:target -- vendor/vercel-style-guide@6.0.0
+npm run review -- --target vendor/vercel-style-guide@6.0.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

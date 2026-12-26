@@ -1,11 +1,11 @@
-# minimatch 11.0.11
+# minimatch 11.0.28
 
 | Item | Recorded value |
 | --- | --- |
 | Name | minimatch |
-| Version | 11.0.11 |
-| URL | git+ssh://git@github.com/isaacs/minimatch.git |
-| Revision | e2c69d40cabd88edc6ed2adc2b19b1b668f3fd88 |
+| Version | 11.0.28 |
+| URL | https://github.com/isaacs/minimatch |
+| Revision | e41000ee9d87bbf03de746bb895e977ad4ca1376 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | BlueOak-1.0.0 |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/minimatch@11.0.11
-npm run review -- --target vendor/minimatch@11.0.11
+npm run build:target -- vendor/minimatch@11.0.28
+npm run review -- --target vendor/minimatch@11.0.28
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

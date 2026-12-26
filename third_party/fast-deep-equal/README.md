@@ -1,11 +1,11 @@
-# fast-deep-equal 3.1.3
+# fast-deep-equal 3.1.5
 
 | Item | Recorded value |
 | --- | --- |
 | Name | fast-deep-equal |
-| Version | 3.1.3 |
-| URL | git+https://github.com/epoberezkin/fast-deep-equal.git |
-| Revision | d807ffc5013e710deb1c63d463a03f729bcd144d |
+| Version | 3.1.5 |
+| URL | https://github.com/epoberezkin/fast-deep-equal |
+| Revision | 3317885ecadeddb501c373187b6591f00778cc41 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/fast-deep-equal@3.1.3
-npm run review -- --target vendor/fast-deep-equal@3.1.3
+npm run build:target -- vendor/fast-deep-equal@3.1.5
+npm run review -- --target vendor/fast-deep-equal@3.1.5
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

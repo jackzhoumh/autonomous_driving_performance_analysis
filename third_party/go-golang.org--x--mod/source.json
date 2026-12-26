@@ -1,13 +1,14 @@
 {
   "name": "golang.org/x/mod",
-  "version": "v0.37.0",
+  "version": "v0.44.0",
   "kind": "upstream",
-  "origin": "https://pkg.go.dev/golang.org/x/mod@v0.37.0",
-  "revision": "v0.37.0",
+  "origin": "https://pkg.go.dev/golang.org/x/mod@v0.44.0",
+  "revision": "v0.44.0",
   "goModule": "golang.org/x/mod",
-  "goSum": "h1:vF1DjpVEshcIqoEaauuHebaLk1O1forxjxBaVn884JQ=",
-  "goModSum": "h1:m8S8VeM9r4dzDwjrKO0a1sZP3YjeMamRRlD+fmR2Q/0=",
-  "archiveSha256": "91e8e4e9b74a8706dae808b66538d4ab22befd00c11f34134eb97ff572d52e85",
+  "goSum": "h1:hg0fDBZ88WVX4qybWUskhnZCKlW/QT+FsC6RL0a8DhQ=",
+  "goModSum": "h1:xvLutBHi5/CniiRvjdOQFmiqkA+6W75eqB/YrRpUnVo=",
+  "archiveSha256": "8affc4bf325b5460f294b757d51a7a33cecd9419ab212a7f42a411f6e99429ad",
   "distributions": [],
-  "localArchive": "go-golang.org--x--mod/v0.37.0.zip"
+  "localArchive": "go-golang.org--x--mod/v0.44.0.zip",
+  "archiveUrl": "https://proxy.golang.org/golang.org/x/mod/@v/v0.44.0.zip"
 }

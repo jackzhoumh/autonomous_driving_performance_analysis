@@ -1,11 +1,11 @@
-# protobuf-go v1.36.6
+# protobuf-go v1.36.12
 
 | Item | Recorded value |
 | --- | --- |
 | Name | protobuf-go |
-| Version | v1.36.6 |
-| URL | https://google.golang.org/protobuf |
-| Revision | v1.36.6 |
+| Version | v1.36.12 |
+| URL | https://pkg.go.dev/google.golang.org/protobuf@v1.36.12 |
+| Revision | v1.36.12 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/protobuf-go@v1.36.6
-npm run review -- --target vendor/protobuf-go@v1.36.6
+npm run build:target -- vendor/protobuf-go@v1.36.12
+npm run review -- --target vendor/protobuf-go@v1.36.12
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

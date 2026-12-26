@@ -1,11 +1,11 @@
-# @inversifyjs/reflect-metadata-utils 1.4.1
+# @inversifyjs/reflect-metadata-utils 1.5.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @inversifyjs/reflect-metadata-utils |
-| Version | 1.4.1 |
+| Version | 1.5.2 |
 | URL | https://github.com/inversify/monorepo |
-| Revision | 4121bcf5c058ed5a95e690c039e3de8a5e2b4d31 |
+| Revision | 436a555c57e75202572b617ea4e5dc39b489812b |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/inversifyjs-reflect-metadata-utils@1.4.1
-npm run review -- --target vendor/inversifyjs-reflect-metadata-utils@1.4.1
+npm run build:target -- vendor/inversifyjs-reflect-metadata-utils@1.5.2
+npm run review -- --target vendor/inversifyjs-reflect-metadata-utils@1.5.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

@@ -1,13 +1,14 @@
 {
   "name": "signal-exit",
-  "version": "3.0.7",
+  "version": "4.1.0",
   "kind": "upstream",
-  "origin": "git+https://github.com/tapjs/signal-exit.git",
-  "revision": "03dd77a96caa309c6a02c59274d58c812a2dce45",
+  "origin": "https://github.com/tapjs/signal-exit",
+  "revision": "458776d9cf8be89712aa1f7b45bb2163ce15ef4a",
   "distributions": [
-    "signal-exit/distfiles/signal-exit-3.0.7.tgz"
+    "signal-exit/distfiles/signal-exit-4.1.0.tgz"
   ],
-  "archiveSha256": "4b4438274fa38a70f46801d84fcb8dd2340f21044f0647deed99843627c1166b",
-  "archiveUrl": "https://codeload.github.com/tapjs/signal-exit/tar.gz/03dd77a96caa309c6a02c59274d58c812a2dce45",
-  "localArchive": "signal-exit/source.tar.gz"
+  "archiveSha256": "9290f45ca076d8f07b9d927ae8765fe6a4c426dca14953d2688d4636a04705b0",
+  "archiveUrl": "https://codeload.github.com/tapjs/signal-exit/tar.gz/458776d9cf8be89712aa1f7b45bb2163ce15ef4a",
+  "localArchive": "signal-exit/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

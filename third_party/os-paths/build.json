@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/os-paths@4.4.0",
+  "id": "vendor/os-paths@7.4.0",
   "sourceDirectory": "os-paths/src",
-  "treeSha256": "0514712d3875976a6b951eb9cd0751c8738399ba7e9b846b2aa52e4e60cc7413"
+  "treeSha256": "e933f54ba9054492c5d623cb61036c52a283783c118310e77d06c4a214fa97ff"
 }

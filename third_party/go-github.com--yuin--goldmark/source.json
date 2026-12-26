@@ -1,13 +1,14 @@
 {
   "name": "github.com/yuin/goldmark",
-  "version": "v1.4.13",
+  "version": "v1.8.8",
   "kind": "upstream",
-  "origin": "https://pkg.go.dev/github.com/yuin/goldmark@v1.4.13",
-  "revision": "v1.4.13",
+  "origin": "https://pkg.go.dev/github.com/yuin/goldmark@v1.8.8",
+  "revision": "v1.8.8",
   "goModule": "github.com/yuin/goldmark",
-  "goSum": "h1:fVcFKWvrslecOb/tg+Cc05dkeYx540o0FuFt3nUVDoE=",
-  "goModSum": "h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=",
-  "archiveSha256": "bb41a602b174345fda392c8ad83fcc93217c285c763699677630be90feb7a5e3",
+  "goSum": "h1:3d904NfCeRD2QNSLf6VB0NRJlQTiYQZG5rBdaiaA5CI=",
+  "goModSum": "h1:ip/1k0VRfGynBgxOz0yCqHrbZXhcjxyuS66Brc7iBKg=",
+  "archiveSha256": "53e10d46dac5180edcc4e5e2681d10f4a162b36bbf4ad5cb0c03651cfc1ba0dd",
   "distributions": [],
-  "localArchive": "go-github.com--yuin--goldmark/v1.4.13.zip"
+  "localArchive": "go-github.com--yuin--goldmark/v1.8.8.zip",
+  "archiveUrl": "https://proxy.golang.org/github.com/yuin/goldmark/@v/v1.8.8.zip"
 }

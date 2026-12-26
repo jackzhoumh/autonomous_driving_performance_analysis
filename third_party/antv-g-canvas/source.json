@@ -1,16 +1,15 @@
 {
   "name": "@antv/g-canvas",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "kind": "upstream",
   "origin": "https://github.com/antvis/g",
-  "revision": "89b360c95bbc367f96b876ef9c27424e4c565084",
+  "revision": "adacc42a0a7fc45abd6ff9f813055a914dc108f3",
   "distributions": [
-    "antv-g-canvas/distfiles/g-canvas-2.2.2.tgz"
+    "antv-g-canvas/distfiles/g-canvas-2.2.3.tgz"
   ],
-  "archiveSha256": "8b76c27668e4e262deced6d815e6d8e266bcfdd62ef4763d61fac0859bd312f3",
-  "archiveUrl": "https://codeload.github.com/antvis/g/tar.gz/89b360c95bbc367f96b876ef9c27424e4c565084",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "antv-g-canvas/antvis-g-89b360c95bbc367f96b876ef9c27424e4c565084.tar.gz",
-  "revisionEvidence": "matching package release change in repository history",
+  "archiveSha256": "62fd747ca59fa2653d53bb05413573894de2bca9ea4cc4ca23a01e9b4f27ecd4",
+  "archiveUrl": "https://codeload.github.com/antvis/g/tar.gz/adacc42a0a7fc45abd6ff9f813055a914dc108f3",
+  "localArchive": "antv-g-canvas/source.tar.gz",
+  "revisionEvidence": "release tag or source tree matching the published package",
   "subdirectory": "packages/g-canvas"
 }

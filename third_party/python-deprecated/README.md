@@ -1,11 +1,11 @@
-# Deprecated 1.2.18
+# Deprecated 3.0.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | Deprecated |
-| Version | 1.2.18 |
+| Version | 3.0.1 |
 | URL | https://pypi.org/project/Deprecated |
-| Revision | 1.2.18 |
+| Revision | 3.0.1 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/python-deprecated@1.2.18
-npm run review -- --target vendor/python-deprecated@1.2.18
+npm run build:target -- vendor/python-deprecated@3.0.1
+npm run review -- --target vendor/python-deprecated@3.0.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

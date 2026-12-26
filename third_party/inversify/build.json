@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "packages/container/libraries/inversify",
-  "id": "vendor/inversify@7.11.0",
+  "id": "vendor/inversify@8.3.1",
   "sourceDirectory": "inversify/src",
-  "treeSha256": "890eb15c4ced8706222592a591d53afac307a66e0f11c0e1cb9c7122294d3420"
+  "treeSha256": "8f0367f155769ad86e734fd6660e615e6df4fd49ad00b0d087e145b822c0ba1d"
 }

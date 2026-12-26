@@ -1,0 +1,21 @@
+{
+  "builder": "configure-make",
+  "options": [
+    "--enable-languages=c,c++",
+    "--disable-werror",
+    "--disable-bootstrap",
+    "--disable-multilib",
+    "--disable-libsanitizer",
+    "--disable-libquadmath",
+    "--disable-libgomp",
+    "--disable-nls",
+    "--disable-libvtv",
+    "--disable-libssp",
+    "--disable-libitm",
+    "--disable-lto",
+    "--without-isl"
+  ],
+  "id": "toolchain/gcc@16.2.0",
+  "sourceDirectory": "gcc/src",
+  "treeSha256": "0f42ae9223fea5ac914c4e3a6b215fbee49d210fdc2309e2b12edef41e74453c"
+}

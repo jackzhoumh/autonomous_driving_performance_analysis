@@ -1,15 +1,14 @@
 {
   "name": "ajv",
-  "version": "8.20.0",
+  "version": "8.21.0",
   "kind": "upstream",
   "origin": "https://github.com/ajv-validator/ajv",
-  "revision": "0fba0b8e649909613cfce0999b149cd08f4a4987",
+  "revision": "fec9ef330ab303899dacb0e0aee87fb19418b1b3",
   "distributions": [
-    "ajv/distfiles/ajv-8.20.0.tgz"
+    "ajv/distfiles/ajv-8.21.0.tgz"
   ],
-  "archiveSha256": "be9fa607bbdbb5ac5a429ff5e1b6e2728ea98698c59af59ab66a190c11219293",
-  "archiveUrl": "https://codeload.github.com/ajv-validator/ajv/tar.gz/0fba0b8e649909613cfce0999b149cd08f4a4987",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "ajv/ajv-validator-ajv-0fba0b8e649909613cfce0999b149cd08f4a4987.tar.gz",
+  "archiveSha256": "d2d6760e54b9b345af1ac701ade67f8a88c9d23821e1be8395a6f050c7f59a77",
+  "archiveUrl": "https://codeload.github.com/ajv-validator/ajv/tar.gz/fec9ef330ab303899dacb0e0aee87fb19418b1b3",
+  "localArchive": "ajv/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

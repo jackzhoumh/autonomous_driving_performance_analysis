@@ -4,7 +4,7 @@
   "options": [
     "-DCMAKE_BUILD_TYPE=Release"
   ],
-  "id": "toolchain/zig@0.15.2",
+  "id": "toolchain/zig@0.17.1",
   "sourceDirectory": "zig/src",
-  "treeSha256": "0a8352051d6b946d39abfc8f1edf03eba0b6a7d62bfe6a3664c6e2b56a0fa723"
+  "treeSha256": "6935e3723216b9c20bea9d880e00ecde75723a424422cc0232d16d060ba9f46a"
 }

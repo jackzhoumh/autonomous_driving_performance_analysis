@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/dropdown",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "kind": "upstream",
   "origin": "https://github.com/react-component/dropdown",
-  "revision": "768e244a5620864343acf845061965c61261ba11",
+  "revision": "33fa796f062f95ed41a22b76266912fd732fed29",
   "distributions": [
-    "rc-component-dropdown/distfiles/dropdown-2.0.1.tgz"
+    "rc-component-dropdown/distfiles/dropdown-2.0.2.tgz"
   ],
-  "archiveSha256": "a6ff70ef69299627a717986b9a5e204eeba1f3d1006c66620a34614e2190eab9",
-  "archiveUrl": "https://codeload.github.com/react-component/dropdown/tar.gz/768e244a5620864343acf845061965c61261ba11",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "rc-component-dropdown/react-component-dropdown-768e244a5620864343acf845061965c61261ba11.tar.gz",
+  "archiveSha256": "b4231c3c7b436b5ecc11d2d6e4c679d147b1760f2f7d57f51ece15f4fda841d0",
+  "archiveUrl": "https://codeload.github.com/react-component/dropdown/tar.gz/33fa796f062f95ed41a22b76266912fd732fed29",
+  "localArchive": "rc-component-dropdown/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

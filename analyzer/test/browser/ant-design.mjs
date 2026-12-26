@@ -12,6 +12,7 @@ import {upgradeFixture} from '../../../testing/fixtures/upgrade-fixture.ts';
 import {checkWorkbenchLayout} from './workbench-layout.mjs';
 
 const results=[], evidence=path.join(projectDir,'artifacts/antd-workspace-validation');
+const {dependencies} = JSON.parse(await fs.readFile(path.join(projectDir, 'package.json'), 'utf8'));
 const shots=path.join(projectDir,'output/playwright');
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'adpa-migration-browser-'));
 const browser=await chromium.launch({channel:'msedge',headless:true,env:{...process.env,XDG_CONFIG_HOME:temp,XDG_CACHE_HOME:temp}});
@@ -128,7 +129,13 @@ try {
         const panel=page.locator('#'+await tab.getAttribute('aria-controls'));
         assert(await panel.isVisible());panels.push(await tab.innerText());
         if (key==='display') assert.equal(await page.locator('#tabVisibility tbody tr[data-row-key]').count(),13);
-        if (key==='licenses') for (const name of ['antd 6.7.2','acados','libzip','protocompile', ...(hasMascot ? ['Live2D Cubism'] : [])]) assert((await panel.innerText()).includes(name));
+        if (key === 'licenses') {
+          const notices = await panel.innerText();
+          for (const name of ['antd ' + dependencies.antd, 'acados', 'libzip', 'protocompile', 'Abseil', 'utf8_range']) {
+            assert(notices.includes(name), 'Missing release notice for ' + name);
+          }
+          assert.equal(notices.includes('Live2D Cubism SDK for Web · Framework'), hasMascot);
+        }
       }
       await page.keyboard.press('Escape');
       assert.deepEqual(errors,[]);assert.deepEqual(network,[]);

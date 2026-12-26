@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/sindresorhus-merge-streams@4.0.0",
+  "sourceDirectory": "sindresorhus-merge-streams/src",
+  "treeSha256": "9600cab89c06771f5666846ce7eaa2dbfa7426008e6d30c00e783e555a560b2e"
+}

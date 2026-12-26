@@ -1,11 +1,11 @@
-# xstate 5.33.4
+# xstate 5.33.5
 
 | Item | Recorded value |
 | --- | --- |
 | Name | xstate |
-| Version | 5.33.4 |
+| Version | 5.33.5 |
 | URL | https://github.com/statelyai/xstate |
-| Revision | bd77717b8d33c49af1c8ee4a7e22cebb936cc8b1 |
+| Revision | 54e82ec4a5ce8a593482af3706b6e954e6e9320a |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/xstate@5.33.4
-npm run review -- --target vendor/xstate@5.33.4
+npm run build:target -- vendor/xstate@5.33.5
+npm run review -- --target vendor/xstate@5.33.5
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

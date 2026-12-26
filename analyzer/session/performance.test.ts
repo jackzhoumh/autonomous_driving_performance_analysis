@@ -132,3 +132,30 @@ test('ordered M4 buckets preserve first extrema and the unsorted fallback preser
   const reversed=Int32Array.from(column,c=>1-c);
   assert.deepEqual(await m4Rows({y,run,column:reversed}),ordered);
 });
+
+test('ordered sampling matches DuckDB for tied extrema, non-finite runs and reversed columns',async()=>{
+  let seed=2743;
+  const random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0);
+  for(let round=0;round<12;round++){
+    const n=22500, values=[NaN, Infinity, -Infinity,0,-0,2,2,4,-2];
+    const y=Float64Array.from({length:n},()=>values[random()%values.length]!);
+    const run=Uint32Array.from(y,(_,i)=>Math.floor(i/1500));
+    const column=Int32Array.from(y,(_,i)=>Math.floor((i%1500)/(3+round)));
+    const forward=await m4Rows({run,column,y});
+    // Reverse labels without changing the physical membership of any group.
+    const fallback=await m4Rows({run,column:column.map(c=>-c),y});
+    assert.deepEqual(forward,fallback);
+  }
+});
+
+test('record time sort preserves nanoseconds, numeric physical locations and stable ties',async()=>{
+  const {orderRecordingRefs}=await import('../../components/recording/query-database');
+  const record=(id:string, file:number, chunk:number, entry:number, t=0n)=>({
+    id,file,chunk,entry,channel:'4',time:18446744073709551614n+t,
+  });
+  const rows=[record('late',0,0,0,1n),record('file',2,0,0),record('ten',0,10,1),
+    record('first',0,2,1),record('tie',0,2,1),record('next',0,2,3)];
+  const ids=rows.map(r=>r.id);
+  assert.deepEqual((await orderRecordingRefs(rows)).map(r=>r.id),['first','tie','next','ten','file','late']);
+  assert.deepEqual(rows.map(r=>r.id),ids);
+});

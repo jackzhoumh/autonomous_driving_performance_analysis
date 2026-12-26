@@ -446,6 +446,13 @@ export class ObstaclePanel {
                 .filter(Boolean)
                 .join(' · ')}
         </p>
+        {f && this.scene?.frame.id===f.id && <details data-obstacle-alignment="">
+          <summary>{t('感知帧关联依据')}</summary>
+          {([['定位',this.scene.poseSources ?? []],['底盘',this.scene.travel ? [this.scene.travel.source] : []],
+             ['预测',this.scene.prediction ? [this.scene.prediction] : []]] as const).map(([role,refs])=>
+            <div key={role}><strong>{t(role)}</strong> {refs.length ? refs.map(ref=>
+              <p key={ref.id}>{frameText(ref)} · Δt {(Number(BigInt(f.ns)-BigInt(ref.ns))/1e9).toFixed(9)} s</p>) : '—'}</div>)}
+        </details>}
         {this.frameState === 'loading' && this.scene && this.scene.frame.id !== f?.id && (
           <p role="status">
             {t('读取新帧，图表暂显示 {0} 第 {1} 帧', this.scene.frame.file, this.scene.frame.index)}

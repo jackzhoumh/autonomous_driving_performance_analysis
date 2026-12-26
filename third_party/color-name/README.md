@@ -1,11 +1,11 @@
-# color-name 1.1.4
+# color-name 2.1.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | color-name |
-| Version | 1.1.4 |
-| URL | git+ssh://git@github.com/colorjs/color-name.git |
-| Revision | 4536ce5944f56659a2dfb2198eaf81b5ad5f2ad9 |
+| Version | 2.1.1 |
+| URL | https://github.com/colorjs/color-name |
+| Revision | ac6cd6f0e4105534fd8da9ce6707dfecd7dd7d93 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/color-name@1.1.4
-npm run review -- --target vendor/color-name@1.1.4
+npm run build:target -- vendor/color-name@2.1.1
+npm run review -- --target vendor/color-name@2.1.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

@@ -1,6 +1,6 @@
 {
   "builder": "python-wheel",
-  "id": "vendor/python-setuptools@84.0.0",
+  "id": "vendor/python-setuptools@84.2.1",
   "sourceDirectory": "python-setuptools/src",
-  "treeSha256": "ac08a4dc9343947efc5465df3220ec6231b81257f2140d469c1905e4575ff6d8"
+  "treeSha256": "36591dad98ceec8b181099bd0b357b4e527f3c878996f197382883be041933ac"
 }

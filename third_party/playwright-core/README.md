@@ -1,11 +1,11 @@
-# playwright-core 1.66.0-alpha-1794252756000
+# playwright-core 1.66.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | playwright-core |
-| Version | 1.66.0-alpha-1794252756000 |
-| URL | git+https://github.com/microsoft/playwright.git |
-| Revision | 95e5dca31981bcd0970165853fcc713269d2433a |
+| Version | 1.66.1 |
+| URL | https://github.com/microsoft/playwright |
+| Revision | 4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | Apache-2.0 |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/playwright-core@1.66.0-alpha-1794252756000
-npm run review -- --target vendor/playwright-core@1.66.0-alpha-1794252756000
+npm run build:target -- vendor/playwright-core@1.66.1
+npm run review -- --target vendor/playwright-core@1.66.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

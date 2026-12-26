@@ -27,7 +27,7 @@ import { faultRows, HistoryTemplates } from '../../components/analysis/faults/fa
 import { controlBlockingEvidence, cycleBlockingPaths, recordedSeverity, tieredPath } from '../../components/analysis/faults/mpc-diagnostics';
 import { writeDiagnostics, type DiagnosticBatch } from '../../components/analysis/faults/fault-export';
 import { FaultHistoryBuilder, type FaultHistoryIndex, type FaultHistoryQuery } from '../../components/analysis/faults/fault-history';
-import { readTiming, type TimingPoint } from '../../components/analysis/timing/timing';
+import { readTiming, TimingIndex, type TimingPoint } from '../../components/analysis/timing/timing';
 import { comparableStateCycles, componentStatePath, stateChange, stateValue, type StateMachine, type StateTransition } from '../../components/analysis/runtime_state/state-machine';
 import { ProjectProtoCatalog } from '../../components/recording/proto-project';
 import { errorNotice, message, translate, UiError, type UiMessage } from '../../base/i18n/i18n';
@@ -140,6 +140,7 @@ export class AnalysisEngine {
   private chassisScalars!: ScalarIndex;
   private readonly samples: ControlSampleStore;
   private readonly queries: QueryCache;
+  private timingIndex?: TimingIndex;
   constructor(public profile: AnalysisProfile) {
     const budget = Math.min(64, profile.defaults.cacheMiB / 3) * 1024 ** 2;
     this.samples = new ControlSampleStore(budget * .22);
@@ -180,6 +181,7 @@ export class AnalysisEngine {
     this.samples.clear();
     this.resetScalarIndex();
     this.queries.clear();
+    this.timingIndex=undefined;
     this.pathsByRole.clear();
     this.basePaths.clear();
     this.cycles = [];
@@ -305,11 +307,13 @@ export class AnalysisEngine {
     this.cycles.forEach((cycle, index) => {
       this.index.metaById.set(cycle.id, cycle);
       cycle.index = index;
-      cycle.t = Number(BigInt(cycle.logNs) - this.origin) / 1e9;
-      const stream = cycle.file + ':' + this.index.controls.get(cycle.id)!.channel;
+      const indexed = this.index.controls.get(cycle.id)!;
+      cycle.t = Number(indexed.time - this.origin) / 1e9;
+      const stream = cycle.file + ':' + indexed.channel;
       cycle.previousControlIndex = previousControl.get(stream);
-      if (cycle.previousControlIndex !== undefined && stateChange(undefined,this.cycles[cycle.previousControlIndex],cycle,true).changed) {
-        controlChanges.push(this.index.controls.get(cycle.id)!);
+      const prior = cycle.previousControlIndex === undefined ? undefined : this.cycles[cycle.previousControlIndex];
+      if (prior && prior.state !== cycle.state && stateChange(undefined,prior,cycle,true).changed) {
+        controlChanges.push(indexed);
       }
       previousControl.set(stream, index);
     });
@@ -362,11 +366,11 @@ export class AnalysisEngine {
     projectInput?: ProjectProtoInput, cancelled = () => false, paths: string[] = [], intake?: RecordingIntake): Promise<DatasetInfo> {
     this.close(); this.aborted = false;
     const isCancelled = () => this.aborted || cancelled();
-    let preparingDatabase = false;
     const catalog = projectInput ? await ProjectProtoCatalog.load(projectInput, progress, isCancelled) : undefined;
     this.projectProto = catalog?.report;
     const project = catalog?.hasMessages ? catalog : undefined;
     const types = project ? configuredTypes(this.profile) : undefined;
+    this.timingIndex=projectInput ? undefined : new TimingIndex(this.profile);
     const known = new Map<string, FileLike[]>();
     const cachePerFile = this.profile.defaults.cacheMiB * 1024 ** 2 / Math.max(1, files.length);
     for (const [inputIndex, source] of files.entries()) {
@@ -379,16 +383,14 @@ export class AnalysisEngine {
           continue;
         }
         await file.scan((ref, bytes, channel) => {
-          if (!preparingDatabase) {
-            // Admit the format decoder first. The XZ decoder serializes streams; DuckDB can now overlap the scan.
-            preparingDatabase = true;
-            void prepareQueryDatabase().catch(() => {});
-          }
           this.refs.push(ref);
-          const role = this.channelRole(channel); if (!role) return;
+          const role = this.channelRole(channel);
+          const paths = role ? this.indexPaths(role) : undefined;
+          const combined = this.timingIndex?.capture(file,ref,channel,bytes,paths);
+          if (!role || !paths) return;
           try {
             let data:Message;
-            try { data=file.project(ref.channel, bytes, this.indexPaths(role)); }
+            try { data=combined ?? file.project(ref.channel,bytes,paths); }
             catch (reason) {
               // Optional signal projections must not remove a readable timeline frame.
               const required=this.basePaths.get(role);
@@ -703,7 +705,7 @@ export class AnalysisEngine {
     const {result,samples} = await this.queries.query(key,cancelled,async stop => {
       const samples = new Map<string,TimingPoint[]>();
       const result = await readTiming(this.files, this.refs, this.profile, this.origin, start, end, fileId, progress, stop,
-        this.timeIndex,(id,points)=>samples.set(id,points));
+        this.timeIndex,(id,points)=>samples.set(id,points),this.timingIndex);
       return {result,samples};
     }, ({result}) => result.series.reduce((bytes,s) => bytes + 512 + s.count*144, 512));
     if (!cancelled()) this.timingSamples=samples;
@@ -975,6 +977,8 @@ export class AnalysisEngine {
       if (!streams.has(id)) streams.set(id,{id, file:c.file,channel:c.channel!,
         topic:this.files[c.file].channels.get(c.channel!)!.topic});
     }
+    // The query will need aggregates. Overlap initialization with sample projection.
+    if (streams.size) void prepareQueryDatabase().catch(()=>{});
     const spectrumStreams = [...streams.values()];
     const spectrumStream = streams.size === 1 ? spectrumStreams[0].id :
       requestedStream && streams.has(requestedStream) ? requestedStream : undefined;

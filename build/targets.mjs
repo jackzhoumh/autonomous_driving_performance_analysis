@@ -108,7 +108,7 @@ async function compileModule(target, stage) {
   if (target.entries.length) {
     const result = await build({
       absWorkingDir: root, entryPoints: target.entries, outbase: target.entryBase || target.directory, outdir: path.join(stage, 'js'),
-      format: 'esm', platform: 'node', target: 'node22', bundle: true, packages: 'external',
+      format: 'esm', platform: 'node', target: 'node26', bundle: true, packages: 'external',
       plugins: [{name: 'compiled-descriptors', setup(plugin) {
         plugin.onResolve({filter: /\/century-planning-roots$/}, () => ({path: path.join(root,
           'third_party/cyber-record/src/cyber_record/century_planning_roots.pb')}));

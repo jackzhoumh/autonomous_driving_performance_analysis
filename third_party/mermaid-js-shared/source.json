@@ -1,0 +1,15 @@
+{
+  "name": "@mermaid-js/shared",
+  "version": "13.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/mermaid-js/mermaid",
+  "revision": "4a8460282dc6802e8c818d04d4be116b79d7d48a",
+  "distributions": [
+    "mermaid-js-shared/distfiles/shared-13.0.0.tgz"
+  ],
+  "archiveSha256": "6ac23109dc93504a0930585b439121f0ca388ef7fff9b3866b58445eb705a065",
+  "archiveUrl": "https://codeload.github.com/mermaid-js/mermaid/tar.gz/4a8460282dc6802e8c818d04d4be116b79d7d48a",
+  "localArchive": "mermaid-js-shared/source.tar.gz",
+  "revisionEvidence": "upstream @mermaid-js/shared@13.0.0",
+  "subdirectory": "packages/shared"
+}

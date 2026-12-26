@@ -1,11 +1,11 @@
-# balanced-match 4.0.4
+# balanced-match 5.0.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | balanced-match |
-| Version | 4.0.4 |
-| URL | git://github.com/juliangruber/balanced-match.git |
-| Revision | adf286f7c6142102f932c8d7c7066463741a0036 |
+| Version | 5.0.2 |
+| URL | https://github.com/juliangruber/balanced-match |
+| Revision | b3ca96de4ab538c94a086c37daa1bfeab3d5d450 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/balanced-match@4.0.4
-npm run review -- --target vendor/balanced-match@4.0.4
+npm run build:target -- vendor/balanced-match@5.0.2
+npm run review -- --target vendor/balanced-match@5.0.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

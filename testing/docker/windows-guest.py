@@ -152,7 +152,7 @@ def main(media, result):
                                                 result / "modules.json"], project))
 
     def release():
-        process("release", [*npm, "run", "build", "--", "--no-cross-platform-validation"], project)
+        process("release", [*npm, "run", "build:no-mascot", "--", "--no-cross-platform-validation"], project)
         html = project / RELEASE_FILENAME
         if html.read_bytes() != (project / "dist" / RELEASE_FILENAME).read_bytes():
             raise ValueError("HTML copies differ")

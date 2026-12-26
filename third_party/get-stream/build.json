@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/get-stream@6.0.1",
+  "id": "vendor/get-stream@9.0.1",
   "sourceDirectory": "get-stream/src",
-  "treeSha256": "85a6755ff05d1335c2c4205c5f0bff9102ceb029ac9290e4ccb8bdf7d998c6f4"
+  "treeSha256": "7dba226f63dcc44090001c3fbc2f9d751e2ae908c02a672c30af09bde4cf205b"
 }

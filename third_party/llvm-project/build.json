@@ -7,10 +7,10 @@
     "-DLLVM_INCLUDE_TESTS=OFF",
     "-DLLVM_INCLUDE_EXAMPLES=OFF",
     "-DLLVM_PARALLEL_LINK_JOBS=1",
-    "-DLLVM_FORCE_VC_REVISION=84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+    "-DLLVM_FORCE_VC_REVISION=57e4f60633e86b57c995d8415ee79b26f9f30c7c",
     "-DLLVM_FORCE_VC_REPOSITORY=https://github.com/llvm/llvm-project"
   ],
-  "id": "toolchain/llvm-project@84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+  "id": "toolchain/llvm-project@57e4f60633e86b57c995d8415ee79b26f9f30c7c",
   "sourceDirectory": "llvm-project/src",
-  "treeSha256": "0659cc2c77fb5cfa38e08cd9012e77e3830aca7547fd203931c0f7a22d232f03"
+  "treeSha256": "803a0ae4cd09c4d632ea6f602ddbad43aebdf13714a8d04762559b1033a241bb"
 }

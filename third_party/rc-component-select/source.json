@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/select",
-  "version": "1.12.1",
+  "version": "1.13.0",
   "kind": "upstream",
   "origin": "https://github.com/react-component/select",
-  "revision": "b596b870ded84be8cc2b2bb6e4d2975cfff34db2",
+  "revision": "4fd47c4ea564d32395d3dd52488f5a7ce4a7ca96",
   "distributions": [
-    "rc-component-select/distfiles/select-1.12.1.tgz"
+    "rc-component-select/distfiles/select-1.13.0.tgz"
   ],
-  "archiveSha256": "8695f5a690b7d9a47b5500227c861ca1b43138e07b5035e6fdf5b317c1425365",
-  "archiveUrl": "https://codeload.github.com/react-component/select/tar.gz/b596b870ded84be8cc2b2bb6e4d2975cfff34db2",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "rc-component-select/react-component-select-b596b870ded84be8cc2b2bb6e4d2975cfff34db2.tar.gz",
+  "archiveSha256": "37595dfe9da55ea0a05f66e0f891369b5381024a3a1793438053507785e41aa8",
+  "archiveUrl": "https://codeload.github.com/react-component/select/tar.gz/4fd47c4ea564d32395d3dd52488f5a7ce4a7ca96",
+  "localArchive": "rc-component-select/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

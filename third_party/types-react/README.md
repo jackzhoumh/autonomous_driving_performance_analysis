@@ -1,11 +1,11 @@
-# @types/react 19.3.3
+# @types/react 19.3.4
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @types/react |
-| Version | 19.3.3 |
-| URL | https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/react |
-| Revision | 40eb55dc901d91fbe232805752a643f2a4e6d1a0 |
+| Version | 19.3.4 |
+| URL | https://github.com/DefinitelyTyped/DefinitelyTyped |
+| Revision | a690570ae7a9786bed6cab227f50fecb0122f7d0 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,12 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/types-react@19.3.3
-npm run review -- --target vendor/types-react@19.3.3
+npm run build:target -- vendor/types-react@19.3.4
+npm run review -- --target vendor/types-react@19.3.4
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: Independent reproduction of the publisher metadata and tarball has not been verified.
-
-The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration.

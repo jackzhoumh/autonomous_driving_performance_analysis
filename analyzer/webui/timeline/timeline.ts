@@ -16,7 +16,7 @@ const eventUi = {
 } as const;
 const positions = { single: '单次', start: '段首', middle: '段中', end: '段尾' } as const;
 const loadLabels = { loading: '数据加载中', ready: '数据加载完成', failed: '数据加载失败', cancelled: '数据加载已取消' } as const;
-const sourceLabels: Record<string, string> = {control: '控制周期', localization: '定位消息', chassis: '底盘消息',
+const sourceLabels: Record<string, string> = {control: '控制消息', localization: '定位消息', chassis: '底盘消息',
   planning: '规划消息', perception: '感知消息', prediction: '预测消息', aeb: 'AEB 消息',
   cilqr: 'CiLQR 调试消息', cilqrMetrics: 'CiLQR 指标', monitor: 'x86 监控消息', monitorArm: 'ARM 监控消息',
   system: '系统状态消息', monitorLog: '监控日志消息'};
@@ -70,7 +70,8 @@ export class TimelineNavigation {
   private readonly sources = selectById('timelineSignalSource');
   private frames: readonly TimelineFrame[] = [];
   private ids?: Map<string,number>;
-  private sequences?: Map<string,number>;
+  private numericOrder=false;
+  private sequences?: Map<string,number | number[]>;
   private files?: Map<number,TimelineFrame[]>;
   private activeRole = 'control';
   private selectedControl = -1;
@@ -158,15 +159,89 @@ export class TimelineNavigation {
     return this.ids.get(id) ?? -1;
   }
 
-  indexForSequence(sequence: string) {
-    if (!sequence) return -1;
+  locateSequence(sequence: string) {
+    if (!sequence) return false;
+    if (this.numericOrder) {
+      const key=Number(sequence);
+      if (!Number.isSafeInteger(key) || String(key)!==sequence) return false;
+      let lo=0,hi=this.frames.length;
+      while(lo<hi) {
+        const mid=(lo+hi)>>>1;
+        if ((this.frames[mid]!.seq as number)<key) lo=mid+1;
+        else hi=mid;
+      }
+      if (this.frames[lo]?.seq!==key) return false;
+      if (this.frames[lo+1]?.seq!==key) this.jump(lo);
+      else {
+        const hits=[lo];
+        while(this.frames[++lo]?.seq===key) hits.push(lo);
+        this.chooseFrame(hits);
+      }
+      return true;
+    }
     if (!this.sequences) {
       this.sequences = new Map();
       this.frames.forEach(({seq},i)=>{
-        if (seq !== undefined && !this.sequences!.has(String(seq))) this.sequences!.set(String(seq),i);
+        if (seq === undefined) return;
+        const key = String(seq), first = this.sequences!.get(key);
+        if (Array.isArray(first)) first.push(i);
+        else this.sequences!.set(key, first === undefined ? i : [first, i]);
       });
     }
-    return this.sequences.get(sequence) ?? -1;
+    const match = this.sequences.get(sequence);
+    if (match === undefined) return false;
+    if (typeof match === 'number') this.jump(match);
+    else this.chooseFrame(match);
+    return true;
+  }
+
+  locateTime(time: number) {
+    if (!this.count) return;
+    // Re-entering the formatted microseconds must retain the selected nanosecond.
+    const i = this.frame && time === Number(this.frame.t.toFixed(this.role === 'control' ? 6 : 9))
+      ? this.index : this.indexAtTime(time);
+    const ns = this.frames[i]!.logNs;
+    let start = i, end = i;
+    while (this.frames[start - 1]?.logNs === ns) --start;
+    while (this.frames[end + 1]?.logNs === ns) ++end;
+    if (start === end) this.jump(i);
+    else this.chooseFrame(Array.from({length:end-start+1}, (_,n) => start+n));
+  }
+
+  private chooseFrame(indices: number[]) {
+    const dialog = dialogById('frameChoices'), options = selectById('frameOptions');
+    const frames = this.frames, current = this.frame;
+    const rank = (f: TimelineFrame) => f.id === current?.id ? 0 : f.file !== current?.file ? 3 : f.channel === current.channel ? 1 : 2;
+    const offset = (f: TimelineFrame) => {
+      const d = BigInt(f.logNs) - BigInt(current?.logNs ?? 0);
+      return d < 0n ? -d : d;
+    };
+    let best = frames[indices[0]!]!;
+    options.replaceChildren(...indices.map(index => {
+      const f = frames[index]!;
+      if (rank(f) < rank(best) || (rank(f) === rank(best) && offset(f) < offset(best))) best = f;
+      return new Option(['F' + (f.file+1), this.info!.files[f.file]?.name, this.frameTopic(f),
+        '['+(f.channel ?? '—')+']', '#'+(f.seq ?? '—'), relativeSeconds(f.logNs,this.info!.originNs)+' s',
+        (index+1)+' / '+frames.length].join(' · '),f.id);
+    }));
+    options.value = best.id;
+    const accept = () => {
+      if (frames !== this.frames || !dialog.open) return;
+      const index = this.indexForMessage(options.value);
+      dialog.close();
+      if (index >= 0) this.jump(index);
+    };
+    $('confirmFrame').onclick = accept;
+    $('cancelFrame').onclick = () => dialog.close();
+    options.ondblclick = accept;
+    options.onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); accept(); } };
+    dialog.onclose = () => {
+      if (dialog.open) return;
+      options.replaceChildren();
+      options.ondblclick = options.onkeydown = $('confirmFrame').onclick = null;
+    };
+    dialog.showModal();
+    options.focus();
   }
 
   get role() { return this.activeRole; }
@@ -196,6 +271,7 @@ export class TimelineNavigation {
   }
 
   dismiss() {
+    dialogById('frameChoices').close();
     this.cancelDrag();
     if (this.dialog.open) this.dialog.close();
     this.popovers.dismiss();
@@ -230,8 +306,11 @@ export class TimelineNavigation {
   }
 
   setFrames(role: string, frames: readonly TimelineFrame[]) {
+    dialogById('frameChoices').close();
     this.activeRole = role;
     this.frames = frames;
+    this.numericOrder=frames.every((frame,i)=>typeof frame.seq==='number' && Number.isSafeInteger(frame.seq) &&
+      (!i || frame.seq >= (frames[i-1]!.seq as number)));
     this.ids = this.sequences = this.files = undefined;
     this.sources.value = role;
     this.sources.removeAttribute('aria-busy');

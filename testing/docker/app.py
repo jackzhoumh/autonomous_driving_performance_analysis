@@ -184,7 +184,7 @@ def main():
         call("modules", [node, "--import", "tsx", win(driver) if windows else driver,
                          win(receipts) if windows else receipts], 420)
     release = stage / "build/build.mjs"
-    call("release", [node, "--import", "tsx", win(release) if windows else release], 420)
+    call("release", [node, "--import", "tsx", win(release) if windows else release, "--no-mascot"], 420)
     html = stage / FILE
     assert html.is_file() and html.read_bytes() == (stage / "dist" /
                                                     FILE).read_bytes()
@@ -195,6 +195,8 @@ def main():
     }
     persist()
     if not windows:
+        call("prepare-python", ["python3", "buildtools/prepare-cpython.py"], 900)
+        env["ANALYSIS_BOOTSTRAP_PYTHON"] = str(stage / "out/cpython/bin/python3")
         call("offline-python", [node, "tools/vendor/offline-deps.mjs", "--python-only"], 420)
         npm_call("units", ["test"], 420)
     print(host, report["execution"], report["release"], flush=True)

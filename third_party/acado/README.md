@@ -12,7 +12,7 @@
 | Shipped in offline HTML | no |
 | Security Critical | no (not shipped; supply chain reviewed separately) |
 | Source provenance | upstream |
-| Local Modifications | See upstream snapshot and any patches/ directory |
+| Local Modifications | Build applies [cmake-4.patch](patches/cmake-4.patch) |
 
 The expanded files are in [src/](src/). Archive identity and exact submodule revisions, where available, are in [source.json](source.json). The build target, source tree SHA-256 and builder are in [build.json](build.json).
 

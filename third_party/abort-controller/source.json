@@ -1,0 +1,14 @@
+{
+  "name": "abort-controller",
+  "version": "3.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/mysticatea/abort-controller",
+  "revision": "a935d38e09eb95d6b633a8c42fcceec9969e7b05",
+  "distributions": [
+    "abort-controller/distfiles/abort-controller-3.0.0.tgz"
+  ],
+  "archiveSha256": "d9216b2600e1a8f5a5e290438cb39f6aa02616290b83a312bf40e611d16085e2",
+  "archiveUrl": "https://codeload.github.com/mysticatea/abort-controller/tar.gz/a935d38e09eb95d6b633a8c42fcceec9969e7b05",
+  "localArchive": "abort-controller/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

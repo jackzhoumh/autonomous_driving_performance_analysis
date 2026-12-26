@@ -1,11 +1,11 @@
-# acorn 8.15.0
+# acorn 8.19.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | acorn |
-| Version | 8.15.0 |
-| URL | git+https://github.com/acornjs/acorn.git |
-| Revision | 6dc537416ad628b3959b3ff963fbdcfdb380e0a3 |
+| Version | 8.19.2 |
+| URL | https://github.com/acornjs/acorn |
+| Revision | a6778602db10a56c6dec967cb91ccc4472ca5181 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/acorn@8.15.0
-npm run review -- --target vendor/acorn@8.15.0
+npm run build:target -- vendor/acorn@8.19.2
+npm run review -- --target vendor/acorn@8.19.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

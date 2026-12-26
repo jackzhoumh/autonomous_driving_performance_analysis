@@ -1,0 +1,15 @@
+{
+  "name": "@types/estree",
+  "version": "1.0.11",
+  "kind": "upstream",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "revision": "a690570ae7a9786bed6cab227f50fecb0122f7d0",
+  "distributions": [
+    "types-estree/distfiles/estree-1.0.11.tgz"
+  ],
+  "archiveSha256": "7e9baae1b334569fcc6b8079c94a9133dcd05864437925a205ef256a7355517a",
+  "archiveUrl": "https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/a690570ae7a9786bed6cab227f50fecb0122f7d0",
+  "localArchive": "types-estree/source.tar.gz",
+  "revisionEvidence": "Compared published declarations against the registered DefinitelyTyped directory.",
+  "archiveSubdirectory": "types/estree"
+}

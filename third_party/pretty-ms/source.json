@@ -1,0 +1,14 @@
+{
+  "name": "pretty-ms",
+  "version": "10.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/sindresorhus/pretty-ms",
+  "revision": "a0410bb189906b25000fc118ce06ba84c07971c6",
+  "distributions": [
+    "pretty-ms/distfiles/pretty-ms-10.0.0.tgz"
+  ],
+  "archiveSha256": "a3b0aaab0959013ec83e24fedafe394e891c027dcf0d308f246339ebe99db20e",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/pretty-ms/tar.gz/a0410bb189906b25000fc118ce06ba84c07971c6",
+  "localArchive": "pretty-ms/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

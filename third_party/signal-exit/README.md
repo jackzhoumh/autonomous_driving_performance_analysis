@@ -1,11 +1,11 @@
-# signal-exit 3.0.7
+# signal-exit 4.1.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | signal-exit |
-| Version | 3.0.7 |
-| URL | git+https://github.com/tapjs/signal-exit.git |
-| Revision | 03dd77a96caa309c6a02c59274d58c812a2dce45 |
+| Version | 4.1.0 |
+| URL | https://github.com/tapjs/signal-exit |
+| Revision | 458776d9cf8be89712aa1f7b45bb2163ce15ef4a |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | ISC |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/signal-exit@3.0.7
-npm run review -- --target vendor/signal-exit@3.0.7
+npm run build:target -- vendor/signal-exit@4.1.0
+npm run review -- --target vendor/signal-exit@4.1.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

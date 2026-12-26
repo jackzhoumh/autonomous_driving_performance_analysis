@@ -2,7 +2,7 @@ import {createHash, randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {releaseFilename} from '../build/paths.ts';
+import {distReleaseFiles, releaseFilename} from '../build/paths.ts';
 import {host, outputRoot, pythonCommand, root, supportedHosts} from './host.mjs';
 
 const checkOnly = process.argv.length === 3 && process.argv[2] === '--check';
@@ -64,9 +64,11 @@ async function buildLibrary(lib) {
   return install;
 }
 function order(lib) {
+  if (lib.name === 'make') return -2;
+  if (lib.name === 'gcc') return -1;
   if (lib.name === 'go') return 0;
   if (['cmake','ninja','cpython','node'].includes(lib.name)) return 1;
-  if (['llvm-project','binaryen'].includes(lib.name)) return 2;
+  if (['llvm-project','binaryen','npm'].includes(lib.name)) return 2;
   if (['esbuild','emscripten'].includes(lib.name)) return 3;
   if (lib.name === 'typescript' || lib.goModule) return 4;
   if (['@vercel/cli-config', '@vercel/cli-exec'].includes(lib.name)) return 6;
@@ -120,15 +122,15 @@ async function fullBuild() {
     if (lib.name === 'node') {
       env.ANALYSIS_NODE=path.join(result,process.platform==='win32'?'node.exe':'bin/node');
       env.npm_node_execpath=env.ANALYSIS_NODE;
-      env.npm_execpath=path.join(result,'lib/node_modules/npm/bin/npm-cli.js');
     }
+    if (lib.name === 'npm') env.npm_execpath=path.join(result,'bin/npm-cli.js');
     if (lib.name === 'cpython') env.ANALYSIS_PYTHON=path.join(result,process.platform==='win32'?'python.exe':'bin/python3');
     if (lib.name === 'go') env.ANALYSIS_GO=path.join(result,'go/bin',process.platform==='win32'?'go.exe':'go');
     if (lib.name === 'emscripten') {
       env.ANALYSIS_EMCC = path.join(result, 'emscripten', process.platform === 'win32' ? 'emcc.bat' : 'emcc');
       env.EM_CONFIG = path.join(result, 'emscripten/.emscripten');
     }
-    if (['node','cmake','ninja','cpython'].includes(lib.name)) env.PATH=path.join(result, 'bin')+path.delimiter+result+path.delimiter+env.PATH;
+    if (['node','cmake','ninja','cpython','gcc','make'].includes(lib.name)) env.PATH=path.join(result, 'bin')+path.delimiter+result+path.delimiter+env.PATH;
   }
   const stage = await fs.mkdtemp(path.join(releaseDir, 'workspace-'));
   for (const folder of ['analyzer','base','build','buildtools','components','config','testing','tools','ui']) {
@@ -176,10 +178,12 @@ async function fullBuild() {
   }
   npm('run','check');
   npm('test');
-  npm('run','build','--','--no-cross-platform-validation');
+  npm('run','build:no-mascot','--','--no-cross-platform-validation');
   const release = path.join(stage, releaseFilename);
   const html = await fs.readFile(release);
-  if (!html.equals(await fs.readFile(path.join(stage, 'dist', releaseFilename)))) throw Error('Release copies disagree');
+  for (const file of distReleaseFiles(stage)) {
+    if (!html.equals(await fs.readFile(file))) throw Error('Release copies disagree: ' + file);
+  }
   report.release = {file:release,bytes:html.length,sha512:createHash('sha512').update(html).digest('hex')};
   report.complete=true;
 }

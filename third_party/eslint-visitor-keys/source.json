@@ -1,13 +1,15 @@
 {
   "name": "eslint-visitor-keys",
-  "version": "4.2.1",
+  "version": "5.0.1",
   "kind": "upstream",
-  "origin": "git+https://github.com/eslint/js.git",
-  "revision": "ab3d59382b03d03a4e57def3742f94da16d88738",
+  "origin": "https://github.com/eslint/js",
+  "revision": "a52a694e064952bd55cf6050049062464a0c1304",
   "distributions": [
-    "eslint-visitor-keys/distfiles/eslint-visitor-keys-4.2.1.tgz"
+    "eslint-visitor-keys/distfiles/eslint-visitor-keys-5.0.1.tgz"
   ],
-  "archiveSha256": "dfb930ff999b4712021442a3f252b700e352cb3e67e5653b4651001f9315b88d",
-  "archiveUrl": "https://codeload.github.com/eslint/js/tar.gz/ab3d59382b03d03a4e57def3742f94da16d88738",
-  "localArchive": "eslint-visitor-keys/source.tar.gz"
+  "archiveSha256": "3efd6587c603606ff5c350a30c02bc24ef84371364eb10c85f509f5565ce97b4",
+  "archiveUrl": "https://codeload.github.com/eslint/js/tar.gz/a52a694e064952bd55cf6050049062464a0c1304",
+  "localArchive": "eslint-visitor-keys/source.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "packages/eslint-visitor-keys"
 }

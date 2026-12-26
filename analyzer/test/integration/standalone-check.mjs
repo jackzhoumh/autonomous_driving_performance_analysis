@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import {constants as fileConstants} from 'node:fs';
 import path from 'node:path';
-import {projectDir as source, releaseBasename, releaseFilename} from '../../../build/paths.ts';
+import {distReleaseFiles, projectDir as source, releaseBasename, releaseFilename} from '../../../build/paths.ts';
 
 // Exercise the portable source distribution away from Century and without preinstalled modules.
 await fs.mkdir(path.join(source, 'out'), {recursive: true});
@@ -88,10 +88,10 @@ try {
     {active:env.ANALYSIS_EMCC_LOGGING || env.ANALYSIS_EMCC, command:'build:logging', directory:'components/logging/prebuilt', stem:'glog'},
   ].filter(item => item.active);
   for (const item of natives) steps.push(['run', item.command]);
-  steps.push(['run','test:solver'],['run','build','--','--no-cross-platform-validation'],['run','test:auth'],['run','test:migration']);
+  steps.push(['run','test:solver'],['run','build:no-mascot','--','--no-cross-platform-validation'],['run','test:auth'],['run','test:migration']);
   for (const args of steps) runNpm(args);
   const html = await fs.readFile(path.join(root, releaseFilename));
-  assert(html.equals(await fs.readFile(path.join(root, 'dist', releaseFilename))));
+  for (const file of distReleaseFiles(root)) assert(html.equals(await fs.readFile(file)));
   assert(html.includes('<title>自动驾驶性能分析</title>'));
   {
     for (const {directory, stem} of natives) {

@@ -1,0 +1,14 @@
+{
+  "name": "is-plain-obj",
+  "version": "4.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/sindresorhus/is-plain-obj",
+  "revision": "68e8cc77bb1bbd0bf7d629d3574b6ca70289b2cc",
+  "distributions": [
+    "is-plain-obj/distfiles/is-plain-obj-4.1.0.tgz"
+  ],
+  "archiveSha256": "75c92f002b64e282060a707328437e5dae03c86af3a3a0ec59cff4bf6e419c8f",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/is-plain-obj/tar.gz/68e8cc77bb1bbd0bf7d629d3574b6ca70289b2cc",
+  "localArchive": "is-plain-obj/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

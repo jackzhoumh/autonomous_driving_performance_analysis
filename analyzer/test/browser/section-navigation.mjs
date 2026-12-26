@@ -482,7 +482,7 @@ export async function checkSectionNavigation(browser, url, {language, recording,
     for (const tab of await page.locator('#settingsTabs [role="tab"]').all()) {
       await tab.click();
       const panel = await tab.getAttribute('aria-controls');
-      if (panel === mapDom('settings-mascot')) await page.locator('#mascotBuiltinGrid').waitFor({ state: 'visible' });
+      if (panel === mapDom('settings-mascot')) await page.locator('#mascotImportZipBtn').waitFor({ state: 'visible' });
       settings[panel] = await verifyDirectory(page, 'settingsSectionNav', panel, panel);
     }
     assert.equal(Object.keys(settings).length, hasMascot ? 8 : 7);
@@ -525,6 +525,10 @@ export async function checkSectionNavigation(browser, url, {language, recording,
     await checkLoaded(page, 2);
     const loadedWidths = await checkFullWidth(page);
     await page.locator('#timeInput').fill('0'); await page.locator('#jumpTime').click();
+    await page.locator('#frameChoices').waitFor();
+    assert.equal(await page.locator('#frameOptions option').count(),2);
+    assert.match(await page.locator('#frameOptions option:checked').textContent(),/^F1/);
+    await page.locator('#confirmFrame').click();
     await page.waitForFunction(() => document.querySelector('#trajectoryLegend > span')?.textContent.startsWith('F1'));
     const duplicateSeq = await page.locator('#seqInput').inputValue();
     await page.locator('#pin').click(); await page.locator('#next').click();

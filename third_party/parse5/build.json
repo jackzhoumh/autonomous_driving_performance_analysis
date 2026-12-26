@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
-  "subdirectory": "",
-  "id": "vendor/parse5@7.3.0",
+  "subdirectory": "packages/parse5",
+  "id": "vendor/parse5@8.1.1",
   "sourceDirectory": "parse5/src",
-  "treeSha256": "4d1e200a65dfccee1da69a45d35540ccdda38aab03e4627278fe681c00700495"
+  "treeSha256": "6230b76a420edd57a450c75ca4a5edcecca0f8c00d04e237f045101ec555bc27"
 }

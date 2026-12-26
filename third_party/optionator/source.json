@@ -1,13 +1,14 @@
 {
   "name": "optionator",
-  "version": "0.8.3",
+  "version": "0.9.4",
   "kind": "upstream",
-  "origin": "git://github.com/gkz/optionator.git",
-  "revision": "80318611b86ad28a38671f811d6c80bf564cdbda",
+  "origin": "https://github.com/gkz/optionator",
+  "revision": "4babe25432de186943d78f8f69875d1255802f72",
   "distributions": [
-    "optionator/distfiles/optionator-0.8.3.tgz"
+    "optionator/distfiles/optionator-0.9.4.tgz"
   ],
-  "archiveSha256": "50b7958f249e97f527706b082b02c56731678ec2a5164ecf57ce0aa429219ab1",
-  "archiveUrl": "https://codeload.github.com/gkz/optionator/tar.gz/80318611b86ad28a38671f811d6c80bf564cdbda",
-  "localArchive": "optionator/source.tar.gz"
+  "archiveSha256": "a95060691d5b377e9f36e08ef7b9bcdd8aae240f31237e3a4a5507a239f8c911",
+  "archiveUrl": "https://codeload.github.com/gkz/optionator/tar.gz/4babe25432de186943d78f8f69875d1255802f72",
+  "localArchive": "optionator/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

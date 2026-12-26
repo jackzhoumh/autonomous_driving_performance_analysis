@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/unicorn-magic@0.4.1",
+  "sourceDirectory": "unicorn-magic/src",
+  "treeSha256": "390c0caaa0a2a867762009e58ab7fff1f02cac137bccb62a3992d1b832248ff3"
+}

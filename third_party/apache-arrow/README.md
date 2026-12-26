@@ -1,11 +1,11 @@
-# apache-arrow 17.0.0
+# apache-arrow 21.2.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | apache-arrow |
-| Version | 17.0.0 |
-| URL | https://github.com/apache/arrow |
-| Revision | 6a2e19a852b367c72d7b12da4d104456491ed8b7 |
+| Version | 21.2.0 |
+| URL | https://github.com/apache/arrow-js |
+| Revision | 04ced72ce03d619836bb8a5445601114a67cbbc3 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | Apache-2.0 |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/apache-arrow@17.0.0
-npm run review -- --target vendor/apache-arrow@17.0.0
+npm run build:target -- vendor/apache-arrow@21.2.0
+npm run review -- --target vendor/apache-arrow@21.2.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/char-regex@1.0.2",
+  "id": "vendor/char-regex@2.0.2",
   "sourceDirectory": "char-regex/src",
-  "treeSha256": "2d278b715d90a47dd3a0e9ac83ed954ca49750df98ef462266a66b3c14fb7607"
+  "treeSha256": "905bdfe20db031d3ef9753c6fad645c0a2a2589f4beb3e7f1bdd251df0e148ef"
 }

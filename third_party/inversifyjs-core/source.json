@@ -1,14 +1,15 @@
 {
   "name": "@inversifyjs/core",
-  "version": "9.2.0",
+  "version": "15.1.1",
   "kind": "upstream",
   "origin": "https://github.com/inversify/monorepo",
-  "revision": "7bcae4224b782a8d8568a266594681df89e66fa8",
+  "revision": "436a555c57e75202572b617ea4e5dc39b489812b",
   "distributions": [
-    "inversifyjs-core/distfiles/core-9.2.0.tgz"
+    "inversifyjs-core/distfiles/core-15.1.1.tgz"
   ],
-  "archiveSha256": "4bb0aecabb83bd9a4b62026a722e3722fbeb6a5fb0b9cfa2c569b0f7bdf56604",
-  "subdirectory": "packages/container/libraries/core",
-  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/7bcae4224b782a8d8568a266594681df89e66fa8",
-  "localArchive": "inversifyjs-core/source.tar.gz"
+  "archiveSha256": "ba7fb2e0ecda88a3447e5ec036fcc84b74291190d57bae2de44e87ebf7c8f063",
+  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/436a555c57e75202572b617ea4e5dc39b489812b",
+  "localArchive": "inversifyjs-core/source.tar.gz",
+  "revisionEvidence": "upstream @inversifyjs/core@15.1.1",
+  "subdirectory": "packages/container/libraries/core"
 }

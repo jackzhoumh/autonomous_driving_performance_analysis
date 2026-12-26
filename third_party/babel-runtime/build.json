@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "packages/babel-runtime",
-  "id": "vendor/babel-runtime@8.1.4",
+  "id": "vendor/babel-runtime@8.1.8",
   "sourceDirectory": "babel-runtime/src",
-  "treeSha256": "32f44131b81b65733527ccf3314a0b4e318ad71f8104309db5544e6ad4ca2882"
+  "treeSha256": "2e02ce264916dc015dad7f37ad1fab6fd7e3468e5797a71f826eac7cfdf3ee59"
 }

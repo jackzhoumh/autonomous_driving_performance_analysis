@@ -1,11 +1,11 @@
-# @rc-component/notification 2.1.1
+# @rc-component/notification 2.2.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @rc-component/notification |
-| Version | 2.1.1 |
+| Version | 2.2.1 |
 | URL | https://github.com/react-component/notification |
-| Revision | cea66a122c369b701c0c3d59f8ea329ca3be2220 |
+| Revision | 132e17b75d88d6d7b3b5936d15cd30c17b56c9e7 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/rc-component-notification@2.1.1
-npm run review -- --target vendor/rc-component-notification@2.1.1
+npm run build:target -- vendor/rc-component-notification@2.2.1
+npm run review -- --target vendor/rc-component-notification@2.2.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: Independent rebuild from this revision awaits its upstream build dependencies.

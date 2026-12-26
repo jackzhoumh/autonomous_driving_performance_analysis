@@ -1,0 +1,14 @@
+{
+  "name": "events",
+  "version": "3.3.0",
+  "kind": "upstream",
+  "origin": "https://github.com/Gozala/events",
+  "revision": "aed9f91fee236bdedab8d593f7aa418ae6ed2718",
+  "distributions": [
+    "events/distfiles/events-3.3.0.tgz"
+  ],
+  "archiveSha256": "4c2bfce48866fbb103107f8934cafa783292bc12e0e997615eb880effe52c30c",
+  "archiveUrl": "https://codeload.github.com/Gozala/events/tar.gz/aed9f91fee236bdedab8d593f7aa418ae6ed2718",
+  "localArchive": "events/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

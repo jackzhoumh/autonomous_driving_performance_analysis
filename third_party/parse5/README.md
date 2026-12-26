@@ -1,11 +1,11 @@
-# parse5 7.3.0
+# parse5 8.1.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | parse5 |
-| Version | 7.3.0 |
-| URL | git://github.com/inikulin/parse5.git |
-| Revision | d34155ca54783a382f6b5ecc1803c770553c19e6 |
+| Version | 8.1.1 |
+| URL | https://github.com/inikulin/parse5 |
+| Revision | 8eea616557e806822fea140df955f269fb0c51a1 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/parse5@7.3.0
-npm run review -- --target vendor/parse5@7.3.0
+npm run build:target -- vendor/parse5@8.1.1
+npm run review -- --target vendor/parse5@8.1.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

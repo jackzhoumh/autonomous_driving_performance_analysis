@@ -1,13 +1,13 @@
-# matplotlib 3.10.7
+# matplotlib 3.11.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | matplotlib |
-| Version | 3.10.7 |
+| Version | 3.11.2 |
 | URL | https://pypi.org/project/matplotlib |
-| Revision | 3.10.7 |
+| Revision | 3.11.2 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
-| License | Matplotlib License. The source archive also includes the notices in LICENSE/ for bundled resources. |
+| License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
 | Shipped in offline HTML | no |
 | Security Critical | no (not shipped; supply chain reviewed separately) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/python-matplotlib@3.10.7
-npm run review -- --target vendor/python-matplotlib@3.10.7
+npm run build:target -- vendor/python-matplotlib@3.11.2
+npm run review -- --target vendor/python-matplotlib@3.11.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

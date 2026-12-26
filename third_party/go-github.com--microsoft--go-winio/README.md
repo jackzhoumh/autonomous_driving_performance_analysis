@@ -1,11 +1,11 @@
-# github.com/Microsoft/go-winio v0.6.2
+# github.com/Microsoft/go-winio v0.6.4
 
 | Item | Recorded value |
 | --- | --- |
 | Name | github.com/Microsoft/go-winio |
-| Version | v0.6.2 |
-| URL | https://pkg.go.dev/github.com/Microsoft/go-winio@v0.6.2 |
-| Revision | v0.6.2 |
+| Version | v0.6.4 |
+| URL | https://pkg.go.dev/github.com/Microsoft/go-winio@v0.6.4 |
+| Revision | v0.6.4 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/go-github.com--microsoft--go-winio@v0.6.2
-npm run review -- --target vendor/go-github.com--microsoft--go-winio@v0.6.2
+npm run build:target -- vendor/go-github.com--microsoft--go-winio@v0.6.4
+npm run review -- --target vendor/go-github.com--microsoft--go-winio@v0.6.4
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

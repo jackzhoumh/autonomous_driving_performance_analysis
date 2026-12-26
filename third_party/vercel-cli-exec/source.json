@@ -1,25 +1,59 @@
 {
   "name": "@vercel/cli-exec",
-  "version": "1.0.1",
-  "kind": "upstream",
+  "version": "2.0.4",
+  "kind": "project-pinned-source",
   "origin": "https://github.com/vercel/vercel",
-  "revision": "c628be7835e03a965b93e9cf9e2bd5ac2acbf5eb",
+  "revision": "1171826449869b98c484b5932583f70cace3f924",
+  "publisherCommitVerified": false,
+  "upstreamPackageVersion": "2.0.0",
   "distributions": [
-    "vercel-cli-exec/distfiles/cli-exec-1.0.1.tgz"
+    "vercel-cli-exec/cli-exec-2.0.4-adpa.tgz"
   ],
-  "archiveSha256": "5d4714d1cd00681a558b565bba4b134f5eab21ecabfe1ebec4ef1f505fbb4289",
+  "localArchive": "vercel-cli-exec/upstream-117182644986.tar.gz",
   "archiveSubdirectory": "packages/cli-exec",
-  "localArchive": "vercel-cli-exec/upstream-c628be7835e0.tar.gz",
-  "subdirectory": "",
-  "versionEvidence": "10 source map entries match; upstream package name and version match",
-  "vercelRelease": {
-    "sourceArchive": "upstream-c628be7835e0.tar",
-    "archiveSha256": "27bc228822e9657d5e21de425710f12489274fa5af820c56834bc7c20c9f1e26",
-    "dependencies": {
-      "@vercel/style-guide": "4.0.2",
-      "@types/node": "26.6.6",
-      "execa": "5.1.1"
-    }
-  },
-  "originalTarSha256": "27bc228822e9657d5e21de425710f12489274fa5af820c56834bc7c20c9f1e26"
+  "archiveSha256": "f2ec6b92d66553dbf59bd72e5ab9a6d8aeddfa6e958472d2a53eaad104a5276d",
+  "overlayArchive": "vercel-cli-exec/cli-exec-2.0.4-adpa.tgz",
+  "overlayIntegrity": "sha512-rRDwSm174UL4jiw0AIUKUHOQdeJWqChdKDyNIxKeDFcKA7rAimFY8hszxqWCWE62xV8LYpO/K7L7MrgwjSo96w==",
+  "overlayFiles": [
+    "dist/diagnostics.js",
+    "dist/envpath.js",
+    "dist/errors.js",
+    "dist/errutils.js",
+    "dist/exec.js",
+    "dist/fsutils.js",
+    "dist/index.js",
+    "dist/lookup.js",
+    "dist/safety.js",
+    "dist/types.js",
+    "package.json",
+    "dist/diagnostics.js.map",
+    "dist/envpath.js.map",
+    "dist/errors.js.map",
+    "dist/errutils.js.map",
+    "dist/exec.js.map",
+    "dist/fsutils.js.map",
+    "dist/index.js.map",
+    "dist/lookup.js.map",
+    "dist/safety.js.map",
+    "dist/types.js.map",
+    "CHANGELOG.md",
+    "dist/diagnostics.d.ts",
+    "dist/envpath.d.ts",
+    "dist/errors.d.ts",
+    "dist/errutils.d.ts",
+    "dist/exec.d.ts",
+    "dist/fsutils.d.ts",
+    "dist/index.d.ts",
+    "dist/lookup.d.ts",
+    "dist/safety.d.ts",
+    "dist/types.d.ts"
+  ],
+  "versionEvidence": "Public snapshot 2.0.0 plus verified npm 2.0.4 distribution with the execa 10 adaptation in tools/vendor/repack-compat.py. Original emitted files are not independently reproduced.",
+  "projectBuild": {
+    "upstreamDistribution": {
+      "url": "https://registry.npmjs.org/@vercel/cli-exec/-/cli-exec-2.0.4.tgz",
+      "integrity": "sha512-Fxduw9HQo3egHqXGwLKhHLFJDFpAyAqaCRVMo8X5iCqgeMvX6YUYVhXz9pelvGlnFi/izO0x8Bh8NyvBt3/qDw=="
+    },
+    "compatibility": "Use the execa 10 named export and cancelSignal option in the published CLI wrapper. Repack with tools/vendor/repack-compat.py."
+  }
 }

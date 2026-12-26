@@ -134,3 +134,28 @@ test('one field per physical channel and rule, with no payload reads for unrelat
   assert.deepEqual(result.series.map(s=>[s.channel,s.count,s.mean]),[['0',1,4],['1',1,4]]);
   assert.equal(result.end,2);
 });
+
+test('timing projections preserve zeros and repeated tasks, misses fall back to live reads', async () => {
+  const {TimingIndex}=await import('./timing');
+  const entries=[
+    {topic:'/century/control',type:'a.ControlCommand',message:{header:{sequence_num:0},
+      latency_stats:{total_time_ms:0,controller_time_ms:[1,2]}}},
+    {topic:'/century/planning',type:'a.ADCTrajectory',message:{header:{sequence_num:2},
+      latency_stats:{task_stats:[{name:'pass',time_ms:2},{name:'pass',time_ms:3}]}}},
+    {topic:'/century/control',type:'a.ControlCommand',message:{latency_stats:{total_time_ms:4}}},
+    {topic:'/century/prediction',type:'a.PredictionObstacles',message:{header:{module_name:'prediction'},
+      start_timestamp:128,end_timestamp:129}},
+  ];
+  const {file,refs}=recording(entries);
+  const index=new TimingIndex(DEFAULT_PROFILE);
+  const reads:string[]=[];
+  const input={...file,project:(key:string)=>{
+    if(key==='2')throw Error('not available during scan');
+    return entries[Number(key)]!.message;
+  },message:async (ref:typeof refs[number])=>{reads.push(ref.channel);return file.message(ref);}};
+  for(const ref of refs)index.capture(input,ref,file.channels.get(ref.channel)!,new Uint8Array());
+  const expected=await readTiming([file],refs,DEFAULT_PROFILE,origin,0,3,undefined,()=>{},()=>false);
+  const actual=await readTiming([input],refs,DEFAULT_PROFILE,origin,0,3,undefined,()=>{},()=>false,undefined,undefined,index);
+  assert.deepEqual(actual,expected);
+  assert.deepEqual(reads,['2','3']);
+});

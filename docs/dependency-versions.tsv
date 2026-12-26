@@ -1,0 +1,605 @@
+生态	包名	原版本	锁定版本	操作	依据
+npm 间接	@ant-design/charts-util	0.0.3	0.0.3	保留	上游正式版
+npm 间接	@ant-design/colors	8.0.1	8.0.1	保留	上游正式版
+npm 直接	@ant-design/cssinjs	2.2.0	2.2.1	更新	上游正式版。超出声明范围的父包为 antd ~2.1.2。共同允许的最高正式版为 2.1.2
+npm 间接	@ant-design/cssinjs-utils	2.1.3	2.1.3	保留	上游正式版
+npm 间接	@ant-design/fast-color	3.0.1	3.0.1	保留	上游正式版
+npm 间接	@ant-design/icons	6.3.4	6.3.4	保留	上游正式版
+npm 间接	@ant-design/icons-svg	4.6.0	4.6.0	保留	上游正式版
+npm 直接	@ant-design/plots	2.6.8	2.6.8	保留	上游正式版
+npm 间接	@ant-design/react-slick	2.0.0	2.0.0	保留	上游正式版
+npm 直接	@ant-design/x	2.10.0	—	移除	改用 Mermaid 13 状态图解析器和已有的 SVG 布局
+npm 间接	@antfu/install-pkg	2.1.0	—	移除	升级后的依赖树不再引入
+npm 间接	@antv/component	2.1.12	2.1.12	保留	上游正式版
+npm 间接	@antv/coord	0.4.7	0.4.7	保留	上游正式版
+npm 间接	@antv/event-emitter	0.1.3	0.1.3	保留	上游正式版
+npm 间接	@antv/expr	1.0.2	1.0.2	保留	上游正式版
+npm 直接	@antv/g	6.3.4	6.3.4	保留	上游正式版
+npm 间接	@antv/g-canvas	2.2.3	2.2.3	保留	上游正式版
+npm 间接	@antv/g-lite	2.7.3	2.7.3	保留	上游正式版
+npm 间接	@antv/g-math	3.1.0	3.1.0	保留	上游正式版
+npm 间接	@antv/g-plugin-dragndrop	2.1.4	2.1.4	保留	上游正式版
+npm 直接	@antv/g-svg	2.1.4	2.1.4	保留	上游正式版
+npm 直接	@antv/g2	5.4.9	5.4.9	保留	上游正式版
+npm 间接	@antv/g2-extension-plot	0.2.2	0.2.2	保留	上游正式版
+npm 间接	@antv/scale	0.5.2	0.5.2	保留	上游正式版。超出声明范围的父包为 @antv/component ^0.4.16、@antv/coord ^0.4.12。共同允许的最高正式版为 无
+npm 间接	@antv/util	3.3.12	3.3.12	保留	上游正式版。超出声明范围的父包为 @antv/coord ^2.0.13。共同允许的最高正式版为 无
+npm 间接	@antv/vendor	1.0.11	1.0.11	保留	上游正式版
+npm 间接	@babel/runtime	8.1.8	8.1.8	保留	沿用已有 ESM 入口和生成器适配。超出声明范围的父包为 @ant-design/cssinjs ^7.11.1、@ant-design/cssinjs-utils ^7.23.2、@ant-design/react-slick ^7.28.4、@antv/g ^7.25.6、@antv/g-canvas ^7.25.6、@antv/g-lite ^7.25.6、@antv/g-math ^7.25.6、@antv/g-plugin-dragndrop ^7.25.6、@antv/g-svg ^7.25.6、@rc-component/mini-decimal ^7.18.0、@rc-component/qrcode ^7.24.7、antd ^7.29.2。共同允许的最高正式版为 无
+npm 间接	@braintree/sanitize-url	7.1.2	—	移除	升级后的依赖树不再引入
+npm 直接	@bufbuild/protobuf	2.17.0	2.17.0	保留	上游正式版
+npm 间接	@chevrotain/types	11.1.2	—	移除	升级后的依赖树不再引入
+npm 间接	@dnd-kit/accessibility	3.1.1	3.1.1	保留	上游正式版
+npm 直接	@dnd-kit/core	6.3.1	6.3.1	保留	上游正式版
+npm 直接	@dnd-kit/modifiers	9.0.0	9.0.0	保留	上游正式版
+npm 直接	@dnd-kit/sortable	10.0.0	10.0.0	保留	上游正式版
+npm 直接	@dnd-kit/utilities	3.2.2	3.2.2	保留	上游正式版
+npm 直接	@duckdb/duckdb-wasm	1.32.0	1.32.0	保留	排除开发版后取最高稳定版本
+npm 间接	@emotion/hash	0.8.0	0.9.2	更新	上游正式版。超出声明范围的父包为 @ant-design/cssinjs ^0.8.0。共同允许的最高正式版为 0.8.0
+npm 间接	@emotion/unitless	0.7.5	0.10.0	更新	上游正式版。超出声明范围的父包为 @ant-design/cssinjs ^0.7.5。共同允许的最高正式版为 0.7.5
+npm 间接	@esbuild/aix-ppc64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/android-arm	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/android-arm64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/android-x64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/darwin-arm64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/darwin-x64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/freebsd-arm64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/freebsd-x64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/linux-arm	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/linux-arm64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/linux-ia32	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/linux-loong64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/linux-mips64el	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/linux-ppc64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/linux-riscv64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/linux-s390x	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/linux-x64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/netbsd-arm64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/netbsd-x64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/openbsd-arm64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/openbsd-x64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/openharmony-arm64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/sunos-x64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/win32-arm64	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/win32-ia32	0.28.2	0.28.2	保留	上游正式版
+npm 间接	@esbuild/win32-x64	0.28.2	0.28.2	保留	上游正式版
+npm 直接	@foxglove/crc	1.0.1	1.0.1	保留	上游正式版。超出声明范围的父包为 @mcap/core ^0.0.3。共同允许的最高正式版为 0.0.3
+npm 间接	@foxglove/wasm-bz2	0.3.0	0.3.0	保留	上游正式版
+npm 间接	@foxglove/wasm-lz4	1.1.1	1.1.1	保留	上游正式版
+npm 直接	@foxglove/wasm-zstd	1.0.1	1.0.1	保留	使用 Emscripten 7.0.5 和 Zstandard 1.6.0 重建
+npm 间接	@iconify/types	2.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	@iconify/utils	3.1.8	—	移除	升级后的依赖树不再引入
+npm 间接	@inversifyjs/common	1.5.2	2.0.3	更新	上游正式版
+npm 间接	@inversifyjs/container	1.15.0	3.2.1	更新	上游正式版
+npm 间接	@inversifyjs/core	9.2.0	15.1.1	更新	上游正式版
+npm 间接	@inversifyjs/plugin	0.2.0	0.3.3	更新	上游正式版
+npm 间接	@inversifyjs/prototype-utils	0.1.3	0.2.3	更新	上游正式版
+npm 间接	@inversifyjs/reflect-metadata-utils	1.4.1	1.5.2	更新	上游正式版
+npm 间接	@isaacs/nonrecursive-glob-match	1.1.13	1.1.13	保留	上游正式版
+npm 间接	@javascript-obfuscator/escodegen	2.4.2	2.4.2	保留	上游正式版
+npm 间接	@javascript-obfuscator/estraverse	5.4.0	5.4.0	保留	上游正式版
+npm 直接	@mcap/core	2.4.0	2.4.0	保留	上游正式版
+npm 直接	@mcap/support	1.1.1	1.1.1	保留	上游正式版
+npm 直接	@mermaid-js/core	—	13.0.0	新增	上游正式版
+npm 直接	@mermaid-js/diagram-state	—	13.0.0	新增	上游正式版
+npm 间接	@mermaid-js/parser	1.2.1	—	移除	升级后的依赖树不再引入
+npm 直接	@mermaid-js/shared	—	13.0.0	新增	上游正式版
+npm 直接	@noble/ciphers	2.5.0	2.5.0	保留	上游正式版
+npm 直接	@noble/hashes	2.5.1	2.5.1	保留	上游正式版
+npm 直接	@playwright/cli	0.1.27	—	移除	项目脚本只需稳定版 playwright-core
+npm 间接	@rc-component/async-validator	6.0.1	6.0.1	保留	上游正式版
+npm 间接	@rc-component/cascader	1.26.0	1.27.0	更新	上游正式版。超出声明范围的父包为 antd ~1.26.0。共同允许的最高正式版为 1.26.0
+npm 间接	@rc-component/checkbox	2.0.0	2.0.0	保留	上游正式版
+npm 间接	@rc-component/collapse	1.3.0	1.3.0	保留	上游正式版
+npm 间接	@rc-component/color-picker	3.1.1	3.2.2	更新	上游正式版。超出声明范围的父包为 antd ~3.1.1。共同允许的最高正式版为 3.1.1
+npm 间接	@rc-component/context	2.0.2	2.0.2	保留	上游正式版
+npm 间接	@rc-component/dialog	1.10.0	1.11.0	更新	上游正式版。超出声明范围的父包为 antd ~1.10.0。共同允许的最高正式版为 1.10.0
+npm 间接	@rc-component/drawer	1.4.4	1.4.4	保留	上游正式版
+npm 间接	@rc-component/dropdown	2.0.2	2.0.2	保留	上游正式版
+npm 间接	@rc-component/form	1.8.6	1.8.6	保留	上游正式版
+npm 间接	@rc-component/image	1.10.1	1.10.1	保留	上游正式版
+npm 间接	@rc-component/input	1.4.2	1.4.2	保留	上游正式版
+npm 间接	@rc-component/input-number	1.8.1	1.8.1	保留	上游正式版
+npm 间接	@rc-component/listy	1.5.0	1.5.0	保留	上游正式版
+npm 间接	@rc-component/mentions	1.14.1	1.14.1	保留	上游正式版
+npm 间接	@rc-component/menu	1.6.3	1.6.3	保留	上游正式版
+npm 间接	@rc-component/mini-decimal	1.1.4	1.1.4	保留	上游正式版
+npm 间接	@rc-component/motion	1.4.0	1.4.0	保留	上游正式版
+npm 间接	@rc-component/mutate-observer	2.0.2	2.0.2	保留	上游正式版
+npm 间接	@rc-component/notification	2.1.1	2.2.1	更新	上游正式版。超出声明范围的父包为 antd ~2.1.1。共同允许的最高正式版为 2.1.1
+npm 间接	@rc-component/overflow	1.0.2	1.0.2	保留	上游正式版
+npm 间接	@rc-component/pagination	1.7.0	1.8.0	更新	上游正式版。超出声明范围的父包为 antd ~1.7.0。共同允许的最高正式版为 1.7.0
+npm 间接	@rc-component/picker	1.17.0	1.18.0	更新	上游正式版。超出声明范围的父包为 antd ~1.17.0。共同允许的最高正式版为 1.17.0
+npm 间接	@rc-component/portal	2.2.1	2.2.1	保留	上游正式版
+npm 间接	@rc-component/progress	1.1.0	1.1.0	保留	上游正式版
+npm 间接	@rc-component/qrcode	2.0.0	2.0.0	保留	上游正式版
+npm 间接	@rc-component/rate	1.0.2	1.0.2	保留	上游正式版
+npm 间接	@rc-component/resize-observer	1.1.2	1.1.2	保留	上游正式版
+npm 间接	@rc-component/segmented	1.4.0	1.4.0	保留	上游正式版
+npm 间接	@rc-component/select	1.12.1	1.13.0	更新	上游正式版。超出声明范围的父包为 antd ~1.12.1。共同允许的最高正式版为 无
+npm 间接	@rc-component/slider	1.2.2	1.3.0	更新	上游正式版。超出声明范围的父包为 antd ~1.2.2。共同允许的最高正式版为 1.2.2
+npm 间接	@rc-component/steps	1.2.5	1.2.5	保留	上游正式版
+npm 间接	@rc-component/switch	1.0.4	1.0.4	保留	上游正式版
+npm 间接	@rc-component/table	1.12.1	1.13.0	更新	上游正式版。超出声明范围的父包为 antd ~1.12.1。共同允许的最高正式版为 1.12.1
+npm 间接	@rc-component/tabs	2.0.0	2.1.0	更新	上游正式版。超出声明范围的父包为 antd ~2.0.0。共同允许的最高正式版为 2.0.0
+npm 间接	@rc-component/tooltip	1.5.3	1.5.3	保留	上游正式版
+npm 间接	@rc-component/tour	2.4.1	2.4.1	保留	上游正式版
+npm 间接	@rc-component/tree	1.5.3	1.5.3	保留	上游正式版
+npm 间接	@rc-component/tree-select	1.19.0	1.20.0	更新	上游正式版。超出声明范围的父包为 antd ~1.19.0。共同允许的最高正式版为 1.19.0
+npm 间接	@rc-component/trigger	3.10.1	3.10.1	保留	上游正式版
+npm 间接	@rc-component/upload	1.1.1	1.2.1	更新	上游正式版。超出声明范围的父包为 antd ~1.1.1。共同允许的最高正式版为 1.1.1
+npm 间接	@rc-component/util	1.14.1	1.14.1	保留	上游正式版
+npm 间接	@rc-component/virtual-list	1.6.1	1.6.1	保留	上游正式版
+npm 间接	@sec-ant/readable-stream	—	0.7.1	新增	上游正式版。超出声明范围的父包为 get-stream ^0.4.1。共同允许的最高正式版为 0.4.1
+npm 间接	@sindresorhus/merge-streams	—	4.0.0	新增	上游正式版
+npm 间接	@swc/helpers	0.5.24	—	移除	升级后的依赖树不再引入
+npm 间接	@types/command-line-args	5.2.3	—	移除	升级后的依赖树不再引入
+npm 间接	@types/command-line-usage	5.0.4	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3	7.4.3	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-array	3.2.2	3.2.2	保留	上游正式版
+npm 间接	@types/d3-axis	3.0.6	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-brush	3.0.6	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-chord	3.0.6	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-color	3.1.3	3.1.3	保留	上游正式版
+npm 间接	@types/d3-contour	3.0.6	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-delaunay	6.0.4	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-dispatch	3.0.7	3.0.7	保留	上游正式版
+npm 间接	@types/d3-drag	3.0.7	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-dsv	3.0.7	3.0.7	保留	上游正式版
+npm 间接	@types/d3-ease	3.0.2	3.0.2	保留	上游正式版
+npm 间接	@types/d3-fetch	3.0.7	3.0.7	保留	上游正式版
+npm 间接	@types/d3-force	3.0.10	3.0.10	保留	上游正式版
+npm 间接	@types/d3-format	3.0.4	3.0.4	保留	上游正式版
+npm 间接	@types/d3-geo	3.1.1	3.1.1	保留	上游正式版
+npm 间接	@types/d3-hierarchy	3.1.7	3.1.7	保留	上游正式版
+npm 间接	@types/d3-interpolate	3.0.4	3.0.4	保留	上游正式版
+npm 间接	@types/d3-path	3.1.1	3.1.1	保留	上游正式版
+npm 间接	@types/d3-polygon	3.0.2	—	移除	升级后的依赖树不再引入
+npm 直接	@types/d3-quadtree	3.0.6	3.0.6	保留	上游正式版
+npm 间接	@types/d3-random	3.0.4	3.0.4	保留	上游正式版
+npm 间接	@types/d3-scale	4.0.9	4.0.9	保留	上游正式版
+npm 间接	@types/d3-scale-chromatic	3.1.0	3.1.0	保留	上游正式版
+npm 间接	@types/d3-selection	3.0.14	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-shape	3.2.0	3.2.0	保留	上游正式版
+npm 间接	@types/d3-time	3.0.4	3.0.4	保留	上游正式版
+npm 间接	@types/d3-time-format	4.0.3	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-timer	3.0.2	3.0.2	保留	上游正式版
+npm 间接	@types/d3-transition	3.0.9	—	移除	升级后的依赖树不再引入
+npm 间接	@types/d3-zoom	3.0.9	—	移除	升级后的依赖树不再引入
+npm 间接	@types/estree	—	1.0.11	新增	上游正式版
+npm 间接	@types/geojson	7946.0.16	7946.0.16	保留	上游正式版
+npm 间接	@types/hast	3.0.5	—	移除	升级后的依赖树不再引入
+npm 直接	@types/node	26.6.12	26.6.12	保留	上游正式版。超出声明范围的父包为 apache-arrow ^25.2.0。共同允许的最高正式版为 25.9.13
+npm 间接	@types/prismjs	1.26.6	—	移除	升级后的依赖树不再引入
+npm 直接	@types/react	19.3.4	19.3.4	保留	上游正式版
+npm 直接	@types/react-dom	19.3.0	19.3.0	保留	上游正式版
+npm 间接	@types/trusted-types	2.0.7	—	移除	升级后的依赖树不再引入
+npm 间接	@types/unist	3.0.3	—	移除	升级后的依赖树不再引入
+npm 间接	@types/validator	13.15.11	13.15.11	保留	上游正式版
+npm 间接	@typescript/typescript-aix-ppc64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-android-arm64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-darwin-arm64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-darwin-x64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-freebsd-arm64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-freebsd-x64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-linux-arm	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-linux-arm64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-linux-loong64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-linux-mips64el	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-linux-ppc64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-linux-riscv64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-linux-s390x	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-linux-x64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-netbsd-arm64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-netbsd-x64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-openbsd-arm64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-openbsd-x64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-sunos-x64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-win32-arm64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@typescript/typescript-win32-x64	7.1.2	7.1.2	保留	上游正式版
+npm 间接	@upsetjs/venn.js	2.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	@vercel/blob	3.0.1	3.0.1	保留	上游正式版
+npm 间接	@vercel/cli-config	0.6.4	0.6.4	保留	上游正式版
+npm 间接	@vercel/cli-exec	2.0.4	2.0.4	保留	按发布包校验并适配 execa 10 调用及取消
+npm 间接	@vercel/oidc	6.0.8	6.0.8	保留	上游正式版
+npm 间接	abort-controller	—	3.0.0	新增	上游正式版
+npm 直接	acorn	8.19.2	8.19.2	保留	上游正式版。超出声明范围的父包为 javascript-obfuscator 8.15.0。共同允许的最高正式版为 8.15.0
+npm 间接	acorn-import-attributes	1.9.5	1.9.5	保留	上游正式版
+npm 直接	ajv	8.21.0	8.21.0	保留	上游正式版
+npm 间接	ansi-styles	4.3.0	—	移除	升级后的依赖树不再引入
+npm 直接	antd	6.7.5	6.7.5	保留	上游正式版
+npm 直接	apache-arrow	17.0.0	21.2.0	更新	上游正式版。超出声明范围的父包为 @duckdb/duckdb-wasm ^17.0.0。共同允许的最高正式版为 17.0.0
+npm 间接	array-back	6.2.3	—	移除	升级后的依赖树不再引入
+npm 间接	assert	2.1.0	2.1.0	保留	上游正式版
+npm 间接	async-function	—	1.0.0	新增	上游正式版
+npm 间接	async-generator-function	—	1.0.0	新增	上游正式版
+npm 间接	available-typed-arrays	1.0.7	1.0.7	保留	上游正式版
+npm 间接	balanced-match	4.0.4	5.0.2	更新	上游正式版。超出声明范围的父包为 brace-expansion ^4.0.2。共同允许的最高正式版为 4.0.4
+npm 间接	base64-arraybuffer	1.0.2	1.0.2	保留	上游正式版
+npm 间接	base64-js	1.5.1	1.5.1	保留	上游正式版
+npm 间接	brace-expansion	5.1.6	5.1.6	保留	上游正式版
+npm 直接	brotli	2.2.0	2.2.0	保留	上游正式版
+npm 直接	buffer	6.0.3	6.0.3	保留	上游正式版
+npm 间接	call-bind	1.0.9	1.0.9	保留	上游正式版
+npm 间接	call-bind-apply-helpers	1.0.2	1.0.2	保留	上游正式版
+npm 间接	call-bound	1.0.4	1.0.4	保留	上游正式版
+npm 间接	chalk	4.1.2	6.0.1	更新	上游正式版。超出声明范围的父包为 javascript-obfuscator 4.1.2。共同允许的最高正式版为 4.1.2
+npm 间接	chalk-template	0.4.0	—	移除	升级后的依赖树不再引入
+npm 间接	chance	1.1.13	1.1.13	保留	上游正式版
+npm 间接	char-regex	1.0.2	2.0.2	更新	上游正式版。超出声明范围的父包为 stringz ^1.0.2。共同允许的最高正式版为 1.0.2
+npm 间接	character-entities	2.0.2	—	移除	升级后的依赖树不再引入
+npm 间接	character-entities-legacy	3.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	character-reference-invalid	2.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	charenc	0.0.2	0.0.2	保留	上游正式版
+npm 间接	class-validator	0.14.3	0.15.1	更新	上游正式版。超出声明范围的父包为 javascript-obfuscator 0.14.3。共同允许的最高正式版为 0.14.3
+npm 间接	clsx	2.1.1	2.1.1	保留	上游正式版
+npm 间接	color-convert	2.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	color-name	1.1.4	2.1.1	更新	上游正式版
+npm 间接	color-string	1.9.1	2.1.4	更新	上游正式版。超出声明范围的父包为 @antv/scale ^1.5.5。共同允许的最高正式版为 1.9.1
+npm 间接	comma-separated-tokens	2.0.3	—	移除	升级后的依赖树不再引入
+npm 间接	command-line-args	5.2.1	—	移除	升级后的依赖树不再引入
+npm 间接	command-line-usage	7.0.4	—	移除	升级后的依赖树不再引入
+npm 间接	commander	12.1.0	15.1.0	更新	上游正式版。超出声明范围的父包为 d3-dsv 7、d3-geo-projection 7、javascript-obfuscator 12.1.0、seek-bzip ^6.0.0。共同允许的最高正式版为 无
+npm 间接	compute-scroll-into-view	3.2.2	4.0.0	更新	上游正式版。超出声明范围的父包为 scroll-into-view-if-needed ^3.2.2。共同允许的最高正式版为 3.2.2
+npm 间接	cose-base	2.2.0	—	移除	升级后的依赖树不再引入
+npm 间接	cross-spawn	7.1.2	—	移除	升级后的依赖树不再引入
+npm 间接	crypt	0.0.2	0.0.2	保留	上游正式版
+npm 间接	css-line-break	2.1.0	2.1.0	保留	上游正式版
+npm 间接	csstype	3.2.4	3.2.4	保留	上游正式版
+npm 间接	cytoscape	3.35.1	—	移除	升级后的依赖树不再引入
+npm 间接	cytoscape-cose-bilkent	4.1.0	—	移除	升级后的依赖树不再引入
+npm 间接	cytoscape-fcose	2.2.0	—	移除	升级后的依赖树不再引入
+npm 间接	d3	7.9.2	—	移除	升级后的依赖树不再引入
+npm 间接	d3-array	3.2.5	3.2.5	保留	上游正式版
+npm 间接	d3-axis	3.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	d3-binarytree	1.0.4	1.0.4	保留	上游正式版
+npm 间接	d3-brush	3.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	d3-chord	3.0.2	—	移除	升级后的依赖树不再引入
+npm 间接	d3-color	3.1.1	3.1.1	保留	上游正式版
+npm 间接	d3-contour	4.0.3	—	移除	升级后的依赖树不再引入
+npm 间接	d3-delaunay	6.0.6	—	移除	升级后的依赖树不再引入
+npm 间接	d3-dispatch	3.0.2	3.0.2	保留	上游正式版
+npm 间接	d3-drag	3.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	d3-dsv	3.0.2	3.0.2	保留	上游正式版
+npm 间接	d3-ease	3.0.2	3.0.2	保留	上游正式版
+npm 间接	d3-fetch	3.0.2	3.0.2	保留	上游正式版
+npm 间接	d3-force	3.0.1	3.0.1	保留	上游正式版
+npm 间接	d3-force-3d	3.0.9	3.0.9	保留	上游正式版
+npm 间接	d3-format	3.1.3	3.1.3	保留	上游正式版
+npm 间接	d3-geo	3.1.2	3.1.2	保留	上游正式版
+npm 间接	d3-geo-projection	4.0.1	4.0.1	保留	上游正式版
+npm 间接	d3-hierarchy	3.1.3	3.1.3	保留	上游正式版
+npm 间接	d3-interpolate	3.0.2	3.0.2	保留	上游正式版
+npm 间接	d3-octree	1.1.2	1.1.2	保留	上游正式版
+npm 间接	d3-path	3.1.1	3.1.1	保留	上游正式版
+npm 间接	d3-polygon	3.0.2	—	移除	升级后的依赖树不再引入
+npm 直接	d3-quadtree	3.0.2	3.0.2	保留	上游正式版
+npm 间接	d3-random	3.0.2	3.0.2	保留	上游正式版
+npm 间接	d3-regression	1.3.10	2.2.0	更新	上游正式版。超出声明范围的父包为 @antv/vendor ^1.3.10。共同允许的最高正式版为 1.3.10
+npm 间接	d3-sankey	0.12.3	—	移除	升级后的依赖树不再引入
+npm 间接	d3-scale	4.0.3	4.0.3	保留	上游正式版
+npm 间接	d3-scale-chromatic	3.1.1	3.1.1	保留	上游正式版
+npm 间接	d3-selection	3.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	d3-shape	3.2.1	3.2.1	保留	上游正式版
+npm 间接	d3-time	3.1.1	3.1.1	保留	上游正式版
+npm 间接	d3-time-format	4.1.1	4.1.1	保留	上游正式版
+npm 间接	d3-timer	3.0.2	3.0.2	保留	上游正式版
+npm 间接	d3-transition	3.0.2	—	移除	升级后的依赖树不再引入
+npm 间接	d3-zoom	3.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	dagre-d3-es	7.0.14	—	移除	升级后的依赖树不再引入
+npm 间接	dayjs	1.11.23	1.11.23	保留	上游正式版
+npm 间接	decode-named-character-reference	1.3.0	—	移除	升级后的依赖树不再引入
+npm 间接	deep-is	0.1.4	0.1.4	保留	上游正式版
+npm 间接	define-data-property	1.1.4	1.1.4	保留	上游正式版
+npm 间接	define-properties	1.2.1	1.2.1	保留	上游正式版
+npm 间接	delaunator	5.1.0	—	移除	升级后的依赖树不再引入
+npm 直接	dexie	4.4.7	4.4.7	保留	上游正式版
+npm 间接	dompurify	3.5.2	—	移除	升级后的依赖树不再引入
+npm 间接	dunder-proto	1.0.1	1.0.1	保留	上游正式版
+npm 直接	echarts	6.1.0	6.1.0	保留	上游正式版
+npm 间接	entities	9.0.0	9.0.0	保留	上游正式版
+npm 间接	env-paths	4.0.0	4.0.0	保留	上游正式版
+npm 间接	es-define-property	1.0.1	1.0.1	保留	上游正式版
+npm 间接	es-errors	1.3.0	1.3.0	保留	上游正式版
+npm 间接	es-object-atoms	1.1.2	1.1.2	保留	上游正式版
+npm 间接	es-toolkit	1.54.0	—	移除	升级后的依赖树不再引入
+npm 直接	esbuild	0.28.2	0.28.2	保留	上游正式版
+npm 间接	eslint-scope	8.4.0	9.1.3	更新	上游正式版。超出声明范围的父包为 javascript-obfuscator 8.4.0。共同允许的最高正式版为 8.4.0
+npm 间接	eslint-visitor-keys	4.2.1	5.0.1	更新	上游正式版。超出声明范围的父包为 javascript-obfuscator 4.2.1。共同允许的最高正式版为 4.2.1
+npm 间接	esprima	4.0.1	4.0.1	保留	上游正式版
+npm 间接	esrecurse	4.3.0	—	移除	升级后的依赖树不再引入
+npm 间接	estraverse	5.3.0	5.3.0	保留	上游正式版
+npm 间接	esutils	2.0.3	2.0.3	保留	上游正式版
+npm 间接	event-target-shim	—	6.0.2	新增	上游正式版。超出声明范围的父包为 abort-controller ^5.0.0。共同允许的最高正式版为 5.0.1
+npm 间接	eventemitter3	5.0.4	5.0.4	保留	上游正式版
+npm 间接	events	—	3.3.0	新增	上游正式版
+npm 间接	execa	5.1.1	10.2.1	更新	上游正式版。超出声明范围的父包为 @vercel/cli-exec 5.1.1。共同允许的最高正式版为 5.1.1
+npm 间接	fast-deep-equal	3.1.5	3.1.5	保留	上游正式版。超出声明范围的父包为 javascript-obfuscator 3.1.3。共同允许的最高正式版为 无
+npm 间接	fast-levenshtein	2.0.6	3.0.0	更新	上游正式版。超出声明范围的父包为 optionator ^2.0.6。共同允许的最高正式版为 2.0.6
+npm 间接	fast-uri	3.1.9	4.2.4	更新	上游正式版。超出声明范围的父包为 ajv ^3.0.1。共同允许的最高正式版为 3.1.9
+npm 间接	fastdom	1.0.12	—	移除	升级后的依赖树不再引入
+npm 间接	fastest-levenshtein	—	1.0.16	新增	上游正式版
+npm 间接	fault	1.0.4	—	移除	升级后的依赖树不再引入
+npm 间接	fecha	4.2.3	4.2.3	保留	上游正式版
+npm 直接	fft.js	4.0.4	4.0.4	保留	上游正式版
+npm 间接	figures	—	6.1.0	新增	上游正式版
+npm 间接	find-replace	3.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	flatbuffers	24.12.23	25.9.23	更新	上游正式版
+npm 间接	flru	1.0.2	1.0.2	保留	上游正式版
+npm 间接	for-each	0.3.5	0.3.5	保留	上游正式版
+npm 间接	format	0.2.2	—	移除	升级后的依赖树不再引入
+npm 间接	fsevents	2.3.3	2.3.3	保留	上游正式版
+npm 间接	function-bind	1.1.2	1.1.2	保留	上游正式版
+npm 直接	fzstd	0.1.1	0.1.1	保留	上游正式版
+npm 间接	generator-function	2.0.1	2.0.1	保留	上游正式版
+npm 间接	get-intrinsic	1.3.0	1.3.1	更新	上游正式版
+npm 间接	get-proto	1.0.1	1.0.1	保留	上游正式版
+npm 间接	get-stream	6.0.1	9.0.1	更新	上游正式版
+npm 直接	gl-matrix	3.4.4	3.4.4	保留	上游正式版
+npm 间接	gopd	1.2.0	1.2.0	保留	上游正式版
+npm 间接	hachure-fill	0.5.2	—	移除	升级后的依赖树不再引入
+npm 间接	has-flag	4.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	has-property-descriptors	1.0.2	1.0.2	保留	上游正式版
+npm 间接	has-symbols	1.1.0	1.1.0	保留	上游正式版
+npm 间接	has-tostringtag	1.0.2	1.0.2	保留	上游正式版
+npm 间接	hasown	2.0.4	2.0.4	保留	上游正式版
+npm 间接	hast-util-parse-selector	4.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	hastscript	9.0.3	—	移除	升级后的依赖树不再引入
+npm 间接	heap-js	2.7.3	4.0.2	更新	上游正式版。超出声明范围的父包为 @mcap/core ^2.7.1。共同允许的最高正式版为 2.7.3
+npm 间接	highlight.js	10.7.3	—	移除	升级后的依赖树不再引入
+npm 间接	highlightjs-vue	1.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	html2canvas	1.4.1	1.4.1	保留	上游正式版
+npm 间接	human-signals	2.1.0	8.0.1	更新	上游正式版
+npm 间接	iconv-lite	0.6.3	0.7.3	更新	上游正式版。超出声明范围的父包为 d3-dsv 0.6。共同允许的最高正式版为 0.6.3
+npm 间接	ieee754	1.2.1	1.2.1	保留	上游正式版
+npm 间接	import-meta-resolve	4.2.0	—	移除	升级后的依赖树不再引入
+npm 间接	inherits	2.0.4	2.0.4	保留	上游正式版
+npm 间接	internmap	2.0.3	2.0.3	保留	上游正式版
+npm 间接	inversify	7.11.0	8.3.1	更新	上游正式版。超出声明范围的父包为 javascript-obfuscator 7.11.0。共同允许的最高正式版为 7.11.0
+npm 间接	is-alphabetical	2.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	is-alphanumerical	2.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	is-arguments	1.2.0	1.2.0	保留	上游正式版
+npm 间接	is-arrayish	0.3.4	—	移除	升级后的依赖树不再引入
+npm 间接	is-buffer	2.0.5	2.0.5	保留	上游正式版。超出声明范围的父包为 md5 ~1.1.6。共同允许的最高正式版为 1.1.6
+npm 间接	is-callable	1.2.7	1.2.7	保留	上游正式版
+npm 间接	is-decimal	2.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	is-generator-function	1.1.2	1.1.2	保留	上游正式版
+npm 间接	is-hexadecimal	2.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	is-mobile	5.0.0	5.0.0	保留	上游正式版
+npm 间接	is-nan	1.3.2	1.3.2	保留	上游正式版
+npm 间接	is-plain-obj	—	4.1.0	新增	上游正式版
+npm 间接	is-regex	1.2.1	1.2.1	保留	上游正式版
+npm 间接	is-safe-filename	0.1.1	0.1.1	保留	上游正式版
+npm 间接	is-stream	2.0.1	4.0.1	更新	上游正式版
+npm 间接	is-typed-array	1.1.15	1.1.15	保留	上游正式版
+npm 间接	is-unicode-supported	—	2.1.0	新增	上游正式版
+npm 间接	isexe	2.0.0	—	移除	升级后的依赖树不再引入
+npm 直接	javascript-obfuscator	5.12.3	5.12.3	保留	按发布包校验并适配 Inversify 8 的同步接口
+npm 直接	js-lzma	0.1.0	0.1.0	保留	上游正式版
+npm 间接	js-string-escape	1.0.1	1.0.1	保留	上游正式版
+npm 间接	json-bignum	0.0.3	—	移除	升级后的依赖树不再引入
+npm 间接	json-schema-traverse	1.0.0	1.0.0	保留	上游正式版
+npm 间接	json-with-bigint	—	3.5.14	新增	上游正式版
+npm 间接	json2mq	0.2.0	0.2.0	保留	上游正式版
+npm 间接	katex	0.19.4	—	移除	升级后的依赖树不再引入
+npm 间接	khroma	2.1.0	—	移除	升级后的依赖树不再引入
+npm 间接	layout-base	2.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	levn	0.3.0	0.4.1	更新	上游正式版
+npm 间接	libphonenumber-js	1.13.19	1.13.19	保留	上游正式版
+npm 间接	lodash	4.18.1	4.18.1	保留	上游正式版
+npm 间接	lodash-es	4.18.1	—	移除	升级后的依赖树不再引入
+npm 间接	lodash.camelcase	4.3.0	—	移除	升级后的依赖树不再引入
+npm 间接	lodash.throttle	4.1.1	—	移除	升级后的依赖树不再引入
+npm 间接	long	5.3.2	5.3.2	保留	上游正式版
+npm 间接	lowlight	1.20.0	—	移除	升级后的依赖树不再引入
+npm 直接	lz4js	0.2.0	0.2.0	保留	上游正式版
+npm 直接	lzma-native	8.0.6	8.0.6	保留	上游正式版
+npm 间接	marked	16.4.2	—	移除	升级后的依赖树不再引入
+npm 间接	math-intrinsics	1.1.0	1.1.0	保留	上游正式版
+npm 间接	md5	2.3.0	2.3.0	保留	上游正式版
+npm 间接	merge-stream	2.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	mermaid	11.17.2	—	移除	改用 @mermaid-js/diagram-state
+npm 间接	mimic-fn	2.1.0	—	移除	升级后的依赖树不再引入
+npm 间接	minimatch	11.0.28	11.0.28	保留	上游正式版。超出声明范围的父包为 javascript-obfuscator 11.0.4。共同允许的最高正式版为 11.0.4
+npm 间接	nanoid	3.3.20	6.0.2	更新	上游正式版。超出声明范围的父包为 postcss ^3.3.20。共同允许的最高正式版为 3.3.20
+npm 间接	node-addon-api	3.2.1	8.9.2	更新	上游正式版。超出声明范围的父包为 lzma-native ^3.1.0。共同允许的最高正式版为 3.2.1
+npm 间接	node-gyp-build	4.8.4	4.8.4	保留	上游正式版
+npm 间接	npm-run-path	4.0.1	6.0.0	更新	上游正式版
+npm 间接	object-is	1.1.6	1.1.6	保留	上游正式版
+npm 间接	object-keys	1.1.1	1.1.1	保留	上游正式版
+npm 间接	object.assign	4.1.7	4.1.7	保留	上游正式版
+npm 间接	onetime	5.1.2	—	移除	升级后的依赖树不再引入
+npm 间接	optionator	0.8.3	0.9.4	更新	上游正式版。超出声明范围的父包为 @javascript-obfuscator/escodegen ^0.8.1。共同允许的最高正式版为 0.8.3
+npm 间接	os-paths	4.4.0	7.4.0	更新	上游正式版
+npm 间接	package-manager-detector	1.10.0	—	移除	升级后的依赖树不再引入
+npm 间接	parse-entities	4.0.2	—	移除	升级后的依赖树不再引入
+npm 直接	parse5	8.1.1	8.1.1	保留	上游正式版
+npm 间接	path-data-parser	0.1.0	—	移除	升级后的依赖树不再引入
+npm 间接	path-key	3.1.1	4.0.0	更新	上游正式版
+npm 间接	pdfast	0.2.0	0.2.0	保留	上游正式版
+npm 间接	picocolors	1.1.1	1.1.1	保留	上游正式版
+npm 间接	playwright	1.67.0-alpha-2026-12-17	—	移除	随 CLI 移除预发布内核
+npm 直接	playwright-core	1.67.0-alpha-2026-12-17	1.66.1	更新	使用正式版运行项目浏览器测试
+npm 间接	points-on-curve	0.2.0	—	移除	升级后的依赖树不再引入
+npm 间接	points-on-path	0.2.1	—	移除	升级后的依赖树不再引入
+npm 间接	possible-typed-array-names	1.1.0	1.1.0	保留	上游正式版
+npm 直接	postcss	8.5.35	8.5.35	保留	上游正式版
+npm 直接	postcss-selector-parser	7.2.1	7.2.1	保留	上游正式版
+npm 间接	prelude-ls	1.1.2	1.2.1	更新	上游正式版
+npm 间接	pretty-ms	—	10.0.0	新增	上游正式版。超出声明范围的父包为 execa ^9.3.1。共同允许的最高正式版为 9.3.1
+npm 间接	prismjs	1.30.0	—	移除	升级后的依赖树不再引入
+npm 间接	process	0.11.10	0.11.10	保留	上游正式版
+npm 间接	property-information	7.2.0	—	移除	升级后的依赖树不再引入
+npm 直接	protobufjs	8.8.1	8.8.1	保留	上游正式版。超出声明范围的父包为 @mcap/support ^7.6.5。共同允许的最高正式版为 7.6.6
+npm 直接	react	19.3.1	19.3.1	保留	上游正式版
+npm 直接	react-dom	19.3.1	19.3.1	保留	上游正式版
+npm 间接	react-is	19.3.1	19.3.1	保留	上游正式版
+npm 间接	react-syntax-highlighter	16.1.2	—	移除	升级后的依赖树不再引入
+npm 间接	readable-stream	3.6.2	4.8.0	更新	上游正式版。超出声明范围的父包为 lzma-native ^3.6.0。共同允许的最高正式版为 3.6.2
+npm 间接	reflect-metadata	0.2.2	0.2.2	保留	上游正式版
+npm 间接	refractor	5.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	require-from-string	2.0.2	2.0.2	保留	上游正式版
+npm 间接	robust-predicates	3.0.3	—	移除	升级后的依赖树不再引入
+npm 间接	roughjs	4.6.6	—	移除	升级后的依赖树不再引入
+npm 间接	rw	1.3.3	1.3.3	保留	上游正式版
+npm 间接	safe-buffer	5.2.1	5.2.1	保留	上游正式版
+npm 间接	safe-regex-test	1.1.0	1.1.0	保留	上游正式版
+npm 间接	safer-buffer	2.1.2	2.1.2	保留	上游正式版
+npm 间接	scheduler	0.28.0	0.28.0	保留	上游正式版
+npm 间接	scroll-into-view-if-needed	3.2.1	3.2.1	保留	上游正式版
+npm 直接	seek-bzip	2.0.0	2.0.0	保留	上游正式版
+npm 直接	semver	—	7.8.6	新增	上游正式版
+npm 间接	set-function-length	1.2.2	1.2.2	保留	上游正式版
+npm 间接	shebang-command	2.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	shebang-regex	3.0.0	—	移除	升级后的依赖树不再引入
+npm 间接	signal-exit	3.0.7	4.1.0	更新	上游正式版
+npm 间接	simple-swizzle	0.2.4	—	移除	升级后的依赖树不再引入
+npm 间接	source-map	0.6.1	0.8.0	更新	上游正式版。超出声明范围的父包为 @javascript-obfuscator/escodegen ~0.6.1。共同允许的最高正式版为 0.6.1
+npm 间接	source-map-js	1.3.0	1.3.0	保留	上游正式版
+npm 间接	space-separated-tokens	2.0.2	—	移除	升级后的依赖树不再引入
+npm 间接	strictdom	1.0.1	—	移除	升级后的依赖树不再引入
+npm 间接	string-convert	0.2.1	0.2.1	保留	上游正式版
+npm 间接	string-template	1.0.0	1.0.0	保留	上游正式版
+npm 间接	string_decoder	1.4.0	1.4.0	保留	上游正式版
+npm 间接	stringz	2.1.0	2.1.1	更新	上游正式版。超出声明范围的父包为 javascript-obfuscator 2.1.0。共同允许的最高正式版为 2.1.0
+npm 间接	strip-final-newline	2.0.0	4.0.0	更新	上游正式版
+npm 间接	stylis	4.4.0	4.4.0	保留	上游正式版
+npm 间接	supports-color	7.2.0	—	移除	升级后的依赖树不再引入
+npm 间接	svg-path-parser	1.1.0	1.1.0	保留	上游正式版
+npm 间接	table-layout	4.1.1	—	移除	升级后的依赖树不再引入
+npm 间接	text-segmentation	1.0.3	1.0.3	保留	上游正式版
+npm 间接	throttle-debounce	5.0.2	5.0.2	保留	上游正式版
+npm 间接	tinyexec	1.6.0	—	移除	升级后的依赖树不再引入
+npm 间接	ts-dedent	2.3.0	—	移除	升级后的依赖树不再引入
+npm 间接	tslib	2.9.1	2.9.1	保留	上游正式版。超出声明范围的父包为 echarts 2.3.0、javascript-obfuscator 2.8.1、zrender 2.3.0。共同允许的最高正式版为 无
+npm 直接	tsx	4.23.16	4.23.16	保留	上游正式版
+npm 间接	type-check	0.3.2	0.4.0	更新	上游正式版
+npm 直接	typescript	7.1.2	7.1.2	保留	上游正式版
+npm 间接	typical	7.3.0	—	移除	升级后的依赖树不再引入
+npm 间接	undici-types	8.9.0	8.14.1	更新	上游正式版。超出声明范围的父包为 @types/node ~8.9.0。共同允许的最高正式版为 8.9.0
+npm 间接	unicorn-magic	—	0.4.1	新增	上游正式版。超出声明范围的父包为 npm-run-path ^0.3.0。共同允许的最高正式版为 0.3.0
+npm 间接	util	0.12.5	0.12.5	保留	上游正式版
+npm 间接	util-deprecate	1.0.2	1.0.2	保留	上游正式版
+npm 间接	utrie	1.0.2	1.0.2	保留	上游正式版
+npm 间接	uuid	14.0.3	—	移除	升级后的依赖树不再引入
+npm 间接	validator	13.15.35	13.15.35	保留	上游正式版
+npm 间接	which	2.0.2	—	移除	升级后的依赖树不再引入
+npm 间接	which-command	—	0.1.0	新增	上游正式版
+npm 间接	which-typed-array	1.1.24	1.1.24	保留	上游正式版
+npm 间接	word-wrap	1.2.5	1.2.5	保留	上游正式版
+npm 间接	wordwrapjs	5.1.1	—	移除	升级后的依赖树不再引入
+npm 间接	xdg-app-paths	5.1.0	8.3.0	更新	上游正式版。超出声明范围的父包为 @vercel/cli-config 5.1.0。共同允许的最高正式版为 5.1.0
+npm 间接	xdg-portable	7.3.0	10.6.0	更新	上游正式版
+npm 直接	xstate	5.33.5	5.33.5	保留	上游正式版
+npm 直接	xz-decompress	0.2.3	0.2.3	保留	上游正式版
+npm 间接	yoctocolors	—	2.2.0	新增	上游正式版
+npm 间接	zod	4.6.7	4.6.7	保留	上游正式版
+npm 间接	zrender	6.1.0	6.1.0	保留	上游正式版
+工具链	binaryen	9db90750b6795d4bd6bac7ba15054634f5c17ffd	9db90750b6795d4bd6bac7ba15054634f5c17ffd	保留	使用 Emscripten 7.0.5 配套的 Binaryen 修订
+工具链	cmake	4.5.2	4.5.2	保留	上游正式版
+工具链	cppcheck	2.23.1	2.23.1	保留	上游正式版
+工具链	cpython	3.14.11	3.15.3	更新	三平台均锁定 CPython 3.15，另行编译 LZ4 扩展
+工具链	emscripten	7.0.5	7.0.5	保留	上游正式版
+工具链	gcc	13.3.0	16.2.0	更新	按 GNU GCC 官方配方锁定四个构建前置包
+工具链	go	1.27.5	1.27.5	保留	上游正式版
+工具链	llvm-project	57e4f60633e86b57c995d8415ee79b26f9f30c7c	57e4f60633e86b57c995d8415ee79b26f9f30c7c	保留	使用 Emscripten 7.0.5 配套的 LLVM 修订
+工具链	make	4.3	4.4.1	更新	上游正式版
+工具链	ninja	1.13.2	1.13.2	保留	上游正式版
+工具链	node	26.15.1	26.15.1	保留	上游正式版
+工具链	npm	11.21.3	12.2.3	更新	由 Node 自带 CLI 迁移至项目独立版本
+工具链	pip	26.3	26.3.1	更新	由 CPython 自带版本迁移至单独校验的发行轮
+工具链	zig	0.17.1	0.17.1	保留	上游正式版
+原生库与 SDK	acado	1.2.2beta	1.2.2beta	保留	沿用匹配工程生成器的 beta 版，已用 GCC 16 重建对照模型
+原生库与 SDK	acados	0.6.2	0.6.2	保留	临时适配 Tera 2 模板，配套 BLASFEO 和 HPIPM 使用上游锁定修订
+原生库与 SDK	centos-gcc-libraries	8.3.1-2.1.1.el7	8.3.1-2.1.1.el7	保留	按第三方 wheel 的实际二进制保留来源版本
+原生库与 SDK	centos-gcc	4.8.5-44.el7	4.8.5-44.el7	保留	按第三方 wheel 的实际二进制保留来源版本
+Python	cyber-record	0.1.13+local.20261228	0.1.13+local.20261228	保留	带工程补丁的本地发行版本
+原生库与 SDK	@foxglove/tsconfig	3.2.0	3.2.0	保留	上游正式版
+原生库与 SDK	gcc-almalinux	8.5.0-28.el8_10.alma.1	8.5.0-28.el8_10.alma.1	保留	按第三方 wheel 的实际二进制保留来源版本
+原生库与 SDK	glog	0.7.1	0.7.1	保留	上游正式版
+Go	github.com/go-json-experiment/json	v1.27.2	v1.27.2	保留	上游正式版
+Go	github.com/google/go-cmp	v0.7.0	v0.7.0	保留	上游正式版
+Go	github.com/klauspost/compress	v1.21.0	v1.21.0	保留	上游正式版
+Go	github.com/klauspost/cpuid/v2	v2.4.2	v2.4.2	保留	上游正式版
+Go	github.com/mackerelio/go-osstat	v0.2.9	v0.2.9	保留	上游正式版
+Go	github.com/matryer/moq	v0.8.1	v0.8.1	保留	上游正式版
+Go	github.com/Microsoft/go-winio	v0.6.4	v0.6.4	保留	上游正式版
+Go	github.com/peter-evans/patience	v0.3.0	v0.3.0	保留	上游正式版
+Go	github.com/pmezard/go-difflib	v1.0.0	v1.0.0	保留	上游正式版
+Go	github.com/sirupsen/logrus	v1.10.2	v1.10.2	保留	上游正式版
+Go	github.com/yuin/goldmark	v1.8.8	v1.8.8	保留	上游正式版
+Go	github.com/zeebo/assert	v1.3.1	v1.3.1	保留	上游正式版
+Go	github.com/zeebo/xxh3	v1.2.1	v1.2.1	保留	上游正式版
+Go	golang.org/x/mod	v0.44.0	v0.44.0	保留	上游正式版
+Go	golang.org/x/net	v0.65.0	v0.65.0	保留	上游正式版
+Go	golang.org/x/sync	v0.25.0	v0.25.0	保留	上游正式版
+Go	golang.org/x/sys	v0.51.0	v0.51.0	保留	上游正式版
+Go	golang.org/x/telemetry	v0.0.0-20261221175618-fabedb13fb02	v0.0.0-20261221175618-fabedb13fb02	保留	Go 模块代理返回的精确伪版本
+Go	golang.org/x/term	v0.49.0	v0.49.0	保留	上游正式版
+Go	golang.org/x/text	v0.45.0	v0.45.0	保留	上游正式版
+Go	golang.org/x/tools	v0.54.0	v0.54.0	保留	上游正式版
+Go	gotest.tools/v3	v3.5.2	v3.5.2	保留	上游正式版
+原生库与 SDK	liblz4	1.9.4	1.12.0	更新	从 Python sdist 内置的 1.9.4 迁移到独立源码
+原生库与 SDK	libzip	1.12.1	1.12.1	保留	上游正式版
+原生库与 SDK	live2d-cubism-core	06.00.0001	06.00.0001	保留	沿用本地授权 SDK，不随工程分发
+原生库与 SDK	live2d-cubism-web-framework	5-r.6	5-r.6	保留	上游正式版
+原生库与 SDK	live2d-cubism-web-samples	5-r.6	5-r.6	保留	上游正式版
+原生库与 SDK	protobuf-cpp	7.37.1	7.37.1	保留	C++ 版本对应上游标签 v37.1，utf8_range 随源包固定
+Go	protobuf-go	v1.36.12	v1.36.12	保留	上游正式版
+Go	protocompile	v0.14.1	v0.14.1	保留	上游正式版
+Python	beniget	0.5.1	0.5.1	保留	上游正式版
+Python	casadi	3.8.2	3.8.2	保留	上游正式版
+Python	cffi	2.1.1	2.1.1	保留	上游正式版
+Python	contourpy	1.4.0	1.4.0	保留	上游正式版
+Python	cycler	0.12.1	0.12.1	保留	上游正式版
+Python	Cython	3.3.2	3.3.2	保留	上游正式版
+Python	Deprecated	3.0.1	3.0.1	保留	上游正式版
+Python	flit_core	4.2.0	4.2.0	保留	上游正式版
+Python	fonttools	4.69.1	4.69.1	保留	上游正式版
+Python	gast	0.7.0	0.7.0	保留	上游正式版
+Python	kiwisolver	1.5.1	1.5.1	保留	上游正式版
+Python	lz4	4.4.5	4.4.5	保留	同版 Python 绑定重建 cp315 轮，链接 liblz4 1.12.0
+Python	matplotlib	3.11.2	3.11.2	保留	上游正式版
+Python	mcap	1.7.0	1.7.0	保留	上游正式版
+Python	meson-python	0.22.1	0.22.1	保留	上游正式版
+Python	meson	1.13.1	1.13.1	保留	上游正式版
+Python	numpy	2.5.5	2.5.5	保留	上游正式版
+Python	packaging	26.4	26.4	保留	上游正式版
+Python	patchelf	0.19.3.0	0.19.3.0	保留	上游正式版
+Python	pathspec	1.1.1	1.1.1	保留	上游正式版
+Python	pillow	13.0.0	13.0.0	保留	上游正式版
+Python	pkgconfig	1.6.0	1.6.0	保留	上游正式版
+Python	ply	3.11	3.11	保留	上游正式版
+Python	poetry-core	2.5.0	2.5.0	保留	上游正式版
+Python	protobuf	7.37.1	7.37.1	保留	上游正式版
+Python	pybind11	3.1.0	3.1.0	保留	上游正式版
+Python	pycparser	3.12	3.12	保留	上游正式版
+Python	pyparsing	3.3.4	3.3.4	保留	上游正式版
+Python	pyproject-metadata	0.12.1	0.12.1	保留	上游正式版
+Python	python-dateutil	4.0.0	4.0.0	保留	上游正式版
+Python	pythran	0.19.0	0.19.0	保留	上游正式版
+Python	scikit_build_core	1.2.1	1.2.1	保留	上游正式版
+Python	scipy	1.18.1	1.18.1	保留	上游正式版
+Python	setuptools-scm	10.3.4	10.3.4	保留	上游正式版
+Python	setuptools	84.2.1	84.2.1	保留	上游正式版
+Python	tzdata	2026.6	2026.6	保留	上游正式版
+Python	vcs-versioning	2.6.0	2.6.0	保留	上游正式版
+Python	wheel	0.48.0	0.48.0	保留	上游正式版
+Python	wrapt	2.5.2	2.5.2	保留	上游正式版
+Python	zstandard	0.26.0	0.26.0	保留	上游正式版
+原生库与 SDK	qpOASES	century-snapshot	century-snapshot	保留	保留与 ACADO 导出接口配套的工程源码快照
+原生库与 SDK	scipy-openblas-libs	0.3.34.481.8	0.3.34.481.8	保留	源码目标。发行轮内实际组件按原始字节单独登记
+原生库与 SDK	tera-renderer	0.2.1	0.3.0	更新	0.3.0 标签和三个平台的工具摘要。上游 Cargo 版本字段仍为 0.2.1
+原生库与 SDK	@vercel/style-guide	6.0.0	6.0.0	保留	上游正式版
+原生库与 SDK	xz	5.8.5	5.8.5	保留	上游正式版
+原生库与 SDK	@zip.js/zip.js	2.15.0	2.31.0	更新	单独构建并验证 ZIP 读写，不进入网页依赖树
+原生库与 SDK	zlib	1.4	1.4	保留	上游正式版
+原生库与 SDK	zstandard	1.6.0	1.6.0	保留	上游正式版
+原生库与 SDK	abseil-cpp	20250814.1	20260817.0	更新	重新编译 Protobuf 录包编解码器
+GitHub Actions	actions/configure-pages	v6.0.0	v6.0.0	保留	版本标签和提交 45bfe0192ca1faeb007ade9deae92b16b8254a0d 一致
+GitHub Actions	actions/checkout	v7.0.1	v7.0.1	保留	版本标签和提交 3d3c42e5aac5ba805825da76410c181273ba90b1 一致
+GitHub Actions	actions/setup-python	v7.1.0	v7.1.0	保留	版本标签和提交 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 一致
+GitHub Actions	actions/setup-node	v7.2.0	v7.2.0	保留	版本标签和提交 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce 一致
+GitHub Actions	actions/upload-pages-artifact	v5.0.1	v5.0.1	保留	版本标签和提交 184611a949513b20f61dfa428290541c8711cfdf 一致
+GitHub Actions	actions/deploy-pages	v5.0.1	v5.0.1	保留	版本标签和提交 368f82528645a54fb793d4d04e342629a3f51346 一致
+构建镜像	ubuntu:24.04	sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b	sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09	更新	使用 24.04 系列的最新镜像索引

@@ -12,6 +12,7 @@ export function bindChartDownload(button:HTMLElement, filename:string, snapshot:
     observing=true;
   }
   button.onclick=()=>{
+    if (button.matches(':disabled') || !window.centuryAccess.allowed('page')) return;
     const token=generation;
     void trackButtonWork(snapshot().then(svg=>{
       if (svg === undefined) return;

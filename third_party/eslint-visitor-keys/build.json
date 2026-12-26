@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "packages/eslint-visitor-keys",
-  "id": "vendor/eslint-visitor-keys@4.2.1",
+  "id": "vendor/eslint-visitor-keys@5.0.1",
   "sourceDirectory": "eslint-visitor-keys/src",
-  "treeSha256": "791d3eb9371099c98582ffa6294d906a828ace97d13a8342d74080c9ec101fe3"
+  "treeSha256": "e57fa81cb29906967730cfd54e76a8e3adf0eeb4a2a58fca1a2743355f93ce2c"
 }

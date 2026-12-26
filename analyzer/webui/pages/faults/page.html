@@ -17,7 +17,7 @@
     <div class="fault-filter-controls">
       <label>状态 <select id="faultFilter"><option value="all">全部状态</option><option value="abnormal">异常条目</option><option value="info">信息</option><option value="unknown">未知 / 缺失</option><option value="normal">明确正常</option></select></label>
       <label>是否阻断 <select id="faultBlocking"><option value="all">全部</option><option value="yes">是</option><option value="no">否</option><option value="unknown">未知</option></select></label>
-      <input id="faultSearch" type="search" aria-label="搜索诊断" placeholder="搜索组件、字段、故障码或说明"><span id="faultCount"></span>
+      <input id="faultSearch" type="search" aria-label="搜索诊断" placeholder="搜索组件、字段、故障码或说明"><button id="resetFaultFilters" data-help="fault-reset" type="button">清除筛选</button><span id="faultCount"></span>
     </div>
     <div class="fault-export">
       <div class="fault-export-actions">

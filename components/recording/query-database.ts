@@ -1,7 +1,8 @@
+import {compareRecordingRefs} from './time-index';
+import type {MessageRef} from '../contracts/types';
 import {workerAsset} from '../../base/worker-binaries';
 import {tableFromArrays, tableToIPC} from 'apache-arrow';
 import type {DuckDBConnection} from '@duckdb/duckdb-wasm/blocking';
-import type {MessageRef} from '../contracts/types';
 
 declare const __OFFLINE_PRODUCT__: boolean;
 let started: ReturnType<typeof start> | undefined;
@@ -37,25 +38,9 @@ async function query<T>(operation: (db: DuckDBConnection) => T): Promise<T> {
   finally { connection.close(); }
 }
 
-export function orderRecordingRefs(refs: readonly MessageRef[]) {
-  // Failed or empty intake has no SQL rows. Return its file diagnostics even in restricted previews.
-  if (!refs.length) return Promise.resolve<MessageRef[]>([]);
-  return query(connection => {
-    const count = refs.length;
-    const rowId = new Uint32Array(count), stamp = new BigUint64Array(count);
-    const fileId = new Uint32Array(count), chunkId = new Uint32Array(count), entryId = new Uint32Array(count);
-    for (let i=0; i<count; i++) {
-      const ref = refs[i]!;
-      rowId[i]=i; stamp[i]=ref.time; fileId[i]=ref.file; chunkId[i]=ref.chunk; entryId[i]=ref.entry;
-    }
-    connection.insertArrowFromIPCStream(tableToIPC(tableFromArrays({
-      row_id:rowId,stamp,file_id:fileId,chunk_id:chunkId,entry_id:entryId
-    })), {name:'record_refs',create:true});
-    try {
-      const table = connection.query('SELECT row_id FROM record_refs ORDER BY stamp,file_id,chunk_id,entry_id,row_id');
-      return Array.from(table.getChildAt(0)!.toArray(), (i: number) => refs[i]!);
-    } finally { connection.query('DROP TABLE record_refs'); }
-  });
+/** Stable BigInt ordering, retaining scan order for exact physical ties. */
+export async function orderRecordingRefs(refs: readonly MessageRef[]) {
+  return [...refs].sort(compareRecordingRefs);
 }
 
 export interface PixelSamples { y:Float64Array; column:Int32Array; run:Uint32Array; }
@@ -64,17 +49,10 @@ export interface PixelSamples { y:Float64Array; column:Int32Array; run:Uint32Arr
 export function m4Rows(input: PixelSamples) {
   if (input.y.length !== input.column.length || input.y.length !== input.run.length) throw Error('Invalid sample columns');
   const {y,run,column} = input;
-  const bucket = new Uint32Array(y.length);
-  let ordered = true, last = 0;
-  for (let i=1; i<y.length; i++) {
-    if (run[i]<run[i-1] || (run[i]===run[i-1] && column[i]<column[i-1])) {
-      ordered=false;
-      break;
-    }
-    if (run[i]!==run[i-1] || column[i]!==column[i-1]) last++;
-    bucket[i]=last;
-  }
-  if (ordered && y.length) return orderedExtrema(bucket,y,last+1);
+  // Each ordered bucket occupies a contiguous interval. Track four source indices
+  // directly and avoid copying each chart into an Arrow table.
+  const ordered = orderedExtrema(run,column,y);
+  if (ordered) return Promise.resolve(ordered);
   return query(connection => {
     connection.insertArrowFromIPCStream(tableToIPC(tableFromArrays({
       idx:Uint32Array.from(input.y,(_,i) => i), y:input.y, col:input.column, segment:input.run,
@@ -94,35 +72,29 @@ export function m4Rows(input: PixelSamples) {
   });
 }
 
-// Ordered runs contain contiguous buckets. DuckDB computes the extrema,
-// then one linear pass resolves ties to the earliest original row. No SQL
-// unnest, hash distinct or global row sort is necessary for this common case.
-function orderedExtrema(bucket: Uint32Array, y: Float64Array, groups: number) {
-  return query(connection => {
-    connection.insertArrowFromIPCStream(tableToIPC(tableFromArrays({bucket,y})),
-      {name:'plot_samples',create:true});
-    try {
-      const table=connection.query('SELECT bucket, min(y), max(y) FROM plot_samples GROUP BY bucket ORDER BY bucket');
-      const low=table.getChildAt(1)!.toArray(), high=table.getChildAt(2)!.toArray();
-      const selected=new Uint32Array(Math.min(4*groups,y.length));
-      let count=0;
-      for (let i=0; i<y.length;) {
-        const start=i, group=bucket[i];
-        let min=-1, max=-1;
-        while (i<y.length && bucket[i]===group) {
-          if (min<0 && (y[i]===low[group] || Object.is(y[i],low[group]))) min=i;
-          if (max<0 && (y[i]===high[group] || Object.is(y[i],high[group]))) max=i;
-          i++;
-        }
-        selected[count++]=start;
-        const first=Math.min(min,max), second=Math.max(min,max);
-        if (first>start && first<i-1) selected[count++]=first;
-        if (second!==first && second>start && second<i-1) selected[count++]=second;
-        if (i-1>start) selected[count++]=i-1;
-      }
-      return selected.slice(0,count);
-    } finally { connection.query('DROP TABLE plot_samples'); }
-  });
+function orderedExtrema(run: Uint32Array, column:Int32Array, y: Float64Array) {
+  const rows=new Uint32Array(y.length);
+  let count=0;
+  for (let start=0; start<y.length;) {
+    let end=start+1, low=start, high=start;
+    while (end<y.length && run[end]===run[start] && column[end]===column[start]) {
+      const value=y[end]!;
+      // DuckDB orders NaN after all numeric values. Equal extrema keep the first row.
+      if (value<y[low]! || (Number.isNaN(y[low]) && !Number.isNaN(value))) low=end;
+      if (value>y[high]! || (!Number.isNaN(y[high]) && Number.isNaN(value))) high=end;
+      ++end;
+    }
+    if (end<y.length && (run[end]!<run[start]! || (run[end]===run[start] && column[end]!<column[start]!))) {
+      return undefined;
+    }
+    rows[count++]=start;
+    const a=Math.min(low,high), b=Math.max(low,high);
+    if (a>start && a<end-1) rows[count++]=a;
+    if (b!==a && b>start && b<end-1) rows[count++]=b;
+    if (end>start+1) rows[count++]=end-1;
+    start=end;
+  }
+  return rows.slice(0,count);
 }
 
 type Column = Float64Array | Uint32Array | string[];

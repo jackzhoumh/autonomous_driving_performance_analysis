@@ -9,8 +9,8 @@
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
-| Shipped in offline HTML | yes |
-| Security Critical | yes (shipped code, conservatively classified) |
+| Shipped in offline HTML | no |
+| Security Critical | no (not shipped; supply chain reviewed separately) |
 | Source provenance | upstream |
 | Local Modifications | See upstream snapshot and any patches/ directory |
 

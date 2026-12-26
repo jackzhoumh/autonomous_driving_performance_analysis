@@ -1,0 +1,14 @@
+{
+  "name": "event-target-shim",
+  "version": "6.0.2",
+  "kind": "upstream",
+  "origin": "https://github.com/mysticatea/event-target-shim",
+  "revision": "1347327619a274730db419a5743a6b7f5c6b08bd",
+  "distributions": [
+    "event-target-shim/distfiles/event-target-shim-6.0.2.tgz"
+  ],
+  "archiveSha256": "d1f6a2e96564cc3f989194dddef9dd397bcc5ac144ccf3503730a01c0f98c4ee",
+  "archiveUrl": "https://codeload.github.com/mysticatea/event-target-shim/tar.gz/1347327619a274730db419a5743a6b7f5c6b08bd",
+  "localArchive": "event-target-shim/source.tar.gz",
+  "revisionEvidence": "upstream v6.0.2"
+}

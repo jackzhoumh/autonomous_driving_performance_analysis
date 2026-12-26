@@ -1,13 +1,14 @@
 {
   "name": "type-check",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "kind": "upstream",
-  "origin": "git://github.com/gkz/type-check.git",
-  "revision": "0ab04e7a660485d0cc3aa87e95f2f9a6464cf8e6",
+  "origin": "https://github.com/gkz/type-check",
+  "revision": "4bc2a0e02e3201b831a6e09182bbc6ec42014b86",
   "distributions": [
-    "type-check/distfiles/type-check-0.3.2.tgz"
+    "type-check/distfiles/type-check-0.4.0.tgz"
   ],
-  "archiveSha256": "c024f177b2cfa8b3cef95ad0f93f1aed7c18faf7fe29cf0cd5eb3fccb463d665",
-  "archiveUrl": "https://codeload.github.com/gkz/type-check/tar.gz/0ab04e7a660485d0cc3aa87e95f2f9a6464cf8e6",
-  "localArchive": "type-check/source.tar.gz"
+  "archiveSha256": "34073af49cd58e4d3fad720abd05065db81be72ba3502b40899da1ab96b81fa8",
+  "archiveUrl": "https://codeload.github.com/gkz/type-check/tar.gz/4bc2a0e02e3201b831a6e09182bbc6ec42014b86",
+  "localArchive": "type-check/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

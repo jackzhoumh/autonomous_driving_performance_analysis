@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/overflow",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "upstream",
   "origin": "https://github.com/react-component/overflow",
-  "revision": "3636d9e68493d6937e050363e5e24d9d380d3acd",
+  "revision": "3348dfe704f079f80d3f9bce9e716a9145fb8ed1",
   "distributions": [
-    "rc-component-overflow/distfiles/overflow-1.0.1.tgz"
+    "rc-component-overflow/distfiles/overflow-1.0.2.tgz"
   ],
-  "archiveSha256": "0f3285eb5c53006da1de1358b1c3557f95bf5a53f0776361b81c2a29cf7106e6",
-  "archiveUrl": "https://codeload.github.com/react-component/overflow/tar.gz/3636d9e68493d6937e050363e5e24d9d380d3acd",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "rc-component-overflow/react-component-overflow-3636d9e68493d6937e050363e5e24d9d380d3acd.tar.gz",
+  "archiveSha256": "05155fc36166bb15237969c6bdf6486410c064a34925337ad6cde6e9dea26994",
+  "archiveUrl": "https://codeload.github.com/react-component/overflow/tar.gz/3348dfe704f079f80d3f9bce9e716a9145fb8ed1",
+  "localArchive": "rc-component-overflow/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

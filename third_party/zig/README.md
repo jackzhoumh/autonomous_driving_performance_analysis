@@ -1,11 +1,11 @@
-# zig 0.15.2
+# zig 0.17.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | zig |
-| Version | 0.15.2 |
-| URL | https://github.com/ziglang/zig |
-| Revision | e4cbd752c8c05f131051f8c873cff7823177d7d3 |
+| Version | 0.17.1 |
+| URL | https://ziglang.org/download/ |
+| Revision | 0.17.1 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT and bundled notices |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,10 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- toolchain/zig@0.15.2
-npm run review -- --target toolchain/zig@0.15.2
+npm run build:target -- toolchain/zig@0.17.1
+npm run review -- --target toolchain/zig@0.17.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
 
-Platform verification uses the official SDKs listed in source.json. Building the compiler from source uses CMake and matching LLVM, Clang and LLD 20.x development libraries. [Upstream instructions](src/README.md#building-from-source).
+Use the official source and native SDKs from the Zig download index. See src/README.md for compiler build requirements.

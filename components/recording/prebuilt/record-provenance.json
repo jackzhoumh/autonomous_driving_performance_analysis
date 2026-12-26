@@ -1,13 +1,15 @@
 {
   "versions": {
-    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.0-git (777e6e5db7b4990bcaeb1b9998ed642cc84e6629)"
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.5 (8a4769663e53a3b44b1da03809cb079b45e032a4)"
   },
   "inputs": {
-    "bridge": "472a9790143f8fb465884838bc54ed730d9ca3ede516caf787af99dbc5cc35d9",
-    "protobuf": "3.21.12"
+    "bridge": "ad6a45ddad8cdc4e758be97a2bd3bbc56211526702da1611bd1e3119b1713c04",
+    "cmake": "4d4c36ade99998664b7dfbe0b7df1bb40424058a0de9594c78ef46ae60ecfc1e",
+    "protobuf": "7.37.1",
+    "abseil": "2065f4ded0558c6f89fee67c8e5228feb4eb960e"
   },
   "hashes": {
-    "record_codec.mjs": "a3de0998ee31072d47f430c27af576bf1d0f44c02b87789e071a042b5d9e3a40",
-    "record_codec.wasm": "ac72dce12b216d2014f73310eaa643494e6d20bbb288e75bca67311ebe36ca5c"
+    "record_codec.mjs": "02705bfa3b97b3ddf6c54731feacbc422fa531251b19067bd3acb97d2d3883d8",
+    "record_codec.wasm": "823f6b9018b80dd57480a6de36383f78a32597ea8c9d1423b8b63c8be5800e3d"
   }
 }

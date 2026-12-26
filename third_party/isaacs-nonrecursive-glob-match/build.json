@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/isaacs-nonrecursive-glob-match@1.1.0",
+  "id": "vendor/isaacs-nonrecursive-glob-match@1.1.13",
   "sourceDirectory": "isaacs-nonrecursive-glob-match/src",
-  "treeSha256": "8379b1840592ac158752b649b09ad839d0ae4cad6b85f2d44505ea4ee91ece20"
+  "treeSha256": "0efbed707c046ac663ad77c48506cb8f32634a3ec36fe9ea4a12fee1ac74a66d"
 }

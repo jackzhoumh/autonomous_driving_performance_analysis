@@ -1,4 +1,5 @@
 import {CloseCircleOutlined, DashboardOutlined, DownOutlined, FolderOpenOutlined, QuestionCircleOutlined, MoonOutlined, SettingOutlined, SunOutlined, SwapOutlined} from '@ant-design/icons';
+import {LayoutMenu} from './workbench';
 import {Alert, Button, Checkbox, Divider, Popover, Select, Space} from 'antd';
 import {useEffect, useRef, useState} from 'react';
 import {createPortal, flushSync} from 'react-dom';
@@ -100,10 +101,11 @@ export function createWorkspaceHeader(host: HTMLElement, dropzoneHost: HTMLEleme
           <Space wrap size={8} className="workspace-actions">
             <RecordingPickers dropzoneHost={dropzoneHost} pick={actions.pick} busy={busy} loaded={loaded}/>
             <Button id="openConversion" icon={<SwapOutlined aria-hidden/>} onClick={actions.convert}>{t('数据转换')}</Button>
-            <Button id="settings" icon={<SettingOutlined aria-hidden/>} onClick={actions.settings}>{t('设置')}</Button>
+            <LayoutMenu/>
+            <Button id="settings" disabled={busy} icon={<SettingOutlined aria-hidden/>} onClick={actions.settings}>{t('设置')}</Button>
             <Button data-guide-open="workspace" icon={<QuestionCircleOutlined aria-hidden/>}>{t('帮助')}</Button>
             <Button id="close" className="workspace-close-btn" icon={<CloseCircleOutlined aria-hidden/>}
-                onClick={actions.close}>{t('关闭数据集')}</Button>
+                disabled={!loaded && !busy} onClick={actions.close}>{t('关闭数据集')}</Button>
           </Space>
           <Divider orientation="vertical" className="workspace-divider"/>
           <Space size={8} className="workspace-preferences">

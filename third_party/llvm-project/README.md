@@ -1,11 +1,11 @@
-# llvm-project 84ba7b37f02df5a5567e31a1bcfa0f607e578f12
+# llvm-project 57e4f60633e86b57c995d8415ee79b26f9f30c7c
 
 | Item | Recorded value |
 | --- | --- |
 | Name | llvm-project |
-| Version | 84ba7b37f02df5a5567e31a1bcfa0f607e578f12 |
-| URL | https://codeload.github.com/llvm/llvm-project/tar.gz/84ba7b37f02df5a5567e31a1bcfa0f607e578f12 |
-| Revision | 84ba7b37f02df5a5567e31a1bcfa0f607e578f12 |
+| Version | 57e4f60633e86b57c995d8415ee79b26f9f30c7c |
+| URL | https://codeload.github.com/llvm/llvm-project/tar.gz/57e4f60633e86b57c995d8415ee79b26f9f30c7c |
+| Revision | 57e4f60633e86b57c995d8415ee79b26f9f30c7c |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- toolchain/llvm-project@84ba7b37f02df5a5567e31a1bcfa0f607e578f12
-npm run review -- --target toolchain/llvm-project@84ba7b37f02df5a5567e31a1bcfa0f607e578f12
+npm run build:target -- toolchain/llvm-project@57e4f60633e86b57c995d8415ee79b26f9f30c7c
+npm run review -- --target toolchain/llvm-project@57e4f60633e86b57c995d8415ee79b26f9f30c7c
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

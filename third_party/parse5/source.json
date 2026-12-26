@@ -1,18 +1,17 @@
 {
   "name": "parse5",
-  "version": "7.3.0",
+  "version": "8.1.1",
   "kind": "upstream",
-  "origin": "git://github.com/inikulin/parse5.git",
-  "revision": "d34155ca54783a382f6b5ecc1803c770553c19e6",
+  "origin": "https://github.com/inikulin/parse5",
+  "revision": "8eea616557e806822fea140df955f269fb0c51a1",
   "distributions": [
-    "parse5/distfiles/parse5-7.3.0.tgz"
+    "parse5/distfiles/parse5-8.1.1.tgz"
   ],
-  "archiveSha256": "a5056ba9f06675d4c0a681d4e3971d2ecea0a7cb21cfeba1721fb04a3e548695",
-  "archiveUrl": "https://codeload.github.com/inikulin/parse5/tar.gz/d34155ca54783a382f6b5ecc1803c770553c19e6",
-  "submodules": [
-    "submodule.html5lib-tests-fork.path test/data/html5lib-tests-fork",
-    "submodule.html5lib-tests.path test/data/html5lib-tests"
-  ],
+  "archiveSha256": "fdc53f5648a87a489a2e65f6988157e8c944b253c2be014527ab2a2255dcaabf",
+  "archiveUrl": "https://codeload.github.com/inikulin/parse5/tar.gz/8eea616557e806822fea140df955f269fb0c51a1",
+  "localArchive": "parse5/source.tar.gz",
+  "revisionEvidence": "release tag or source tree matching the published package",
+  "subdirectory": "packages/parse5",
   "submoduleSources": {
     "test/data/html5lib-tests": {
       "url": "https://github.com/html5lib/html5lib-tests.git",
@@ -29,5 +28,8 @@
       "localArchive": "parse5/submodule-test-data-html5lib-tests-fork.tar.gz"
     }
   },
-  "localArchive": "parse5/source.tar.gz"
+  "submodules": [
+    "submodule.html5lib-tests-fork.path test/data/html5lib-tests-fork",
+    "submodule.html5lib-tests.path test/data/html5lib-tests"
+  ]
 }

@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/notification",
-  "version": "2.1.1",
+  "version": "2.2.1",
   "kind": "upstream",
   "origin": "https://github.com/react-component/notification",
-  "revision": "cea66a122c369b701c0c3d59f8ea329ca3be2220",
+  "revision": "132e17b75d88d6d7b3b5936d15cd30c17b56c9e7",
   "distributions": [
-    "rc-component-notification/distfiles/notification-2.1.1.tgz"
+    "rc-component-notification/distfiles/notification-2.2.1.tgz"
   ],
-  "archiveSha256": "f97b61aaa57b351b48f72f184d925cf52be2467d75b9ab0da064ebc93a95c3f9",
-  "archiveUrl": "https://codeload.github.com/react-component/notification/tar.gz/cea66a122c369b701c0c3d59f8ea329ca3be2220",
-  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
-  "localArchive": "rc-component-notification/react-component-notification-cea66a122c369b701c0c3d59f8ea329ca3be2220.tar.gz",
+  "archiveSha256": "bdd24eea37bf29d5c59d5b93564429b092bbea8d14c02153aef1fb99d6a06b91",
+  "archiveUrl": "https://codeload.github.com/react-component/notification/tar.gz/132e17b75d88d6d7b3b5936d15cd30c17b56c9e7",
+  "localArchive": "rc-component-notification/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

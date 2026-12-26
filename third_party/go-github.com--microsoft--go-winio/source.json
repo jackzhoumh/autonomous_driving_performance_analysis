@@ -1,13 +1,14 @@
 {
   "name": "github.com/Microsoft/go-winio",
-  "version": "v0.6.2",
+  "version": "v0.6.4",
   "kind": "upstream",
-  "origin": "https://pkg.go.dev/github.com/Microsoft/go-winio@v0.6.2",
-  "revision": "v0.6.2",
+  "origin": "https://pkg.go.dev/github.com/Microsoft/go-winio@v0.6.4",
+  "revision": "v0.6.4",
   "goModule": "github.com/Microsoft/go-winio",
-  "goSum": "h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=",
-  "goModSum": "h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=",
-  "archiveSha256": "cd007bdb877a578efde2780bf5dd2f57dd557b5b08c3614597b820d0369ebb0f",
+  "goSum": "h1:kJF2pamtYCWXf0xAT8sAkwKC0pMl2HYBrRPHAqyUc+g=",
+  "goModSum": "h1:1xl5JXG4ze/m74GH6Dc4Mwxfc3VL5siRVQjIAlHH07U=",
+  "archiveSha256": "0bb0285b68150970584752c9792137af693579c51ae5ff9c082d031f5b9cfdf1",
   "distributions": [],
-  "localArchive": "go-github.com--microsoft--go-winio/v0.6.2.zip"
+  "localArchive": "go-github.com--microsoft--go-winio/v0.6.4.zip",
+  "archiveUrl": "https://proxy.golang.org/github.com/!microsoft/go-winio/@v/v0.6.4.zip"
 }

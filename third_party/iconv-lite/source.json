@@ -1,15 +1,14 @@
 {
   "name": "iconv-lite",
-  "version": "0.6.3",
+  "version": "0.7.3",
   "kind": "upstream",
-  "origin": "https://github.com/ashtuchkin/iconv-lite",
-  "revision": "d13de386c07a1574425811f8f219c181c633e88d",
+  "origin": "https://github.com/pillarjs/iconv-lite",
+  "revision": "43694e28291d3b0cb3a452c77be40c4fd3a4bd85",
   "distributions": [
-    "iconv-lite/distfiles/iconv-lite-0.6.3.tgz"
+    "iconv-lite/distfiles/iconv-lite-0.7.3.tgz"
   ],
-  "archiveSha256": "40105aead7ae4302682e9c35b96f58a36cc2b03c772bc1aed2732ca1e482c756",
-  "archiveUrl": "https://codeload.github.com/ashtuchkin/iconv-lite/tar.gz/d13de386c07a1574425811f8f219c181c633e88d",
-  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
-  "localArchive": "iconv-lite/ashtuchkin-iconv-lite-d13de386c07a1574425811f8f219c181c633e88d.tar.gz",
+  "archiveSha256": "2907dbcb0bec2dba5b782ee9034c16e69b4260ebed8cd4880c6488b3b0ac968d",
+  "archiveUrl": "https://codeload.github.com/pillarjs/iconv-lite/tar.gz/43694e28291d3b0cb3a452c77be40c4fd3a4bd85",
+  "localArchive": "iconv-lite/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

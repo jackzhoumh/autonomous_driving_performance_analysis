@@ -1,11 +1,11 @@
-# acados 0.6.1
+# acados 0.6.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | acados |
-| Version | 0.6.1 |
+| Version | 0.6.2 |
 | URL | https://github.com/acados/acados |
-| Revision | de42a54bf31d95bcea907ebc280b6ec678c7bd36 |
+| Revision | 87c18f18fbcbf86527eb264de4898fb735f7929b |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/acados@0.6.1
-npm run review -- --target vendor/acados@0.6.1
+npm run build:target -- vendor/acados@0.6.2
+npm run review -- --target vendor/acados@0.6.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

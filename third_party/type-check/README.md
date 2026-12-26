@@ -1,11 +1,11 @@
-# type-check 0.3.2
+# type-check 0.4.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | type-check |
-| Version | 0.3.2 |
-| URL | git://github.com/gkz/type-check.git |
-| Revision | 0ab04e7a660485d0cc3aa87e95f2f9a6464cf8e6 |
+| Version | 0.4.0 |
+| URL | https://github.com/gkz/type-check |
+| Revision | 4bc2a0e02e3201b831a6e09182bbc6ec42014b86 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/type-check@0.3.2
-npm run review -- --target vendor/type-check@0.3.2
+npm run build:target -- vendor/type-check@0.4.0
+npm run review -- --target vendor/type-check@0.4.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

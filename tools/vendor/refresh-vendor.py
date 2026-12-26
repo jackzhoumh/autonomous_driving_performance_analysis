@@ -74,6 +74,8 @@ def restore_model_tools():
 
 
 def restore_wheels(manifest):
+    pip = json.loads((VENDOR / "pip/source.json").read_text())
+    archive(VENDOR / pip["distributions"][0], pip["wheelUrl"], "sha256", bytes.fromhex(pip["wheelSha256"]))
     wheels = {p["file"]: p for group in [manifest["wheels"], *manifest["platforms"].values()] for p in group}
     local = next(p for p in wheels.values() if p["name"] == "cyber-record")
     for pkg in wheels.values():

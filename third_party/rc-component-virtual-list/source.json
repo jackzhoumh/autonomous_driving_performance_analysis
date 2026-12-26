@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/virtual-list",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "kind": "upstream",
   "origin": "https://github.com/react-component/virtual-list",
-  "revision": "91057da94766140834f0f2d5fab85c2d56e670cf",
+  "revision": "4a589293dbf85505014738c923e8a09327305a14",
   "distributions": [
-    "rc-component-virtual-list/distfiles/virtual-list-1.6.0.tgz"
+    "rc-component-virtual-list/distfiles/virtual-list-1.6.1.tgz"
   ],
-  "archiveSha256": "755a0c7438d9a96e01b65a25e48b85ddc17418d6252aecbadd6942f2fec4ab24",
-  "archiveUrl": "https://codeload.github.com/react-component/virtual-list/tar.gz/91057da94766140834f0f2d5fab85c2d56e670cf",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "rc-component-virtual-list/react-component-virtual-list-91057da94766140834f0f2d5fab85c2d56e670cf.tar.gz",
+  "archiveSha256": "d9bc4deb928ef8c3a5b6c2a99ca93fe03047b614c0ec2eafa4aa3e91036c56f5",
+  "archiveUrl": "https://codeload.github.com/react-component/virtual-list/tar.gz/4a589293dbf85505014738c923e8a09327305a14",
+  "localArchive": "rc-component-virtual-list/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

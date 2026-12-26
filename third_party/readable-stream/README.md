@@ -1,11 +1,11 @@
-# readable-stream 3.6.2
+# readable-stream 4.8.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | readable-stream |
-| Version | 3.6.2 |
-| URL | git://github.com/nodejs/readable-stream.git |
-| Revision | 6c32003bd8607da54f8ca1b096c4411778b060bc |
+| Version | 4.8.0 |
+| URL | https://github.com/nodejs/readable-stream |
+| Revision | ffeeda66ce1c154ab43ada0f74e7110896a5d9dc |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/readable-stream@3.6.2
-npm run review -- --target vendor/readable-stream@3.6.2
+npm run build:target -- vendor/readable-stream@4.8.0
+npm run review -- --target vendor/readable-stream@4.8.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

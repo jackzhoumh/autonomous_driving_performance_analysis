@@ -1,6 +1,6 @@
 {
   "builder": "go-module",
-  "id": "vendor/go-github.com--klauspost--cpuid--v2@v2.2.10",
+  "id": "vendor/go-github.com--klauspost--cpuid--v2@v2.4.2",
   "sourceDirectory": "go-github.com--klauspost--cpuid--v2/src",
-  "treeSha256": "a074d97c5c9c7fd6de1a21705696ca616150cf889d568540db36b3123504f16c"
+  "treeSha256": "7d5ee30fae77ec63fe7fdb91143c1a0460faf51b8f7d3ef98cf4c126b953e420"
 }

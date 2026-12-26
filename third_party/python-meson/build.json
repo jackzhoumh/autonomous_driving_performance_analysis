@@ -1,6 +1,6 @@
 {
   "builder": "python-wheel",
-  "id": "vendor/python-meson@1.12.1",
+  "id": "vendor/python-meson@1.13.1",
   "sourceDirectory": "python-meson/src",
-  "treeSha256": "d0007aff592778f7d2bdf61d8596bb767fa38817ccf70756b63bf2016d323ca7"
+  "treeSha256": "6dba9afe5e84231e5aa0fd452091fa26a4aa324f8807ddda09133609292b7aeb"
 }

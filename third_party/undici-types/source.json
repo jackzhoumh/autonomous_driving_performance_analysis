@@ -1,18 +1,16 @@
 {
   "name": "undici-types",
-  "version": "8.9.0",
+  "version": "8.14.1",
   "kind": "upstream",
-  "origin": "git+https://github.com/nodejs/undici.git",
-  "revision": "21a8e1ed1843e74c3004a2926c12bb0ceaca6b71",
+  "origin": "https://github.com/nodejs/undici",
+  "revision": "25e65a1af44afaa2e1d4c616a5f66b0ed758145f",
   "distributions": [
-    "undici-types/distfiles/undici-types-8.9.0.tgz"
+    "undici-types/distfiles/undici-types-8.14.1.tgz"
   ],
-  "archiveSha256": "42899970f0125dca6bbab5036de91d59ce775bcbb59aba6164f06cec3137b4e0",
-  "archiveUrl": "https://codeload.github.com/nodejs/undici/tar.gz/21a8e1ed1843e74c3004a2926c12bb0ceaca6b71",
-  "submodules": [
-    "submodule.test/web-platform-tests/wpt.path test/web-platform-tests/wpt",
-    "submodule.test/fixtures/cache-tests.path test/fixtures/cache-tests"
-  ],
+  "archiveSha256": "aca39d2f6182b92126ca4367aa8e24b79a076c2b4fdd5c36c21495cb5a5bb50e",
+  "archiveUrl": "https://codeload.github.com/nodejs/undici/tar.gz/25e65a1af44afaa2e1d4c616a5f66b0ed758145f",
+  "localArchive": "undici-types/source.tar.gz",
+  "revisionEvidence": "publisher gitHead",
   "submoduleSources": {
     "test/fixtures/cache-tests": {
       "url": "https://github.com/http-tests/cache-tests",
@@ -23,12 +21,11 @@
     },
     "test/web-platform-tests/wpt": {
       "url": "https://github.com/web-platform-tests/wpt.git",
-      "revision": "203f5335c8f9a36f9dd1d87c95fc920866edcd47",
-      "archiveUrl": "https://codeload.github.com/web-platform-tests/wpt/tar.gz/203f5335c8f9a36f9dd1d87c95fc920866edcd47",
-      "sha256": "6ec8b68cce93c91a23685d585472e02102e69933ac2a9aa13f0ce92b0ec43cf0",
+      "revision": "250a471e25c3d6f977f6117d65f1852216118e63",
+      "archiveUrl": "https://codeload.github.com/web-platform-tests/wpt/tar.gz/250a471e25c3d6f977f6117d65f1852216118e63",
+      "sha256": "b43374e69838f6c708d4ac302ce4f5f4d0a9d0e64ac3681ba80d419f7248f2e2",
       "localArchive": "undici-types/submodule-test-web-platform-tests-wpt.tar.gz",
       "downloadOnly": true
     }
-  },
-  "localArchive": "undici-types/source.tar.gz"
+  }
 }

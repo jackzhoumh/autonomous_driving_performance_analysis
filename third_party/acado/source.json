@@ -6,5 +6,11 @@
   "revision": "b8e586639fc714bf3263152637da3b0efce23a32",
   "distributions": [],
   "localArchive": "acado/source.tar.gz",
-  "archiveSha256": "ce98e072a60e5a61e3ebf86b9c6abc770d93d32d429df53aefdac9b47cb02104"
+  "archiveSha256": "ce98e072a60e5a61e3ebf86b9c6abc770d93d32d429df53aefdac9b47cb02104",
+  "buildPatches": [
+    {
+      "file": "patches/cmake-4.patch",
+      "sha256": "0e0e456815a9d2774d301fcc4bbdb63890c29ca9eee46982dd1393d3bbf46ee8"
+    }
+  ]
 }

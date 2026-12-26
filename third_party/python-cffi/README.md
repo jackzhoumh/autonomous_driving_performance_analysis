@@ -1,9 +1,9 @@
-# cffi 1.17.1
+# cffi 2.1.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | cffi |
-| Version | 1.17.1 |
+| Version | 2.1.1 |
 | URL | https://cffi.readthedocs.io/en/latest/whatsnew.html, https://groups.google.com/forum/#!forum/python-cffi, http://cffi.readthedocs.org/, https://github.com/python-cffi/cffi/releases, http://cffi.readthedocs.org, https://github.com/python-cffi/cffi/issues, https://github.com/python-cffi/cffi |
 | Revision | See the source archive digest in source.json |
 | Update Mechanism | Explicit maintainer refresh and independent review |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/python-cffi@1.17.1
-npm run review -- --target vendor/python-cffi@1.17.1
+npm run build:target -- vendor/python-cffi@2.1.1
+npm run review -- --target vendor/python-cffi@2.1.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

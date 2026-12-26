@@ -1,11 +1,11 @@
-# class-validator 0.14.3
+# class-validator 0.15.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | class-validator |
-| Version | 0.14.3 |
-| URL | git+https://github.com/typestack/class-validator.git |
-| Revision | a9b56023f2d8ecafa725954a6d39a2bdc4342afe |
+| Version | 0.15.1 |
+| URL | https://github.com/typestack/class-validator |
+| Revision | 2e1a5c27dbd65b80e27fe96b49bd6e6641fa3603 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/class-validator@0.14.3
-npm run review -- --target vendor/class-validator@0.14.3
+npm run build:target -- vendor/class-validator@0.15.1
+npm run review -- --target vendor/class-validator@0.15.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

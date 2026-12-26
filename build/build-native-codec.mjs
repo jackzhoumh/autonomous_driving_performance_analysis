@@ -60,13 +60,13 @@ try {
     versions.emcc = wasmCompilerVersion(emcc);
     if (name==='zip') {
       const zlib = path.join(work,'zlib-install'), libzip = path.join(work,'zip-install');
-      await cmake('zlib',src('zlib'),['-DCMAKE_INSTALL_PREFIX='+zlib,'-DZLIB_BUILD_EXAMPLES=OFF'],'install');
+      await cmake('zlib',src('zlib'),['-DCMAKE_INSTALL_PREFIX='+zlib,'-DZLIB_BUILD_TESTING=OFF','-DZLIB_BUILD_SHARED=OFF'],'install');
       await cmake('zip',src('libzip'),['-DCMAKE_INSTALL_PREFIX='+libzip,'-DBUILD_SHARED_LIBS=OFF',
         ...['BUILD_TOOLS','BUILD_EXAMPLES','BUILD_DOC','BUILD_REGRESS','ENABLE_BZIP2','ENABLE_LZMA','ENABLE_ZSTD',
           'ENABLE_OPENSSL','ENABLE_GNUTLS','ENABLE_MBEDTLS'].map(key=>'-D'+key+'=OFF'),
         '-DZLIB_LIBRARY='+path.join(zlib,'lib/libz.a'),'-DZLIB_INCLUDE_DIR='+path.join(zlib,'include')],'install');
       const bridge=path.join(root,'components/conversion/native/zip_bridge.c');
-      inputs.bridge=await hash(bridge);inputs.libzip='1.12.1';inputs.zlib='1.3.1';
+      inputs.bridge=await hash(bridge);inputs.libzip='1.12.1';inputs.zlib='1.4';
       run(emcc,[bridge,'-I'+path.join(libzip,'include'),path.join(libzip,'lib/libzip.a'),path.join(zlib,'lib/libz.a'),
         '-Wl,--wrap=zip_secure_random',...options,'-sASYNCIFY=1','-sINCOMING_MODULE_JS_API=wasmBinary,printErr',
         '-sEXPORTED_RUNTIME_METHODS=ccall','-sEXPORTED_FUNCTIONS=_adpa_zip_open,_adpa_zip_add,_zip_close,_zip_discard,_zip_strerror',
@@ -76,15 +76,16 @@ try {
       const pb=src('protobuf-cpp');
       const sourceMaps = [root, work].map(directory => '-ffile-prefix-map=' + portablePath(directory) + '=.');
       const cxxFlags = sourceMaps.map(flag => JSON.stringify(flag)).join(' ');
-      const lib=await cmake('protobuf',pb,['-Dprotobuf_BUILD_TESTS=OFF','-Dprotobuf_BUILD_PROTOC_BINARIES=OFF',
-        '-Dprotobuf_BUILD_SHARED_LIBS=OFF','-Dprotobuf_WITH_ZLIB=OFF','-DCMAKE_CXX_FLAGS='+cxxFlags],'libprotobuf');
       const bridge=path.join(root,'components/recording/native/cyber/record_codec.cc');
-      inputs.bridge=await hash(bridge);inputs.protobuf='3.21.12';
-      run(exe('em++'),['-std=c++17',...sourceMaps,portablePath(bridge),'-I'+portablePath(path.join(pb,'src')),path.join(lib,'libprotobuf.a'),...options,
-        '-sINCOMING_MODULE_JS_API=wasmBinary,print,printErr','-sEXPORTED_RUNTIME_METHODS=ccall,HEAPU8,HEAPU32',
-        '-sEXPORTED_FUNCTIONS=_malloc,_free,_adpa_zstd_frame,_adpa_read_chunk,_adpa_spans,_adpa_begin_chunk,_adpa_add_message,_adpa_chunk_bytes,_adpa_chunk_size,_adpa_schema,_adpa_free_schema,_adpa_validate',
-        '-o','record_codec.mjs']);
+      const descriptor = JSON.parse(await fs.readFile(path.join(sourceDirectory('protobuf-cpp'),'source.json'),'utf8'));
+      inputs.bridge=await hash(bridge);
+      inputs.cmake=await hash(path.join(path.dirname(bridge),'CMakeLists.txt'));
+      inputs.protobuf=descriptor.version;
+      inputs.abseil=descriptor.submoduleSources['third_party/abseil-cpp'].revision;
+      const build = await cmake('protobuf',path.dirname(bridge),['-DPROTOBUF_ROOT='+pb,
+        '-DCMAKE_CXX_FLAGS='+cxxFlags,'-DCMAKE_C_FLAGS='+cxxFlags], 'record_codec');
       files=['record_codec.mjs','record_codec.wasm'];
+      for (const file of files) await fs.copyFile(path.join(build,file),path.join(work,file));
     }
   }
   const buildPaths = new Set([root, work, portablePath(root), portablePath(work)]);

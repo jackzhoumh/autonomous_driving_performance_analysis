@@ -36,7 +36,7 @@ export type ProjectProtoInput = { name: string } & (
 export type SchemaSource = 'recorded' | 'combined' | 'project';
 export interface SchemaInfo { source?: SchemaSource; added?: number; notes: UiMessage[]; }
 export interface Channel { id: string; topic: string; type: string; schemaId: string; encoding: string; fields?: string[]; error?: string; schema?: SchemaInfo; definitionTopic?: string; }
-export interface ProjectProtoReport { name: string; files: number; issues: UiMessage[]; }
+export interface ProjectProtoReport { directoryVersion?:string; name: string; files: number; issues: UiMessage[]; }
 export interface MessageRef { file: number; channel: string; chunk: number; entry: number; time: bigint; id: string; }
 export type AebLevel = 'LOW' | 'MEDIUM' | 'HIGH';
 export type TimelineSource = 'planning' | 'aeb';

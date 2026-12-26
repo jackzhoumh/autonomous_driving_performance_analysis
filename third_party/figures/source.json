@@ -1,0 +1,14 @@
+{
+  "name": "figures",
+  "version": "6.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/sindresorhus/figures",
+  "revision": "cbe604ff6064b3110f9644e0ed09ee9045346ce4",
+  "distributions": [
+    "figures/distfiles/figures-6.1.0.tgz"
+  ],
+  "archiveSha256": "920b9db5f6106ef56386b08827c0ed07bda2b092a5c55d7ddfc457d911245a39",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/figures/tar.gz/cbe604ff6064b3110f9644e0ed09ee9045346ce4",
+  "localArchive": "figures/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

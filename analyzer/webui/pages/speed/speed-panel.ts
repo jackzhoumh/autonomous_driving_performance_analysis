@@ -1,3 +1,4 @@
+import {seriesFilter} from '../../../../ui/series-filter';
 import {inputColumns, inputPaths, inputValues, issueText, jerkMethods, planningInputs} from '../../planning-readout';
 import type {Fields} from '../../../../ui/chart-readout';
 import {cycleSource, qualitySources} from '../../curve-source';
@@ -7,7 +8,7 @@ import { finite, predictionTimeRange } from '../../../../base/util';
 import { t } from '../../../../base/i18n/i18n';
 import { chartFor, swatch } from '../../../../ui/chart';
 import { headingColor, signalColor } from '../../../../ui/palette';
-import { $, numberText, text } from '../../../../ui/ui';
+import { $, numberText, text, buttonById } from '../../../../ui/ui';
 import {analysisVersion} from '../../../../components/analysis/statistics/signals';
 import { downloadCsv } from '../../../../components/security/download';
 import { PlanningIntegrationHelp } from '../heading/planning-heading-help';
@@ -26,6 +27,7 @@ function qualityOf(points: SpeedSample[]): Quality {
 }
 
 export class SpeedPanel {
+  private readonly updateFilter:()=>void;
   private readonly chart = chartFor('speed');
   private readonly cards = new Map<Key, { input: HTMLInputElement; name: HTMLElement; badge: HTMLElement }>();
   constructor(private cycle: () => CycleView | undefined, private frame: () => 'map' | 'ego', private profile: () => AnalysisProfile,
@@ -40,6 +42,7 @@ export class SpeedPanel {
       this.cards.set(item.key, { input, name, badge });
       $('speedSwitches').append(card);
     }
+    this.updateFilter=seriesFilter($('speedSwitches'),()=>this.render(false));
     $('speedCsv').onclick = () => this.exportCsv();
     bindChartDownload($('speedSvg'),'control-speeds.svg',()=>this.chart.export(t('速度序列') + ' · ' + t('控制序号 {0}', this.cycle()?.meta.seq ?? '—')));
   }
@@ -100,6 +103,11 @@ export class SpeedPanel {
           note: [t(qualityLabels[p.quality]), p.jerkMethod && t(jerkMethods[p.jerkMethod])].filter(Boolean).join(' · ') })) }];
     });
     const curves=all.filter(c=>this.cards.get(c.id)!.input.checked && c.points.some(p=>finite(p.y)));
+    this.updateFilter();
+    const svg = buttonById('speedSvg');
+    svg.dataset.empty = String(!curves.length);
+    svg.disabled = !cycle || !curves.length;
+    buttonById('speedCsv').disabled = !cycle;
     this.chart.setPoses(cycle, this.frame());
     this.chart.reading={context:cycle,clock:'prediction',all,unit:'m/s'};
     this.chart.set(curves, [t('相对参考匹配起点 / 本周期节点的时间（s）'), t('自车纵向车速（m/s）')], false, reset,

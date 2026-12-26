@@ -65,14 +65,15 @@ async function runtimeNotices(bundles, includeMascot = false) {
     }
     section(label, label + ' · ' + (pkg.license ?? 'See original notice'), texts.join('\n\n'));
   }
-  for (const [name, heading] of [['Zstandard', 'Zstandard 1.5.7'],
+  for (const [name, heading] of [['Zstandard', 'Zstandard 1.6.0'],
     ['cyber_record', 'cyber_record · Copyright 2022 daohu527 · conversion and schema compatibility adapted to TypeScript'],
     ['glog', 'Google glog 0.7.1 · BSD-3-Clause'], ['qpOASES', 'qpOASES'], ['ACADO', 'ACADO generated code notice'],
-    ['acados','acados 0.6.1'], ['BLASFEO','BLASFEO · 0a3df868'], ['HPIPM','HPIPM · bad1123a'],
-    ['libzip','libzip 1.12.1'], ['zlib','zlib 1.3.1'], ['protobuf-cpp','Protobuf C++ 3.21.12'],
-    ['Go','Go 1.26.1'], ['protocompile','protocompile v0.14.1'], ['protobuf-go','protobuf-go v1.36.6'],
-    ['go-x-sync','golang.org/x/sync v0.21.0'], ['ACADO-Toolkit','ACADO Toolkit 1.2.2beta'],
-    ...(includeMascot ? [['live2d-cubism', 'Live2D Cubism SDK for Web · Framework 5-r.5 / Core 06.00.0001']] : [])]) {
+    ['acados','acados 0.6.2'], ['BLASFEO','BLASFEO · 0a3df868'], ['HPIPM','HPIPM · 802bbac2'],
+    ['libzip','libzip 1.12.1'], ['zlib','zlib 1.4'], ['protobuf-cpp','Protobuf C++ 7.37.1'],
+    ['abseil-cpp','Abseil 20260817.0'], ['utf8-range','utf8_range · Protobuf v37.1'],
+    ['Go','Go 1.27.5'], ['protocompile','protocompile v0.14.1'], ['protobuf-go','protobuf-go v1.36.12'],
+    ['go-x-sync','golang.org/x/sync v0.25.0'], ['ACADO-Toolkit','ACADO Toolkit 1.2.2beta'],
+    ...(includeMascot ? [['live2d-cubism', 'Live2D Cubism SDK for Web · Framework 5-r.6 / Core 06.00.0001']] : [])]) {
     section(name, heading, await fs.readFile(path.join(here, 'third_party/notices', name + '.txt'), 'utf8'));
   }
   return {html:sections.join('<hr>'), npm:[...seen].map(label=>label.replace(/ ([^ ]+)$/, '@$1')).sort()};
@@ -160,7 +161,7 @@ export function createReleaseCompiler(options = {}) {
   const entries = {
     plot: () => feature('ui/plot-surface.ts'),
     rails: () => feature('analyzer/webui/timeline/rails.ts'),
-    diagram: () => feature('node_modules/@ant-design/x/es/mermaid/index.js'),
+    diagram: () => feature('node_modules/@mermaid-js/diagram-state/dist/language.js'),
     integrity: () => buildLoader(),
     auth: buildGate,
     main: async () => compile({plugins: [...common.plugins, sharedReact],

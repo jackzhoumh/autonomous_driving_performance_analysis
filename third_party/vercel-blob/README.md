@@ -1,11 +1,11 @@
-# @vercel/blob 2.9.0
+# @vercel/blob 3.0.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @vercel/blob |
-| Version | 2.9.0 |
+| Version | 3.0.1 |
 | URL | https://github.com/vercel/storage |
-| Revision | bf0c1c5446618fe86d67a9297cd21a58eb9a7274 |
+| Revision | 8b782e8051680dd933a73f35a5eae438e86f98e7 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | Apache-2.0 |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/vercel-blob@2.9.0
-npm run review -- --target vendor/vercel-blob@2.9.0
+npm run build:target -- vendor/vercel-blob@3.0.1
+npm run review -- --target vendor/vercel-blob@3.0.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

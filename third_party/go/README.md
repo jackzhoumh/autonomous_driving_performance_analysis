@@ -1,11 +1,11 @@
-# go 1.26.1
+# go 1.27.5
 
 | Item | Recorded value |
 | --- | --- |
 | Name | go |
-| Version | 1.26.1 |
-| URL | https://codeload.github.com/golang/go/tar.gz/go1.26.1 |
-| Revision | go1.26.1 |
+| Version | 1.27.5 |
+| URL | https://go.dev/dl/go1.27.5.src.tar.gz |
+| Revision | go1.27.5 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- toolchain/go@1.26.1
-npm run review -- --target toolchain/go@1.26.1
+npm run build:target -- toolchain/go@1.27.5
+npm run review -- --target toolchain/go@1.27.5
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

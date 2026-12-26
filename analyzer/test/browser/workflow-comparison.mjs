@@ -9,12 +9,13 @@ import {fileURLToPath} from 'node:url';
 const [before, after, directory, recording] = process.argv.slice(2);
 if (!recording) throw Error('Usage: npm run test:workflow -- baseline.html candidate.html report-directory /path/to/sample-b');
 const trials = 5, metricVersion = 1;
-const v2=process.argv.includes('--analysis-v2');
+const workbench=process.argv.includes('--workbench');
+const v2=workbench || process.argv.includes('--analysis-v2');
 if (v2) process.env.ADPA_COMPARE_ANALYSIS_V2='1';
 const files={baseline:path.resolve(before),candidate:path.resolve(after)};
 const digest=async file=>createHash('sha512').update(await fs.readFile(file)).digest('hex');
 const hashes={baseline:await digest(files.baseline),candidate:await digest(files.candidate)};
-const dest=path.resolve(directory,hashes.baseline.slice(0,12)+'-'+hashes.candidate.slice(0,12)+(v2?'-analysis-v2':''));
+const dest=path.resolve(directory,hashes.baseline.slice(0,12)+'-'+hashes.candidate.slice(0,12)+(workbench?'-workbench':v2?'-analysis-v2':''));
 await fs.mkdir(dest,{recursive:true});
 const inputDigests={};
 for (const extension of ['record','mcap']) {
@@ -55,7 +56,7 @@ for (let i=0;i<trials;i++) {
 const reference=reports.baseline[0];
 for (const row of [...reports.baseline,...reports.candidate]) {
   assert.equal(row.browser,reference.browser);assert.equal(row.cpu,reference.cpu);
-  if (!v2) assert.deepEqual(row.analysis.digests,reference.analysis.digests,'Full/window statistics and timing');
+  if (!v2 || workbench) assert.deepEqual(row.analysis.digests,reference.analysis.digests,'Full/window statistics and timing');
   else {
     const sameRelease=reports.baseline.includes(row)?reference:reports.candidate[0];
     assert.deepEqual(row.analysis.digests,sameRelease.analysis.digests,'Queries must be deterministic');
@@ -99,9 +100,19 @@ if (v2) {
   for (const [name,target] of Object.entries({firstOpen:1100,recordImport:2100,mcapImport:3200,bothImport:4350,
       statsMs:2200,timingMs:1900,jumpMsP95:60,zoomMsP95:70})) {
     const row=metrics[name];
+    if(workbench) row.originalGoal={requiredPercent:row.requiredPercent,met:row.met};
     row.targetMs=target;
     row.met=row.candidateMs<=target;
     delete row.requiredPercent;
+  }
+}
+if (workbench) {
+  for (const k of ['jumpMs','zoomMs']) {
+    const values=key=>reports[key].flatMap(r=>r.analysis[k]);
+    metrics[k+'P95'].baselineMedianMs=median(values('baseline'));
+    metrics[k+'P95'].candidateMedianMs=median(values('candidate'));
+    metrics[k+'P95'].baselineMaxMs=Math.max(...values('baseline'));
+    metrics[k+'P95'].candidateMaxMs=Math.max(...values('candidate'));
   }
 }
 const details={};
@@ -117,10 +128,10 @@ for (const [key,rows] of Object.entries(reports)) {
 assert.equal(await digest(files.baseline),hashes.baseline);assert.equal(await digest(files.candidate),hashes.candidate);
 const summary={metricVersion,trials,browser:reference.browser,cpu:reference.cpu,capture:reference.capture,hashes,inputDigests,
   methodology:'Offline file, 1440x1000, five alternating trials. Median of batch durations, nearest-rank P95 over all 30 foreground selections and all 80 wheel gestures. Every gesture waits for visible data to render.',
-  metrics,details,indexAndQueryDigestsMatch:!v2,queryDigests:reference.analysis.digests};
+  metrics,details,indexAndQueryDigestsMatch:!v2 || workbench,queryDigests:reference.analysis.digests};
 if (v2) {
   summary.compatibleQueryDigestsMatch=true;
-  summary.approvedChanges={baseline:reference.analysis.compatible,candidate:reports.candidate[0].analysis.compatible};
+  if (!workbench) summary.approvedChanges={baseline:reference.analysis.compatible,candidate:reports.candidate[0].analysis.compatible};
   summary.candidateDigests=reports.candidate[0].analysis.digests;
   for (const name of ['statistics','timing']) {
     const baselineMiB=availableMedian(reports.baseline.map(r=>r.analysis.queryPeakMiB[name]));

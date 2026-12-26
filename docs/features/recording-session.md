@@ -26,7 +26,7 @@
 - **录包相对时间**为 `(消息录包纳秒 − 所有选中文件中最早的消息录包纳秒) / 10⁹`。先做整数纳秒差，再换算为秒，录包原点可以早于首个控制周期。
 - **消息头时间**按来源配置的单位换算。计算关联年龄时优先用控制求解时间，缺失回退到控制头时间，再回退到该消息录包时间。来源端优先用来源头时间，缺失才取其录包时间。[时间索引](../../components/recording/time-index.ts) · [会话 AnalysisEngine](../../analyzer/session/engine.ts)
 
-主时间轴和同源前驱按录包纳秒、文件号、数值型块号及消息位置排序。uint64 时间和故障位以 BigInt 或十进制字符串保留精度。数据块缓存预算可配置，消息索引也占用浏览器内存。实测输入约有 1.09 GB 的 record 和 0.47 GB 的 MCAP，具体样本见[实包记录](../VALIDATION.md#真实数据)。JS Zstandard 回退的单块输出上限为 1 GiB，在每帧解码前检查历史窗口和已声明的大小，多个帧共用该块的剩余输出预算，最后核对实际长度。分析与转换共用此读取入口。[物理排序](../../components/recording/time-index.ts) · [有界解码](../../components/recording/bounded-zstd.ts) · [读取与边界回归](../../analyzer/session/core.test.ts)
+主时间轴和同源前驱按录包纳秒、文件号、数值型块号及消息位置稳定排序。时间索引只对引用副本排序，保留消息的原始物理顺序。时间为 BigInt，不把绝对纳秒转换为浮点数。DuckDB 在需要查询的阶段按需加载。有序的安全整数序号使用二分查找，其他序号按原始字符串查找并保留全部候选。uint64 时间和故障位以 BigInt 或十进制字符串保留精度。数据块缓存预算可配置，消息索引也占用浏览器内存。实测输入约有 1.09 GB 的 record 和 0.47 GB 的 MCAP，具体样本见[实包记录](../VALIDATION.md#真实数据)。JS Zstandard 回退的单块输出上限为 1 GiB，在每帧解码前检查历史窗口和已声明的大小，多个帧共用该块的剩余输出预算，最后核对实际长度。分析与转换共用此读取入口。[物理排序](../../components/recording/time-index.ts) · [有界解码](../../components/recording/bounded-zstd.ts) · [读取与边界回归](../../analyzer/session/core.test.ts)
 
 ## 控制消费了哪一帧
 

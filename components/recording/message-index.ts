@@ -21,7 +21,8 @@ export class MessageIndex {
     const repeatedClocks=new Set<string>();
     for (const [key,group] of this.bySequence) {
       if (group.length<2 || !Object.hasOwn(consumedBindings,group[0].role)) continue;
-      group.sort(compareRecordingRefs);
+      // Identical captures in two formats usually arrive in file order.
+      if (group.length > 2 || compareRecordingRefs(group[0]!,group[1]!) > 0) group.sort(compareRecordingRefs);
       if (!group.some(item=>item.stamp!==group[0].stamp)) continue;
       repeatedClocks.add(key);
       for (const item of group) if (finite(item.stamp)) refs.push(item);

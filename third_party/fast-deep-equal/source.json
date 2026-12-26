@@ -1,13 +1,14 @@
 {
   "name": "fast-deep-equal",
-  "version": "3.1.3",
+  "version": "3.1.5",
   "kind": "upstream",
-  "origin": "git+https://github.com/epoberezkin/fast-deep-equal.git",
-  "revision": "d807ffc5013e710deb1c63d463a03f729bcd144d",
+  "origin": "https://github.com/epoberezkin/fast-deep-equal",
+  "revision": "3317885ecadeddb501c373187b6591f00778cc41",
   "distributions": [
-    "fast-deep-equal/distfiles/fast-deep-equal-3.1.3.tgz"
+    "fast-deep-equal/distfiles/fast-deep-equal-3.1.5.tgz"
   ],
-  "archiveSha256": "671092ac55cf21aa7ebbef546d8ae2f11dbb13f7133b2adfde86b52db1fefaf6",
-  "archiveUrl": "https://codeload.github.com/epoberezkin/fast-deep-equal/tar.gz/d807ffc5013e710deb1c63d463a03f729bcd144d",
-  "localArchive": "fast-deep-equal/source.tar.gz"
+  "archiveSha256": "c89e3eb03f636e2987e91e4b7f39b4c7b6f2e87d4e7e49d7a91e4ab2571f6252",
+  "archiveUrl": "https://codeload.github.com/epoberezkin/fast-deep-equal/tar.gz/3317885ecadeddb501c373187b6591f00778cc41",
+  "localArchive": "fast-deep-equal/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

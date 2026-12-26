@@ -9,7 +9,7 @@ import {pathToFileURL} from 'node:url';
 async function buildAndLoad(entry, name) {
   const outfile = path.resolve('artifacts', name);
   await build({entryPoints: [entry], bundle: true, platform: 'node', format: 'esm',
-    target: 'node22', loader: {'.wasm': 'binary'}, outfile, logLevel: 'silent'});
+    target: 'node26', loader: {'.wasm': 'binary'}, outfile, logLevel: 'silent'});
   return import(pathToFileURL(outfile).href);
 }
 const {solveSnapshot:recalculate} = await buildAndLoad('components/analysis/mpc/solver.ts', 'solver-node.mjs');
@@ -105,7 +105,7 @@ const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'adpa-model-replay-'));
 try {
   const file = path.join(temp, 'registered.mjs');
   await build({entryPoints:['components/analysis/mpc/registered-solver.ts'], bundle:true,
-    platform:'node',format:'esm',target:'node22',loader:{'.wasm':'binary'},outfile:file});
+    platform:'node',format:'esm',target:'node26',loader:{'.wasm':'binary'},outfile:file});
   const {registeredModels, runRegisteredModel, runRegisteredReference} = await import(pathToFileURL(file));
   const replay = await recalculate(snapshot, DEFAULT_PROFILE,
       {variant:'baseline',multiplier:10,iterations:8,bounds:{},compareReference:true});

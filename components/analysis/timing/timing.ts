@@ -223,6 +223,76 @@ function collect(source: TimingSource, message: Message, add: Add) {
   }
 }
 
+interface TimingField { group:TimingGroup; component:string; label:string; path:string }
+interface IndexedTiming { seq?:number|string; fields:TimingField[]; values:number[] }
+
+/** Retain only scalar, built-in measurements while their recording block is already decoded.
+ * Reports, custom bindings and exhausted budgets use the normal per-message projection.
+ */
+export class TimingIndex {
+  private readonly plans = new WeakMap<Channel,TimingChannel|null>();
+  private readonly rows = new WeakMap<MessageRef, IndexedTiming>();
+  private readonly fields = new Map<string,TimingField>();
+  private remaining:number;
+
+  constructor(private readonly profile: AnalysisProfile) {
+    this.remaining = Math.min(24,profile.defaults.cacheMiB / 8)*1024**2;
+  }
+
+  /** Shares the scan projection. A miss always lets the caller use its required index fields. */
+  capture(file:TimingFile & Pick<RecordedFile,'project'>, ref:MessageRef, channel:Channel,
+      bytes:Uint8Array, indexPaths:readonly string[]=[]):Message|undefined {
+    if (this.remaining<=0) return;
+    let source=this.plans.get(channel);
+    if (source===undefined) {
+      // Match exactly the built-in sources for which collect only emits scalar durations.
+      const roles=['control','planning','cilqr','cilqrMetrics','prediction'];
+      const relevant=roles.some(role=>this.profile.sources[role]?.topics.includes(channel.topic)) ||
+        /\.(ControlCommand|ADCTrajectory|CilqrDebugInfo|CilqrMetrics|PredictionObstacles)$/.test(channel.type);
+      source=null;
+      if (relevant) {
+        const match=sourceFor(file,ref.channel,channel,this.profile);
+        if (match.kind && roles.includes(match.kind) && !match.custom.length) {
+          const paths=[...new Set([...indexPaths,'header.sequence_num',...inputs[match.kind]])];
+          Object.freeze(paths);
+          source={...match,paths};
+        }
+      }
+      this.plans.set(channel,source);
+    }
+    if (!source) return;
+    try {
+      const message=file.project(ref.channel,bytes,source.paths);
+      const fields:TimingField[]=[], values:number[]=[];
+      let supported=true;
+      collect(source,message,(group,component,label,path,raw,aggregate,unit)=>{
+        if (aggregate || (unit && unit!=='ms') || this.remaining<=0) {supported=false; return;}
+        const value=duration(raw);
+        if (value===undefined || !supported) return;
+        let field=this.fields.get(path);
+        if (!field || field.label!==label || field.component!==component || field.group!==group) {
+          field={group,component,label,path};
+          this.fields.set(path,field);
+          this.remaining-=128+2*(label.length+path.length);
+        }
+        fields.push(field); values.push(value);
+      });
+      if (!supported) return message;
+      const seq=message.header?.sequence_num;
+      this.remaining-=208+fields.length*40+(typeof seq==='string'?seq.length*2:0);
+      if(this.remaining>=0)this.rows.set(ref,{seq,fields,values});
+      return message;
+    } catch {
+      // A bad optional timing projection must not drop a frame from the timeline.
+      // The live query will report the original error in its unreadable count.
+    }
+  }
+  get(ref:MessageRef,source:TimingChannel) {
+    const plan = this.plans.get(source.channel);
+    return plan && plan.kind===source.kind && !source.custom.length ? this.rows.get(ref) : undefined;
+  }
+}
+
 const plotLimit = 1400;
 function plotPoints(points: TimingPoint[]): TimingPoint[] {
   if (points.length <= plotLimit) return points;
@@ -251,7 +321,7 @@ function summarize(row: TimingMetric & { points: TimingPoint[] }, stats:Record<s
 export async function readTiming(files: TimingFile[], refs: MessageRef[], profile: AnalysisProfile, origin: bigint,
   start: number, end: number | undefined, fileId: number | undefined,
   progress: (copy: UiMessage, fraction: number) => void, cancelled: () => boolean,
-  index = new RecordingTimeIndex(refs, files.length), retain?:(id:string, points:TimingPoint[])=>void): Promise<TimingResult> {
+  index = new RecordingTimeIndex(refs, files.length), retain?:(id:string, points:TimingPoint[])=>void, timings?:TimingIndex): Promise<TimingResult> {
   if (!finite(start) || start < 0 || (end !== undefined && (!finite(end) || end < start))) throw Error('耗时查询时间范围无效');
   const components = new Set<string>();
   const channels = files.map((file, i) => {
@@ -281,11 +351,15 @@ export async function readTiming(files: TimingFile[], refs: MessageRef[], profil
     if (!source?.paths.length) continue;
     const t = relative(ref), file = files[ref.file]!;
     try {
-      const message = file.projectedMessage ? await file.projectedMessage(ref, source.paths) : await file.message(ref);
+      const indexed=timings?.get(ref,source);
+      if (indexed && !indexed.fields.length) continue;
+      const message = indexed ? undefined :
+        file.projectedMessage ? await file.projectedMessage(ref, source.paths) : await file.message(ref);
+      const seq=indexed ? indexed.seq : message?.header?.sequence_num;
       let series = lookup.get(source);
       if (!series) { series = new Map(); lookup.set(source,series); }
       const emitted = source.custom.length ? new Set<string>() : undefined;
-      collect(source, message, (group, component, label, path, value, aggregate, sourceUnit='ms') => {
+      const emit:Add = (group, component, label, path, value, aggregate, sourceUnit='ms') => {
         const ms = duration(value);
         if (ms === undefined) return;
         const topic = source.channel.topic;
@@ -304,9 +378,15 @@ export async function readTiming(files: TimingFile[], refs: MessageRef[], profil
           }
           series.set(path,row);
         }
-        row.points.push({ t, ms, ref:ref.id, seq:message.header?.sequence_num, ...aggregate });
+        row.points.push({t,ms,ref:ref.id,seq,...aggregate});
         if (group === 'component') components.add(component);
-      });
+      };
+      if (indexed) {
+        for(let j=0;j<indexed.fields.length;++j) {
+          const {group,component,label,path}=indexed.fields[j]!;
+          emit(group,component,label,path,indexed.values[j]);
+        }
+      } else collect(source,message!,emit);
     } catch { unreadable++; }
   }
   if (cancelled()) throw Error('耗时查询已取消');

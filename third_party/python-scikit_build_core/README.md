@@ -1,9 +1,9 @@
-# scikit_build_core 1.1.2
+# scikit_build_core 1.2.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | scikit_build_core |
-| Version | 1.1.2 |
+| Version | 1.2.1 |
 | URL | https://scikit-build-core.readthedocs.io/en/latest/changelog.html, https://github.com/orgs/scikit-build/discussions, https://scikit-build-core.readthedocs.io, https://github.com/scikit-build/scikit-build-core, https://github.com/scikit-build/scikit-build-core/issues |
 | Revision | See the source archive digest in source.json |
 | Update Mechanism | Explicit maintainer refresh and independent review |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/python-scikit_build_core@1.1.2
-npm run review -- --target vendor/python-scikit_build_core@1.1.2
+npm run build:target -- vendor/python-scikit_build_core@1.2.1
+npm run review -- --target vendor/python-scikit_build_core@1.2.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

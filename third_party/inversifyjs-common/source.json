@@ -1,14 +1,15 @@
 {
   "name": "@inversifyjs/common",
-  "version": "1.5.2",
+  "version": "2.0.3",
   "kind": "upstream",
   "origin": "https://github.com/inversify/monorepo",
-  "revision": "00a8509b5554925d0a425ebc05b1a46ad39a1e7f",
+  "revision": "436a555c57e75202572b617ea4e5dc39b489812b",
   "distributions": [
-    "inversifyjs-common/distfiles/common-1.5.2.tgz"
+    "inversifyjs-common/distfiles/common-2.0.3.tgz"
   ],
-  "archiveSha256": "4eb857aa9c3ffae8027a49a892c17c582adb6ad992be38c7619c667fd116c0c2",
-  "subdirectory": "packages/container/libraries/common",
-  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/00a8509b5554925d0a425ebc05b1a46ad39a1e7f",
-  "localArchive": "inversifyjs-common/source.tar.gz"
+  "archiveSha256": "ba7fb2e0ecda88a3447e5ec036fcc84b74291190d57bae2de44e87ebf7c8f063",
+  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/436a555c57e75202572b617ea4e5dc39b489812b",
+  "localArchive": "inversifyjs-common/source.tar.gz",
+  "revisionEvidence": "upstream @inversifyjs/common@2.0.3",
+  "subdirectory": "packages/container/libraries/common"
 }

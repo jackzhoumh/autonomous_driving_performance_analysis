@@ -1,11 +1,11 @@
-# @rc-component/picker 1.17.0
+# @rc-component/picker 1.18.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @rc-component/picker |
-| Version | 1.17.0 |
+| Version | 1.18.0 |
 | URL | https://github.com/react-component/picker |
-| Revision | 9ecb0508645e1c0d9f3181263eecafdd1e262f6b |
+| Revision | b92dd5b71bfd2735d22950933b37ffce76bc8478 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/rc-component-picker@1.17.0
-npm run review -- --target vendor/rc-component-picker@1.17.0
+npm run build:target -- vendor/rc-component-picker@1.18.0
+npm run review -- --target vendor/rc-component-picker@1.18.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

@@ -1,14 +1,15 @@
 {
   "name": "zod",
-  "version": "4.6.6",
+  "version": "4.6.7",
   "kind": "upstream",
-  "origin": "git+https://github.com/colinhacks/zod.git",
-  "revision": "284243fb0d6532665afdc9239188773bb624f73c",
+  "origin": "https://github.com/colinhacks/zod",
+  "revision": "b500a2ee95134f81d74da7911d7378dd2853d042",
   "distributions": [
-    "zod/distfiles/zod-4.6.6.tgz"
+    "zod/distfiles/zod-4.6.7.tgz"
   ],
-  "archiveSha256": "6755392b196996f224342e4f295848d6272ee85a8df024e624ca0399c33b6b2a",
-  "archiveUrl": "https://codeload.github.com/colinhacks/zod/tar.gz/284243fb0d6532665afdc9239188773bb624f73c",
+  "archiveSha256": "ac25c3bcd722faabc689bb86e12f94de72ad36e70d496cafbcff09b120f60be4",
+  "archiveUrl": "https://codeload.github.com/colinhacks/zod/tar.gz/b500a2ee95134f81d74da7911d7378dd2853d042",
   "localArchive": "zod/source.tar.gz",
-  "revisionEvidence": "publisher gitHead"
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "packages/zod"
 }

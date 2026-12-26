@@ -10,7 +10,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {chromium, webkit} from 'playwright-core';
-import {analysisPython, projectDir, releaseFilename} from '../../../build/paths.ts';
+import {analysisPython, projectDir} from '../../../build/paths.ts';
+import {readBuiltRelease} from '../../../build/release-files.ts';
 import {resolveBuildOptions} from '../../../build/build-config.mjs';
 import {verifyReleaseShells} from '../../../build/release-shell.mjs';
 import {releaseShells} from '../../../components/security/release-shell.ts';
@@ -31,10 +32,7 @@ const releaseFile = option('--release');
 const {integrityChecks, startupDiagnostics} = await resolveBuildOptions(args);
 if (evidence) await fs.mkdir(evidence, {recursive: true});
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'adpa-preview-replay-'));
-const official = releaseFile ? path.resolve(releaseFile) : path.join(projectDir, releaseFilename);
-const src = await fs.readFile(official, 'utf8');
-const dist = path.join(projectDir, 'dist', releaseFilename);
-if (!releaseFile) assert(src === await fs.readFile(dist, 'utf8'), 'Release copies differ');
+const {primary: official, alternate, source: src} = await readBuiltRelease(releaseFile);
 const refs = verifyReleaseShells(src);
 const fixture = process.env.FEISHU_TEST_CAPTURE;
 if (!fixture) throw Error('Set FEISHU_TEST_CAPTURE to the approved local replay fixture');
@@ -310,7 +308,7 @@ async function checkDefaultRelease() {
   }
   if (restricted) {
     // Compare the same files at a local origin where WebKit grants Worker Blob reads.
-    const routes = new Map([['/full.html', dist], ['/kdocs.html', path.join(temp, 'kdocs.html')]]);
+    const routes = new Map([['/full.html', alternate], ['/kdocs.html', path.join(temp, 'kdocs.html')]]);
     server = createServer((request, response) => {
       const file = routes.get(request.url);
       if (!file) { response.writeHead(404).end(); return; }

@@ -81,8 +81,11 @@ async function checkInBrowser(browser, session, file, probe, packed, input) {
     assert.equal(await page.title(), '自动驾驶性能分析');
     const startupMs = await page.evaluate(() => window.mountTime);
     assert.equal(await page.locator('#settings').count(), 0);
-    const importButton = page.locator('#' + mapDom('import'));
-    assert((await importButton.getAttribute('class')).split(/\s+/).includes(mapDom('primary')));
+    const importButton = page.locator('.' + mapDom('workspace-actions') + ' #' + mapDom('import'));
+    await importButton.waitFor({state: 'visible'});
+    assert(await importButton.isEnabled());
+    assert.equal(await importButton.getAttribute('data-help'), 'recording-picker');
+    assert.equal(await importButton.getAttribute('aria-haspopup'), 'dialog');
     assert.equal(await page.locator('label[for="' + mapDom('language') + '"]').count(), 1);
     await page.locator('#' + mapDom('settings')).click();
     await page.locator('dialog[open]').waitFor();

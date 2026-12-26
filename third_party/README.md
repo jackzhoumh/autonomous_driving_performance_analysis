@@ -14,7 +14,7 @@
 
 `upstream` 表示取得上游源树或源分发包。`project-pinned-source` 表示项目快照，或基于可核对来源和发布文件恢复的源树。`published-distribution` 表示目前只能核对发行包。逐库状态另记录是否实际独立构建，审查结论由独立审查人按受控条款确认。[本次覆盖](../artifacts/refactor/source-build-coverage.json) · [验收记录](../docs/VALIDATION.md#工程架构重构验收)
 
-运行 `npm run vendor:verify` 校验已准备的本地制品，使用 `npm run build:target -- --list` 查看可选目标。达到 90 MiB 的归档登记为 `downloadOnly`，按目标准备到 `out/vendor-cache/`。缓存缺失时优先访问锁定的 HTTPS 来源，下载失败时可使用离线包中的同摘要条目。显式离线时只用本地缓存和离线包。源码树与登记摘要冲突时保留原目录并报告失败。
+用 `npm run vendor:outdated` 联网核对最新版本。运行 `npm run vendor:verify` 校验已准备的本地制品，使用 `npm run build:target -- --list` 查看可选目标。达到 90 MiB 的归档登记为 `downloadOnly`，按目标准备到 `out/vendor-cache/`。缓存缺失时优先访问锁定的 HTTPS 来源，下载失败时可使用离线包中的同摘要条目。显式离线时只用本地缓存和离线包。源码树与登记摘要冲突时保留原目录并报告失败。
 
 
-Vercel OIDC、CLI Config 和 CLI Exec 的源码重建使用项目锁定的 TypeScript 和 esbuild。各库保存上游发行件的摘要与源码修订，重建产物有独立摘要。Python zstandard 包与 C/C++ Zstandard 源码使用各自的包身份。[OIDC](vercel-oidc/README.md) · [CLI Config](vercel-cli-config/README.md) · [CLI Exec](vercel-cli-exec/README.md) · [Python zstandard](python-zstandard/README.md)
+Vercel OIDC、CLI Config 和 CLI Exec 使用公开源码快照及经过 SHA-512 校验的 npm 发行文件。CLI Exec 改用 execa 10 的命名导出和取消参数，javascript-obfuscator 改用 Inversify 8 的同步接口。两个兼容包都可从登记的原始发行件[重新打包](../tools/vendor/repack-compat.py)。各库的 source.json 列出源码修订和发行文件，尚未验证仅从公开源码独立重建这些发行件。Python zstandard 包与 C/C++ Zstandard 源码使用各自的包身份。[OIDC](vercel-oidc/README.md) · [CLI Config](vercel-cli-config/README.md) · [CLI Exec](vercel-cli-exec/README.md) · [Python zstandard](python-zstandard/README.md)

@@ -52,6 +52,8 @@ export class LogPanel {
   private frame = 0;
   private endFrame?: ReturnType<ButtonTiming['hold']>;
   private following = true;
+  private lastScrollTop = 0;
+  private viewportHeight = 0;
   private actionError = '';
   private readonly viewer = $('logViewer');
   private readonly floating = $('logFloat');
@@ -83,10 +85,16 @@ export class LogPanel {
     $('logOlder').onclick = () => { this.before = this.first; this.following = false; this.schedule(true); };
     $('logLatest').onclick = () => this.latest();
     this.scroll.onscroll = () => {
-      if (this.before) return;
-      const follows = this.scroll.scrollTop + this.scroll.clientHeight >= this.scroll.scrollHeight - 3;
+      if (this.before || !this.visible() || !this.scroll.clientHeight) return;
+      const top = this.scroll.scrollTop;
+      const follows = top + this.scroll.clientHeight >= this.scroll.scrollHeight - 3;
+      // Reparenting the reader and resizing a table can dispatch delayed scroll events.
+      // Only a real move towards older records should suspend tail following.
       if (follows && !this.following) this.schedule(true);
-      this.following = follows;
+      if (follows || (top < this.lastScrollTop && this.viewportHeight === this.scroll.clientHeight)) {
+        this.following = follows;
+      }
+      this.trackViewport();
     };
     $('logClear').onclick = () => { requireAccess('settings'); $('logConfirm').hidden = false; $('logClearNo').focus(); };
     $('logClearNo').onclick = () => { $('logConfirm').hidden = true; };
@@ -101,6 +109,10 @@ export class LogPanel {
       if (!this.visible()) this.hide();
     });
     window.centuryAccess.onLock(() => { this.closeFloat(); this.hide(); });
+  }
+  private trackViewport() {
+    this.lastScrollTop = this.scroll.scrollTop;
+    this.viewportHeight = this.scroll.clientHeight;
   }
   private fields() {
     const sessionOnly = selectById('logRetention').value === 'session';
@@ -128,7 +140,10 @@ export class LogPanel {
     requireAccess('settings');
     this.floating.hidden = false; this.mountReader(this.floating);
     $('logFloatButton').hidden = true; $('logDockButton').hidden = false;
-    $('logDockButton').focus(); this.schedule(true);
+    $('logDockButton').focus();
+    if (this.following && !this.before) this.scroll.scrollTop = this.scroll.scrollHeight;
+    this.trackViewport();
+    this.schedule(true);
   }
   private closeFloat() {
     if (this.floating.hidden) return;
@@ -145,6 +160,7 @@ export class LogPanel {
     cancelAnimationFrame(this.frame); this.frame = 0; this.endFrame?.('cancelled'); this.endFrame = undefined;
     $('logConfirm').hidden = true; this.renderTable([],'暂无日志。');
     this.first = this.before = undefined; this.following = true;
+    this.lastScrollTop = this.viewportHeight = 0;
   }
   private latest() { this.before = undefined; this.following = true; $('logConfirm').hidden = true; this.schedule(true); }
   private report(error: unknown) {
@@ -215,6 +231,7 @@ export class LogPanel {
     this.first = page.first;
     buttonById('logOlder').disabled = !page.hasOlder;
     if (!this.before && this.following) this.scroll.scrollTop = this.scroll.scrollHeight;
-    else if (force) this.scroll.scrollTop = 0;
+    else if (force && this.before) this.scroll.scrollTop = 0;
+    this.trackViewport();
   }
 }

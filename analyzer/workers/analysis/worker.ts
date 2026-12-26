@@ -45,11 +45,15 @@ async function load(files: FileLike[], profile: AnalysisProfile, project: Projec
 globalThis.onmessage = (event: MessageEvent<WorkerRequest>) => {
   const request = event.data;
   if (request.kind === 'commitConfiguration') {
-    if (prepared && prepared.id === request.configurationId) {
-      engine = prepared.next;
-      engine.commitCacheBudget();
+    if (!prepared || prepared.id !== request.configurationId) {
+      send({id:request.id,kind:'error',message:message('配置已失效，请重试。')});
+      return;
     }
-    prepared = undefined; return;
+    engine = prepared.next;
+    prepared = undefined;
+    engine.commitCacheBudget();
+    send({id:request.id,kind:'result',data:request.configurationId});
+    return;
   }
   if (request.kind === 'cancelObstacleCheck') {obstacleVersion++; return;}
   if (['open','close','configure'].includes(request.kind)) obstacleVersion++;

@@ -1,3 +1,4 @@
+import {Measurement} from './measurement';
 import {poseComparison, type PoseComparison} from '../components/analysis/localization/vehicle-poses';
 import {drawVehicles, posePanel, positionedPoses} from './vehicle-poses';
 import {ChartReadout, distributionPoint, sampleTime, type Fields, type ReadingOptions} from './chart-readout';
@@ -373,6 +374,27 @@ export class Chart {
   readonly readout:ChartReadout;
   reading:ReadingOptions={};
   private lastReadout?: ChartReadoutNode;
+  private readonly measure:Measurement;
+  onHorizontalChange?: (chart:Chart)=>void;
+  get container() {return this.frame;}
+  get poseElement() {return this.poseHost;}
+  get xClock() {return this.planar ? undefined : this.reading.clock;}
+  saveViewport() {
+    const saved = this.bounds && {...this.bounds}, context=this.reading.context;
+    return () => {
+      if (saved && this.bounds && context===this.reading.context) {
+        this.bounds=saved;
+        this.draw();
+      }
+    };
+  }
+  followHorizontal(other:Chart) {
+    if (!this.bounds || !other.bounds || !this.xClock || this.xClock!==other.xClock ||
+        !this.reading.context || this.reading.context!==other.reading.context) return;
+    const {xmin,xmax}=other.bounds;
+    this.bounds={...this.bounds,xmin,xmax};
+    this.draw();
+  }
   private readoutNodes?: ChartReadoutNode[];
   readonly baseHeight: number;
   width = 1200;
@@ -398,6 +420,7 @@ export class Chart {
     this.frame = controls.frame;
     this.readout = new ChartReadout(tooltip,svg, () => this.placePoses());
     this.headingRow = controls.row;
+    this.measure = new Measurement(controls.row,svg,()=>this.drawReadingMarker());
     this.fullscreenLegend = controls.fullscreenLegend;
     this.zoomButton = controls.zoomButton;
     this.fitButtons = controls.fitButtons;
@@ -580,9 +603,9 @@ export class Chart {
     this.syncControls();
   }
   setFullscreen(active: boolean, restoreFocus = true) {
-    if (this.fullscreen === active) return;
+    if (this.fullscreen === active || (active && (!this.rawBounds || !this.svg.isConnected))) return;
+    this.measure.fullscreen(this.headingRow,active);
     if (active) {
-      if (!this.rawBounds || !this.svg.isConnected) return;
       if (activeFullscreen && activeFullscreen !== this) activeFullscreen.setFullscreen(false, false);
       savedFullscreenScrollY = window.scrollY;
       dismissFloatingDetails();
@@ -646,10 +669,17 @@ export class Chart {
       this.fitAt(event);
       const q=this.position(event);
       if (!this.bounds || !this.overPlot(q) || this.zoomEnabled && (this.suppressClick || this.pointerRegion(event)!=='plot')) return;
+      const prior=this.lastReadout;
       this.readPointer(q, true);
+      if (this.measure.active && this.lastReadout && this.lastReadout!==prior) this.measure.take(this.lastReadout);
     });
     svg.addEventListener('dblclick', event => this.fitAt(event));
-    svg.addEventListener('keydown', event => this.moveReadout(event));
+    svg.addEventListener('keydown',event=>{
+      if (event.key==='Enter' && this.measure.active && this.lastReadout) {
+        event.preventDefault(); event.stopPropagation();
+        this.measure.take(this.lastReadout);
+      } else this.moveReadout(event);
+    });
   }
 
   private readableCurves(): readonly Curve[] {
@@ -660,6 +690,7 @@ export class Chart {
     this.lastReadout=node;
     const key=this.keyNodes.get(node.curve);
     this.drawReadingMarker();
+    if(explicit)this.reading.onPick?.(node.curve,node.point);
     this.readout.select(node,explicit,keyNodeRole(node.point===key?.first,node.point===key?.zero),x);
   }
   /** Axis gesture tolerance must not exclude nodes on the prediction boundary. */
@@ -777,11 +808,13 @@ export class Chart {
     }
     this.bounds = next;
     this.draw();
+    if (region!=='y') this.onHorizontalChange?.(this);
   }
   set(curves: Curve[], labels: [string, string], planar = false, reset = true, xRange?: [number, number],
     vehicleAxes = false, viewportPoints?: readonly PlanarPoint[]) {
     if (this.fullscreen && !this.svg.isConnected) this.setFullscreen(false, false);
     this.viewCache.clear();
+    this.measure.bind(this.reading,planar,curves,labels.join('|'));
     this.curves = curves; this.xLabel = labels[0]; this.yLabel = labels[1];
     this.readoutNodes = undefined;
     this.planar = planar; this.xRange = xRange;
@@ -862,6 +895,7 @@ export class Chart {
     else if (axis === 'y') this.bounds = { ...current, ymin: fit.ymin, ymax: fit.ymax };
     else this.bounds = { ...fit };
     this.draw();
+    if (axis!=='y') this.onHorizontalChange?.(this);
   }
   private plotPoint(p: PlanarPoint) { return planarPlotPoint(p,this.planeOrientation); }
   private xy(point: { x: number; y: number }, plot = this.plot) {
@@ -875,6 +909,17 @@ export class Chart {
   }
   private drawReadingMarker() {
     this.svg.querySelector('[data-hit-marker]')?.remove();
+    this.svg.querySelectorAll('[data-probe]').forEach(node=>node.remove());
+    if (this.bounds && this.measure.active) {
+      for (const [i, sample] of this.measure.markers.entries()) {
+        if (!sample) continue;
+        const {x,y}=this.xy(sample.point,this.plot);
+        if (x<this.plot.left || x>this.plot.right || y<this.plot.top || y>this.plot.bottom) continue;
+        const tag=element('g',{'data-probe':i,transform:'translate('+x+' '+y+')','pointer-events':'none'});
+        tag.append(element('circle',{r:6,fill:'var(--blue)'}),element('text',{x:9,y:-7,fill:ink,'font-size':17,'font-weight':700},i===0?'A':'B'));
+        this.svg.append(tag);
+      }
+    }
     const hit=this.lastReadout;
     if (!hit || !this.bounds || !this.curves.includes(hit.curve)) return;
     const {x,y}=this.xy(hit.point,this.plot);
@@ -903,6 +948,7 @@ export class Chart {
       const dy = (q.y - drag.start.y) / plotHeight * (b.ymax - b.ymin);
       this.bounds = { xmin: b.xmin - dx, xmax: b.xmax - dx, ymin: b.ymin + dy, ymax: b.ymax + dy };
       this.draw();
+      if (drag.region!=='y') this.onHorizontalChange?.(this);
       return;
     }
     if (event.pointerType!=='touch' && this.overPlot(q)) this.readPointer(q,false);

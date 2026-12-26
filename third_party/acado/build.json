@@ -4,6 +4,12 @@
   "options": [
     "-DACADO_WITH_EXAMPLES=OFF"
   ],
+  "patches": [
+    {
+      "file": "patches/cmake-4.patch",
+      "sha256": "0e0e456815a9d2774d301fcc4bbdb63890c29ca9eee46982dd1393d3bbf46ee8"
+    }
+  ],
   "id": "vendor/acado@1.2.2beta",
   "sourceDirectory": "acado/src",
   "treeSha256": "a39222ddf4d5ff7aac8fe34405f076f6ffe5a8b2ccdad4dfc26b640233cf2068"

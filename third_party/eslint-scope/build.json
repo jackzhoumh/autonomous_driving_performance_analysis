@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "packages/eslint-scope",
-  "id": "vendor/eslint-scope@8.4.0",
+  "id": "vendor/eslint-scope@9.1.3",
   "sourceDirectory": "eslint-scope/src",
-  "treeSha256": "791d3eb9371099c98582ffa6294d906a828ace97d13a8342d74080c9ec101fe3"
+  "treeSha256": "c2f2d81ea752ecd6e541b08f80cdbf36bc809ea01b9e8449925c9136bb5f2d96"
 }

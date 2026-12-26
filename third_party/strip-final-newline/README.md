@@ -1,11 +1,11 @@
-# strip-final-newline 2.0.0
+# strip-final-newline 4.0.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | strip-final-newline |
-| Version | 2.0.0 |
-| URL | git+https://github.com/sindresorhus/strip-final-newline.git |
-| Revision | 51c93d6c8683d9fd1cacdb32f2afebac9a1155a1 |
+| Version | 4.0.0 |
+| URL | https://github.com/sindresorhus/strip-final-newline |
+| Revision | a20b4f27fdbc96d7418a723269905340e3605276 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/strip-final-newline@2.0.0
-npm run review -- --target vendor/strip-final-newline@2.0.0
+npm run build:target -- vendor/strip-final-newline@4.0.0
+npm run review -- --target vendor/strip-final-newline@4.0.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

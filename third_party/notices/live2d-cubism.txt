@@ -1,4 +1,4 @@
-Live2D Cubism SDK for Web (Cubism Web Framework 5-r.5, Cubism Core 06.00.0001)
+Live2D Cubism SDK for Web (Cubism Web Framework 5-r.6, Cubism Core 06.00.0001)
 Copyright (c) Live2D Inc. All rights reserved.
 
 Local build only. No sample characters are included. Imported models retain their own terms.

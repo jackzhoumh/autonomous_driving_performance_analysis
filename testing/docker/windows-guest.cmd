@@ -12,8 +12,10 @@ echo Started > "%RESULT%\started.txt"
 reg add HKLM\SYSTEM\CurrentControlSet\Control\FileSystem /v LongPathsEnabled /t REG_DWORD /d 1 /f >nul
 mkdir C:\adpa\python 2>nul
 powershell.exe -NoProfile -NonInteractive -Command "Expand-Archive -Force -LiteralPath '%MEDIA%\python.zip' -DestinationPath C:\adpa\python" > "%RESULT%\boot.log" 2>&1
-echo Lib/site-packages>>C:\adpa\python\python312._pth
-echo import site>>C:\adpa\python\python312._pth
+for %%F in (C:\adpa\python\python*._pth) do (
+  echo Lib/site-packages>>"%%F"
+  echo import site>>"%%F"
+)
 C:\adpa\python\python.exe "%MEDIA%\windows-guest.py" "%MEDIA%/." "%RESULT%/." > "%RESULT%\python.log" 2>&1
 echo Exit %ERRORLEVEL% > "%RESULT%\done.txt"
 shutdown /s /t 10 /f

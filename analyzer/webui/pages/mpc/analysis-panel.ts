@@ -122,6 +122,7 @@ export class MpcAnalysisPanel {
     }
   }
   private runStatus() {
+    buttonById('solverReset').disabled = this.pendingRun;
     buttonById('solverRun').disabled = !this.record || this.pendingRun;
     $('mpcRunStatus').textContent = this.pendingRun ? t('正在复算…') :
       this.result && (!this.editor.matches(this.result.options) || Boolean(this.result.options.compareReference) !== this.compareReference) ? t('参数已修改，待重新计算') : '';
@@ -137,7 +138,7 @@ export class MpcAnalysisPanel {
       validation && validation.status === 'unverified' ? t('尚未登记逐量差值上限。') : '',
     ].filter(Boolean).join(' · ') : '';
     $('mpcSourceStatus').textContent = record
-      ? [t('控制序号 {0}',record.cycle.seq ?? '—'), t('复算输入来源 {0}',t(record.inputSource))].join(' · ')
+      ? ['F'+(this.selected!.file+1),t('控制序号 {0}',record.cycle.seq ?? '—'),this.selected!.id,recordedStatus(record), t('复算输入来源 {0}',t(record.inputSource))].join(' · ')
       : t(this.pendingRead ? '读取录包结果…' : '选择控制周期查看录包结果。');
     this.editor.update(record); this.runStatus();
     this.costs.update(record,run);

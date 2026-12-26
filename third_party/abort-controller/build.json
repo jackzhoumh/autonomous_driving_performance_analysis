@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/abort-controller@3.0.0",
+  "sourceDirectory": "abort-controller/src",
+  "treeSha256": "6aed49e238900894279523cd217676b3cb67152880e53646a7e063a5d5117abb"
+}

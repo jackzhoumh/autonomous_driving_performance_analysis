@@ -1,11 +1,11 @@
-# @antv/g 6.3.3
+# @antv/g 6.3.4
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @antv/g |
-| Version | 6.3.3 |
+| Version | 6.3.4 |
 | URL | https://github.com/antvis/g |
-| Revision | 89b360c95bbc367f96b876ef9c27424e4c565084 |
+| Revision | adacc42a0a7fc45abd6ff9f813055a914dc108f3 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/antv-g@6.3.3
-npm run review -- --target vendor/antv-g@6.3.3
+npm run build:target -- vendor/antv-g@6.3.4
+npm run review -- --target vendor/antv-g@6.3.4
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

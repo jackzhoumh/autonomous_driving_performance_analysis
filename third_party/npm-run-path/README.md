@@ -1,11 +1,11 @@
-# npm-run-path 4.0.1
+# npm-run-path 6.0.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | npm-run-path |
-| Version | 4.0.1 |
-| URL | git+https://github.com/sindresorhus/npm-run-path.git |
-| Revision | 09c9017b77591ced1723bd71ef9f3b5e72349268 |
+| Version | 6.0.0 |
+| URL | https://github.com/sindresorhus/npm-run-path |
+| Revision | dbea877d781b7da037d3f89dfc921aae174feb28 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/npm-run-path@4.0.1
-npm run review -- --target vendor/npm-run-path@4.0.1
+npm run build:target -- vendor/npm-run-path@6.0.0
+npm run review -- --target vendor/npm-run-path@6.0.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

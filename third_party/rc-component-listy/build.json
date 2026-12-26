@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/rc-component-listy@1.4.0",
+  "id": "vendor/rc-component-listy@1.5.0",
   "sourceDirectory": "rc-component-listy/src",
-  "treeSha256": "f161581e8390d894119aabb99100e3f2cf18d084aed94bd6a2fb905c8db8cd4b"
+  "treeSha256": "5e4319dc7a6be4bb972db3aff33fb944a2439d431ce6c757be9040d255b7117a"
 }

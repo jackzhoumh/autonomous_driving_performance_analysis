@@ -1,13 +1,14 @@
 {
   "name": "strip-final-newline",
-  "version": "2.0.0",
+  "version": "4.0.0",
   "kind": "upstream",
-  "origin": "git+https://github.com/sindresorhus/strip-final-newline.git",
-  "revision": "51c93d6c8683d9fd1cacdb32f2afebac9a1155a1",
+  "origin": "https://github.com/sindresorhus/strip-final-newline",
+  "revision": "a20b4f27fdbc96d7418a723269905340e3605276",
   "distributions": [
-    "strip-final-newline/distfiles/strip-final-newline-2.0.0.tgz"
+    "strip-final-newline/distfiles/strip-final-newline-4.0.0.tgz"
   ],
-  "archiveSha256": "d2f7a1aefa2d93f53ce1aa0f6d8cebc2c072c4658e8618d072e7f6d11c3f818a",
-  "archiveUrl": "https://codeload.github.com/sindresorhus/strip-final-newline/tar.gz/51c93d6c8683d9fd1cacdb32f2afebac9a1155a1",
-  "localArchive": "strip-final-newline/source.tar.gz"
+  "archiveSha256": "ac143fef9600e14ddc09c0f025f88dc97f6d95e6e175f4a90f93197031d45558",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/strip-final-newline/tar.gz/a20b4f27fdbc96d7418a723269905340e3605276",
+  "localArchive": "strip-final-newline/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

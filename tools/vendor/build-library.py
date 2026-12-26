@@ -291,7 +291,8 @@ def build_library(directory, build_root):
         output.mkdir()
         if kind == "cmake" or kind == "qpoases":
             source = ROOT / "components/analysis/mpc/native" if kind == "qpoases" else src / rule.get("subdirectory", "")
-            if rule.get("patches") or metadata["name"] == "binaryen":
+            # These upstream CMake projects write generated files into their source tree.
+            if rule.get("patches") or metadata["name"] in ("binaryen", "cppcheck", "acados"):
                 source = work / "source"
                 shutil.copytree(src, source, symlinks=True)
                 for patch in rule.get("patches", ()):
@@ -304,8 +305,9 @@ def build_library(directory, build_root):
                     version = 'set(PROJECT_VERSION "${PROJECT_VERSION} (' + metadata["revision"] + ')")\n'
                     script.write_text(script.read_text().replace("configure_file(", version + "configure_file("))
                 source = source / rule.get("subdirectory", "")
+            options = [option.replace("{source}", source.as_posix()) for option in rule.get("options", [])]
             args = ["cmake", "-S", source, "-B", work / "build", "-DCMAKE_BUILD_TYPE=Release",
-                    "-DCMAKE_INSTALL_PREFIX=" + str(output), *rule.get("options", [])]
+                    "-DCMAKE_INSTALL_PREFIX=" + str(output), *options]
             if kind == "qpoases":
                 args.append("-DQPOASES_SOURCE=" + str(src))
             run(args, work, env)
@@ -343,12 +345,30 @@ def build_library(directory, build_root):
                 else:
                     raise ValueError("A Windows build recipe is required for " + name)
             else:
-                args = [source / "configure", "--prefix=" + str(output)]
+                args = [source / "configure", "--prefix=" + str(output), *rule.get("options", [])]
                 if name == "cpython":
                     args.append("--with-ensurepip=install")
-                run(args, source, env)
-                run(["make", "-j" + jobs], source, env)
-                run(["make", "install"], source, env)
+                build_directory = source
+                if name == "gcc":
+                    build_directory = work / "build"
+                    build_directory.mkdir()
+                    env.pop("U", None)
+                    args.extend(["CFLAGS=-O1 -g0", "CXXFLAGS=-O1 -g0"])
+                run(args, build_directory, env)
+                run(["make", "-j" + jobs], build_directory, env)
+                run(["make", "install"], build_directory, env)
+                if name == "gcc":
+                    (output / "bin/cc").symlink_to("gcc")
+        elif kind == "npm-cli":
+            shutil.copytree(src, output, dirs_exist_ok=True, symlinks=True)
+            run([env.get("ANALYSIS_NODE", "node"), output / "bin/npm-cli.js", "--version"], work, env)
+        elif kind == "zip-library":
+            run([esbuild_command(env), src / "index.js", "--bundle", "--format=esm", "--platform=browser",
+                 "--outfile=" + str(output / "zip.mjs")], work, env)
+            shutil.copy2(src / "index.d.ts", output)
+            shutil.copy2(src / "LICENSE", output)
+            run([env.get("ANALYSIS_NODE", "node"), ROOT / "tools/vendor/check-zip.mjs",
+                 output / "zip.mjs"], work, env)
         elif kind == "emscripten-sdk":
             def installation(dep):
                 location = build_root / "libraries" / dep
@@ -396,6 +416,7 @@ def build_library(directory, build_root):
             make = "make.bat" if os.name == "nt" else "make.bash"
             run([output / "go/src" / make], output / "go/src", go_env)
         elif kind in ("go-binary", "go-module"):
+            src = src / rule.get("subdirectory", "")
             entry = rule.get("entry", "./...")
             modfile = work / "go.mod"
             if (src / "go.mod").is_file():
@@ -430,7 +451,7 @@ def build_library(directory, build_root):
             if changes:
                 run([go, "mod", "edit", *options, *changes], src, env)
             cache = build_root / "go-cache"
-            go_env = {**env, "GOMAXPROCS": jobs, "CGO_ENABLED": "0", "GOENV": "off",
+            go_env = {**env, "GOMAXPROCS": jobs, "CGO_ENABLED": "0", "GOENV": "off", "GOWORK": "off",
                       "GOCACHE": str(cache / "build"), "GOMODCACHE": str(cache / "modules")}
             binary = rule.get("binary", "")
             args = [go, "build", "-trimpath", "-buildvcs=false", "-mod=readonly", "-modfile", modfile]

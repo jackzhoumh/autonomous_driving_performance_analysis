@@ -10,7 +10,8 @@ from source_tree import tree_digest
 
 ROOT = Path(__file__).resolve().parents[2]
 VENDOR = ROOT / "third_party"
-TOOLCHAINS = {"go", "cpython", "node", "cmake", "ninja", "llvm-project", "binaryen", "emscripten", "cppcheck", "zig"}
+TOOLCHAINS = {"go", "cpython", "node", "cmake", "ninja", "llvm-project", "binaryen", "emscripten",
+              "cppcheck", "zig", "gcc", "make", "npm", "pip"}
 
 
 def write(path, value):
@@ -21,6 +22,17 @@ def write(path, value):
 
 def recipe(meta, packages, python, directory):
     name = meta["name"].lower()
+    if name.startswith("live2d-cubism-"):
+        return {"builder": "static-assets"}
+    if name == "@zip.js/zip.js":
+        return {"builder": "zip-library"}
+    if name == "npm":
+        return {"builder": "npm-cli"}
+    if name == "gcc":
+        return {"builder": "configure-make", "options": [
+            "--enable-languages=c,c++", "--disable-werror", "--disable-bootstrap", "--disable-multilib",
+            "--disable-libsanitizer", "--disable-libquadmath", "--disable-libgomp", "--disable-nls",
+            "--disable-libvtv", "--disable-libssp", "--disable-libitm", "--disable-lto", "--without-isl"]}
     if meta["kind"] == "published-distribution":
         return {"builder": "unresolved", "reason": meta.get("sourceIssue", "Upstream source not established")}
     if "vercelRelease" in meta:
@@ -31,8 +43,7 @@ def recipe(meta, packages, python, directory):
         return {"builder": "source-rpm"}
     if name == "scipy-openblas-libs":
         options = ["-DBUILD_SHARED_LIBS=ON", "-DBUILD_TESTING=OFF", "-DDYNAMIC_ARCH=ON"]
-        if meta["version"] == "0.3.33.112.0":
-            options.append("-DINTERFACE64=ON")
+        options.append("-DINTERFACE64=ON")
         return {"builder": "cmake", "subdirectory": "OpenBLAS", "options": options}
     if name == "qpoases":
         return {"builder": "qpoases", "target": "analysis_qpoases"}
@@ -40,8 +51,11 @@ def recipe(meta, packages, python, directory):
         "acados": ("", ["-DBLASFEO_TARGET=GENERIC", "-DHPIPM_TARGET=GENERIC", "-DACADOS_WITH_OPENMP=OFF"]),
         "acado": ("", ["-DACADO_WITH_EXAMPLES=OFF"]),
         "libzip": ("", ["-DBUILD_REGRESS=OFF", "-DBUILD_EXAMPLES=OFF", "-DBUILD_TOOLS=OFF", "-DBUILD_DOC=OFF"]),
-        "zlib": ("", ["-DZLIB_BUILD_EXAMPLES=OFF"]),
-        "protobuf-cpp": ("", ["-Dprotobuf_BUILD_TESTS=OFF", "-Dprotobuf_BUILD_PROTOC_BINARIES=OFF"]),
+        "liblz4": ("build/cmake", ["-DLZ4_BUILD_CLI=OFF", "-DBUILD_SHARED_LIBS=OFF"]),
+        "zlib": ("", ["-DZLIB_BUILD_TESTING=OFF", "-DZLIB_BUILD_SHARED=OFF"]),
+        "protobuf-cpp": ("", ["-Dprotobuf_BUILD_TESTS=OFF", "-Dprotobuf_BUILD_PROTOC_BINARIES=OFF",
+                               "-Dprotobuf_BUILD_LIBUPB=OFF", "-Dprotobuf_FORCE_FETCH_DEPENDENCIES=ON",
+                               "-DFETCHCONTENT_SOURCE_DIR_ABSL={source}/third_party/abseil-cpp"]),
         "glog": ("", ["-DBUILD_TESTING=OFF", "-DWITH_GFLAGS=OFF", "-DWITH_GTEST=OFF", "-DWITH_UNWIND=none", "-DBUILD_SHARED_LIBS=OFF"]),
         "zstandard": ("build/cmake", ["-DZSTD_BUILD_PROGRAMS=OFF", "-DZSTD_BUILD_TESTS=OFF"]),
         "cppcheck": ("", ["-DBUILD_GUI=OFF", "-DBUILD_TESTS=OFF"]),
@@ -64,9 +78,9 @@ def recipe(meta, packages, python, directory):
     if name in ("@mcap/core", "@mcap/support"):
         return {"builder": "npm-source", "subdirectory": "typescript/" + name.split("/")[-1],
                 "tsconfigs": ["tsconfig.json", "tsconfig.cjs.json"], "commonjsMarker": "dist/cjs/package.json"}
-    if name in ("@noble/ciphers", "@noble/hashes") and meta["version"] == "2.4.0":
+    if name in ("@noble/ciphers", "@noble/hashes"):
         # Emit the published files with the archived TypeScript compiler. These
-        # are the emit settings from the release's @paulmillr/jsbt 0.7.1 base.
+        # are the emit settings from the release's @paulmillr/jsbt base.
         return {"builder": "npm-source", "tsconfigs": ["tsconfig.json"],
                 "standaloneTsOptions": {"target": "ES2022", "module": "Node20", "strict": True,
                                         "declaration": True, "verbatimModuleSyntax": True, "types": [],
@@ -76,14 +90,16 @@ def recipe(meta, packages, python, directory):
     if name in ("esbuild", "typescript"):
         exe = "esbuild" if name == "esbuild" else "tsgo"
         rule = {"builder": "go-binary", "binary": exe, "entry": "./cmd/" + exe}
+        if name == "typescript":
+            rule.update(subdirectory="tsc", entry="./cmd/tsc")
         if meta.get("compilerOnly"):
             rule["compilerOnly"] = True
         return rule
     if meta.get("goModule"):
         return {"builder": "go-module"}
-    if python or meta.get("pythonBackend"):
+    if python or meta.get("pythonBackend") or name == "pip":
         return {"builder": "python-wheel"}
-    if name in ("node", "cpython", "xz"):
+    if name in ("node", "cpython", "xz", "make"):
         return {"builder": "configure-make"}
     if name == "emscripten":
         locked = json.loads((ROOT / "buildtools/wasm-tools.json").read_text())
@@ -101,18 +117,20 @@ def license_file(directory, record, packages, py):
     roots = [src / sub, src, src / "LICENSES", src / "LICENSE"]
     if record["name"] == "fft.js":
         return src / "README.md"
+    if record["name"] == "liblz4":
+        return src / "lib/LICENSE"
     candidates = []
     for folder in roots:
         if folder.is_dir():
             candidates.extend(p for p in sorted(folder.iterdir()) if p.is_file() and
                               re.match(r"^(license|licence|copying|copyright)([.-]|$)", p.name, re.I))
-    if directory.parent.name == "acorn":
+    if directory.name == "acorn":
         candidates.append(src / "acorn/LICENSE")
-    if directory.parent.name in ("lz4js", "xz-decompress"):
-        candidates.append(VENDOR / "notices" / (directory.parent.name + ".txt"))
+    if directory.name in ("lz4js", "xz-decompress"):
+        candidates.append(VENDOR / "notices" / (directory.name + ".txt"))
     overrides = {"esrecurse": "README.md", "is-node-process": "package.json", "brotli": "vendor/brotli/LICENSE", "python-ply": "ply/yacc.py"}
-    if directory.parent.name in overrides:
-        candidates.append(src / overrides[directory.parent.name])
+    if directory.name in overrides:
+        candidates.append(src / overrides[directory.name])
     if record.get("sourceFormat") == "source-rpm":
         files = list((src / "upstream").glob("*/COPYING3"))
         candidates.extend(files)

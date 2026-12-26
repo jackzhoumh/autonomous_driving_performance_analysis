@@ -1,0 +1,14 @@
+{
+  "name": "async-function",
+  "version": "1.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/ljharb/async-function",
+  "revision": "5c1bc2bea58ac86760f4c2b41b7e1547cf8a8ea4",
+  "distributions": [
+    "async-function/distfiles/async-function-1.0.0.tgz"
+  ],
+  "archiveSha256": "9d15a9208256d9ef735ecf7411544281cb96554c9f14e0b98c135183d08ba669",
+  "archiveUrl": "https://codeload.github.com/ljharb/async-function/tar.gz/5c1bc2bea58ac86760f4c2b41b7e1547cf8a8ea4",
+  "localArchive": "async-function/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

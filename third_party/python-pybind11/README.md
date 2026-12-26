@@ -1,9 +1,9 @@
-# pybind11 3.0.4
+# pybind11 3.1.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | pybind11 |
-| Version | 3.0.4 |
+| Version | 3.1.0 |
 | URL | https://pybind11.readthedocs.io/en/latest/changelog.html, https://gitter.im/pybind/Lobby, https://github.com/pybind/pybind11/discussions, https://pybind11.readthedocs.io/, https://github.com/pybind/pybind11, https://github.com/pybind/pybind11/issues |
 | Revision | See the source archive digest in source.json |
 | Update Mechanism | Explicit maintainer refresh and independent review |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/python-pybind11@3.0.4
-npm run review -- --target vendor/python-pybind11@3.0.4
+npm run build:target -- vendor/python-pybind11@3.1.0
+npm run review -- --target vendor/python-pybind11@3.1.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

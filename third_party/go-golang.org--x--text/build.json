@@ -1,6 +1,6 @@
 {
   "builder": "go-module",
-  "id": "vendor/go-golang.org--x--text@v0.38.0",
+  "id": "vendor/go-golang.org--x--text@v0.45.0",
   "sourceDirectory": "go-golang.org--x--text/src",
-  "treeSha256": "646a5e5db7189fc32afbac9cd0c28f02c29bd651f12275dbab54021bb6850d81"
+  "treeSha256": "9b0a95591916bea59416002e27544860f69d77d7070d5875b03de360497e10cf"
 }

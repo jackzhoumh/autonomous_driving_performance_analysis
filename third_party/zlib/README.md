@@ -1,11 +1,11 @@
-# zlib 1.3.1
+# zlib 1.4
 
 | Item | Recorded value |
 | --- | --- |
 | Name | zlib |
-| Version | 1.3.1 |
+| Version | 1.4 |
 | URL | https://github.com/madler/zlib |
-| Revision | v1.3.1 |
+| Revision | 99623ef7097352da7993ba614161fd6a311e046e |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/zlib@1.3.1
-npm run review -- --target vendor/zlib@1.3.1
+npm run build:target -- vendor/zlib@1.4
+npm run review -- --target vendor/zlib@1.4
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

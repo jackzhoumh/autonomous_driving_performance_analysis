@@ -1,0 +1,6 @@
+{
+  "builder": "python-wheel",
+  "id": "toolchain/pip@26.3.1",
+  "sourceDirectory": "pip/src",
+  "treeSha256": "e59a51fc3592ed33def3ddaa48bca05b4d27fec9bc9b0006d3b3553dffa39521"
+}

@@ -1,11 +1,11 @@
-# source-map-js 1.2.4
+# source-map-js 1.3.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | source-map-js |
-| Version | 1.2.4 |
-| URL | git+https://github.com/7rulnik/source-map-js.git |
-| Revision | adace91a04b510e419bde8b23b4c4ff0defb53b1 |
+| Version | 1.3.0 |
+| URL | https://github.com/7rulnik/source-map-js |
+| Revision | 5fef0c21dba03277e97d5bf22fc9e18d77342c5b |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | BSD-3-Clause |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/source-map-js@1.2.4
-npm run review -- --target vendor/source-map-js@1.2.4
+npm run build:target -- vendor/source-map-js@1.3.0
+npm run review -- --target vendor/source-map-js@1.3.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

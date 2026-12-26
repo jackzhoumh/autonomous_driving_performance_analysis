@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/rc-component-notification@2.1.1",
+  "id": "vendor/rc-component-notification@2.2.1",
   "sourceDirectory": "rc-component-notification/src",
-  "treeSha256": "1e2fedef5d3a0b96a32d3b1c40f93edfc5cbbaea8783a63f881c5573f0e06e5d"
+  "treeSha256": "3a14e1870d0349ad485e17ee7f01f0404142364b10bcce51b7792b274851d67c"
 }

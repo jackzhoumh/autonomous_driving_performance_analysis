@@ -1,11 +1,11 @@
-# stringz 2.1.0
+# stringz 2.1.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | stringz |
-| Version | 2.1.0 |
-| URL | git+https://github.com/sallar/stringz.git |
-| Revision | 87bc753df068eb0633c6e85d92e2283053572c30 |
+| Version | 2.1.1 |
+| URL | https://github.com/sallar/stringz |
+| Revision | e971cbdf71351b58896a3044b382605bff35323c |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/stringz@2.1.0
-npm run review -- --target vendor/stringz@2.1.0
+npm run build:target -- vendor/stringz@2.1.1
+npm run review -- --target vendor/stringz@2.1.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

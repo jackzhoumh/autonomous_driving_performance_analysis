@@ -215,6 +215,12 @@ export class ComponentStateCard {
     current.textContent = currentLabel;
     current.className = raw ? 'runtime-state-value recorded' : 'runtime-state-value';
     this.part('runtimeStateRaw').textContent = raw ?? '—'; this.part('runtimeStateSignal').textContent = path || t('未配置字段');
+    this.part('previousObservation').textContent = now ? [
+      t('上一同源状态'), prior ? this.labelFor(prior,former) ?? prior : '—',
+      before?.seq!==undefined ? '#'+before.seq : '',
+      cycle ? t('录包时间 {0} s', cycle.t.toFixed(9)) : '',
+      sourceId ?? '',
+    ].filter(Boolean).join(' · ') : '';
     const transition = this.part('runtimeStateTransition');
     transition.classList.toggle('is-transition', executed);
     if (executed) {

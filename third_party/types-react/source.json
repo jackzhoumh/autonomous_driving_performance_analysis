@@ -1,21 +1,15 @@
 {
   "name": "@types/react",
-  "version": "19.3.3",
+  "version": "19.3.4",
   "kind": "upstream",
-  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/40eb55dc901d91fbe232805752a643f2a4e6d1a0/types/react",
-  "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
+  "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+  "revision": "a690570ae7a9786bed6cab227f50fecb0122f7d0",
   "distributions": [
-    "types-react/distfiles/react-19.3.3.tgz"
+    "types-react/distfiles/react-19.3.4.tgz"
   ],
-  "archiveSha256": "ea773a19a25f9f34f33152b2c9805fdb443823b79c7e1ecf76e8a0766c724134",
-  "sourceIssue": "Independent reproduction of the publisher metadata and tarball has not been verified.",
-  "localArchive": "types-react/DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0-react.tar.gz",
-  "gitArchive": {
-    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
-    "revision": "40eb55dc901d91fbe232805752a643f2a4e6d1a0",
-    "directory": "types/react",
-    "prefix": "DefinitelyTyped-40eb55dc901d91fbe232805752a643f2a4e6d1a0/"
-  },
-  "revisionEvidence": "All 13 published declaration files match this upstream directory byte for byte.",
-  "versionEvidence": "The upstream package uses a publisher placeholder for its patch version. Matched the package name, major and minor version and every published declaration."
+  "archiveSha256": "7e9baae1b334569fcc6b8079c94a9133dcd05864437925a205ef256a7355517a",
+  "archiveUrl": "https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/a690570ae7a9786bed6cab227f50fecb0122f7d0",
+  "localArchive": "types-react/source.tar.gz",
+  "revisionEvidence": "DefinitelyTyped source tree checked against the shipped declaration files.",
+  "archiveSubdirectory": "types/react"
 }

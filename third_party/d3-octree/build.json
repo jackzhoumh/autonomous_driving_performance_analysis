@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/d3-octree@1.1.0",
+  "id": "vendor/d3-octree@1.1.2",
   "sourceDirectory": "d3-octree/src",
-  "treeSha256": "85389982bbd314b6916a80ed667197ddad8920e790661441030a91d4f0decf2b"
+  "treeSha256": "95a2644599f5763263593181692e67fa9e191ff35b3b50c0a6234574bf69476f"
 }

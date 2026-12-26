@@ -1,11 +1,11 @@
-# commander 12.1.0
+# commander 15.1.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | commander |
-| Version | 12.1.0 |
-| URL | git+https://github.com/tj/commander.js.git |
-| Revision | 970ecae402b253de691e6a9066fea22f38fe7431 |
+| Version | 15.1.0 |
+| URL | https://github.com/tj/commander.js |
+| Revision | a5a7dc084d4d2b7932e85ca049c5204e50a2c721 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/commander@12.1.0
-npm run review -- --target vendor/commander@12.1.0
+npm run build:target -- vendor/commander@15.1.0
+npm run review -- --target vendor/commander@15.1.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

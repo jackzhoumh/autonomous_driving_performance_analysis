@@ -1,13 +1,14 @@
 {
   "name": "prelude-ls",
-  "version": "1.1.2",
+  "version": "1.2.1",
   "kind": "upstream",
-  "origin": "git://github.com/gkz/prelude-ls.git",
-  "revision": "d69be8fd8a682321ba24eced17caf3a1b8ca73b8",
+  "origin": "https://github.com/gkz/prelude-ls",
+  "revision": "781fc3eaac2dbcdc76ae3f0a898a8113f56a3744",
   "distributions": [
-    "prelude-ls/distfiles/prelude-ls-1.1.2.tgz"
+    "prelude-ls/distfiles/prelude-ls-1.2.1.tgz"
   ],
-  "archiveSha256": "d8bc4e113e7efd2e69058f5fcd4bc7046884738c05d20dc3f315299e2610e53f",
-  "archiveUrl": "https://codeload.github.com/gkz/prelude-ls/tar.gz/d69be8fd8a682321ba24eced17caf3a1b8ca73b8",
-  "localArchive": "prelude-ls/source.tar.gz"
+  "archiveSha256": "0ab51159bbd2bcc4569a9e6ba7e3a5dbddf23f13ab4ac66034676a0cbf492a03",
+  "archiveUrl": "https://codeload.github.com/gkz/prelude-ls/tar.gz/781fc3eaac2dbcdc76ae3f0a898a8113f56a3744",
+  "localArchive": "prelude-ls/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

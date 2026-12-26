@@ -1,11 +1,11 @@
-# @emotion/unitless 0.7.5
+# @emotion/unitless 0.10.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @emotion/unitless |
-| Version | 0.7.5 |
+| Version | 0.10.0 |
 | URL | https://github.com/emotion-js/emotion |
-| Revision | 6dd425bd1b8db7ab5144cca81b592639a68af2cb |
+| Revision | 3f468846855ed1c6092922a6317a6f5df0ba8dcc |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/emotion-unitless@0.7.5
-npm run review -- --target vendor/emotion-unitless@0.7.5
+npm run build:target -- vendor/emotion-unitless@0.10.0
+npm run review -- --target vendor/emotion-unitless@0.10.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

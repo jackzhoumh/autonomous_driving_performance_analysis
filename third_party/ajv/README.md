@@ -1,11 +1,11 @@
-# ajv 8.20.0
+# ajv 8.21.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | ajv |
-| Version | 8.20.0 |
+| Version | 8.21.0 |
 | URL | https://github.com/ajv-validator/ajv |
-| Revision | 0fba0b8e649909613cfce0999b149cd08f4a4987 |
+| Revision | fec9ef330ab303899dacb0e0aee87fb19418b1b3 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/ajv@8.20.0
-npm run review -- --target vendor/ajv@8.20.0
+npm run build:target -- vendor/ajv@8.21.0
+npm run review -- --target vendor/ajv@8.21.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

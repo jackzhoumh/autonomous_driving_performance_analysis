@@ -1,11 +1,11 @@
-# postcss-selector-parser 7.1.6
+# postcss-selector-parser 7.2.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | postcss-selector-parser |
-| Version | 7.1.6 |
-| URL | git+https://github.com/postcss/postcss-selector-parser.git |
-| Revision | 4eb3468e754f9f94d2092d103767bae98aa41438 |
+| Version | 7.2.1 |
+| URL | https://github.com/postcss/postcss-selector-parser |
+| Revision | 8d6323abe05e7b9405696e2d679a05f8097dae97 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/postcss-selector-parser@7.1.6
-npm run review -- --target vendor/postcss-selector-parser@7.1.6
+npm run build:target -- vendor/postcss-selector-parser@7.2.1
+npm run review -- --target vendor/postcss-selector-parser@7.2.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

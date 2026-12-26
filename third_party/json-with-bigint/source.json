@@ -1,0 +1,14 @@
+{
+  "name": "json-with-bigint",
+  "version": "3.5.14",
+  "kind": "upstream",
+  "origin": "https://github.com/Ivan-Korolenko/json-with-bigint",
+  "revision": "1969269dc22e09ef97f63b7b084665de4cb3e152",
+  "distributions": [
+    "json-with-bigint/distfiles/json-with-bigint-3.5.14.tgz"
+  ],
+  "archiveSha256": "d1741c9d883d5e9537717c498f942b22383eaa6b8fce8d5a4229b9ffa844aba8",
+  "archiveUrl": "https://codeload.github.com/Ivan-Korolenko/json-with-bigint/tar.gz/1969269dc22e09ef97f63b7b084665de4cb3e152",
+  "localArchive": "json-with-bigint/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

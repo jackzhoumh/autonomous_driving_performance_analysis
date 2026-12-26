@@ -1,11 +1,11 @@
-# prelude-ls 1.1.2
+# prelude-ls 1.2.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | prelude-ls |
-| Version | 1.1.2 |
-| URL | git://github.com/gkz/prelude-ls.git |
-| Revision | d69be8fd8a682321ba24eced17caf3a1b8ca73b8 |
+| Version | 1.2.1 |
+| URL | https://github.com/gkz/prelude-ls |
+| Revision | 781fc3eaac2dbcdc76ae3f0a898a8113f56a3744 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/prelude-ls@1.1.2
-npm run review -- --target vendor/prelude-ls@1.1.2
+npm run build:target -- vendor/prelude-ls@1.2.1
+npm run review -- --target vendor/prelude-ls@1.2.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

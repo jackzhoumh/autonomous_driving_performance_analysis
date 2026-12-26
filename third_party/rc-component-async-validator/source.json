@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/async-validator",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "kind": "upstream",
   "origin": "https://github.com/react-component/async-validator",
-  "revision": "75ebc66dc53afd22ef863501e33fdd9bb46037b4",
+  "revision": "12ffa4b6241629a1bec556d8e5d413b90dc5256f",
   "distributions": [
-    "rc-component-async-validator/distfiles/async-validator-6.0.0.tgz"
+    "rc-component-async-validator/distfiles/async-validator-6.0.1.tgz"
   ],
-  "archiveSha256": "215746c2aa4650b319f0f74fddef57ac5f2d4dc891737dd3ef534660d89b9dca",
-  "archiveUrl": "https://codeload.github.com/react-component/async-validator/tar.gz/75ebc66dc53afd22ef863501e33fdd9bb46037b4",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "rc-component-async-validator/react-component-async-validator-75ebc66dc53afd22ef863501e33fdd9bb46037b4.tar.gz",
+  "archiveSha256": "08531797bcaef37c329c57ead279319286fa741e62141132b7b80c81def41fb2",
+  "archiveUrl": "https://codeload.github.com/react-component/async-validator/tar.gz/12ffa4b6241629a1bec556d8e5d413b90dc5256f",
+  "localArchive": "rc-component-async-validator/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

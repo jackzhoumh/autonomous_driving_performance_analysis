@@ -1,0 +1,15 @@
+{
+  "name": "npm",
+  "version": "12.2.3",
+  "kind": "upstream",
+  "origin": "https://github.com/npm/cli",
+  "revision": "7aa36da5c867b71fc7ea905f0392fc872f769cc6",
+  "distributions": [
+    "npm/npm-12.2.3.tgz"
+  ],
+  "archiveUrl": "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz",
+  "localArchive": "npm/npm-12.2.3.tgz",
+  "license": "Artistic-2.0",
+  "distIntegrity": "sha512-ovmNRRe76Jvcp1E6iOePQ6H9Zr4XMOrqgfaeGNhtRvP3XSl2Lo/a9C1N5/jRlLLrsqCem/omgGdZHpZ5a6yn1Q==",
+  "archiveSha256": "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897"
+}

@@ -1,11 +1,11 @@
-# d3-force-3d 3.0.6
+# d3-force-3d 3.0.9
 
 | Item | Recorded value |
 | --- | --- |
 | Name | d3-force-3d |
-| Version | 3.0.6 |
+| Version | 3.0.9 |
 | URL | https://github.com/vasturiano/d3-force-3d |
-| Revision | 263b3bfc37578e541a7d7e59dbb32d026d66fa38 |
+| Revision | f499d6907d57584d6ecd2cb99b1fa7fff48f84c8 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/d3-force-3d@3.0.6
-npm run review -- --target vendor/d3-force-3d@3.0.6
+npm run build:target -- vendor/d3-force-3d@3.0.9
+npm run review -- --target vendor/d3-force-3d@3.0.9
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: Independent rebuild from this revision awaits its upstream build dependencies.

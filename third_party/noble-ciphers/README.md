@@ -1,11 +1,11 @@
-# @noble/ciphers 2.4.0
+# @noble/ciphers 2.5.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @noble/ciphers |
-| Version | 2.4.0 |
+| Version | 2.5.0 |
 | URL | https://github.com/paulmillr/noble-ciphers |
-| Revision | d9e8a6a599e7ed729d9be03854c46a3c73bd9a79 |
+| Revision | 32885b0cc92b7e7b3ffb69bc777501dba5fd7ab9 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/noble-ciphers@2.4.0
-npm run review -- --target vendor/noble-ciphers@2.4.0
+npm run build:target -- vendor/noble-ciphers@2.5.0
+npm run review -- --target vendor/noble-ciphers@2.5.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

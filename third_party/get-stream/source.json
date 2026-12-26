@@ -1,13 +1,14 @@
 {
   "name": "get-stream",
-  "version": "6.0.1",
+  "version": "9.0.1",
   "kind": "upstream",
-  "origin": "git+https://github.com/sindresorhus/get-stream.git",
-  "revision": "c17901233590aa49675a7fd0f42d70b9bed1c580",
+  "origin": "https://github.com/sindresorhus/get-stream",
+  "revision": "83a78c0e4ff54e9b92ab73fc7008e99237a3e9d5",
   "distributions": [
-    "get-stream/distfiles/get-stream-6.0.1.tgz"
+    "get-stream/distfiles/get-stream-9.0.1.tgz"
   ],
-  "archiveSha256": "2cbff34e43f5b1523030d44d82ea8b9dd2a0037d1d29a19f6b435fa9d86b8e3e",
-  "archiveUrl": "https://codeload.github.com/sindresorhus/get-stream/tar.gz/c17901233590aa49675a7fd0f42d70b9bed1c580",
-  "localArchive": "get-stream/source.tar.gz"
+  "archiveSha256": "ed2e6af6fcf34542863c35f43ea8f4ff266372f892311bdd30e859681540e0d4",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/get-stream/tar.gz/83a78c0e4ff54e9b92ab73fc7008e99237a3e9d5",
+  "localArchive": "get-stream/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

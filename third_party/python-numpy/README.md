@@ -1,9 +1,9 @@
-# numpy 2.5.1
+# numpy 2.5.5
 
 | Item | Recorded value |
 | --- | --- |
 | Name | numpy |
-| Version | 2.5.1 |
+| Version | 2.5.5 |
 | URL | https://numpy.org/doc/, https://pypi.org/project/numpy/#files, https://numpy.org, https://numpy.org/doc/stable/release, https://github.com/numpy/numpy, https://github.com/numpy/numpy/issues |
 | Revision | See the source archive digest in source.json |
 | Update Mechanism | Explicit maintainer refresh and independent review |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/python-numpy@2.5.1
-npm run review -- --target vendor/python-numpy@2.5.1
+npm run build:target -- vendor/python-numpy@2.5.5
+npm run review -- --target vendor/python-numpy@2.5.5
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

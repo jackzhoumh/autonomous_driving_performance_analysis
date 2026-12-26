@@ -1,9 +1,11 @@
 {
   "kind": "upstream",
   "name": "xz",
-  "version": "5.2.3",
+  "version": "5.8.5",
   "origin": "https://tukaani.org/xz/",
-  "localArchive": "xz/source.tar.bz2",
-  "archiveSha256": "fd9ca16de1052aac899ad3495ad20dfa906c27b4a5070102a2ec35ca3a4740c1",
-  "distributions": []
+  "localArchive": "xz/source.tar.xz",
+  "archiveSha256": "753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2",
+  "distributions": [],
+  "revision": "v5.8.5",
+  "archiveUrl": "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.xz"
 }

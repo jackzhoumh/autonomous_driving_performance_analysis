@@ -1,14 +1,13 @@
 {
   "name": "node",
-  "version": "22.23.1",
+  "version": "26.15.1",
   "kind": "upstream",
   "origin": "https://github.com/nodejs/node",
-  "revision": "v22.23.1",
+  "revision": "v26.15.1",
   "distributions": [
     null
   ],
-  "archiveSha256": "081eb03e8dbb4bdc16f10a9c549bcb8d70e97d4ca9fb161cf51707478a30d5d9",
-  "archiveUrl": "https://codeload.github.com/nodejs/node/tar.gz/v22.23.1",
-  "localArchive": "node/source.tar.gz",
-  "downloadOnly": true
+  "archiveSha256": "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7",
+  "archiveUrl": "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz",
+  "localArchive": "node/source.tar.xz"
 }

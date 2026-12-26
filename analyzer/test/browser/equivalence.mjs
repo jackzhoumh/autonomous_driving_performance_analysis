@@ -11,12 +11,13 @@ import {upgradeFixture} from '../../../testing/fixtures/upgrade-fixture.ts';
 import {projectDir, releaseFilename} from '../../../build/paths.ts';
 import {unlock} from './login.mjs';
 
-const workspace = process.argv.includes('--workspace');
+const workbench = process.argv.includes('--workbench');
+const workspace = workbench || process.argv.includes('--workspace');
 const migration = workspace || process.argv.includes('--migration');
 const evidenceDirectory = path.join(projectDir, 'artifacts', workspace ? 'antd-workspace-validation' :
     migration ? 'ant-design-validation' : 'refactor');
 const [baseline, candidate = path.join(projectDir,releaseFilename)] = process.argv.slice(2)
-    .filter(arg => !['--migration', '--workspace'].includes(arg));
+    .filter(arg => !['--migration', '--workspace', '--workbench'].includes(arg));
 if (!baseline) throw Error('Supply the pre-refactor release HTML');
 const hash = item => createHash('sha256').update(JSON.stringify(item)).digest('hex');
 const input = Buffer.from(await (await upgradeFixture(true)).arrayBuffer());
@@ -105,7 +106,10 @@ async function inspect(browser, file, locale, viewport) {
       },key);
     }
     assert.deepEqual(errors,[]);
-    if (path.resolve(file) === path.resolve(baseline)) assert([10,11].includes(Object.keys(analysis).length));
+    if (workbench) {
+      assert.deepEqual(Object.keys(analysis).sort(), ['trajectory','localizationPose','trajectorySequence','heading',
+        'speed','controlErrors','faults','obstacles','statistics','runtimeState','timing','cilqrCost','solver'].sort());
+    } else if (path.resolve(file) === path.resolve(baseline)) assert([10,11].includes(Object.keys(analysis).length));
     else assert.equal(Object.keys(analysis).length,12);
     return {analysis,settings,exported,mpc,selection,input:real ? path.basename(recording) : 'comparison.mcap'};
   } finally {await context.close();}

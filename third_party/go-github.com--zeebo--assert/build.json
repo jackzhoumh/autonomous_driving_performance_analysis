@@ -1,6 +1,6 @@
 {
   "builder": "go-module",
-  "id": "vendor/go-github.com--zeebo--assert@v1.3.0",
+  "id": "vendor/go-github.com--zeebo--assert@v1.3.1",
   "sourceDirectory": "go-github.com--zeebo--assert/src",
-  "treeSha256": "8f723a602f70363a39d8a3bba18d2997b8994ca7f91e57e81d169a87bc88b20b"
+  "treeSha256": "49453a07db7acc6a9bf74c54b9bc2a96ccb1e9a957f9df863ee6f77b4d43d2e8"
 }

@@ -1,14 +1,14 @@
 {
   "name": "emscripten",
-  "version": "7.0.0",
+  "version": "7.0.5",
   "kind": "upstream",
   "origin": "https://github.com/emscripten-core/emscripten",
-  "revision": "777e6e5db7b4990bcaeb1b9998ed642cc84e6629",
+  "revision": "8a4769663e53a3b44b1da03809cb079b45e032a4",
   "distributions": [
     null
   ],
-  "archiveSha256": "80dc86d6a15382f234688fd491bd30692dc1c9f019c67563ae701176b9964d16",
-  "archiveUrl": "https://codeload.github.com/emscripten-core/emscripten/tar.gz/777e6e5db7b4990bcaeb1b9998ed642cc84e6629",
+  "archiveSha256": "313d79027da232a6ad3f0c6aa1aaf073b4915409d566773107e35ed20f4a041b",
+  "archiveUrl": "https://codeload.github.com/emscripten-core/emscripten/tar.gz/refs/tags/7.0.5",
   "submodules": [
     "submodule.test/third_party/posixtestsuite.path test/third_party/posixtestsuite",
     "submodule.test/third_party/googletest.path test/third_party/googletest",

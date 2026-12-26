@@ -1,11 +1,11 @@
-# iconv-lite 0.6.3
+# iconv-lite 0.7.3
 
 | Item | Recorded value |
 | --- | --- |
 | Name | iconv-lite |
-| Version | 0.6.3 |
-| URL | https://github.com/ashtuchkin/iconv-lite |
-| Revision | d13de386c07a1574425811f8f219c181c633e88d |
+| Version | 0.7.3 |
+| URL | https://github.com/pillarjs/iconv-lite |
+| Revision | 43694e28291d3b0cb3a452c77be40c4fd3a4bd85 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/iconv-lite@0.6.3
-npm run review -- --target vendor/iconv-lite@0.6.3
+npm run build:target -- vendor/iconv-lite@0.7.3
+npm run review -- --target vendor/iconv-lite@0.7.3
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: Independent rebuild from this revision awaits its upstream build dependencies.

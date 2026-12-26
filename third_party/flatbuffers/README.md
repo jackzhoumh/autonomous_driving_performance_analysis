@@ -1,11 +1,11 @@
-# flatbuffers 24.12.23
+# flatbuffers 25.9.23
 
 | Item | Recorded value |
 | --- | --- |
 | Name | flatbuffers |
-| Version | 24.12.23 |
+| Version | 25.9.23 |
 | URL | https://github.com/google/flatbuffers |
-| Revision | a2cd1ea3b6d3fee220106b5fed3f7ce8da9eb757 |
+| Revision | 187240970746d00bbd26b0f5873ed54d2477f9f3 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | Apache-2.0 |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/flatbuffers@24.12.23
-npm run review -- --target vendor/flatbuffers@24.12.23
+npm run build:target -- vendor/flatbuffers@25.9.23
+npm run review -- --target vendor/flatbuffers@25.9.23
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

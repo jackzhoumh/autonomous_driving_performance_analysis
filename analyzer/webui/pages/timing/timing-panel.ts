@@ -52,7 +52,8 @@ export class TimingPanel {
   private endAction?: ReturnType<ButtonTiming['hold']>;
 
   constructor(private request: RequestTiming, private cancelRequest: () => void, private reportLoad: (state: LoadState) => void,
-      private samples:(id:string)=>Promise<TimingPoint[]|undefined>) {
+      private samples:(id:string)=>Promise<TimingPoint[]|undefined>,
+      private locate:(file:number,time:number,ref?:string)=>void) {
     this.source.onchange = () => this.schedule();
     this.window.onchange = () => this.schedule();
     this.start.oninput = this.end.oninput = () => {
@@ -67,6 +68,7 @@ export class TimingPanel {
       this.queryStatus(message('已取消耗时查询。'));
     };
     this.mode.onchange = () => this.renderCharts(false);
+    $('timingSort').onchange = () => this.renderTables();
     $('timingFilter').oninput = () => this.renderTables();
   }
 
@@ -133,6 +135,8 @@ export class TimingPanel {
   }
 
   private invalidate(state?: LoadState) {
+    buttonById('timingLocate').disabled = true;
+    $('timingLocate').onclick = null;
     this.version++;
     clearTimeout(this.timer);
     this.endAction?.('cancelled'); this.endAction = undefined;
@@ -237,6 +241,10 @@ export class TimingPanel {
     const rows = this.result?.series.filter(row=>row.group===group) ?? [];
     const matches = (value:string)=>value.toLowerCase().includes(filter);
     const shown = rows.filter(row=>matches([row.component,t(row.component),row.label,timingLabel(row),row.topic,row.path].join(' ')));
+    const sort=selectById('timingSort').value;
+    if (sort==='mean' || sort==='max' || sort==='p95' || sort==='count') {
+      shown.sort((a,b)=>(b[sort] ?? -Infinity) - (a[sort] ?? -Infinity));
+    }
     const measured = new Set(rows.map(row=>row.component));
     const missing = group==='component' ? (this.result?.components ?? []).filter(name=>
       !measured.has(name) && matches(name+' '+t(name))) : [];
@@ -302,7 +310,12 @@ export class TimingPanel {
       figure.title.textContent = title;
       figure.chart.svg.setAttribute('aria-label', title);
       const readings = all.slice().sort((a,b)=>order.get(a.id)! - order.get(b.id)!);
-      figure.chart.reading={clock:'record',context:this.result,unit:'ms',all:readings};
+      figure.chart.reading={clock:'record',context:this.result,unit:'ms',all:readings,onPick:(curve,p)=>{
+        const row=rows.find(r=>r.id===curve.id);
+        const button=buttonById('timingLocate');
+        button.disabled=!row || !this.dataset?.timelineSources?.length;
+        if(row)button.onclick=()=>this.locate(row.file,p.x,p.rowId);
+      }};
       figure.chart.set(curves, [t('录包相对时间（s）'), t('耗时（ms）')], false, reset);
       renderLegend(figure.legend, curves);
       panels.push(figure.panel);

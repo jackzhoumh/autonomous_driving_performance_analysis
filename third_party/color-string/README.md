@@ -1,11 +1,11 @@
-# color-string 1.9.1
+# color-string 2.1.4
 
 | Item | Recorded value |
 | --- | --- |
 | Name | color-string |
-| Version | 1.9.1 |
+| Version | 2.1.4 |
 | URL | https://github.com/Qix-/color-string |
-| Revision | d9b04bb2989b2279079ed1b48ac2e9d61291ef64 |
+| Revision | 247fb2c0e76cc88408cc2834df2843a1ed078b60 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/color-string@1.9.1
-npm run review -- --target vendor/color-string@1.9.1
+npm run build:target -- vendor/color-string@2.1.4
+npm run review -- --target vendor/color-string@2.1.4
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

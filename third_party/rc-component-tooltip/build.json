@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/rc-component-tooltip@1.5.2",
+  "id": "vendor/rc-component-tooltip@1.5.3",
   "sourceDirectory": "rc-component-tooltip/src",
-  "treeSha256": "5b3ea40d2068060c794f216241c01e37d603b28790cb4dfb5d9df079905bb99c"
+  "treeSha256": "5a94433bfb2f93b2ba9ae7551f08e2330187f2a7424ab06bd83be64b94e6eca7"
 }

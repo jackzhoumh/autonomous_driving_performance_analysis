@@ -13,7 +13,7 @@ npm run build:all -- --with-cross-platform-validation
 
 也可设置 `ANALYSIS_CROSS_PLATFORM_VALIDATION=1` 或将 `crossPlatformValidation.enabled` 设为 `true`。命令行优先于环境变量和配置文件，`--no-cross-platform-validation` 可单次关闭。发布命令在验证通过后生成正式 HTML。全源码构建在本机阶段通过后运行验证，`build:all -- --check` 执行本机预检。[构建配置](../../config/build-options.json)
 
-首次启用时按需构建 Docker 镜像，核验并准备 Linux Go、Linux 和 Windows Node、Zig SDK 与 Linux 测试 wheel。后续复用本地镜像和依赖缓存。Zig 上游源码包由 `npm run build:target -- toolchain/zig@0.15.2` 按需下载。准备阶段可以联网，编译、回放和容器内网页构建均为断网执行。[Zig 来源与摘要](../../third_party/zig/source.json)
+首次启用时按需构建 Docker 镜像，核验并准备 Linux Go、Linux 和 Windows Node、Zig SDK 与 Linux 测试 wheel。后续复用本地镜像和依赖缓存。Zig 上游源码包由 `npm run build:target -- toolchain/zig@0.17.1` 按需下载。准备阶段可以联网，编译、回放和容器内网页构建均为断网执行。[Zig 来源与摘要](../../third_party/zig/source.json)
 
 矩阵为每次验证生成四组合成 ACADO WASM 回放基准并用相同数据对照 Linux 和 Windows 求解器。两种容器环境独立完成网页构建并核对根目录和 `dist/` 成品逐字节相同。Linux 还核对模块回执并运行单测。Windows 锁定包由容器内的 Linux Node 解包，依赖脚本、类型检查和网页构建由 Wine 中的 Windows Node 执行。验证成品使用工程配置与独立双免密工作目录。每次的结果、基准摘要和阶段日志写入 `out/platform-verification/runs/matrix-*/`。任一阶段失败时，命令返回非零退出码并显示日志路径。
 
@@ -24,13 +24,13 @@ npm run build:all -- --with-cross-platform-validation
 从工程根目录执行。先通过工程的 Go 构建目标生成本地编译器，也可向验证命令传入已有的 `--go <GOROOT>`。构建容器镜像时需要 Ubuntu 软件包仓库。镜像准备好后，所有编译与回放均使用本地文件。
 
 ```sh
-docker build -t adpa-platform-verify:ubuntu24-v1 testing/docker
+docker build -t adpa-platform-verify:ubuntu24-v2 testing/docker
 mkdir -p out/platform-check/sdk
-tar -xf third_party/zig/distfiles/zig-x86_64-linux-0.15.2.tar.xz -C out/platform-check/sdk
+tar -xf third_party/zig/distfiles/zig-x86_64-linux-0.17.1.tar.xz -C out/platform-check/sdk
 for target in linux-x64 win32-x64 darwin-arm64; do
   python3 testing/docker/verify.py --output out/platform-check "$target" go
   python3 testing/docker/verify.py --output out/platform-check \
-    --zig out/platform-check/sdk/zig-x86_64-linux-0.15.2 "$target" solver
+    --zig out/platform-check/sdk/zig-x86_64-linux-0.17.1 "$target" solver
 done
 python3 testing/docker/verify.py --output out/platform-check linux-x64 replay
 python3 testing/docker/verify.py --output out/platform-check win32-x64 wine-replay

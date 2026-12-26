@@ -1,11 +1,11 @@
-# xz 5.2.3
+# xz 5.8.5
 
 | Item | Recorded value |
 | --- | --- |
 | Name | xz |
-| Version | 5.2.3 |
+| Version | 5.8.5 |
 | URL | https://tukaani.org/xz/ |
-| Revision | See the source archive digest in source.json |
+| Revision | v5.8.5 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/xz@5.2.3
-npm run review -- --target vendor/xz@5.2.3
+npm run build:target -- vendor/xz@5.8.5
+npm run review -- --target vendor/xz@5.8.5
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

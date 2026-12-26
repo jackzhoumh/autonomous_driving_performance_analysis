@@ -38,6 +38,13 @@ export class FaultPanel {
     $('faultSourcesNone').onclick = () => this.selectSources(false);
     $('faultFilter').onchange = () => this.refresh();
     $('faultBlocking').onchange = () => this.refresh();
+    $('resetFaultFilters').onclick=()=>{
+      inputById('faultSearch').value='';
+      selectById('faultFilter').value='all';
+      selectById('faultBlocking').value='all';
+      this.selectSources(true);
+      inputById('faultSearch').focus({preventScroll:true});
+    };
     $('faultSearch').oninput = () => this.refresh();
     $('faultPrev').onclick = () => { this.page--; this.render(); };
     $('faultNext').onclick = () => { this.page++; this.render(); };
@@ -140,7 +147,7 @@ export class FaultPanel {
     $('faultSummary').textContent = current ? t('筛选命中 {0} 项 · 异常故障 {1} 项 · 异常字段 {2} 条 · 阻断 {3} 项 · 未知或过期 {4} 项 · 故障映射 {5}', items.length,abnormalItems,abnormalFields,blocking,unknown,name) : '';
     const size = 100, pages = Math.max(1, Math.ceil(entries.length / size));
     this.page = Math.min(Math.max(0, this.page), pages - 1);
-    $('faultCount').textContent = t('{0} 条', items.length);
+    $('faultCount').textContent = items.length || !current ? t('{0} 条',items.length) : t('没有匹配项。');
     this.table(entries.slice(this.page*size,(this.page+1)*size),stale);
     $('faultPageNumber').textContent = `${this.page + 1} / ${pages}`;
     buttonById('faultPrev').disabled = this.page === 0;

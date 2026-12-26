@@ -1,11 +1,11 @@
-# casadi 3.7.2
+# casadi 3.8.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | casadi |
-| Version | 3.7.2 |
+| Version | 3.8.2 |
 | URL | https://pypi.org/project/casadi |
-| Revision | 3.7.2 |
+| Revision | 3.8.2 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/python-casadi@3.7.2
-npm run review -- --target vendor/python-casadi@3.7.2
+npm run build:target -- vendor/python-casadi@3.8.2
+npm run review -- --target vendor/python-casadi@3.8.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

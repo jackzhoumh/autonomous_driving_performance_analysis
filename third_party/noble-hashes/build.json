@@ -13,7 +13,7 @@
     "rewriteRelativeImportExtensions": true,
     "isolatedDeclarations": true
   },
-  "id": "vendor/noble-hashes@2.4.0",
+  "id": "vendor/noble-hashes@2.5.1",
   "sourceDirectory": "noble-hashes/src",
-  "treeSha256": "95e00189787868854b1c26e4ab844f6082f42e1141bda01726394eeeeb7a2001"
+  "treeSha256": "753a8a840527160758e9318ad3b02e487892522804888a727c87a17650255404"
 }

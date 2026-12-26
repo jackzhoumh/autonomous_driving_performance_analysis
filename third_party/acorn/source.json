@@ -1,13 +1,15 @@
 {
   "name": "acorn",
-  "version": "8.15.0",
+  "version": "8.19.2",
   "kind": "upstream",
-  "origin": "git+https://github.com/acornjs/acorn.git",
-  "revision": "6dc537416ad628b3959b3ff963fbdcfdb380e0a3",
+  "origin": "https://github.com/acornjs/acorn",
+  "revision": "a6778602db10a56c6dec967cb91ccc4472ca5181",
   "distributions": [
-    "acorn/distfiles/acorn-8.15.0.tgz"
+    "acorn/distfiles/acorn-8.19.2.tgz"
   ],
-  "archiveSha256": "1052f49846f0e1527edd71c8d99fb23a39858cec3f7586c4f39f21b5748bc582",
-  "archiveUrl": "https://codeload.github.com/acornjs/acorn/tar.gz/6dc537416ad628b3959b3ff963fbdcfdb380e0a3",
-  "localArchive": "acorn/source.tar.gz"
+  "archiveSha256": "733c57cbe715a1fd68b120ccdb067fc2814cdcd8c98925d3026cd925a00de5b5",
+  "archiveUrl": "https://codeload.github.com/acornjs/acorn/tar.gz/a6778602db10a56c6dec967cb91ccc4472ca5181",
+  "localArchive": "acorn/source.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "acorn"
 }

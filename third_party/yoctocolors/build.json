@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/yoctocolors@2.2.0",
+  "sourceDirectory": "yoctocolors/src",
+  "treeSha256": "3669918f69fe2928e8c0a6a5d4ea3d6181a80b7968c37442474e6eec51b97572"
+}

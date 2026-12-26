@@ -1,5 +1,6 @@
 # The Pages workflow publishes the bytes verified by the standalone startup shell.
 /index.html -text -diff
+/testing/docker/*.cmd -text whitespace=cr-at-eol
 
 # Preserve the bytes used by the offline manifests and native provenance records.
 third_party/** -text

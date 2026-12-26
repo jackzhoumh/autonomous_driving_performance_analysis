@@ -1,13 +1,15 @@
 {
   "name": "playwright-core",
-  "version": "1.66.0-alpha-1794252756000",
+  "version": "1.66.1",
   "kind": "upstream",
-  "origin": "git+https://github.com/microsoft/playwright.git",
-  "revision": "95e5dca31981bcd0970165853fcc713269d2433a",
+  "origin": "https://github.com/microsoft/playwright",
+  "revision": "4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd",
   "distributions": [
-    "playwright-core/distfiles/playwright-core-1.66.0-alpha-1794252756000.tgz"
+    "playwright-core/distfiles/playwright-core-1.66.1.tgz"
   ],
-  "archiveSha256": "de34f5d013cf3db891d2500005433004c785ee81f1d140c4f5fd2652b7193dec",
-  "archiveUrl": "https://codeload.github.com/microsoft/playwright/tar.gz/95e5dca31981bcd0970165853fcc713269d2433a",
-  "localArchive": "playwright-core/source.tar.gz"
+  "archiveSha256": "88372cea0e5033f89ce28006c5763cdca57172b71e2303ae449bc39d9b17d062",
+  "archiveUrl": "https://codeload.github.com/microsoft/playwright/tar.gz/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd",
+  "localArchive": "playwright-core/source.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "subdirectory": "packages/playwright-core"
 }

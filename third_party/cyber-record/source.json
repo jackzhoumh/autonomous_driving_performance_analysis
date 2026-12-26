@@ -1,12 +1,12 @@
 {
   "name": "cyber-record",
-  "version": "0.1.13+local.20260929",
+  "version": "0.1.13+local.20261228",
   "kind": "project-pinned-source",
   "origin": "https://github.com/daohu527/cyber_record",
   "revision": null,
   "distributions": [
-    "cyber-record/distfiles/cyber_record-0.1.13+local.20260929-py3-none-any.whl"
+    "cyber-record/distfiles/cyber_record-0.1.13+local.20261228-py3-none-any.whl"
   ],
   "localArchive": "cyber-record/source-snapshot.tar.gz",
-  "archiveSha256": "76cc81c70282149f1927c395d173f2c796d95b2311889b45459342e8b21b4de7"
+  "archiveSha256": "c46b4c06f7df972efe2fb138152d4c82d5e2ab092e6d540b9853580c09059cef"
 }

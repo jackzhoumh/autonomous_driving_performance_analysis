@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/tabs",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "kind": "upstream",
   "origin": "https://github.com/react-component/tabs",
-  "revision": "479d869c68d289760e271440f4b6d157464b3a41",
+  "revision": "822d74dd7c706777b1dcd47eacdf1f1be555e57e",
   "distributions": [
-    "rc-component-tabs/distfiles/tabs-2.0.0.tgz"
+    "rc-component-tabs/distfiles/tabs-2.1.0.tgz"
   ],
-  "archiveSha256": "4d86020fb395f211cfbb8b91a1cf8378185f51be792d49fac67900ca74017d93",
-  "archiveUrl": "https://codeload.github.com/react-component/tabs/tar.gz/479d869c68d289760e271440f4b6d157464b3a41",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "rc-component-tabs/react-component-tabs-479d869c68d289760e271440f4b6d157464b3a41.tar.gz",
+  "archiveSha256": "b34bbdb25e8499a587bc0b4a4ba5a92b2beb0cbbfd95388063f7c91e2fdf0c82",
+  "archiveUrl": "https://codeload.github.com/react-component/tabs/tar.gz/822d74dd7c706777b1dcd47eacdf1f1be555e57e",
+  "localArchive": "rc-component-tabs/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

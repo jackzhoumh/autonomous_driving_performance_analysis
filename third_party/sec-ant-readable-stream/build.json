@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/sec-ant-readable-stream@0.7.1",
+  "sourceDirectory": "sec-ant-readable-stream/src",
+  "treeSha256": "5030b2f4f34eb811ecd65ef002e8c1fdb92d97af0bf1ea11bc0bbfbf63cb738e"
+}

@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/fast-deep-equal@3.1.3",
+  "id": "vendor/fast-deep-equal@3.1.5",
   "sourceDirectory": "fast-deep-equal/src",
-  "treeSha256": "08f439f97ba17f904cc85cbf49bf01ecb0cd5cdc9085cf483717689499a287b1"
+  "treeSha256": "3c08752b416591790eb78c765a8ca489b83d77e261be6f77b36b2a0a6581cb7a"
 }

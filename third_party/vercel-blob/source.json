@@ -1,14 +1,15 @@
 {
   "name": "@vercel/blob",
-  "version": "2.9.0",
+  "version": "3.0.1",
   "kind": "upstream",
   "origin": "https://github.com/vercel/storage",
-  "revision": "bf0c1c5446618fe86d67a9297cd21a58eb9a7274",
+  "revision": "8b782e8051680dd933a73f35a5eae438e86f98e7",
   "distributions": [
-    "vercel-blob/distfiles/blob-2.9.0.tgz"
+    "vercel-blob/distfiles/blob-3.0.1.tgz"
   ],
-  "archiveSha256": "3696a29f7915a2bb20e230af5be59ae85f9282ab1838f3f70fd69b43863e331a",
-  "subdirectory": "packages/blob",
-  "archiveUrl": "https://codeload.github.com/vercel/storage/tar.gz/bf0c1c5446618fe86d67a9297cd21a58eb9a7274",
-  "localArchive": "vercel-blob/source.tar.gz"
+  "archiveSha256": "f14b54761e7375fc8b2355ed795aa0a70a1fa38c4db15e02ef867230023cc8df",
+  "archiveUrl": "https://codeload.github.com/vercel/storage/tar.gz/8b782e8051680dd933a73f35a5eae438e86f98e7",
+  "localArchive": "vercel-blob/source.tar.gz",
+  "revisionEvidence": "release tag or source tree matching the published package",
+  "subdirectory": "packages/blob"
 }

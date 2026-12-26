@@ -1,11 +1,11 @@
-# libphonenumber-js 1.13.17
+# libphonenumber-js 1.13.19
 
 | Item | Recorded value |
 | --- | --- |
 | Name | libphonenumber-js |
-| Version | 1.13.17 |
+| Version | 1.13.19 |
 | URL | git+https://gitlab.com/catamphetamine/libphonenumber-js.git |
-| Revision | 87d736459c8f43aff7832392a9d857fe98971ae9 |
+| Revision | f1dd3640d7334e88d9d47ba230ca2e2ea7f11de3 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/libphonenumber-js@1.13.17
-npm run review -- --target vendor/libphonenumber-js@1.13.17
+npm run build:target -- vendor/libphonenumber-js@1.13.19
+npm run review -- --target vendor/libphonenumber-js@1.13.19
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

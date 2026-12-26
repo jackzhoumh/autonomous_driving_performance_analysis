@@ -1,0 +1,6 @@
+{
+  "builder": "configure-make",
+  "id": "toolchain/make@4.4.1",
+  "sourceDirectory": "make/src",
+  "treeSha256": "d2656a6e3e9391a80bfd4ce2b24b068b463733f893e7aa85705b1db21458c82d"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "yoctocolors",
+  "version": "2.2.0",
+  "kind": "upstream",
+  "origin": "https://github.com/sindresorhus/yoctocolors",
+  "revision": "a02a16ec36fbd58a0848e95598fb4913c54c7591",
+  "distributions": [
+    "yoctocolors/distfiles/yoctocolors-2.2.0.tgz"
+  ],
+  "archiveSha256": "e1a3fb0ff15a3be8ade0ded63571f841df4ca0d495ab568e1a5d66108174a1c0",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/yoctocolors/tar.gz/a02a16ec36fbd58a0848e95598fb4913c54c7591",
+  "localArchive": "yoctocolors/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

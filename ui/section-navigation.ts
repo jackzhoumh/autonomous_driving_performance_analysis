@@ -77,7 +77,7 @@ export class SectionNavigation {
 
   refresh() {
     this.structure.disconnect();
-    if (!this.panel || !this.layout.classList.contains('with-section-nav')) return;
+    if (!this.panel || (this.scroller && !this.layout.classList.contains('with-section-nav'))) return;
     const candidates = [...this.panel.querySelectorAll<Destination>(sections)];
     const watch = new Set<Element>(this.panel.querySelectorAll('[data-jump-list]'));
     for (const node of candidates) {
@@ -96,13 +96,24 @@ export class SectionNavigation {
       if (target && !target.id) target.setAttribute('id', this.nav.id + '-section-' + ++this.serial);
       return {id:target?.id ?? (this.scroller ? this.panel!.id : $('workspaceHeader').id), label};
     });
+    if (!this.scroller) {
+      const quick = $<HTMLSelectElement>('quickSections');
+      quick.replaceChildren(new Option(t('目录'),''), ...this.links.map((link,i)=>new Option(link.label,String(i))));
+      quick.onchange = () => {
+        if (quick.value === '') return;
+        this.jump(Number(quick.value));
+        quick.value = '';
+      };
+    }
     this.active = -1;
     this.highlight();
   }
 
   private position() { return this.scroller?.scrollTop ?? window.scrollY; }
   private readingTop() {
-    return this.scroller ? this.scroller.getBoundingClientRect().top + 4 : parseFloat(getComputedStyle(this.nav).top);
+    if (this.scroller) return this.scroller.getBoundingClientRect().top + 4;
+    const top = parseFloat(getComputedStyle(this.nav).top);
+    return Number.isFinite(top) ? top : (this.sticky?.getBoundingClientRect().bottom ?? 0) + 14;
   }
 
   private jump(index: number) {

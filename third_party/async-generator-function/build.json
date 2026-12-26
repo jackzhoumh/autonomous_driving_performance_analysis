@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/async-generator-function@1.0.0",
+  "sourceDirectory": "async-generator-function/src",
+  "treeSha256": "b14df5e590415d3ae2be2dec2a64fd47e2055a28eae648bd1f699372a226e2ca"
+}

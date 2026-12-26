@@ -1,11 +1,11 @@
-# heap-js 2.7.1
+# heap-js 4.0.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | heap-js |
-| Version | 2.7.1 |
-| URL | git+ssh://git@github.com/ignlg/heap-js.git |
-| Revision | 41206f64eea8c771fb58c93b3c151e6ba627619b |
+| Version | 4.0.2 |
+| URL | https://github.com/ignlg/heap-js |
+| Revision | 4676647e4975c76583a15a1a2dba3780824b1d17 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | BSD-3-Clause |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/heap-js@2.7.1
-npm run review -- --target vendor/heap-js@2.7.1
+npm run build:target -- vendor/heap-js@4.0.2
+npm run review -- --target vendor/heap-js@4.0.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

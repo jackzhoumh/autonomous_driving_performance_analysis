@@ -43,7 +43,7 @@ try {
           "export {DEFAULT_PROFILE} from './analyzer/common/profile.ts';",
       resolveDir: root,
     },
-    bundle: true, platform: 'node', format: 'esm', target: 'node22',
+    bundle: true, platform: 'node', format: 'esm', target: 'node26',
     loader: {'.wasm': 'binary'}, outfile: bundle,
   });
   const {solveSnapshot, DEFAULT_PROFILE} = await import(pathToFileURL(bundle).href);

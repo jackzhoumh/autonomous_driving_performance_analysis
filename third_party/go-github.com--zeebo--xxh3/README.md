@@ -1,11 +1,11 @@
-# github.com/zeebo/xxh3 v1.1.0
+# github.com/zeebo/xxh3 v1.2.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | github.com/zeebo/xxh3 |
-| Version | v1.1.0 |
-| URL | https://pkg.go.dev/github.com/zeebo/xxh3@v1.1.0 |
-| Revision | v1.1.0 |
+| Version | v1.2.1 |
+| URL | https://pkg.go.dev/github.com/zeebo/xxh3@v1.2.1 |
+| Revision | v1.2.1 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/go-github.com--zeebo--xxh3@v1.1.0
-npm run review -- --target vendor/go-github.com--zeebo--xxh3@v1.1.0
+npm run build:target -- vendor/go-github.com--zeebo--xxh3@v1.2.1
+npm run review -- --target vendor/go-github.com--zeebo--xxh3@v1.2.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

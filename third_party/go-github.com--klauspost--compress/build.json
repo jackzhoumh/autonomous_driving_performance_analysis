@@ -1,0 +1,6 @@
+{
+  "builder": "go-module",
+  "id": "vendor/go-github.com--klauspost--compress@v1.21.0",
+  "sourceDirectory": "go-github.com--klauspost--compress/src",
+  "treeSha256": "d232d8c29f3404dd9ee1bbc40c392adf3cb0e5c87edf38faf9ad340ec4b9afdc"
+}

@@ -1,13 +1,14 @@
 {
   "name": "xdg-app-paths",
-  "version": "5.5.1",
+  "version": "8.3.0",
   "kind": "upstream",
-  "origin": "git+https://github.com/rivy/js.xdg-app-paths.git",
-  "revision": "4798e7f49be3e3978e988768ab6ea4b21608a8dd",
+  "origin": "https://github.com/rivy/js.xdg-app-paths",
+  "revision": "625c9f1ca0693c2c047dfb503affa486ea325b87",
   "distributions": [
-    "xdg-app-paths/distfiles/xdg-app-paths-5.5.1.tgz"
+    "xdg-app-paths/distfiles/xdg-app-paths-8.3.0.tgz"
   ],
-  "archiveSha256": "421f8dcdf0700ca554aea79b78beaf213d4390526d7c2ae3db1ff4997011eb4d",
-  "archiveUrl": "https://codeload.github.com/rivy/js.xdg-app-paths/tar.gz/4798e7f49be3e3978e988768ab6ea4b21608a8dd",
-  "localArchive": "xdg-app-paths/source.tar.gz"
+  "archiveSha256": "b8dea2dfb5f8022d696880225bf24a1557f8d4da423da14b8a0ad99c1a2e33b4",
+  "archiveUrl": "https://codeload.github.com/rivy/js.xdg-app-paths/tar.gz/625c9f1ca0693c2c047dfb503affa486ea325b87",
+  "localArchive": "xdg-app-paths/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

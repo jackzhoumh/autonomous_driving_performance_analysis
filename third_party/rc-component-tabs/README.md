@@ -1,11 +1,11 @@
-# @rc-component/tabs 2.0.0
+# @rc-component/tabs 2.1.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @rc-component/tabs |
-| Version | 2.0.0 |
+| Version | 2.1.0 |
 | URL | https://github.com/react-component/tabs |
-| Revision | 479d869c68d289760e271440f4b6d157464b3a41 |
+| Revision | 822d74dd7c706777b1dcd47eacdf1f1be555e57e |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/rc-component-tabs@2.0.0
-npm run review -- --target vendor/rc-component-tabs@2.0.0
+npm run build:target -- vendor/rc-component-tabs@2.1.0
+npm run review -- --target vendor/rc-component-tabs@2.1.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

@@ -1,11 +1,11 @@
-# os-paths 4.4.0
+# os-paths 7.4.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | os-paths |
-| Version | 4.4.0 |
-| URL | git+https://github.com/rivy/js.os-paths.git |
-| Revision | 94280ad6e846e1abaa8569cca23841069e6d5eea |
+| Version | 7.4.0 |
+| URL | https://github.com/rivy/js.os-paths |
+| Revision | 96af485748e5b973afe00905701bce30a337b228 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/os-paths@4.4.0
-npm run review -- --target vendor/os-paths@4.4.0
+npm run build:target -- vendor/os-paths@7.4.0
+npm run review -- --target vendor/os-paths@7.4.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

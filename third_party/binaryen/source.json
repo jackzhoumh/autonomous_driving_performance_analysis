@@ -1,11 +1,11 @@
 {
   "kind": "upstream",
   "name": "binaryen",
-  "version": "a9141c8ccdd082009c61970e715c02a8652a3f6f",
-  "revision": "a9141c8ccdd082009c61970e715c02a8652a3f6f",
-  "archiveSha256": "16bd0846bb00e82ef5afada2f38c6c03c7527d747b6e142e1451827850232ef4",
-  "archiveUrl": "https://codeload.github.com/WebAssembly/binaryen/tar.gz/a9141c8ccdd082009c61970e715c02a8652a3f6f",
-  "origin": "https://codeload.github.com/WebAssembly/binaryen/tar.gz/a9141c8ccdd082009c61970e715c02a8652a3f6f",
+  "version": "9db90750b6795d4bd6bac7ba15054634f5c17ffd",
+  "revision": "9db90750b6795d4bd6bac7ba15054634f5c17ffd",
+  "archiveSha256": "b0e52aaa65712a4dc8baaa614013d6ad0730af72248fea7156b610b6df16b35c",
+  "archiveUrl": "https://codeload.github.com/WebAssembly/binaryen/tar.gz/9db90750b",
+  "origin": "https://codeload.github.com/WebAssembly/binaryen/tar.gz/9db90750b",
   "distributions": [],
   "submoduleSources": {
     "test/spec/testsuite": {
@@ -17,9 +17,9 @@
     },
     "third_party/fuzztest": {
       "url": "https://github.com/google/fuzztest",
-      "revision": "5bbbddfc241c8c87902d4a80cda5697dd8c20199",
-      "archiveUrl": "https://codeload.github.com/google/fuzztest/tar.gz/5bbbddfc241c8c87902d4a80cda5697dd8c20199",
-      "sha256": "0d93b785662a35e190aa774599212f8b93f5570a063ed0c626055867f91b4b05",
+      "revision": "704efb341c23011cab2a750efcdd16ad04882c80",
+      "archiveUrl": "https://codeload.github.com/google/fuzztest/tar.gz/704efb341c23011cab2a750efcdd16ad04882c80",
+      "sha256": "80cc221bd9e0d7d4b4a336b710ae20b29faeb5df9e8164bee0700dc166ae8530",
       "localArchive": "binaryen/submodule-third_party-fuzztest.tar.gz"
     },
     "third_party/googletest": {

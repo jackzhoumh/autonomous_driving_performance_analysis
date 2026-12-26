@@ -1,6 +1,6 @@
 {
   "builder": "npm-source",
-  "id": "vendor/vercel-style-guide@4.0.2",
+  "id": "vendor/vercel-style-guide@6.0.0",
   "sourceDirectory": "vercel-style-guide/src",
-  "treeSha256": "f1e58e9d9444619dbb1d3ea52f3f960a1ce828cc1b89d8f90b1e04e9265a91cb"
+  "treeSha256": "3b6fa5a5b3898caedc029c4b6dd0006f76222b982a8dcbd51bc41a4bf28a289a"
 }

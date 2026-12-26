@@ -1,11 +1,11 @@
-# live2d-cubism-web-framework 5-r.5
+# live2d-cubism-web-framework 5-r.6
 
 | Item | Recorded value |
 | --- | --- |
 | Name | Live2D Cubism Web Framework |
-| Version | 5-r.5 |
+| Version | 5-r.6 |
 | URL | https://github.com/Live2D/CubismWebFramework |
-| Revision | 5-r.5 |
+| Revision | 5-r.6 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | Live2D Open Software License |
 | License File | [LICENSE](LICENSE) |
@@ -15,7 +15,7 @@
 | Local Modifications | None; shaders are inlined at bundle time by build/release-assets.mjs |
 
 The local builder uses a SHA-256-pinned source archive from the official
-[Live2D repository](https://github.com/Live2D/CubismWebFramework/tree/5-r.5).
+[Live2D repository](https://github.com/Live2D/CubismWebFramework/tree/5-r.6).
 The archive is cached locally and excluded from Git and exported bundles.
 For offline installation, point `LIVE2D_FRAMEWORK_ARCHIVE` at the original tarball.
 The [Live2D Open Software License](https://www.live2d.com/eula/live2d-open-software-license-agreement_en.html)

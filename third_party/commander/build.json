@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/commander@12.1.0",
+  "id": "vendor/commander@15.1.0",
   "sourceDirectory": "commander/src",
-  "treeSha256": "9f9cc53570a18d4aa9862a12f842fc2f85f492d5364d08f4aed3e5848720b3a2"
+  "treeSha256": "c82b06da6cc0f7027f86981cf124d65c160460c30145707c174640fe0d0b4c83"
 }

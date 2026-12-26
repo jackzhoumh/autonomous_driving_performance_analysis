@@ -1,6 +1,6 @@
 {
   "builder": "python-wheel",
-  "id": "vendor/python-numpy@2.5.1",
+  "id": "vendor/python-numpy@2.5.5",
   "sourceDirectory": "python-numpy/src",
-  "treeSha256": "deda1f1eeccf8b6439644b3ff669fada0faae96e80ad0b14f00c2a1910eb098b"
+  "treeSha256": "9cc8aec6334b98c47ff80f0c6165218a022dd2be90d24626dd83026071cc651c"
 }

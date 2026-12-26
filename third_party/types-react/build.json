@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/types-react@19.3.3",
+  "id": "vendor/types-react@19.3.4",
   "sourceDirectory": "types-react/src",
-  "treeSha256": "8687dd773fed1f7b1e72992dcb272630805c97dbe52fe90c831a678e5bbaa922"
+  "treeSha256": "f1ca8b4a228859aa1e464b140827828c5c06d3c87fefcf0bc492b5f7aba35fa8"
 }

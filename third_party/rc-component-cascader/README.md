@@ -1,11 +1,11 @@
-# @rc-component/cascader 1.26.0
+# @rc-component/cascader 1.27.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @rc-component/cascader |
-| Version | 1.26.0 |
+| Version | 1.27.0 |
 | URL | https://github.com/react-component/cascader |
-| Revision | d09fcf3420292fd4dfffceba01567aa59bc89830 |
+| Revision | 3d31b12463fcf7a56eba82c3d22cebc7df17b913 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/rc-component-cascader@1.26.0
-npm run review -- --target vendor/rc-component-cascader@1.26.0
+npm run build:target -- vendor/rc-component-cascader@1.27.0
+npm run review -- --target vendor/rc-component-cascader@1.27.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: Independent rebuild from this revision awaits its upstream build dependencies.

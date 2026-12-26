@@ -69,6 +69,16 @@ export class Settings {
   private readonly proto = new ProtoDirectory();
   private previewVersion = 0;
   private applying = false;
+  private committing = false;
+  private submitting(active: boolean) {
+    this.committing = active;
+    this.dialog.setAttribute('aria-busy',String(active));
+    for (const id of ['profileCancel','dismissSettings']) buttonById(id).disabled = active;
+    if (active) {
+      $('settingsProgress').hidden = false;
+      showStatus('settingsProgress',message('正在保存，请稍候…'));
+    }
+  }
   private reload?: AbortController;
   constructor(private current: () => AnalysisProfile, private info: () => DatasetInfo | undefined, private snapshot: () => CycleView | undefined,
     private apply: (profile: AnalysisProfile, project: ProjectProtoInput | undefined, reload: boolean,
@@ -80,6 +90,7 @@ export class Settings {
     private raw: (cycle: CycleView, role: string) => Promise<Message | undefined>,
     private applyIntegrationAnchors: (anchors: IntegrationSettings) => void,
     private logs: LogPanel, private applyLogging: (value: LogSettings) => Promise<void>,
+    private applyPoseDuration: () => void,
     private mascot?: MascotHostCoordinator) {
     $('logFloatButton').onclick = () => this.requestLeave('float');
     $('controlStateSettings').onclick = () => this.open('state');
@@ -182,6 +193,7 @@ export class Settings {
   private async exportProfile() {
     const action = currentButton();
     try {
+      await this.mascot?.prepareForSave();
       const { profile, tabLayout } = this.readDraft(false);
       const payload = this.mascot?.available
         ? { ...profile, tabLayout, mascot: this.mascot.getDraft() }
@@ -245,7 +257,7 @@ export class Settings {
     if (!this.dialog.open || this.confirmation.open || !window.centuryAccess.allowed('settings')) return;
     if (this.afterImport(() => this.requestLeave(destination))) return;
     if (this.applying) {
-      if (destination === 'close') this.cancel();
+      if (destination === 'close' && !this.committing) this.cancel();
       return;
     }
     if (destination === this.activeTab) return;
@@ -282,21 +294,23 @@ export class Settings {
     try {
       const { profile, tabLayout, mascot: jsonMascot } = this.readDraft(true);
       const directory = await this.proto.selection();
+      await this.mascot?.prepareForSave();
       operation.signal.throwIfAborted(); requireAccess('settings');
       const changedTabs = json(tabLayout, 0) !== json(analysisTabLayout(), 0);
-      const editingLayout = changedTabs || !$('settings-display').hidden;
       const currentDiagnostics = appearancePreferences().startupDiagnostics;
       const diagnostics = this.draftFields.value.startupDiagnostics;
       const diagnosticsChanged = diagnostics !== currentDiagnostics;
       const current = this.current();
       const anchorChanged = integrationSettingKeys.some(key => profile.defaults[key] !== current.defaults[key]);
-      const dataProfile = { ...profile, defaults: { ...profile.defaults } };
+      const renamed = profile.name !== current.name;
+      const poseChanged = profile.defaults.localizationPoseDurationSec !== current.defaults.localizationPoseDurationSec;
+      const dataProfile = { ...profile, name:current.name, defaults: { ...profile.defaults,
+        localizationPoseDurationSec:current.defaults.localizationPoseDurationSec } };
       for (const key of integrationSettingKeys) dataProfile.defaults[key] = current.defaults[key];
       const delayChanged = profile.defaults.tooltipDelaySec !== current.defaults.tooltipDelaySec;
       dataProfile.defaults.tooltipDelaySec = current.defaults.tooltipDelaySec;
       const loggingChanged = json(profile.defaults.logging) !== json(current.defaults.logging);
       dataProfile.defaults.logging = current.defaults.logging;
-      const editingLogs = !$('settings-logs').hidden;
       const mascotDraft = this.mascot?.available
         ? (jsonMascot !== undefined
           ? normalizeMascotConfig(jsonMascot)
@@ -304,13 +318,15 @@ export class Settings {
             ? this.mascot.getDraft()
             : undefined)
         : undefined;
-      const mascotChanged = Boolean(mascotDraft);
-      const mascotPanel = this.mascot?.available ? document.getElementById('settings-mascot') : null;
-      const editingMascot = Boolean(mascotPanel && !mascotPanel.hidden);
-      const displayOnly = (editingLayout || diagnosticsChanged || delayChanged || anchorChanged || loggingChanged || editingLogs || mascotChanged || editingMascot)
-        && json(dataProfile, 0) === json(current, 0) && !this.proto.selectionChanged(directory);
+      const sameInputs = json(dataProfile, 0) === json(current, 0) && !this.proto.selectionChanged(directory);
+      // Applying an unchanged profile also refreshes an externally edited or reauthorized directory.
+      const checkDirectory = sameInputs && this.info() && directory && 'handle' in directory &&
+        !renamed && !poseChanged && !changedTabs && !diagnosticsChanged && !anchorChanged && !delayChanged &&
+        !loggingChanged && !mascotDraft;
+      const displayOnly = sameInputs && !(checkDirectory &&
+        await this.proto.changedOnDisk(this.info()?.projectProto?.directoryVersion,operation.signal));
       const changes: SettingsChange[] = [];
-      if (!displayOnly || delayChanged || anchorChanged || loggingChanged) changes.push({group: 'profile', before: current, after: profile});
+      if (!displayOnly || renamed || poseChanged || delayChanged || anchorChanged || loggingChanged) changes.push({group: 'profile', before: current, after: profile});
       if (changedTabs || diagnosticsChanged) changes.push({
         group: 'appearance',
         before: {...(changedTabs ? analysisTabLayout() : {}),
@@ -318,11 +334,24 @@ export class Settings {
         after: {...(changedTabs ? tabLayout : {}),
           ...(diagnosticsChanged && diagnostics !== undefined ? {startupDiagnostics: diagnostics} : {})},
       });
-      if (mascotDraft && this.mascot) changes.push({group: 'mascot', before: this.mascot.getApplied(), after: mascotDraft});
+      if (mascotDraft && this.mascot) {
+        // The live stage can have measured a model since the last persisted snapshot.
+        changes.push({group: 'mascot', before: settingsCache.read('mascot') ?? this.mascot.getApplied(), after: mascotDraft});
+      }
       const access = accessOperation('settings');
-      const save = () => settingsCache.save(changes, access);
+      const save = async () => {
+        operation.signal.throwIfAborted();
+        access.check();
+        this.submitting(true);
+        if (changes.length) await settingsCache.save(changes, access);
+      };
       const commitLocal = () => {
         let stored = displayOnly ? Promise.resolve() : this.proto.commit(directory);
+        if (displayOnly && renamed) this.current().name = profile.name;
+        if (displayOnly && poseChanged) {
+          this.current().defaults.localizationPoseDurationSec = profile.defaults.localizationPoseDurationSec;
+          this.applyPoseDuration();
+        }
         if (displayOnly && delayChanged) this.current().defaults.tooltipDelaySec = profile.defaults.tooltipDelaySec;
         if (displayOnly && anchorChanged) this.applyIntegrationAnchors(profile.defaults);
         if (changedTabs) { applyAnalysisTabLayout(tabLayout); this.refreshTabLayout(); }
@@ -340,7 +369,7 @@ export class Settings {
         const project = refresh ? await this.proto.input(directory, true) : undefined;
         operation.signal.throwIfAborted(); requireAccess('settings');
         await duringButton(action, () => this.apply(profile, project, refresh, operation.signal, save, commitLocal));
-      } else {
+      } else if (changes.length) {
         await save();
         access.check();
         await commitLocal();
@@ -350,6 +379,7 @@ export class Settings {
     } catch (reason) { action?.mark(operation.signal.aborted ? 'cancelled' : 'failed'); logFailure(reason, { operation: 'configure' }); showStatus('settingsError', errorNotice(reason)); return; }
     finally {
       this.reload = undefined;
+      this.submitting(false);
       this.applying = false;
       $('settingsBody').inert = $('settingsTabs').inert = false;
       $('settingsProgress').hidden = true;

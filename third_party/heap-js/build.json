@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/heap-js@2.7.1",
+  "id": "vendor/heap-js@4.0.2",
   "sourceDirectory": "heap-js/src",
-  "treeSha256": "471af11b3c07d03edfb17acfa1ddd44758eda3d5a839e8cb325a958251bca61e"
+  "treeSha256": "d94742071bc2307fe5961ecfcad3b54aaf562896a97cb1279c5622bb4e434c7d"
 }

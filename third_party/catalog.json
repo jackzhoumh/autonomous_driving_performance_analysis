@@ -2,86 +2,110 @@
   "format": 1,
   "libraries": [
     {
-      "id": "toolchain/binaryen@a9141c8ccdd082009c61970e715c02a8652a3f6f",
+      "id": "toolchain/binaryen@9db90750b6795d4bd6bac7ba15054634f5c17ffd",
       "name": "binaryen",
-      "version": "a9141c8ccdd082009c61970e715c02a8652a3f6f",
+      "version": "9db90750b6795d4bd6bac7ba15054634f5c17ffd",
       "path": "binaryen",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "56da3cc1cdede14ba97dedcfdf8821dea38221e37aec5725970346b5e4d9afe8",
+      "treeSha256": "7f85ece2805edc37b0972dcc064995caf4ca1070ea7d4363ae7a41f5fa855191",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "toolchain/cmake@3.28.3",
+      "id": "toolchain/cmake@4.5.2",
       "name": "cmake",
-      "version": "3.28.3",
+      "version": "4.5.2",
       "path": "cmake",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "56eef3b254e3a05b4456519d7775b0b1451ec6aeca119152b2ed34f0ebb8d740",
+      "treeSha256": "46ef40820525e1d77967d9f6b2276dfe4245a2f036a4e08312127a035a1cfb66",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "toolchain/cppcheck@2.18.0",
+      "id": "toolchain/cppcheck@2.23.1",
       "name": "cppcheck",
-      "version": "2.18.0",
+      "version": "2.23.1",
       "path": "cppcheck",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "4adf29736a1dd1944cf8c218a47fcf13c8557e2a4d277505e63fc443183db3fb",
+      "treeSha256": "434cbd0e31aa8f0c108e285b5976735bbbd1e447cdc8cde8bfe3eaf593ec1bae",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "toolchain/cpython@3.12.3",
+      "id": "toolchain/cpython@3.15.3",
       "name": "cpython",
-      "version": "3.12.3",
+      "version": "3.15.3",
       "path": "cpython",
       "aliases": [],
       "provenance": "upstream",
       "builder": "configure-make",
-      "treeSha256": "f0bc38ee67d2139f33ef23f8b892fff87ce96c438e26e5f4a26ac74bdacf0169",
+      "treeSha256": "d0700fc7e815b44e495fe5a95a23bf3a7235b911c4c10a719c69928fb9c02614",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "toolchain/emscripten@7.0.0",
+      "id": "toolchain/emscripten@7.0.5",
       "name": "emscripten",
-      "version": "7.0.0",
+      "version": "7.0.5",
       "path": "emscripten",
       "aliases": [],
       "provenance": "upstream",
       "builder": "emscripten-sdk",
-      "treeSha256": "a51678a855c6c6aec13534ff01a48902fc2c6da71ef43eac61de1c44fc56cd39",
+      "treeSha256": "12816f172c0ca4f20e40e70606e6eeba20920e7611a9cfcb8174e7442420e3e8",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "toolchain/go@1.26.1",
+      "id": "toolchain/gcc@16.2.0",
+      "name": "gcc",
+      "version": "16.2.0",
+      "path": "gcc",
+      "aliases": [],
+      "provenance": "upstream",
+      "builder": "configure-make",
+      "treeSha256": "0f42ae9223fea5ac914c4e3a6b215fbee49d210fdc2309e2b12edef41e74453c",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "toolchain/go@1.27.5",
       "name": "go",
-      "version": "1.26.1",
+      "version": "1.27.5",
       "path": "go",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-toolchain",
-      "treeSha256": "11cf1cad0e6540140e1bcf14f1cdc7939175ad9cfe53d30ff82ec4827e15a94f",
+      "treeSha256": "8c9e2e46d5995965ba8e351b4020d8e22ab642fce61fa88456d1f7a4f35b5b30",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "toolchain/llvm-project@84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+      "id": "toolchain/llvm-project@57e4f60633e86b57c995d8415ee79b26f9f30c7c",
       "name": "llvm-project",
-      "version": "84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+      "version": "57e4f60633e86b57c995d8415ee79b26f9f30c7c",
       "path": "llvm-project",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "0659cc2c77fb5cfa38e08cd9012e77e3830aca7547fd203931c0f7a22d232f03",
+      "treeSha256": "803a0ae4cd09c4d632ea6f602ddbad43aebdf13714a8d04762559b1033a241bb",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "toolchain/make@4.4.1",
+      "name": "make",
+      "version": "4.4.1",
+      "path": "make",
+      "aliases": [],
+      "provenance": "upstream",
+      "builder": "configure-make",
+      "treeSha256": "d2656a6e3e9391a80bfd4ce2b24b068b463733f893e7aa85705b1db21458c82d",
       "shipped": false,
       "licenseFile": true
     },
@@ -98,29 +122,67 @@
       "licenseFile": true
     },
     {
-      "id": "toolchain/node@22.23.1",
+      "id": "toolchain/node@26.15.1",
       "name": "node",
-      "version": "22.23.1",
+      "version": "26.15.1",
       "path": "node",
       "aliases": [],
       "provenance": "upstream",
       "builder": "configure-make",
-      "treeSha256": "85df51883acbb9b7bb838581cc641dec016d8b02543db06b160f6c75008d3fc1",
+      "treeSha256": "bc1c6aa55abf082c46c67ab5d464cb0300a8461d4d847218181bfd83d33db55d",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "toolchain/zig@0.15.2",
+      "id": "toolchain/npm@12.2.3",
+      "name": "npm",
+      "version": "12.2.3",
+      "path": "npm",
+      "aliases": [],
+      "provenance": "upstream",
+      "builder": "npm-cli",
+      "treeSha256": "7a0cb4a14aab4027e4981687a5584d5c413bbbb95569ba12874afe1563c77a31",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "toolchain/pip@26.3.1",
+      "name": "pip",
+      "version": "26.3.1",
+      "path": "pip",
+      "aliases": [],
+      "provenance": "upstream",
+      "builder": "python-wheel",
+      "treeSha256": "e59a51fc3592ed33def3ddaa48bca05b4d27fec9bc9b0006d3b3553dffa39521",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "toolchain/zig@0.17.1",
       "name": "zig",
-      "version": "0.15.2",
+      "version": "0.17.1",
       "path": "zig",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "0a8352051d6b946d39abfc8f1edf03eba0b6a7d62bfe6a3664c6e2b56a0fa723",
+      "treeSha256": "6935e3723216b9c20bea9d880e00ecde75723a424422cc0232d16d060ba9f46a",
       "shipped": false,
       "licenseFile": true,
       "purpose": "platform-verification"
+    },
+    {
+      "id": "vendor/abort-controller@3.0.0",
+      "name": "abort-controller",
+      "version": "3.0.0",
+      "path": "abort-controller",
+      "aliases": [
+        "vendor/npm/abort-controller@3.0.0"
+      ],
+      "provenance": "upstream",
+      "builder": "npm-source",
+      "treeSha256": "6aed49e238900894279523cd217676b3cb67152880e53646a7e063a5d5117abb",
+      "shipped": false,
+      "licenseFile": true
     },
     {
       "id": "vendor/acado@1.2.2beta",
@@ -135,14 +197,14 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/acados@0.6.1",
+      "id": "vendor/acados@0.6.2",
       "name": "acados",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "path": "acados",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "165d7ad9bdd8d241aa9356c460ab720b0861d9fc3f0ef732171229e8034904df",
+      "treeSha256": "c8d368754de763f101f1df448230f040902879fd6f1c50f0a243276c57b875fb",
       "shipped": true,
       "licenseFile": true
     },
@@ -161,44 +223,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/acorn@8.15.0",
+      "id": "vendor/acorn@8.19.2",
       "name": "acorn",
-      "version": "8.15.0",
+      "version": "8.19.2",
       "path": "acorn",
       "aliases": [
-        "vendor/npm/acorn@8.15.0"
+        "vendor/npm/acorn@8.19.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "e4f0612fed2aec1a5eba850f59e133a7fb50e11c06f76de13d88504da39ab4ca",
+      "treeSha256": "8450c11896783104e2b341c4f5b09af766e1db1c115d9a88ed0ebbb5af4e3cd8",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/ajv@8.20.0",
+      "id": "vendor/ajv@8.21.0",
       "name": "ajv",
-      "version": "8.20.0",
+      "version": "8.21.0",
       "path": "ajv",
       "aliases": [
-        "vendor/npm/ajv@8.20.0"
+        "vendor/npm/ajv@8.21.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "d2cbf79f612b82b1554af25fd5b06dbc199eedca7d809383631868a17b75d7d6",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/ansi-styles@4.3.0",
-      "name": "ansi-styles",
-      "version": "4.3.0",
-      "path": "ansi-styles",
-      "aliases": [
-        "vendor/npm/ansi-styles@4.3.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "5e6fe575eb9c6ad0b67c7a9bbb5c21c181afb09801bab81884113a547318df7b",
+      "treeSha256": "d66d7b575e780812ee0cf3821891779f855ed3d9b902aed9f87021aad8fdc7b0",
       "shipped": false,
       "licenseFile": true
     },
@@ -231,30 +279,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/ant-design-cssinjs-utils@2.1.2",
+      "id": "vendor/ant-design-cssinjs-utils@2.1.3",
       "name": "@ant-design/cssinjs-utils",
-      "version": "2.1.2",
+      "version": "2.1.3",
       "path": "ant-design-cssinjs-utils",
       "aliases": [
-        "vendor/npm/@ant-design/cssinjs-utils@2.1.2"
+        "vendor/npm/@ant-design/cssinjs-utils@2.1.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "8e61114814e8914aa94cc4fa5eca6d7127af262977ced1cf325813ca6343d8c0",
+      "treeSha256": "5d4883fe76763e8c63d726de0f62a46cb643aec127159f3766f3e287ccd1b3d2",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/ant-design-cssinjs@2.1.2",
+      "id": "vendor/ant-design-cssinjs@2.2.1",
       "name": "@ant-design/cssinjs",
-      "version": "2.1.2",
+      "version": "2.2.1",
       "path": "ant-design-cssinjs",
       "aliases": [
-        "vendor/npm/@ant-design/cssinjs@2.1.2"
+        "vendor/npm/@ant-design/cssinjs@2.2.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "89a32ca1ad242cfe3fa9b86a24ccb6cd6d29f56cc0d20e97b1a0d941021ab58d",
+      "treeSha256": "544b456c0a6783985f9f9f4a0f312fef09e013a0598d904a601bf302b4a28e6b",
       "shipped": true,
       "licenseFile": true
     },
@@ -329,45 +377,17 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/ant-design-x@2.10.0",
-      "name": "@ant-design/x",
-      "version": "2.10.0",
-      "path": "ant-design-x",
-      "aliases": [
-        "vendor/npm/@ant-design/x@2.10.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "76830d19de536f0040e38a8f08d533cd8cfd155290a5df6b295dda9d3595ea84",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/antd@6.7.2",
+      "id": "vendor/antd@6.7.5",
       "name": "antd",
-      "version": "6.7.2",
+      "version": "6.7.5",
       "path": "antd",
       "aliases": [
-        "vendor/npm/antd@6.7.2"
+        "vendor/npm/antd@6.7.5"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "5a2bce8a1d17d9480acf8155d76326c9e1ae1732a82c02f278723c12b4a181a6",
+      "treeSha256": "c54af723be6d7fe1913eb6d3122fad2b7a3124e6762411f5bd5612345d07a860",
       "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/antfu-install-pkg@2.1.0",
-      "name": "@antfu/install-pkg",
-      "version": "2.1.0",
-      "path": "antfu-install-pkg",
-      "aliases": [
-        "vendor/npm/@antfu/install-pkg@2.1.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "b965548ef4400915bec1d8681e504100c49a65a30aa912eaaf5c1edf4c27155c",
-      "shipped": false,
       "licenseFile": true
     },
     {
@@ -427,30 +447,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/antv-g-canvas@2.2.2",
+      "id": "vendor/antv-g-canvas@2.2.3",
       "name": "@antv/g-canvas",
-      "version": "2.2.2",
+      "version": "2.2.3",
       "path": "antv-g-canvas",
       "aliases": [
-        "vendor/npm/@antv/g-canvas@2.2.2"
+        "vendor/npm/@antv/g-canvas@2.2.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "87746c0512b3237f2054e0d369adb90ccd732650be4679ad632ed0959cd5c32d",
+      "treeSha256": "08b7d557252f1d9b9ec5382b5d5627b451d52c7d00839f3ce27e47e2c39d78f0",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/antv-g-lite@2.7.2",
+      "id": "vendor/antv-g-lite@2.7.3",
       "name": "@antv/g-lite",
-      "version": "2.7.2",
+      "version": "2.7.3",
       "path": "antv-g-lite",
       "aliases": [
-        "vendor/npm/@antv/g-lite@2.7.2"
+        "vendor/npm/@antv/g-lite@2.7.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "87746c0512b3237f2054e0d369adb90ccd732650be4679ad632ed0959cd5c32d",
+      "treeSha256": "08b7d557252f1d9b9ec5382b5d5627b451d52c7d00839f3ce27e47e2c39d78f0",
       "shipped": true,
       "licenseFile": true
     },
@@ -469,30 +489,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/antv-g-plugin-dragndrop@2.1.3",
+      "id": "vendor/antv-g-plugin-dragndrop@2.1.4",
       "name": "@antv/g-plugin-dragndrop",
-      "version": "2.1.3",
+      "version": "2.1.4",
       "path": "antv-g-plugin-dragndrop",
       "aliases": [
-        "vendor/npm/@antv/g-plugin-dragndrop@2.1.3"
+        "vendor/npm/@antv/g-plugin-dragndrop@2.1.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "87746c0512b3237f2054e0d369adb90ccd732650be4679ad632ed0959cd5c32d",
+      "treeSha256": "08b7d557252f1d9b9ec5382b5d5627b451d52c7d00839f3ce27e47e2c39d78f0",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/antv-g-svg@2.1.3",
+      "id": "vendor/antv-g-svg@2.1.4",
       "name": "@antv/g-svg",
-      "version": "2.1.3",
+      "version": "2.1.4",
       "path": "antv-g-svg",
       "aliases": [
-        "vendor/npm/@antv/g-svg@2.1.3"
+        "vendor/npm/@antv/g-svg@2.1.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "87746c0512b3237f2054e0d369adb90ccd732650be4679ad632ed0959cd5c32d",
+      "treeSha256": "08b7d557252f1d9b9ec5382b5d5627b451d52c7d00839f3ce27e47e2c39d78f0",
       "shipped": true,
       "licenseFile": true
     },
@@ -511,30 +531,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/antv-g2@5.4.8",
+      "id": "vendor/antv-g2@5.4.9",
       "name": "@antv/g2",
-      "version": "5.4.8",
+      "version": "5.4.9",
       "path": "antv-g2",
       "aliases": [
-        "vendor/npm/@antv/g2@5.4.8"
+        "vendor/npm/@antv/g2@5.4.9"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "8452e406e4131b8b7d6db21f56952d8404590fac22518d2b17a906d54b833ed0",
+      "treeSha256": "89f9fd98492d50b8228840d4b534cd4a33329098d698fa086b3475649db4d3fb",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/antv-g@6.3.3",
+      "id": "vendor/antv-g@6.3.4",
       "name": "@antv/g",
-      "version": "6.3.3",
+      "version": "6.3.4",
       "path": "antv-g",
       "aliases": [
-        "vendor/npm/@antv/g@6.3.3"
+        "vendor/npm/@antv/g@6.3.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "87746c0512b3237f2054e0d369adb90ccd732650be4679ad632ed0959cd5c32d",
+      "treeSha256": "08b7d557252f1d9b9ec5382b5d5627b451d52c7d00839f3ce27e47e2c39d78f0",
       "shipped": true,
       "licenseFile": true
     },
@@ -553,16 +573,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/antv-util@3.3.11",
+      "id": "vendor/antv-util@3.3.12",
       "name": "@antv/util",
-      "version": "3.3.11",
+      "version": "3.3.12",
       "path": "antv-util",
       "aliases": [
-        "vendor/npm/@antv/util@3.3.11"
+        "vendor/npm/@antv/util@3.3.12"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "3b6a6609df64cdf0a765b047d5703af340e88d176ed489ca730188cac9dbed9f",
+      "treeSha256": "6fa47eabc59b0c85597d48cedd3ead1395fa84538298eae91cdcc7ada58297ea",
       "shipped": true,
       "licenseFile": true
     },
@@ -581,31 +601,17 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/apache-arrow@17.0.0",
+      "id": "vendor/apache-arrow@21.2.0",
       "name": "apache-arrow",
-      "version": "17.0.0",
+      "version": "21.2.0",
       "path": "apache-arrow",
       "aliases": [
-        "vendor/npm/apache-arrow@17.0.0"
+        "vendor/npm/apache-arrow@21.2.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "5f60d5c39ea0bb10e74f5189bd51379b9fecc7d9b57cc8b412a93ca38afa8ba8",
+      "treeSha256": "f7f096bb3006d331bb8af55ef1e76fb3fdf6d7f3ad2d9f0586036600f419b5d5",
       "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/array-back@6.2.3",
-      "name": "array-back",
-      "version": "6.2.3",
-      "path": "array-back",
-      "aliases": [
-        "vendor/npm/array-back@6.2.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "4e49fe8aafae4b9fb58183f7f0f71861ad017cc56d8c3870c20835082aef7eaa",
-      "shipped": false,
       "licenseFile": true
     },
     {
@@ -623,16 +629,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/async-retry@1.3.3",
-      "name": "async-retry",
-      "version": "1.3.3",
-      "path": "async-retry",
+      "id": "vendor/async-function@1.0.0",
+      "name": "async-function",
+      "version": "1.0.0",
+      "path": "async-function",
       "aliases": [
-        "vendor/npm/async-retry@1.3.3"
+        "vendor/npm/async-function@1.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "93f88b808cf1b5f3117c951ae46170dc7f743dbbda8f277791e78615f6b5cddb",
+      "treeSha256": "666916d8c4134f719c79a54c2dc6589e8f8bbe81a4c455bb7a422f4718c7c178",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "vendor/async-generator-function@1.0.0",
+      "name": "async-generator-function",
+      "version": "1.0.0",
+      "path": "async-generator-function",
+      "aliases": [
+        "vendor/npm/async-generator-function@1.0.0"
+      ],
+      "provenance": "upstream",
+      "builder": "npm-source",
+      "treeSha256": "b14df5e590415d3ae2be2dec2a64fd47e2055a28eae648bd1f699372a226e2ca",
       "shipped": false,
       "licenseFile": true
     },
@@ -651,30 +671,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/babel-runtime@8.1.4",
+      "id": "vendor/babel-runtime@8.1.8",
       "name": "@babel/runtime",
-      "version": "8.1.4",
+      "version": "8.1.8",
       "path": "babel-runtime",
       "aliases": [
-        "vendor/npm/@babel/runtime@8.1.4"
+        "vendor/npm/@babel/runtime@8.1.8"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "32f44131b81b65733527ccf3314a0b4e318ad71f8104309db5544e6ad4ca2882",
-      "shipped": false,
+      "treeSha256": "2e02ce264916dc015dad7f37ad1fab6fd7e3468e5797a71f826eac7cfdf3ee59",
+      "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/balanced-match@4.0.4",
+      "id": "vendor/balanced-match@5.0.2",
       "name": "balanced-match",
-      "version": "4.0.4",
+      "version": "5.0.2",
       "path": "balanced-match",
       "aliases": [
-        "vendor/npm/balanced-match@4.0.4"
+        "vendor/npm/balanced-match@5.0.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "3342a8178afe3aade7d3f1ad6dcecdae4a94ddf3f7ef889a6b3ff3edfe2ec2c2",
+      "treeSha256": "f04e65338ce443bb6ab2a028b8cc03d0b5821dfc7b553ad1609cbe2cc508b5ef",
       "shipped": false,
       "licenseFile": true
     },
@@ -707,44 +727,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/brace-expansion@5.0.13",
+      "id": "vendor/brace-expansion@5.1.6",
       "name": "brace-expansion",
-      "version": "5.0.13",
+      "version": "5.1.6",
       "path": "brace-expansion",
       "aliases": [
-        "vendor/npm/brace-expansion@5.0.13"
+        "vendor/npm/brace-expansion@5.1.6"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "3cb46a50bd3f6718c5261eb8aee774629d7ffc558295957612bdca720cc71ec7",
+      "treeSha256": "047a92eb5dee755a95389b1552369deb7e33fca5ef8a4cceb8e969ce1a9db260",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/braintree-sanitize-url@7.1.2",
-      "name": "@braintree/sanitize-url",
-      "version": "7.1.2",
-      "path": "braintree-sanitize-url",
-      "aliases": [
-        "vendor/npm/@braintree/sanitize-url@7.1.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "f4518c5b87922340b0bdeff5aabfb03ec0e640ec7edf441736b286ff69cb3a36",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/brotli@2.1.0",
+      "id": "vendor/brotli@2.2.0",
       "name": "brotli",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "path": "brotli",
       "aliases": [
-        "vendor/npm/brotli@2.1.0"
+        "vendor/npm/brotli@2.2.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "0eb9c3ce8a0804567749da681b69144a8f729d3ca5f2e9b76b7ed0c633e14801",
+      "treeSha256": "4b90a4bd0881abae39c0c663d5aa280b0c16d6f0252e822e834f5c87dc49904b",
       "shipped": false,
       "licenseFile": true
     },
@@ -849,30 +855,16 @@
       ]
     },
     {
-      "id": "vendor/chalk-template@0.4.0",
-      "name": "chalk-template",
-      "version": "0.4.0",
-      "path": "chalk-template",
-      "aliases": [
-        "vendor/npm/chalk-template@0.4.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "56854d3a6e285ca5fc443f99e1fd1e91438e802724d24fdb60b1e840a0fa1c88",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/chalk@4.1.2",
+      "id": "vendor/chalk@6.0.1",
       "name": "chalk",
-      "version": "4.1.2",
+      "version": "6.0.1",
       "path": "chalk",
       "aliases": [
-        "vendor/npm/chalk@4.1.2"
+        "vendor/npm/chalk@6.0.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "86ec02ed9d649d40542c84aadd7bd596b17d08a1aef4afc0be297fc79c5ffe20",
+      "treeSha256": "975116c7c8968dea60d7200137881b7451ca3ec7151285301299c54119181179",
       "shipped": false,
       "licenseFile": true
     },
@@ -891,59 +883,17 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/char-regex@1.0.2",
+      "id": "vendor/char-regex@2.0.2",
       "name": "char-regex",
-      "version": "1.0.2",
+      "version": "2.0.2",
       "path": "char-regex",
       "aliases": [
-        "vendor/npm/char-regex@1.0.2"
+        "vendor/npm/char-regex@2.0.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "2d278b715d90a47dd3a0e9ac83ed954ca49750df98ef462266a66b3c14fb7607",
+      "treeSha256": "905bdfe20db031d3ef9753c6fad645c0a2a2589f4beb3e7f1bdd251df0e148ef",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/character-entities-legacy@3.0.0",
-      "name": "character-entities-legacy",
-      "version": "3.0.0",
-      "path": "character-entities-legacy",
-      "aliases": [
-        "vendor/npm/character-entities-legacy@3.0.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "7f6943efc15aa144d88e19922b63858125d992e8903a09bd5020da8e3bcbe6f4",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/character-entities@2.0.2",
-      "name": "character-entities",
-      "version": "2.0.2",
-      "path": "character-entities",
-      "aliases": [
-        "vendor/npm/character-entities@2.0.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "6a3b7216b2826eef67ab3640bbf0d93859256d0bcb184b78f063c16a27adbad3",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/character-reference-invalid@2.0.1",
-      "name": "character-reference-invalid",
-      "version": "2.0.1",
-      "path": "character-reference-invalid",
-      "aliases": [
-        "vendor/npm/character-reference-invalid@2.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "4aef2c791601eb1cde3de397c6749f8455f3311ce9e9df538e2dd8c3a2955826",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -961,30 +911,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/chevrotain-types@11.1.2",
-      "name": "@chevrotain/types",
-      "version": "11.1.2",
-      "path": "chevrotain-types",
-      "aliases": [
-        "vendor/npm/@chevrotain/types@11.1.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "aea171cf691fdc4099bf79fecfb952cf289b17b967d59e2428fa0022b54cb82d",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/class-validator@0.14.3",
+      "id": "vendor/class-validator@0.15.1",
       "name": "class-validator",
-      "version": "0.14.3",
+      "version": "0.15.1",
       "path": "class-validator",
       "aliases": [
-        "vendor/npm/class-validator@0.14.3"
+        "vendor/npm/class-validator@0.15.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "6b35c975b335e524f50f8017d0011fd0ee42b6e7e75e08ddd8e0b3427e923396",
+      "treeSha256": "a595a1be517d8ece53c3d337cb53e1f6437e163f95bd1f7e4a31d6dcbe8442f7",
       "shipped": false,
       "licenseFile": true
     },
@@ -1003,143 +939,59 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/color-convert@2.0.1",
-      "name": "color-convert",
-      "version": "2.0.1",
-      "path": "color-convert",
-      "aliases": [
-        "vendor/npm/color-convert@2.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "b5b95a46962fd79da254753adf96a9b1070923291f59337ff3bf3b053104faa9",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/color-name@1.1.4",
+      "id": "vendor/color-name@2.1.1",
       "name": "color-name",
-      "version": "1.1.4",
+      "version": "2.1.1",
       "path": "color-name",
       "aliases": [
-        "vendor/npm/color-name@1.1.4"
+        "vendor/npm/color-name@2.1.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "f277754f333f2bf150feae5aca01df1ace18b201183a28fdb8a506856283986b",
+      "treeSha256": "ca06907318852eea47852d5975b2615b89ddfb320fbe82899876d375e37d5730",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/color-string@1.9.1",
+      "id": "vendor/color-string@2.1.4",
       "name": "color-string",
-      "version": "1.9.1",
+      "version": "2.1.4",
       "path": "color-string",
       "aliases": [
-        "vendor/npm/color-string@1.9.1"
+        "vendor/npm/color-string@2.1.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "b4120b83c071c65c0e04293195ff738a2b57f92c77daebe71f64e41516303e2e",
+      "treeSha256": "4fa3204d8a43bb3ceb02036866e1091f6c268d79676c9d6ca3badf92012d3d71",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/comma-separated-tokens@2.0.3",
-      "name": "comma-separated-tokens",
-      "version": "2.0.3",
-      "path": "comma-separated-tokens",
-      "aliases": [
-        "vendor/npm/comma-separated-tokens@2.0.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "824b9f7f115ee24ec84050883814a8089f523ca606e71089f675a8b01c4d4b16",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/command-line-args@5.2.1",
-      "name": "command-line-args",
-      "version": "5.2.1",
-      "path": "command-line-args",
-      "aliases": [
-        "vendor/npm/command-line-args@5.2.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "869c3a73f9f1e49c121ac97546a0a6ab2f43b62ae34d69a6bdf86e7d037dddf1",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/command-line-usage@7.0.4",
-      "name": "command-line-usage",
-      "version": "7.0.4",
-      "path": "command-line-usage",
-      "aliases": [
-        "vendor/npm/command-line-usage@7.0.4"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "f729e45c93f47c4e4da002e2b54040a104a122aec1d1d2806d36a4fbdfa7cedf",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/commander@12.1.0",
+      "id": "vendor/commander@15.1.0",
       "name": "commander",
-      "version": "12.1.0",
+      "version": "15.1.0",
       "path": "commander",
       "aliases": [
-        "vendor/npm/commander@12.1.0"
+        "vendor/npm/commander@15.1.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "9f9cc53570a18d4aa9862a12f842fc2f85f492d5364d08f4aed3e5848720b3a2",
+      "treeSha256": "c82b06da6cc0f7027f86981cf124d65c160460c30145707c174640fe0d0b4c83",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/compute-scroll-into-view@3.2.2",
+      "id": "vendor/compute-scroll-into-view@4.0.0",
       "name": "compute-scroll-into-view",
-      "version": "3.2.2",
+      "version": "4.0.0",
       "path": "compute-scroll-into-view",
       "aliases": [
-        "vendor/npm/compute-scroll-into-view@3.2.2"
+        "vendor/npm/compute-scroll-into-view@4.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "864f6c96fb2feb73ffe06861a2a2d316d6d2d0d253654b514b680a10a4a2c8ba",
+      "treeSha256": "f522002e18bc4746190dfc486e6ba68174b4a47b1577206ac8671593a05bff7f",
       "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/cose-base@2.2.0",
-      "name": "cose-base",
-      "version": "2.2.0",
-      "path": "cose-base",
-      "aliases": [
-        "vendor/npm/cose-base@2.2.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "be469910c29072febd68f257f029911a93a9cb02e455191a86d38b64bc4699b5",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/cross-spawn@7.1.2",
-      "name": "cross-spawn",
-      "version": "7.1.2",
-      "path": "cross-spawn",
-      "aliases": [
-        "vendor/npm/cross-spawn@7.1.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "0204f04409c8541a66e325483733e2563a8eb9aaefc606929f8b78f0d8370a01",
-      "shipped": false,
       "licenseFile": true
     },
     {
@@ -1171,20 +1023,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/cssesc@3.0.0",
-      "name": "cssesc",
-      "version": "3.0.0",
-      "path": "cssesc",
-      "aliases": [
-        "vendor/npm/cssesc@3.0.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "83d83be0b8901d7b32a222a62041ffd2b121dda909897eccc9885197297b7a30",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/csstype@3.2.4",
       "name": "csstype",
       "version": "3.2.4",
@@ -1199,58 +1037,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/cyber-record@0.1.13+local.20260929",
+      "id": "vendor/cyber-record@0.1.13+local.20261228",
       "name": "cyber-record",
-      "version": "0.1.13+local.20260929",
+      "version": "0.1.13+local.20261228",
       "path": "cyber-record",
       "aliases": [
-        "vendor/python/cyber-record@0.1.13+local.20260929"
+        "vendor/python/cyber-record@0.1.13+local.20261228"
       ],
       "provenance": "project-pinned-source",
       "builder": "python-wheel",
-      "treeSha256": "b1840008c562a725a5a0ed7d6e359533523614877d4b3d11826881b1a9fa2bc6",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/cytoscape-cose-bilkent@4.1.0",
-      "name": "cytoscape-cose-bilkent",
-      "version": "4.1.0",
-      "path": "cytoscape-cose-bilkent",
-      "aliases": [
-        "vendor/npm/cytoscape-cose-bilkent@4.1.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "7b0a0835a3d0ecbc7643aaf22bb95cd519f2300e650e45531f377aeb3b9abc42",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/cytoscape-fcose@2.2.0",
-      "name": "cytoscape-fcose",
-      "version": "2.2.0",
-      "path": "cytoscape-fcose",
-      "aliases": [
-        "vendor/npm/cytoscape-fcose@2.2.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "639fa90eed1f1293ef1a998b4c9dbcdc00ae23644c1bcb8f73fd16ca8fc6ec38",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/cytoscape@3.35.0",
-      "name": "cytoscape",
-      "version": "3.35.0",
-      "path": "cytoscape",
-      "aliases": [
-        "vendor/npm/cytoscape@3.35.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "8fa1fd9511f016684f63e9e010d6bb18c3523aeed15f5c9dc2e60ca5191ecd82",
+      "treeSha256": "34dd766aede88c200ba782d344448c62b08fd05bb7ba9ce98a36f3827f9fb48f",
       "shipped": true,
       "licenseFile": true
     },
@@ -1269,59 +1065,17 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/d3-axis@3.0.1",
-      "name": "d3-axis",
-      "version": "3.0.1",
-      "path": "d3-axis",
-      "aliases": [
-        "vendor/npm/d3-axis@3.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "3e2b92946a3ac9b7335b5997057ff8d36de4be1bd82a954aa7c26b7035b3ee6a",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3-binarytree@1.0.2",
+      "id": "vendor/d3-binarytree@1.0.4",
       "name": "d3-binarytree",
-      "version": "1.0.2",
+      "version": "1.0.4",
       "path": "d3-binarytree",
       "aliases": [
-        "vendor/npm/d3-binarytree@1.0.2"
+        "vendor/npm/d3-binarytree@1.0.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "adb0caa59c3d3d7e86da78cd179c7f484bb1ac973d0f1e535f23a85ce4858744",
+      "treeSha256": "156897f83e78f028fc40dd8ad42d5c335af01e7dfdc16de6017ecf4952e485bb",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3-brush@3.0.1",
-      "name": "d3-brush",
-      "version": "3.0.1",
-      "path": "d3-brush",
-      "aliases": [
-        "vendor/npm/d3-brush@3.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "ac1c827ea3708a2c90af440ebe8eb83be4c3917b9739e9cd5050e408dee56750",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3-chord@3.0.2",
-      "name": "d3-chord",
-      "version": "3.0.2",
-      "path": "d3-chord",
-      "aliases": [
-        "vendor/npm/d3-chord@3.0.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "e46cd8473b70c8d24502d022b408c16213ff2d639568be1d61fd0544e0b52af4",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -1339,34 +1093,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/d3-contour@4.0.3",
-      "name": "d3-contour",
-      "version": "4.0.3",
-      "path": "d3-contour",
-      "aliases": [
-        "vendor/npm/d3-contour@4.0.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "9f8b1f04705c5e3eff11aa9d4e9fc9fabd029e242480876e3dc7ca03f978017a",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3-delaunay@6.0.6",
-      "name": "d3-delaunay",
-      "version": "6.0.6",
-      "path": "d3-delaunay",
-      "aliases": [
-        "vendor/npm/d3-delaunay@6.0.6"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "8426865c50eb4db7270d5ec95d8f78b19b1db06049b84244a4b28610cd507fcd",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/d3-dispatch@3.0.2",
       "name": "d3-dispatch",
       "version": "3.0.2",
@@ -1377,20 +1103,6 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "262273f86687fb3dcf1a43e6cb18bf30acdf759b5b2e63e2606077c2945b645e",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3-drag@3.0.1",
-      "name": "d3-drag",
-      "version": "3.0.1",
-      "path": "d3-drag",
-      "aliases": [
-        "vendor/npm/d3-drag@3.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "e44b454de56344577ff030e92f61f6df186ed7a2759e2919769cb63bd74cc836",
       "shipped": true,
       "licenseFile": true
     },
@@ -1419,7 +1131,7 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "ec2f8b56ef4677891de2216c21847ddb7c8db249ece58af557dbb4b3422adf80",
-      "shipped": true,
+      "shipped": false,
       "licenseFile": true
     },
     {
@@ -1433,20 +1145,20 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "ad005ce930db51a2d9ab8c7885332a642e2cd2f16c6d3f645aa86d8d4b54f30c",
-      "shipped": true,
+      "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/d3-force-3d@3.0.6",
+      "id": "vendor/d3-force-3d@3.0.9",
       "name": "d3-force-3d",
-      "version": "3.0.6",
+      "version": "3.0.9",
       "path": "d3-force-3d",
       "aliases": [
-        "vendor/npm/d3-force-3d@3.0.6"
+        "vendor/npm/d3-force-3d@3.0.9"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "21c275daecde105d9e3d418d1bd39f529f4c4a9e911fc7bbec26e40d08b9f2c0",
+      "treeSha256": "f8643270ff736aed86649fb9f67b4fe7390af8a03be28004a3d4a6fbcabcbdad",
       "shipped": false,
       "licenseFile": true
     },
@@ -1535,16 +1247,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/d3-octree@1.1.0",
+      "id": "vendor/d3-octree@1.1.2",
       "name": "d3-octree",
-      "version": "1.1.0",
+      "version": "1.1.2",
       "path": "d3-octree",
       "aliases": [
-        "vendor/npm/d3-octree@1.1.0"
+        "vendor/npm/d3-octree@1.1.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "85389982bbd314b6916a80ed667197ddad8920e790661441030a91d4f0decf2b",
+      "treeSha256": "95a2644599f5763263593181692e67fa9e191ff35b3b50c0a6234574bf69476f",
       "shipped": false,
       "licenseFile": true
     },
@@ -1559,20 +1271,6 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "55b8641355ee1adc743b8922f8d6f4a524f93d074f590b6001369d00e45c5b70",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3-polygon@3.0.2",
-      "name": "d3-polygon",
-      "version": "3.0.2",
-      "path": "d3-polygon",
-      "aliases": [
-        "vendor/npm/d3-polygon@3.0.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "ef72b5a446461d5cf01233a54c2395a81a4d7784793154aac690be980aa6b235",
       "shipped": true,
       "licenseFile": true
     },
@@ -1601,35 +1299,21 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "d52b69de17a9f4e68fbbc903f916b0ca95b433c9bef878389bd108faa0eb0657",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3-regression@1.3.10",
-      "name": "d3-regression",
-      "version": "1.3.10",
-      "path": "d3-regression",
-      "aliases": [
-        "vendor/npm/d3-regression@1.3.10"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "84b5e887bb79ac9bbd6b16c0df868e0a013eb1e099b98d9befe72318d3a31c47",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/d3-sankey@0.12.3",
-      "name": "d3-sankey",
-      "version": "0.12.3",
-      "path": "d3-sankey",
+      "id": "vendor/d3-regression@2.2.0",
+      "name": "d3-regression",
+      "version": "2.2.0",
+      "path": "d3-regression",
       "aliases": [
-        "vendor/npm/d3-sankey@0.12.3"
+        "vendor/npm/d3-regression@2.2.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "d6c977244027d0c2f5ae929a2981f33ef71c32c5f166b5e703d7e20275f5ead0",
-      "shipped": true,
+      "treeSha256": "aa4653f97376b073f90bc4d231a7b5346e72be49f571861ffb3e1d245740cd94",
+      "shipped": false,
       "licenseFile": true
     },
     {
@@ -1657,21 +1341,7 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "4d76d902eb71e550c5f9de525857e0cb03398e1922ee3963895a89e4459769e0",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3-selection@3.0.1",
-      "name": "d3-selection",
-      "version": "3.0.1",
-      "path": "d3-selection",
-      "aliases": [
-        "vendor/npm/d3-selection@3.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "256663186d20b84072aaf9f61fc2d58d0e95feebcc02fdb90f0ceb5d91277699",
-      "shipped": true,
+      "shipped": false,
       "licenseFile": true
     },
     {
@@ -1699,7 +1369,7 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "a3f86c2645b36997e4db3c2b2291f0725c94020eb81a9201bd6ee2bc447c9dc5",
-      "shipped": true,
+      "shipped": false,
       "licenseFile": true
     },
     {
@@ -1713,7 +1383,7 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "77cb001bee7b3debf17836b20589fddee47cc4d6d49c5a92d71455f7c22b5ca0",
-      "shipped": true,
+      "shipped": false,
       "licenseFile": true
     },
     {
@@ -1731,62 +1401,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/d3-transition@3.0.2",
-      "name": "d3-transition",
-      "version": "3.0.2",
-      "path": "d3-transition",
-      "aliases": [
-        "vendor/npm/d3-transition@3.0.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "a636e59be1c6721f21bc34023ecd1e1d95aed134804a011b030e8eaf52ac9a68",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3-zoom@3.0.1",
-      "name": "d3-zoom",
-      "version": "3.0.1",
-      "path": "d3-zoom",
-      "aliases": [
-        "vendor/npm/d3-zoom@3.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "71992a148518878b752c0f715e0da01af3e04a52b7a64fc91cb7615b827d8185",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/d3@7.9.2",
-      "name": "d3",
-      "version": "7.9.2",
-      "path": "d3",
-      "aliases": [
-        "vendor/npm/d3@7.9.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "14b2ead66304ef57ca0e4972e12938ab8b1f9bc1a0d922a23326a1110dbde2cd",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/dagre-d3-es@7.0.14",
-      "name": "dagre-d3-es",
-      "version": "7.0.14",
-      "path": "dagre-d3-es",
-      "aliases": [
-        "vendor/npm/dagre-d3-es@7.0.14"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "9a8b7596538a6d54fed348b2dce22062ab91105884334e908015052271229f05",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/dayjs@1.11.23",
       "name": "dayjs",
       "version": "1.11.23",
@@ -1797,21 +1411,7 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "55c9215bcb0632c4fae5502e42b43f7df46a5f0c558982145cd14262054cb761",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/decode-named-character-reference@1.3.0",
-      "name": "decode-named-character-reference",
-      "version": "1.3.0",
-      "path": "decode-named-character-reference",
-      "aliases": [
-        "vendor/npm/decode-named-character-reference@1.3.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "702330e877c4646d637923894745b94df9e90089453a1f22b69060e6704dba8a",
-      "shipped": true,
+      "shipped": false,
       "licenseFile": true
     },
     {
@@ -1853,20 +1453,6 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "95f0a9ceb7ca6a3d28732648db68275185b22951a60a612fc10b2a40890e1290",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/delaunator@5.1.0",
-      "name": "delaunator",
-      "version": "5.1.0",
-      "path": "delaunator",
-      "aliases": [
-        "vendor/npm/delaunator@5.1.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "e79233505216a596a789ed10957587e822feb7fb578afeb712b71df9b771972c",
       "shipped": false,
       "licenseFile": true
     },
@@ -1955,20 +1541,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/dompurify@3.5.0",
-      "name": "dompurify",
-      "version": "3.5.0",
-      "path": "dompurify",
-      "aliases": [
-        "vendor/npm/dompurify@3.5.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "3c41399459f504c32f1289a4692b9a27f142bf69946cd7f60fd0520b77d9eba7",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/duckdb-duckdb-wasm@1.32.0",
       "name": "@duckdb/duckdb-wasm",
       "version": "1.32.0",
@@ -2011,44 +1583,44 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/emotion-hash@0.8.0",
+      "id": "vendor/emotion-hash@0.9.2",
       "name": "@emotion/hash",
-      "version": "0.8.0",
+      "version": "0.9.2",
       "path": "emotion-hash",
       "aliases": [
-        "vendor/npm/@emotion/hash@0.8.0"
+        "vendor/npm/@emotion/hash@0.9.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "35b797b93b0571172f8f3e2884acf78c48a9dd152881b9f090dd8f91af1f400b",
+      "treeSha256": "efc6e270cbc1ddc0f25de8727196489eb6f4c2dd3a32f700c8ef5eeae081af22",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/emotion-unitless@0.7.5",
+      "id": "vendor/emotion-unitless@0.10.0",
       "name": "@emotion/unitless",
-      "version": "0.7.5",
+      "version": "0.10.0",
       "path": "emotion-unitless",
       "aliases": [
-        "vendor/npm/@emotion/unitless@0.7.5"
+        "vendor/npm/@emotion/unitless@0.10.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "22bb49e29af2fa430e2b4b27c3cd9d3ef1469b929ec71da5bb35c456eb1bc80b",
+      "treeSha256": "ff23d1418ca9165c09397fcb440c507cd4ebfab15d2b73c2fbbfd00a52eee6b2",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/entities@6.0.1",
+      "id": "vendor/entities@9.0.0",
       "name": "entities",
-      "version": "6.0.1",
+      "version": "9.0.0",
       "path": "entities",
       "aliases": [
-        "vendor/npm/entities@6.0.1"
+        "vendor/npm/entities@9.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "4b1d54419c93eceedee4e06f5693c8785e7ff713383e3a976eb3918bfde97c99",
+      "treeSha256": "aa98790494a37cf6a2b072af6352efd1d1c16d95e64510ba330341226e1a6b4e",
       "shipped": false,
       "licenseFile": true
     },
@@ -2109,20 +1681,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/es-toolkit@1.53.2",
-      "name": "es-toolkit",
-      "version": "1.53.2",
-      "path": "es-toolkit",
-      "aliases": [
-        "vendor/npm/es-toolkit@1.53.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "e84cd8af7e3297f204fd414fe00b33f25003616cc87d2db6faf44ff59886c3e1",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/esbuild@0.28.2",
       "name": "esbuild",
       "version": "0.28.2",
@@ -2163,30 +1721,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/eslint-scope@8.4.0",
+      "id": "vendor/eslint-scope@9.1.3",
       "name": "eslint-scope",
-      "version": "8.4.0",
+      "version": "9.1.3",
       "path": "eslint-scope",
       "aliases": [
-        "vendor/npm/eslint-scope@8.4.0"
+        "vendor/npm/eslint-scope@9.1.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "791d3eb9371099c98582ffa6294d906a828ace97d13a8342d74080c9ec101fe3",
+      "treeSha256": "c2f2d81ea752ecd6e541b08f80cdbf36bc809ea01b9e8449925c9136bb5f2d96",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/eslint-visitor-keys@4.2.1",
+      "id": "vendor/eslint-visitor-keys@5.0.1",
       "name": "eslint-visitor-keys",
-      "version": "4.2.1",
+      "version": "5.0.1",
       "path": "eslint-visitor-keys",
       "aliases": [
-        "vendor/npm/eslint-visitor-keys@4.2.1"
+        "vendor/npm/eslint-visitor-keys@5.0.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "791d3eb9371099c98582ffa6294d906a828ace97d13a8342d74080c9ec101fe3",
+      "treeSha256": "e57fa81cb29906967730cfd54e76a8e3adf0eeb4a2a58fca1a2743355f93ce2c",
       "shipped": false,
       "licenseFile": true
     },
@@ -2201,20 +1759,6 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "8cd2bc53c202591861a98a455a49ae9efd6a4319d6ffd2d9df3d437e79ba491a",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/esrecurse@4.3.0",
-      "name": "esrecurse",
-      "version": "4.3.0",
-      "path": "esrecurse",
-      "aliases": [
-        "vendor/npm/esrecurse@4.3.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "143078f0993fc4b87c6de26e72967d16533d0cbd55e159676be14a15e79bea97",
       "shipped": false,
       "licenseFile": true
     },
@@ -2247,6 +1791,20 @@
       "licenseFile": true
     },
     {
+      "id": "vendor/event-target-shim@6.0.2",
+      "name": "event-target-shim",
+      "version": "6.0.2",
+      "path": "event-target-shim",
+      "aliases": [
+        "vendor/npm/event-target-shim@6.0.2"
+      ],
+      "provenance": "upstream",
+      "builder": "npm-source",
+      "treeSha256": "f784d0d5c60eeede14a859dbf93d58369e281ed11f29c5253db86e002c40419f",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
       "id": "vendor/eventemitter3@5.0.4",
       "name": "eventemitter3",
       "version": "5.0.4",
@@ -2261,87 +1819,87 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/execa@5.1.1",
+      "id": "vendor/events@3.3.0",
+      "name": "events",
+      "version": "3.3.0",
+      "path": "events",
+      "aliases": [
+        "vendor/npm/events@3.3.0"
+      ],
+      "provenance": "upstream",
+      "builder": "npm-source",
+      "treeSha256": "0e3423999f8a259c5e224dc5bcfc3c0bfac4c3f40e08f9749431d29729d5c68a",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "vendor/execa@10.2.1",
       "name": "execa",
-      "version": "5.1.1",
+      "version": "10.2.1",
       "path": "execa",
       "aliases": [
-        "vendor/npm/execa@5.1.1"
+        "vendor/npm/execa@10.2.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "6f9accd3468bfe6998b0d84da1e6446b27571b93ca5a2a73585bbb226a94a663",
+      "treeSha256": "0ee2c93a49af6342d4c6d043dad52a983304495b887b4ccead7ec165e5d7eabd",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/fast-deep-equal@3.1.3",
+      "id": "vendor/fast-deep-equal@3.1.5",
       "name": "fast-deep-equal",
-      "version": "3.1.3",
+      "version": "3.1.5",
       "path": "fast-deep-equal",
       "aliases": [
-        "vendor/npm/fast-deep-equal@3.1.3"
+        "vendor/npm/fast-deep-equal@3.1.5"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "08f439f97ba17f904cc85cbf49bf01ecb0cd5cdc9085cf483717689499a287b1",
+      "treeSha256": "3c08752b416591790eb78c765a8ca489b83d77e261be6f77b36b2a0a6581cb7a",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/fast-levenshtein@2.0.6",
+      "id": "vendor/fast-levenshtein@3.0.0",
       "name": "fast-levenshtein",
-      "version": "2.0.6",
+      "version": "3.0.0",
       "path": "fast-levenshtein",
       "aliases": [
-        "vendor/npm/fast-levenshtein@2.0.6"
+        "vendor/npm/fast-levenshtein@3.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "6d2ed145b9a268197b136d85fdae78a964864d9fbecac26dab305ffa8182832b",
+      "treeSha256": "e509a4103f4c34e3d345dfed665932c248a8e995591b5e77bbb9d4bbab6499a8",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/fast-uri@3.1.9",
+      "id": "vendor/fast-uri@4.2.4",
       "name": "fast-uri",
-      "version": "3.1.9",
+      "version": "4.2.4",
       "path": "fast-uri",
       "aliases": [
-        "vendor/npm/fast-uri@3.1.9"
+        "vendor/npm/fast-uri@4.2.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "29d210ab299fa65bcb91d3e92133e3d0acb80f00bfc2f3f2308587fd3da2686c",
+      "treeSha256": "c39637e563f75f7a4886db11b212e9c66ba81ebd5fd19d3c0020a31d1a0f56f0",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/fastdom@1.0.12",
-      "name": "fastdom",
-      "version": "1.0.12",
-      "path": "fastdom",
+      "id": "vendor/fastest-levenshtein@1.0.16",
+      "name": "fastest-levenshtein",
+      "version": "1.0.16",
+      "path": "fastest-levenshtein",
       "aliases": [
-        "vendor/npm/fastdom@1.0.12"
-      ],
-      "provenance": "published-distribution",
-      "builder": "unresolved",
-      "treeSha256": "0bef2354724ca4a700cb0aeea4a6dc28bf0e4671a77e019970dec734f7644bb6",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/fault@1.0.4",
-      "name": "fault",
-      "version": "1.0.4",
-      "path": "fault",
-      "aliases": [
-        "vendor/npm/fault@1.0.4"
+        "vendor/npm/fastest-levenshtein@1.0.16"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "0dec2a316e83390fae95a11e454fcf437e0ecfa49f8042c46e74717b83b7e89e",
-      "shipped": true,
+      "treeSha256": "02c7173a3e7ed27c632139844c6b5bf48818664203559dfe65acf8090517dac6",
+      "shipped": false,
       "licenseFile": true
     },
     {
@@ -2373,30 +1931,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/find-replace@3.0.0",
-      "name": "find-replace",
-      "version": "3.0.0",
-      "path": "find-replace",
+      "id": "vendor/figures@6.1.0",
+      "name": "figures",
+      "version": "6.1.0",
+      "path": "figures",
       "aliases": [
-        "vendor/npm/find-replace@3.0.0"
+        "vendor/npm/figures@6.1.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "56ac45ed03a29f68feda511b59d4baefebcd0fc036c1490d510fe27850cc8b0f",
+      "treeSha256": "a143404833fc04b5e8a5eb6d25dcbab79cb3f71bde5907d5e201b75178cb00e3",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/flatbuffers@24.12.23",
+      "id": "vendor/flatbuffers@25.9.23",
       "name": "flatbuffers",
-      "version": "24.12.23",
+      "version": "25.9.23",
       "path": "flatbuffers",
       "aliases": [
-        "vendor/npm/flatbuffers@24.12.23"
+        "vendor/npm/flatbuffers@25.9.23"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "69df5d03f733ce4a1f4aa9d5fa52b3e3ba939d79448ad54500e8303de320443c",
+      "treeSha256": "4702d075be9d0844f1853a28370ebf8868c9012ba52bc70d6892e6f5f43f5d77",
       "shipped": true,
       "licenseFile": true
     },
@@ -2426,20 +1984,6 @@
       "builder": "npm-source",
       "treeSha256": "007a3cadf222eaabac4f64282f5d858579c39da9c49902af2a2e0b595629bce7",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/format@0.2.2",
-      "name": "format",
-      "version": "0.2.2",
-      "path": "format",
-      "aliases": [
-        "vendor/npm/format@0.2.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "20de4470b25670e0a8f543a0c1bf0052f613d26533efadf9b8a926f494ada207",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -2483,16 +2027,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/foxglove-wasm-lz4@1.0.2",
+      "id": "vendor/foxglove-wasm-lz4@1.1.1",
       "name": "@foxglove/wasm-lz4",
-      "version": "1.0.2",
+      "version": "1.1.1",
       "path": "foxglove-wasm-lz4",
       "aliases": [
-        "vendor/npm/@foxglove/wasm-lz4@1.0.2"
+        "vendor/npm/@foxglove/wasm-lz4@1.1.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "edccefcbf9c9fbe56eb277d1cedc7f2049d032241837fb16a8d0aa977dfdb151",
+      "treeSha256": "865767996af6c177fc392c24e8f28538a2addf8f1bc106b0897d684b691e2f97",
       "shipped": false,
       "licenseFile": true
     },
@@ -2579,16 +2123,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/get-intrinsic@1.3.0",
+      "id": "vendor/get-intrinsic@1.3.1",
       "name": "get-intrinsic",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "path": "get-intrinsic",
       "aliases": [
-        "vendor/npm/get-intrinsic@1.3.0"
+        "vendor/npm/get-intrinsic@1.3.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "aa22e7fae717f18938328de8eeb2615458f8b8c8eef0d101b2754d2f35c61e2b",
+      "treeSha256": "7d700fd48a6cddc71a7d7eeebd9097f6adff625119d09a414db0401dd6591a56",
       "shipped": false,
       "licenseFile": true
     },
@@ -2607,16 +2151,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/get-stream@6.0.1",
+      "id": "vendor/get-stream@9.0.1",
       "name": "get-stream",
-      "version": "6.0.1",
+      "version": "9.0.1",
       "path": "get-stream",
       "aliases": [
-        "vendor/npm/get-stream@6.0.1"
+        "vendor/npm/get-stream@9.0.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "85a6755ff05d1335c2c4205c5f0bff9102ceb029ac9290e4ccb8bdf7d998c6f4",
+      "treeSha256": "7dba226f63dcc44090001c3fbc2f9d751e2ae908c02a672c30af09bde4cf205b",
       "shipped": false,
       "licenseFile": true
     },
@@ -2647,14 +2191,14 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/go-github.com--go-json-experiment--json@v0.0.0-20260623181947-01eb4420fa68",
+      "id": "vendor/go-github.com--go-json-experiment--json@v1.27.2",
       "name": "github.com/go-json-experiment/json",
-      "version": "v0.0.0-20260623181947-01eb4420fa68",
+      "version": "v1.27.2",
       "path": "go-github.com--go-json-experiment--json",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "c6d3e920dd4e154cf2cbefb14aa43beed119a00f65cf93ed22bc2cb73435f426",
+      "treeSha256": "0fceabfc1bf8fbf3939e76627e52b37c53bf99c774e29c24da90d08b51d3138e",
       "shipped": false,
       "licenseFile": true,
       "goModule": "github.com/go-json-experiment/json"
@@ -2673,53 +2217,66 @@
       "goModule": "github.com/google/go-cmp"
     },
     {
-      "id": "vendor/go-github.com--klauspost--cpuid--v2@v2.2.10",
+      "id": "vendor/go-github.com--klauspost--compress@v1.21.0",
+      "name": "github.com/klauspost/compress",
+      "version": "v1.21.0",
+      "path": "go-github.com--klauspost--compress",
+      "aliases": [],
+      "provenance": "upstream",
+      "builder": "go-module",
+      "treeSha256": "d232d8c29f3404dd9ee1bbc40c392adf3cb0e5c87edf38faf9ad340ec4b9afdc",
+      "shipped": false,
+      "licenseFile": true,
+      "goModule": "github.com/klauspost/compress"
+    },
+    {
+      "id": "vendor/go-github.com--klauspost--cpuid--v2@v2.4.2",
       "name": "github.com/klauspost/cpuid/v2",
-      "version": "v2.2.10",
+      "version": "v2.4.2",
       "path": "go-github.com--klauspost--cpuid--v2",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "a074d97c5c9c7fd6de1a21705696ca616150cf889d568540db36b3123504f16c",
+      "treeSha256": "7d5ee30fae77ec63fe7fdb91143c1a0460faf51b8f7d3ef98cf4c126b953e420",
       "shipped": false,
       "licenseFile": true,
       "goModule": "github.com/klauspost/cpuid/v2"
     },
     {
-      "id": "vendor/go-github.com--mackerelio--go-osstat@v0.2.7",
+      "id": "vendor/go-github.com--mackerelio--go-osstat@v0.2.9",
       "name": "github.com/mackerelio/go-osstat",
-      "version": "v0.2.7",
+      "version": "v0.2.9",
       "path": "go-github.com--mackerelio--go-osstat",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "b98b8ea35e59e1b1c8d1aa07b000a99e6632070adce5937706c0004bf52ded53",
+      "treeSha256": "89f2646cc284726874f71ec6f37e9792d124755fdc52c8e91c1e727bce19549a",
       "shipped": false,
       "licenseFile": true,
       "goModule": "github.com/mackerelio/go-osstat"
     },
     {
-      "id": "vendor/go-github.com--matryer--moq@v0.7.1",
+      "id": "vendor/go-github.com--matryer--moq@v0.8.1",
       "name": "github.com/matryer/moq",
-      "version": "v0.7.1",
+      "version": "v0.8.1",
       "path": "go-github.com--matryer--moq",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "aba529cd1256096fb0e67c6ce94a9b25a96c584a1aa57c957057ab24558cf7a3",
+      "treeSha256": "35bbec7107db93af19dd48ddaaa73c7a54562f3c7327c4cc0d07d2fb97ff5d4e",
       "shipped": false,
       "licenseFile": true,
       "goModule": "github.com/matryer/moq"
     },
     {
-      "id": "vendor/go-github.com--microsoft--go-winio@v0.6.2",
+      "id": "vendor/go-github.com--microsoft--go-winio@v0.6.4",
       "name": "github.com/Microsoft/go-winio",
-      "version": "v0.6.2",
+      "version": "v0.6.4",
       "path": "go-github.com--microsoft--go-winio",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "454b08539b77af29b785ab821a488a9d7306dc1cee24a8435e6d9337bf4a8019",
+      "treeSha256": "f041cf7445ffc0b898fd6e1460b07892813a2819593e9ead9e977ee668dd1732",
       "shipped": false,
       "licenseFile": true,
       "goModule": "github.com/Microsoft/go-winio"
@@ -2751,157 +2308,157 @@
       "goModule": "github.com/pmezard/go-difflib"
     },
     {
-      "id": "vendor/go-github.com--sirupsen--logrus@v1.9.3",
+      "id": "vendor/go-github.com--sirupsen--logrus@v1.10.2",
       "name": "github.com/sirupsen/logrus",
-      "version": "v1.9.3",
+      "version": "v1.10.2",
       "path": "go-github.com--sirupsen--logrus",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "f49c6a29ef82963818ec17a2c00783ffc41b574c1258822912b4632bb55c54af",
+      "treeSha256": "c01e4e954d7488d8297f8a97f0c792e9fcb511100b57a4cdd4f80c76998256da",
       "shipped": false,
       "licenseFile": true,
       "goModule": "github.com/sirupsen/logrus"
     },
     {
-      "id": "vendor/go-github.com--yuin--goldmark@v1.4.13",
+      "id": "vendor/go-github.com--yuin--goldmark@v1.8.8",
       "name": "github.com/yuin/goldmark",
-      "version": "v1.4.13",
+      "version": "v1.8.8",
       "path": "go-github.com--yuin--goldmark",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "30e30f7485111420aa52c902840fc6f40fa8bf3d7b53ab61f101f62421895237",
+      "treeSha256": "0e95b229fb70e175fc7547e713a17c9aeb301dff068b453d03f69fcbb31eef40",
       "shipped": false,
       "licenseFile": true,
       "goModule": "github.com/yuin/goldmark"
     },
     {
-      "id": "vendor/go-github.com--zeebo--assert@v1.3.0",
+      "id": "vendor/go-github.com--zeebo--assert@v1.3.1",
       "name": "github.com/zeebo/assert",
-      "version": "v1.3.0",
+      "version": "v1.3.1",
       "path": "go-github.com--zeebo--assert",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "8f723a602f70363a39d8a3bba18d2997b8994ca7f91e57e81d169a87bc88b20b",
+      "treeSha256": "49453a07db7acc6a9bf74c54b9bc2a96ccb1e9a957f9df863ee6f77b4d43d2e8",
       "shipped": false,
       "licenseFile": true,
       "goModule": "github.com/zeebo/assert"
     },
     {
-      "id": "vendor/go-github.com--zeebo--xxh3@v1.1.0",
+      "id": "vendor/go-github.com--zeebo--xxh3@v1.2.1",
       "name": "github.com/zeebo/xxh3",
-      "version": "v1.1.0",
+      "version": "v1.2.1",
       "path": "go-github.com--zeebo--xxh3",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "e4ca7854d1aec6841ffef4517ce2af4be50007ac3b5b0a41743a401812e1fb53",
+      "treeSha256": "eee3a87c3c56045072a7dfe32f934da08a61b25dea9a49e7db12d27ed3b10b0f",
       "shipped": false,
       "licenseFile": true,
       "goModule": "github.com/zeebo/xxh3"
     },
     {
-      "id": "vendor/go-golang.org--x--mod@v0.37.0",
+      "id": "vendor/go-golang.org--x--mod@v0.44.0",
       "name": "golang.org/x/mod",
-      "version": "v0.37.0",
+      "version": "v0.44.0",
       "path": "go-golang.org--x--mod",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "fbeb25d7c149d6bc41f74ff246e6bcf1211fed3ac06bab0d5f1c569974152d13",
+      "treeSha256": "067b20e29dda7027404af3fdf3fee02636ac31b1318989ef123a60b0adf7cd23",
       "shipped": false,
       "licenseFile": true,
       "goModule": "golang.org/x/mod"
     },
     {
-      "id": "vendor/go-golang.org--x--net@v0.56.0",
+      "id": "vendor/go-golang.org--x--net@v0.65.0",
       "name": "golang.org/x/net",
-      "version": "v0.56.0",
+      "version": "v0.65.0",
       "path": "go-golang.org--x--net",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "302afe4f83256a60f50e56e51c916205fef8f9937c29b2958dcb317d8f38f995",
+      "treeSha256": "a3a62af67c8f4ba2840999979ca42afebbefbddcb16ed7d001987c05837f8d75",
       "shipped": false,
       "licenseFile": true,
       "goModule": "golang.org/x/net"
     },
     {
-      "id": "vendor/go-golang.org--x--sync@v0.21.0",
+      "id": "vendor/go-golang.org--x--sync@v0.25.0",
       "name": "golang.org/x/sync",
-      "version": "v0.21.0",
+      "version": "v0.25.0",
       "path": "go-golang.org--x--sync",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "e1e09d5f6d400f525fb349645229c1835e6d356cae114f923dff49bd18a84438",
+      "treeSha256": "98be8b740b1045a93844f2b919cb12b06039e8f07eba00cad669d64fef4f5fe2",
       "shipped": true,
       "licenseFile": true,
       "goModule": "golang.org/x/sync"
     },
     {
-      "id": "vendor/go-golang.org--x--sys@v0.46.0",
+      "id": "vendor/go-golang.org--x--sys@v0.51.0",
       "name": "golang.org/x/sys",
-      "version": "v0.46.0",
+      "version": "v0.51.0",
       "path": "go-golang.org--x--sys",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "8daeb7755a3f849c0e06298b072f8392270cd15df3671bf61bcdf607cdeb39de",
+      "treeSha256": "ecbc4cc7632a14c7a23af27f141fc7500be7162459b309cbc7ccce6cdac069a4",
       "shipped": false,
       "licenseFile": true,
       "goModule": "golang.org/x/sys"
     },
     {
-      "id": "vendor/go-golang.org--x--telemetry@v0.0.0-20260625142307-59b4966ccb57",
+      "id": "vendor/go-golang.org--x--telemetry@v0.0.0-20261221175618-fabedb13fb02",
       "name": "golang.org/x/telemetry",
-      "version": "v0.0.0-20260625142307-59b4966ccb57",
+      "version": "v0.0.0-20261221175618-fabedb13fb02",
       "path": "go-golang.org--x--telemetry",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "7ea18f2fb58aa3c9a9e503929eff4d4d137d8e8a27579e087f3022b73ca4a2e9",
+      "treeSha256": "dd370a44db185b8eb3a7a2c132187ae9900d8bc324c0a85c551cd391d1842bec",
       "shipped": false,
       "licenseFile": true,
       "goModule": "golang.org/x/telemetry"
     },
     {
-      "id": "vendor/go-golang.org--x--term@v0.44.0",
+      "id": "vendor/go-golang.org--x--term@v0.49.0",
       "name": "golang.org/x/term",
-      "version": "v0.44.0",
+      "version": "v0.49.0",
       "path": "go-golang.org--x--term",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "40459624302224dd9c3990a3e7d92b0d79431ff1c8c33616ab274860246ea9b1",
+      "treeSha256": "4b43449646a451090e693c0424a61755c2a9516534ccd39db89842734cae5311",
       "shipped": false,
       "licenseFile": true,
       "goModule": "golang.org/x/term"
     },
     {
-      "id": "vendor/go-golang.org--x--text@v0.38.0",
+      "id": "vendor/go-golang.org--x--text@v0.45.0",
       "name": "golang.org/x/text",
-      "version": "v0.38.0",
+      "version": "v0.45.0",
       "path": "go-golang.org--x--text",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "646a5e5db7189fc32afbac9cd0c28f02c29bd651f12275dbab54021bb6850d81",
+      "treeSha256": "9b0a95591916bea59416002e27544860f69d77d7070d5875b03de360497e10cf",
       "shipped": false,
       "licenseFile": true,
       "goModule": "golang.org/x/text"
     },
     {
-      "id": "vendor/go-golang.org--x--tools@v0.47.0",
+      "id": "vendor/go-golang.org--x--tools@v0.54.0",
       "name": "golang.org/x/tools",
-      "version": "v0.47.0",
+      "version": "v0.54.0",
       "path": "go-golang.org--x--tools",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "7d06131d8368dbd530bcf71e0f6b09a55badeddbc063ab180de407963b436eaf",
+      "treeSha256": "c6d53d2082b8141f4d4413440624eaa48c86f4966aa29960e40477a24bbf6f08",
       "shipped": false,
       "licenseFile": true,
       "goModule": "golang.org/x/tools"
@@ -2930,34 +2487,6 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "5bacbdc489257a375a4e80b4b93f6f67f3f30aac0d35fe335b2bb47a33b02d20",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/hachure-fill@0.5.2",
-      "name": "hachure-fill",
-      "version": "0.5.2",
-      "path": "hachure-fill",
-      "aliases": [
-        "vendor/npm/hachure-fill@0.5.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "4b7f0e287a499cd0c7ad6ec30e153ba79a9f6b3ae42d10ac744032628cc46d66",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/has-flag@4.0.0",
-      "name": "has-flag",
-      "version": "4.0.0",
-      "path": "has-flag",
-      "aliases": [
-        "vendor/npm/has-flag@4.0.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "f3690361afe38c908779dd55e6eb8201ae7b73b9c37ee8e0b68cee4296dfa55f",
       "shipped": false,
       "licenseFile": true
     },
@@ -3018,73 +2547,17 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/hast-util-parse-selector@4.0.0",
-      "name": "hast-util-parse-selector",
-      "version": "4.0.0",
-      "path": "hast-util-parse-selector",
-      "aliases": [
-        "vendor/npm/hast-util-parse-selector@4.0.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "6fcb8c94c48030bd2779d35c9af4a43450b982623a235d8f8ee33076d0a6c047",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/hastscript@9.0.3",
-      "name": "hastscript",
-      "version": "9.0.3",
-      "path": "hastscript",
-      "aliases": [
-        "vendor/npm/hastscript@9.0.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "3a2e71bf5dcf5c26ead8fa9b5c61b12975b4b747ba85e593c2de3ccdc0d7b560",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/heap-js@2.7.1",
+      "id": "vendor/heap-js@4.0.2",
       "name": "heap-js",
-      "version": "2.7.1",
+      "version": "4.0.2",
       "path": "heap-js",
       "aliases": [
-        "vendor/npm/heap-js@2.7.1"
+        "vendor/npm/heap-js@4.0.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "471af11b3c07d03edfb17acfa1ddd44758eda3d5a839e8cb325a958251bca61e",
+      "treeSha256": "d94742071bc2307fe5961ecfcad3b54aaf562896a97cb1279c5622bb4e434c7d",
       "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/highlight.js@10.7.3",
-      "name": "highlight.js",
-      "version": "10.7.3",
-      "path": "highlight.js",
-      "aliases": [
-        "vendor/npm/highlight.js@10.7.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "82447adc0142e63c874f61849bea1867e9ff9c94f9856f4ea6925aa5758984d3",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/highlightjs-vue@1.0.0",
-      "name": "highlightjs-vue",
-      "version": "1.0.0",
-      "path": "highlightjs-vue",
-      "aliases": [
-        "vendor/npm/highlightjs-vue@1.0.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "a7946e8f37789137ff32fa0114a541f123e916a595432a8e1531270ce25cd7d0",
-      "shipped": false,
       "licenseFile": true
     },
     {
@@ -3102,58 +2575,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/human-signals@2.1.0",
+      "id": "vendor/human-signals@8.0.1",
       "name": "human-signals",
-      "version": "2.1.0",
+      "version": "8.0.1",
       "path": "human-signals",
       "aliases": [
-        "vendor/npm/human-signals@2.1.0"
+        "vendor/npm/human-signals@8.0.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "2f5d7580ba225301eff96f16f333bf433653e1cc02233ae1cd84c06ba583aa59",
+      "treeSha256": "0f390fc9a5f6794a04e7b74c5280f5b34e3435a15c420695e5d5cb6fad01a303",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/iconify-types@2.0.0",
-      "name": "@iconify/types",
-      "version": "2.0.0",
-      "path": "iconify-types",
-      "aliases": [
-        "vendor/npm/@iconify/types@2.0.0"
-      ],
-      "provenance": "published-distribution",
-      "builder": "unresolved",
-      "treeSha256": "63b829acd7faf80936e41932b4c18ecbd957b33c1ffa0a0d244b9dcaff59341d",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/iconify-utils@3.1.7",
-      "name": "@iconify/utils",
-      "version": "3.1.7",
-      "path": "iconify-utils",
-      "aliases": [
-        "vendor/npm/@iconify/utils@3.1.7"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "3e053e2bd8542b4e2f5ad33345e9bbcf82bdbbcd16e903b381e31f7e81fedca8",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/iconv-lite@0.6.3",
+      "id": "vendor/iconv-lite@0.7.3",
       "name": "iconv-lite",
-      "version": "0.6.3",
+      "version": "0.7.3",
       "path": "iconv-lite",
       "aliases": [
-        "vendor/npm/iconv-lite@0.6.3"
+        "vendor/npm/iconv-lite@0.7.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "e79fe1f8871a9ba226f94e9d5c457d7e18799dc8ce9e6b814b9694ad6bb981be",
+      "treeSha256": "d2c17428a6ac8d41e59e6552d29ff020e5b8419c77fec222e2d33e583676fa08",
       "shipped": false,
       "licenseFile": true
     },
@@ -3169,20 +2614,6 @@
       "builder": "npm-source",
       "treeSha256": "e80930fa89dab1737f3191f7390dab06fb1534cea4b9e65ee0d16dfb6b7a5628",
       "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/import-meta-resolve@4.2.0",
-      "name": "import-meta-resolve",
-      "version": "4.2.0",
-      "path": "import-meta-resolve",
-      "aliases": [
-        "vendor/npm/import-meta-resolve@4.2.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "36dff96ab5b70cffc6b00dab91bc147eb779e320e9018fe87eff6d736a2853b2",
-      "shipped": false,
       "licenseFile": true
     },
     {
@@ -3214,129 +2645,101 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/inversify@7.11.0",
+      "id": "vendor/inversify@8.3.1",
       "name": "inversify",
-      "version": "7.11.0",
+      "version": "8.3.1",
       "path": "inversify",
       "aliases": [
-        "vendor/npm/inversify@7.11.0"
+        "vendor/npm/inversify@8.3.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "890eb15c4ced8706222592a591d53afac307a66e0f11c0e1cb9c7122294d3420",
+      "treeSha256": "8f0367f155769ad86e734fd6660e615e6df4fd49ad00b0d087e145b822c0ba1d",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/inversifyjs-common@1.5.2",
+      "id": "vendor/inversifyjs-common@2.0.3",
       "name": "@inversifyjs/common",
-      "version": "1.5.2",
+      "version": "2.0.3",
       "path": "inversifyjs-common",
       "aliases": [
-        "vendor/npm/@inversifyjs/common@1.5.2"
+        "vendor/npm/@inversifyjs/common@2.0.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "0d01ba200aec1e65b85a98acef31f2d9a86eb072789cb6b7761f825bbd430eb3",
+      "treeSha256": "8f0367f155769ad86e734fd6660e615e6df4fd49ad00b0d087e145b822c0ba1d",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/inversifyjs-container@1.15.0",
+      "id": "vendor/inversifyjs-container@3.2.1",
       "name": "@inversifyjs/container",
-      "version": "1.15.0",
+      "version": "3.2.1",
       "path": "inversifyjs-container",
       "aliases": [
-        "vendor/npm/@inversifyjs/container@1.15.0"
+        "vendor/npm/@inversifyjs/container@3.2.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "890eb15c4ced8706222592a591d53afac307a66e0f11c0e1cb9c7122294d3420",
+      "treeSha256": "8f0367f155769ad86e734fd6660e615e6df4fd49ad00b0d087e145b822c0ba1d",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/inversifyjs-core@9.2.0",
+      "id": "vendor/inversifyjs-core@15.1.1",
       "name": "@inversifyjs/core",
-      "version": "9.2.0",
+      "version": "15.1.1",
       "path": "inversifyjs-core",
       "aliases": [
-        "vendor/npm/@inversifyjs/core@9.2.0"
+        "vendor/npm/@inversifyjs/core@15.1.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "890eb15c4ced8706222592a591d53afac307a66e0f11c0e1cb9c7122294d3420",
+      "treeSha256": "8f0367f155769ad86e734fd6660e615e6df4fd49ad00b0d087e145b822c0ba1d",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/inversifyjs-plugin@0.2.0",
+      "id": "vendor/inversifyjs-plugin@0.3.3",
       "name": "@inversifyjs/plugin",
-      "version": "0.2.0",
+      "version": "0.3.3",
       "path": "inversifyjs-plugin",
       "aliases": [
-        "vendor/npm/@inversifyjs/plugin@0.2.0"
+        "vendor/npm/@inversifyjs/plugin@0.3.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "03ff5be989047313b7c554a82750c97b695fd55bbe1827f7fb627e9c0b949f5b",
+      "treeSha256": "8f0367f155769ad86e734fd6660e615e6df4fd49ad00b0d087e145b822c0ba1d",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/inversifyjs-prototype-utils@0.1.3",
+      "id": "vendor/inversifyjs-prototype-utils@0.2.3",
       "name": "@inversifyjs/prototype-utils",
-      "version": "0.1.3",
+      "version": "0.2.3",
       "path": "inversifyjs-prototype-utils",
       "aliases": [
-        "vendor/npm/@inversifyjs/prototype-utils@0.1.3"
+        "vendor/npm/@inversifyjs/prototype-utils@0.2.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "422669fa16a9a7f624bc2e860c547b59d2c1a98974e913b7260d0d7ed0bb9b18",
+      "treeSha256": "8f0367f155769ad86e734fd6660e615e6df4fd49ad00b0d087e145b822c0ba1d",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/inversifyjs-reflect-metadata-utils@1.4.1",
+      "id": "vendor/inversifyjs-reflect-metadata-utils@1.5.2",
       "name": "@inversifyjs/reflect-metadata-utils",
-      "version": "1.4.1",
+      "version": "1.5.2",
       "path": "inversifyjs-reflect-metadata-utils",
       "aliases": [
-        "vendor/npm/@inversifyjs/reflect-metadata-utils@1.4.1"
+        "vendor/npm/@inversifyjs/reflect-metadata-utils@1.5.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "77e8771cd6662d198a4b5bb0ccd5f8babea7a93d35dee71f143920289f5edc86",
+      "treeSha256": "8f0367f155769ad86e734fd6660e615e6df4fd49ad00b0d087e145b822c0ba1d",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/is-alphabetical@2.0.1",
-      "name": "is-alphabetical",
-      "version": "2.0.1",
-      "path": "is-alphabetical",
-      "aliases": [
-        "vendor/npm/is-alphabetical@2.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "9a96c8635047b5ddbe7a83fafd11a8b705d8c8b0d9b7b2e353a179a0b6147261",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/is-alphanumerical@2.0.1",
-      "name": "is-alphanumerical",
-      "version": "2.0.1",
-      "path": "is-alphanumerical",
-      "aliases": [
-        "vendor/npm/is-alphanumerical@2.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "5f81626693309b57623974dd873e48a7ae692bd1dad8097df76d771de69e25bf",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -3351,20 +2754,6 @@
       "builder": "npm-source",
       "treeSha256": "aacb4ae5ff0378b1aa1dfac4f52824cab40de5bf5ce67b2b855e95b1e1d7033e",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/is-arrayish@0.3.4",
-      "name": "is-arrayish",
-      "version": "0.3.4",
-      "path": "is-arrayish",
-      "aliases": [
-        "vendor/npm/is-arrayish@0.3.4"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "1aa2b1557945d80e462be93cc4d9f2fc4a2a33e38d6aa11f54de651cbf6a5767",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -3396,20 +2785,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/is-decimal@2.0.1",
-      "name": "is-decimal",
-      "version": "2.0.1",
-      "path": "is-decimal",
-      "aliases": [
-        "vendor/npm/is-decimal@2.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "62a78268072d6bc0538aa2f16190221b2a668ccb1fe63b1072bbacf7ca73be1d",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/is-generator-function@1.1.2",
       "name": "is-generator-function",
       "version": "1.1.2",
@@ -3421,20 +2796,6 @@
       "builder": "npm-source",
       "treeSha256": "820e2d6196c477dc19082be3f9d49de6253442b66620871396241b0a7969d76f",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/is-hexadecimal@2.0.1",
-      "name": "is-hexadecimal",
-      "version": "2.0.1",
-      "path": "is-hexadecimal",
-      "aliases": [
-        "vendor/npm/is-hexadecimal@2.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "a0a91d7bac5cec25cff278e0e3f5645c21f3d28ff8fb70b20851495a7651f549",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -3466,16 +2827,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/is-node-process@1.2.0",
-      "name": "is-node-process",
-      "version": "1.2.0",
-      "path": "is-node-process",
+      "id": "vendor/is-plain-obj@4.1.0",
+      "name": "is-plain-obj",
+      "version": "4.1.0",
+      "path": "is-plain-obj",
       "aliases": [
-        "vendor/npm/is-node-process@1.2.0"
+        "vendor/npm/is-plain-obj@4.1.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "6c0d60c610b0c9ba8506cee02320f846c94a19aa684b597b533d909d44918ed8",
+      "treeSha256": "7bd6ee796df8f47df2e3148c1498971122315732b5ef99c3a88e4e36c1897016",
       "shipped": false,
       "licenseFile": true
     },
@@ -3508,16 +2869,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/is-stream@2.0.1",
+      "id": "vendor/is-stream@4.0.1",
       "name": "is-stream",
-      "version": "2.0.1",
+      "version": "4.0.1",
       "path": "is-stream",
       "aliases": [
-        "vendor/npm/is-stream@2.0.1"
+        "vendor/npm/is-stream@4.0.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "a5172af63dabf76bdd83af600e75e58521de82238f0af7e8afd137677c6620cd",
+      "treeSha256": "cf64b3105612428d6ed616c88d89045430bb81a90945e4ac26d077e7501c13f2",
       "shipped": false,
       "licenseFile": true
     },
@@ -3536,30 +2897,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/isaacs-nonrecursive-glob-match@1.1.0",
-      "name": "@isaacs/nonrecursive-glob-match",
-      "version": "1.1.0",
-      "path": "isaacs-nonrecursive-glob-match",
+      "id": "vendor/is-unicode-supported@2.1.0",
+      "name": "is-unicode-supported",
+      "version": "2.1.0",
+      "path": "is-unicode-supported",
       "aliases": [
-        "vendor/npm/@isaacs/nonrecursive-glob-match@1.1.0"
+        "vendor/npm/is-unicode-supported@2.1.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "8379b1840592ac158752b649b09ad839d0ae4cad6b85f2d44505ea4ee91ece20",
+      "treeSha256": "73cabe71237304a12a501a8b9f8614f2b3ffa72a33186ac14d3e38a6f18ed084",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/isexe@2.0.0",
-      "name": "isexe",
-      "version": "2.0.0",
-      "path": "isexe",
+      "id": "vendor/isaacs-nonrecursive-glob-match@1.1.13",
+      "name": "@isaacs/nonrecursive-glob-match",
+      "version": "1.1.13",
+      "path": "isaacs-nonrecursive-glob-match",
       "aliases": [
-        "vendor/npm/isexe@2.0.0"
+        "vendor/npm/@isaacs/nonrecursive-glob-match@1.1.13"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "2d6bc2bb92727f18fc1c7adfe5bffe45cd79030f101b6df5c77e9a3da65be903",
+      "treeSha256": "0efbed707c046ac663ad77c48506cb8f32634a3ec36fe9ea4a12fee1ac74a66d",
       "shipped": false,
       "licenseFile": true
     },
@@ -3592,30 +2953,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/javascript-obfuscator@5.10.1",
+      "id": "vendor/javascript-obfuscator@5.12.3",
       "name": "javascript-obfuscator",
-      "version": "5.10.1",
+      "version": "5.12.3",
       "path": "javascript-obfuscator",
       "aliases": [
-        "vendor/npm/javascript-obfuscator@5.10.1"
+        "vendor/npm/javascript-obfuscator@5.12.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "508055e5a6646da47b3f57d81d50b0b83a560479332c9df6dcc362c9a5645b1c",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/jose@5.10.0",
-      "name": "jose",
-      "version": "5.10.0",
-      "path": "jose",
-      "aliases": [
-        "vendor/npm/jose@5.10.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "64c36070f62072dc63851711294281f9f52708daf85fea58d8763c404d6b1f66",
+      "treeSha256": "47a6cdd4cfd65b0a5f648f1f8e47ff6e491182a21467d68ed97af1ef97880838",
       "shipped": false,
       "licenseFile": true
     },
@@ -3648,20 +2995,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/json-bignum@0.0.3",
-      "name": "json-bignum",
-      "version": "0.0.3",
-      "path": "json-bignum",
-      "aliases": [
-        "vendor/npm/json-bignum@0.0.3"
-      ],
-      "provenance": "published-distribution",
-      "builder": "unresolved",
-      "treeSha256": "55b93f95481f7d856238082249f8f9c547b78a16c710a41f95654193978d03b7",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/json-schema-traverse@1.0.0",
       "name": "json-schema-traverse",
       "version": "1.0.0",
@@ -3672,6 +3005,20 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "0e32f5099ad65f3b56b14da8ff2cc836b0bf84b5e1dcc360b537c788fc205386",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "vendor/json-with-bigint@3.5.14",
+      "name": "json-with-bigint",
+      "version": "3.5.14",
+      "path": "json-with-bigint",
+      "aliases": [
+        "vendor/npm/json-with-bigint@3.5.14"
+      ],
+      "provenance": "upstream",
+      "builder": "npm-source",
+      "treeSha256": "6be195c2a9fcc9a8bde701598ad4b629696bd96fdcaf1f2b22420281bae1ea55",
       "shipped": false,
       "licenseFile": true
     },
@@ -3690,72 +3037,42 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/katex@0.18.2",
-      "name": "katex",
-      "version": "0.18.2",
-      "path": "katex",
-      "aliases": [
-        "vendor/npm/katex@0.18.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "b7569b8de19adecac73f816edf8942ada21addf4e3b2dd2a3e7317426407d02e",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/khroma@2.1.0",
-      "name": "khroma",
-      "version": "2.1.0",
-      "path": "khroma",
-      "aliases": [
-        "vendor/npm/khroma@2.1.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "a538230fe1530b5040df4e51d310cc6649a0d787e3b8504f3534b37abce34803",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/layout-base@2.0.1",
-      "name": "layout-base",
-      "version": "2.0.1",
-      "path": "layout-base",
-      "aliases": [
-        "vendor/npm/layout-base@2.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "ea9d6670fbe73d0701b78798beffcb0077001559ef197d1571787a3ee0b8c217",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/levn@0.3.0",
+      "id": "vendor/levn@0.4.1",
       "name": "levn",
-      "version": "0.3.0",
+      "version": "0.4.1",
       "path": "levn",
       "aliases": [
-        "vendor/npm/levn@0.3.0"
+        "vendor/npm/levn@0.4.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "3edc563300a3d81cf06be8e68e653adc05a8bd026c1d1248897f61620840f8ca",
+      "treeSha256": "f88ebd0176189564c672529575ba8dd3614e2d60004c8a5396768193288bc645",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/libphonenumber-js@1.13.17",
+      "id": "vendor/liblz4@1.12.0",
+      "name": "liblz4",
+      "version": "1.12.0",
+      "path": "liblz4",
+      "aliases": [],
+      "provenance": "upstream",
+      "builder": "cmake",
+      "treeSha256": "484280e97f3b114c03d7dc3ab59280afb5cdadeca8fdc1f77b6c2cbd0bcdcdd6",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "vendor/libphonenumber-js@1.13.19",
       "name": "libphonenumber-js",
-      "version": "1.13.17",
+      "version": "1.13.19",
       "path": "libphonenumber-js",
       "aliases": [
-        "vendor/npm/libphonenumber-js@1.13.17"
+        "vendor/npm/libphonenumber-js@1.13.19"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "e969612dd09386f748b77dde2d2aa23b326f026964d4d310f251c582f42bf2a7",
+      "treeSha256": "b2830d6022878c27d4b015232673df287b5889ba247fb44bd02115ba21214380",
       "shipped": false,
       "licenseFile": true
     },
@@ -3784,69 +3101,27 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/live2d-cubism-web-framework@5-r.5",
+      "id": "vendor/live2d-cubism-web-framework@5-r.6",
       "name": "live2d-cubism-web-framework",
-      "version": "5-r.5",
+      "version": "5-r.6",
       "path": "live2d-cubism-web-framework",
       "aliases": [],
       "provenance": "upstream",
       "builder": "static-assets",
-      "treeSha256": "58d8a7c7591169d6add8d3540cb8588efdbb749e5bb5cc4cc48e1494fbe0380d",
+      "treeSha256": "61a37219a04c66e75353b6d7604c49ffad0387fbead4f31c683fcd283d55cc21",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/live2d-cubism-web-samples@5-r.5",
+      "id": "vendor/live2d-cubism-web-samples@5-r.6",
       "name": "live2d-cubism-web-samples",
-      "version": "5-r.5",
+      "version": "5-r.6",
       "path": "live2d-cubism-web-samples",
       "aliases": [],
       "provenance": "upstream",
       "builder": "static-assets",
-      "treeSha256": "794b613e05793214251ed0f9135b4def2db838303f104df3c65ca28335a1950f",
+      "treeSha256": "c92d384bc9b4e9efef8bbd0f5ab80399357f62bec748667c006deb2ce93d82f9",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/lodash-es@4.18.1",
-      "name": "lodash-es",
-      "version": "4.18.1",
-      "path": "lodash-es",
-      "aliases": [
-        "vendor/npm/lodash-es@4.18.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "03735b93df176158d3bf034c573f2a95e17468d29041ccc5ebb5b857ec1d4535",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/lodash.camelcase@4.3.0",
-      "name": "lodash.camelcase",
-      "version": "4.3.0",
-      "path": "lodash.camelcase",
-      "aliases": [
-        "vendor/npm/lodash.camelcase@4.3.0"
-      ],
-      "provenance": "published-distribution",
-      "builder": "unresolved",
-      "treeSha256": "badfca028d5afdf2af878867f14cdb98872dcb49e33bf9a245bfc8eeed186e23",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/lodash.throttle@4.1.1",
-      "name": "lodash.throttle",
-      "version": "4.1.1",
-      "path": "lodash.throttle",
-      "aliases": [
-        "vendor/npm/lodash.throttle@4.1.1"
-      ],
-      "provenance": "published-distribution",
-      "builder": "unresolved",
-      "treeSha256": "5ccc157d9e01564540fb54eae399c1c1d72c422a953a226ef9102af3f18fcfa0",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -3878,20 +3153,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/lowlight@1.20.0",
-      "name": "lowlight",
-      "version": "1.20.0",
-      "path": "lowlight",
-      "aliases": [
-        "vendor/npm/lowlight@1.20.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "88cd5e2f9e98903b161564353ce0e8625ed46eeb701af686888ca205e2444f7c",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/lz4js@0.2.0",
       "name": "lz4js",
       "version": "0.2.0",
@@ -3917,20 +3178,6 @@
       "builder": "npm-source",
       "treeSha256": "d3bbdae12b350eff91449137157b47c0b484b6b7b73763c62fd0927deca8f20e",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/marked@16.4.2",
-      "name": "marked",
-      "version": "16.4.2",
-      "path": "marked",
-      "aliases": [
-        "vendor/npm/marked@16.4.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "a71371d53d1fea981b935172aa84b3d6204b2a3534b4a6cb4c58bd742d978a00",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -3972,7 +3219,7 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "924e95403e6d9de43bf598d688556b902ee445115b32b66b574d6c9ace1554d6",
-      "shipped": true,
+      "shipped": false,
       "licenseFile": true
     },
     {
@@ -3990,128 +3237,114 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/merge-stream@2.0.0",
-      "name": "merge-stream",
-      "version": "2.0.0",
-      "path": "merge-stream",
+      "id": "vendor/mermaid-js-core@13.0.0",
+      "name": "@mermaid-js/core",
+      "version": "13.0.0",
+      "path": "mermaid-js-core",
       "aliases": [
-        "vendor/npm/merge-stream@2.0.0"
+        "vendor/npm/@mermaid-js/core@13.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "6159a5672df4cb637da93e1e33205518cb26e9fcdb3557f23fa31f2ec8301fb7",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/mermaid-js-parser@1.2.1",
-      "name": "@mermaid-js/parser",
-      "version": "1.2.1",
-      "path": "mermaid-js-parser",
-      "aliases": [
-        "vendor/npm/@mermaid-js/parser@1.2.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "2036e39e67dae42fe03c400c5cb9af31e9826d424800f729cc0d22b25a01d8a7",
+      "treeSha256": "021c8ccb8521a98e7482238ec9ab418f6e9b2b7a0a8cff1228c005407e1d1523",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/mermaid@11.17.2",
-      "name": "mermaid",
-      "version": "11.17.2",
-      "path": "mermaid",
+      "id": "vendor/mermaid-js-diagram-state@13.0.0",
+      "name": "@mermaid-js/diagram-state",
+      "version": "13.0.0",
+      "path": "mermaid-js-diagram-state",
       "aliases": [
-        "vendor/npm/mermaid@11.17.2"
+        "vendor/npm/@mermaid-js/diagram-state@13.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "097b2c51dce310876f8294567d9c5f21fc420e82a265e8c0b0aa1f93f2e2c9ef",
+      "treeSha256": "021c8ccb8521a98e7482238ec9ab418f6e9b2b7a0a8cff1228c005407e1d1523",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/mimic-fn@2.1.0",
-      "name": "mimic-fn",
-      "version": "2.1.0",
-      "path": "mimic-fn",
+      "id": "vendor/mermaid-js-shared@13.0.0",
+      "name": "@mermaid-js/shared",
+      "version": "13.0.0",
+      "path": "mermaid-js-shared",
       "aliases": [
-        "vendor/npm/mimic-fn@2.1.0"
+        "vendor/npm/@mermaid-js/shared@13.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "dc793448897f86f35f02480fada777e64fae00c285ff6314d4d04afde75a33a7",
-      "shipped": false,
+      "treeSha256": "021c8ccb8521a98e7482238ec9ab418f6e9b2b7a0a8cff1228c005407e1d1523",
+      "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/minimatch@11.0.11",
+      "id": "vendor/minimatch@11.0.28",
       "name": "minimatch",
-      "version": "11.0.11",
+      "version": "11.0.28",
       "path": "minimatch",
       "aliases": [
-        "vendor/npm/minimatch@11.0.11"
+        "vendor/npm/minimatch@11.0.28"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "8f3649d09d1e708e884eb99c21b9f1e619e549fa95f19bf4f0142a5be0a33171",
+      "treeSha256": "6bddcec62b8185878c8e9aea4348ba6ea5c80afd14c581ea3e26bc7766ddf352",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/nanoid@3.3.20",
+      "id": "vendor/nanoid@6.0.2",
       "name": "nanoid",
-      "version": "3.3.20",
+      "version": "6.0.2",
       "path": "nanoid",
       "aliases": [
-        "vendor/npm/nanoid@3.3.20"
+        "vendor/npm/nanoid@6.0.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "c940dc3dc396cc458766466f90e49ac18a40d4c32e310be5fa56f8777e356906",
+      "treeSha256": "3db62e7e5d4a5a95490fafecebce87041be60aef4b79c907c1b74c7c95c261bf",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/noble-ciphers@2.4.0",
+      "id": "vendor/noble-ciphers@2.5.0",
       "name": "@noble/ciphers",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "path": "noble-ciphers",
       "aliases": [
-        "vendor/npm/@noble/ciphers@2.4.0"
+        "vendor/npm/@noble/ciphers@2.5.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "9f6cd59683e91b12832a9dfb876a51e1ae0a3e0d72928a47e7b6b7d31e1a97e0",
+      "treeSha256": "2005d84c544c9ee0f4de2f26c10c761d3a7683bc96d760d5c4c81b05a713ef05",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/noble-hashes@2.4.0",
+      "id": "vendor/noble-hashes@2.5.1",
       "name": "@noble/hashes",
-      "version": "2.4.0",
+      "version": "2.5.1",
       "path": "noble-hashes",
       "aliases": [
-        "vendor/npm/@noble/hashes@2.4.0"
+        "vendor/npm/@noble/hashes@2.5.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "95e00189787868854b1c26e4ab844f6082f42e1141bda01726394eeeeb7a2001",
+      "treeSha256": "753a8a840527160758e9318ad3b02e487892522804888a727c87a17650255404",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/node-addon-api@3.2.1",
+      "id": "vendor/node-addon-api@8.9.2",
       "name": "node-addon-api",
-      "version": "3.2.1",
+      "version": "8.9.2",
       "path": "node-addon-api",
       "aliases": [
-        "vendor/npm/node-addon-api@3.2.1"
+        "vendor/npm/node-addon-api@8.9.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "b9587c65ececedbe3742bf70047af5de1ab4d8c903a66a6a5a1598ed89ca0e2d",
+      "treeSha256": "4727537818adb28994839d9e9d6273b651841b47980491bc9101037aa221c748",
       "shipped": false,
       "licenseFile": true
     },
@@ -4130,16 +3363,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/npm-run-path@4.0.1",
+      "id": "vendor/npm-run-path@6.0.0",
       "name": "npm-run-path",
-      "version": "4.0.1",
+      "version": "6.0.0",
       "path": "npm-run-path",
       "aliases": [
-        "vendor/npm/npm-run-path@4.0.1"
+        "vendor/npm/npm-run-path@6.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "86a9612136e003700d0281c4901a33ace72eb7a8a23cd8d3ea4e75ef10dd3337",
+      "treeSha256": "90983197254abb0b21702df478adc1dd6ca82ef04dbe2b63102598806feac521",
       "shipped": false,
       "licenseFile": true
     },
@@ -4186,114 +3419,58 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/onetime@5.1.2",
-      "name": "onetime",
-      "version": "5.1.2",
-      "path": "onetime",
-      "aliases": [
-        "vendor/npm/onetime@5.1.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "4c30cb61f213da745ec3c34de7423eef1dd7f9c6f0c173210981522b08b980d3",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/optionator@0.8.3",
+      "id": "vendor/optionator@0.9.4",
       "name": "optionator",
-      "version": "0.8.3",
+      "version": "0.9.4",
       "path": "optionator",
       "aliases": [
-        "vendor/npm/optionator@0.8.3"
+        "vendor/npm/optionator@0.9.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "9107d2eb6582d245463703116540cfb6d8b6c9b7e2db601b9e727d9a453c534a",
+      "treeSha256": "e545a011d291554d7a94cc3539c038caf8677fb15420c5d8ea98adfcad8f4acc",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/os-paths@4.4.0",
+      "id": "vendor/os-paths@7.4.0",
       "name": "os-paths",
-      "version": "4.4.0",
+      "version": "7.4.0",
       "path": "os-paths",
       "aliases": [
-        "vendor/npm/os-paths@4.4.0"
+        "vendor/npm/os-paths@7.4.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "0514712d3875976a6b951eb9cd0751c8738399ba7e9b846b2aa52e4e60cc7413",
+      "treeSha256": "e933f54ba9054492c5d623cb61036c52a283783c118310e77d06c4a214fa97ff",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/package-manager-detector@1.9.0",
-      "name": "package-manager-detector",
-      "version": "1.9.0",
-      "path": "package-manager-detector",
-      "aliases": [
-        "vendor/npm/package-manager-detector@1.9.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "da324cdef3b1bcca0bfb9a5536d79b3e974b1e233bc812a0e92bf976c3647b49",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/parse-entities@4.0.2",
-      "name": "parse-entities",
-      "version": "4.0.2",
-      "path": "parse-entities",
-      "aliases": [
-        "vendor/npm/parse-entities@4.0.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "f6a4971dde5018b3da07f75c039475cabee17bcd80e28d8bb83ad54766b0a472",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/parse5@7.3.0",
+      "id": "vendor/parse5@8.1.1",
       "name": "parse5",
-      "version": "7.3.0",
+      "version": "8.1.1",
       "path": "parse5",
       "aliases": [
-        "vendor/npm/parse5@7.3.0"
+        "vendor/npm/parse5@8.1.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "4d1e200a65dfccee1da69a45d35540ccdda38aab03e4627278fe681c00700495",
+      "treeSha256": "6230b76a420edd57a450c75ca4a5edcecca0f8c00d04e237f045101ec555bc27",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/path-data-parser@0.1.0",
-      "name": "path-data-parser",
-      "version": "0.1.0",
-      "path": "path-data-parser",
-      "aliases": [
-        "vendor/npm/path-data-parser@0.1.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "a9f9706795103a0e4c26409f2f2803f5de8e4cfc68a05659f9100710ffcb74d2",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/path-key@3.1.1",
+      "id": "vendor/path-key@4.0.0",
       "name": "path-key",
-      "version": "3.1.1",
+      "version": "4.0.0",
       "path": "path-key",
       "aliases": [
-        "vendor/npm/path-key@3.1.1"
+        "vendor/npm/path-key@4.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "7c62194601c76d207754063b0eef38facbaaee2949c99f29e3c017127b99a984",
+      "treeSha256": "8ba406db686c60fdef77da72c33050b53d4cefcd1c990354ad26373e11ffdf73",
       "shipped": false,
       "licenseFile": true
     },
@@ -4326,72 +3503,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/playwright-cli@0.1.24",
-      "name": "@playwright/cli",
-      "version": "0.1.24",
-      "path": "playwright-cli",
-      "aliases": [
-        "vendor/npm/@playwright/cli@0.1.24"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "0dcaa65a4d28f6b83ca4b865bb80a65fb74c7429ccae36d3321cc52824b50ac8",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/playwright-core@1.66.0-alpha-1794252756000",
+      "id": "vendor/playwright-core@1.66.1",
       "name": "playwright-core",
-      "version": "1.66.0-alpha-1794252756000",
+      "version": "1.66.1",
       "path": "playwright-core",
       "aliases": [
-        "vendor/npm/playwright-core@1.66.0-alpha-1794252756000"
+        "vendor/npm/playwright-core@1.66.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "a4ef15a39432153e46ff837a78119cfa4686472e924d0c2c2d326a905c0b91e3",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/playwright@1.66.0-alpha-1794252756000",
-      "name": "playwright",
-      "version": "1.66.0-alpha-1794252756000",
-      "path": "playwright",
-      "aliases": [
-        "vendor/npm/playwright@1.66.0-alpha-1794252756000"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "a4ef15a39432153e46ff837a78119cfa4686472e924d0c2c2d326a905c0b91e3",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/points-on-curve@0.2.0",
-      "name": "points-on-curve",
-      "version": "0.2.0",
-      "path": "points-on-curve",
-      "aliases": [
-        "vendor/npm/points-on-curve@0.2.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "01665f0421bb48f02586ff9b4ed35bc042c6bc5b8e432507f0fe6f1996409632",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/points-on-path@0.2.1",
-      "name": "points-on-path",
-      "version": "0.2.1",
-      "path": "points-on-path",
-      "aliases": [
-        "vendor/npm/points-on-path@0.2.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "38911980dfcda80eda411a76e8fb4000c7ae8aeb7a99d26146001f8e9e495d97",
+      "treeSha256": "6a465d6e14a891435c6577412e2cad8af0edaf3b14b3684fbdef11c4860601ac",
       "shipped": false,
       "licenseFile": true
     },
@@ -4410,58 +3531,58 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/postcss-selector-parser@7.1.6",
+      "id": "vendor/postcss-selector-parser@7.2.1",
       "name": "postcss-selector-parser",
-      "version": "7.1.6",
+      "version": "7.2.1",
       "path": "postcss-selector-parser",
       "aliases": [
-        "vendor/npm/postcss-selector-parser@7.1.6"
+        "vendor/npm/postcss-selector-parser@7.2.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "b4d7d289f985ca93864bc6f899e6427c332f8020ac937a5cf09db84f6db79184",
+      "treeSha256": "68cff956b3ced768b7c5e94bde4247a499229865a7b35525b0cfa90b203d5036",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/postcss@8.5.23",
+      "id": "vendor/postcss@8.5.35",
       "name": "postcss",
-      "version": "8.5.23",
+      "version": "8.5.35",
       "path": "postcss",
       "aliases": [
-        "vendor/npm/postcss@8.5.23"
+        "vendor/npm/postcss@8.5.35"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "0e9f1d6007174d3caa1408e99eec469508fc933f434c019ff78e55b5cfd55cbc",
+      "treeSha256": "1a1a822654fef196ac9d562d2dcf7d36207cfd68ed3d21d745cb5c60f24556eb",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/prelude-ls@1.1.2",
+      "id": "vendor/prelude-ls@1.2.1",
       "name": "prelude-ls",
-      "version": "1.1.2",
+      "version": "1.2.1",
       "path": "prelude-ls",
       "aliases": [
-        "vendor/npm/prelude-ls@1.1.2"
+        "vendor/npm/prelude-ls@1.2.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "fd99be613f3074d768a0559a0c69f7a7c831d3b8a630159139010f4dbf5e8e89",
+      "treeSha256": "68ad5a607747aba384f08456a233f486fd2440b7c391643d44c66c03ec9b313e",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/prismjs@1.30.0",
-      "name": "prismjs",
-      "version": "1.30.0",
-      "path": "prismjs",
+      "id": "vendor/pretty-ms@10.0.0",
+      "name": "pretty-ms",
+      "version": "10.0.0",
+      "path": "pretty-ms",
       "aliases": [
-        "vendor/npm/prismjs@1.30.0"
+        "vendor/npm/pretty-ms@10.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "e927411241910a452e23ea669bcb51b8df9886da3b4ba42954ce64c502271a53",
+      "treeSha256": "a3473544564a8c89bf56aaa8cf571e59370b6d9df720f7ebe44b4100f27d2449",
       "shipped": false,
       "licenseFile": true
     },
@@ -4480,40 +3601,26 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/property-information@7.2.0",
-      "name": "property-information",
-      "version": "7.2.0",
-      "path": "property-information",
-      "aliases": [
-        "vendor/npm/property-information@7.2.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "e171afd4cb0929ef37e396f6275cff952f54201d6f639efc54c69ea1a6dd6b29",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/protobuf-cpp@3.21.12",
+      "id": "vendor/protobuf-cpp@7.37.1",
       "name": "protobuf-cpp",
-      "version": "3.21.12",
+      "version": "7.37.1",
       "path": "protobuf-cpp",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "53e6a7b5cde200efaed02d133a32ef87cc3ad29513d8c787e51417722232bde5",
+      "treeSha256": "9c837e53fda276043ad906b629117f6d7b9e38dec4e0e25850fcd1727c626d7a",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/protobuf-go@v1.36.6",
+      "id": "vendor/protobuf-go@v1.36.12",
       "name": "protobuf-go",
-      "version": "v1.36.6",
+      "version": "v1.36.12",
       "path": "protobuf-go",
       "aliases": [],
       "provenance": "upstream",
       "builder": "go-module",
-      "treeSha256": "8e9779fdcd516ff69e4155dcd5f42912961fa5d34a7681845c34bdfd626d57db",
+      "treeSha256": "4a748484518f63d6f5a46539f46115849ad9f0305c5bfba5694b9b2c488658cd",
       "shipped": true,
       "licenseFile": true,
       "goModule": "google.golang.org/protobuf"
@@ -4546,41 +3653,41 @@
       "goModule": "github.com/bufbuild/protocompile"
     },
     {
-      "id": "vendor/python-beniget@0.4.2.post1",
+      "id": "vendor/python-beniget@0.5.1",
       "name": "beniget",
-      "version": "0.4.2.post1",
+      "version": "0.5.1",
       "path": "python-beniget",
       "aliases": [],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "f06e707c019bb5d08b55f6ef272c9b97e35bf8cd83c477f2b118ce49c2f7abf4",
+      "treeSha256": "07825de64a700d1747f3fcea437bb481f1ba0cd6525435806cd447c6efb29245",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/python-casadi@3.7.2",
+      "id": "vendor/python-casadi@3.8.2",
       "name": "casadi",
-      "version": "3.7.2",
+      "version": "3.8.2",
       "path": "python-casadi",
       "aliases": [
-        "vendor/python/casadi@3.7.2"
+        "vendor/python/casadi@3.8.2"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "b173294ca93a035fd6746e52ed356574a86862dd3bfde10ca86a3754647f0747",
+      "treeSha256": "0fb1977a9297cfac9c7fff0974f077fd2be12f044ec09b1cb1c24695ce35abd1",
       "shipped": false,
       "licenseFile": true,
       "purpose": "offline solver generation"
     },
     {
-      "id": "vendor/python-cffi@1.17.1",
+      "id": "vendor/python-cffi@2.1.1",
       "name": "cffi",
-      "version": "1.17.1",
+      "version": "2.1.1",
       "path": "python-cffi",
       "aliases": [],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "11d59af68f268eead75a5eb88e8e7c350353339f423ddb9c2e1185de8be361a0",
+      "treeSha256": "a433796a056a7e411f6be6ebf42998635fb3482087f89bf5b3df7d78cc205c8e",
       "shipped": false,
       "licenseFile": true
     },
@@ -4615,30 +3722,30 @@
       "purpose": "offline solver generation"
     },
     {
-      "id": "vendor/python-cython@3.2.9",
+      "id": "vendor/python-cython@3.3.2",
       "name": "Cython",
-      "version": "3.2.9",
+      "version": "3.3.2",
       "path": "python-cython",
       "aliases": [
-        "vendor/python/Cython@3.2.9"
+        "vendor/python/Cython@3.3.2"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "f607f713bc7c889a81ba585b273755e2b573cefcbc1368eff5602a54d59d3f21",
+      "treeSha256": "1b1563f1e1b692b4964266cc71b8f5a3ee6c7cca14fd964213aa9d1656cd7c9f",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/python-deprecated@1.2.18",
+      "id": "vendor/python-deprecated@3.0.1",
       "name": "Deprecated",
-      "version": "1.2.18",
+      "version": "3.0.1",
       "path": "python-deprecated",
       "aliases": [
-        "vendor/python/Deprecated@1.2.18"
+        "vendor/python/Deprecated@3.0.1"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "c3cbec1c282faaf54c260b6431f03d431d031fae92b3d4cbbc2bb4b97e47036f",
+      "treeSha256": "45c96d8ed9524b42537bb363fe0377fa727e1ef82d35c9a0c39586ceda749127",
       "shipped": false,
       "licenseFile": true,
       "purpose": "offline solver generation"
@@ -4671,14 +3778,14 @@
       "purpose": "offline solver generation"
     },
     {
-      "id": "vendor/python-gast@0.6.0",
+      "id": "vendor/python-gast@0.7.0",
       "name": "gast",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "path": "python-gast",
       "aliases": [],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "ab7b63de59ee866ea7a5be62c171bd115fb601f7eaf5e5d0320616c33ad56bdc",
+      "treeSha256": "9f0543ec32981cf066f0a2fc11c8d6e58d7def0d97a9675d15dec6e6ead80feb",
       "shipped": false,
       "licenseFile": true
     },
@@ -4712,69 +3819,69 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/python-matplotlib@3.10.7",
+      "id": "vendor/python-matplotlib@3.11.2",
       "name": "matplotlib",
-      "version": "3.10.7",
+      "version": "3.11.2",
       "path": "python-matplotlib",
       "aliases": [
-        "vendor/python/matplotlib@3.10.7"
+        "vendor/python/matplotlib@3.11.2"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "87a127c2a9b0f3a15d0987abeaa45b6b577f33af0d05947919b914782571817c",
+      "treeSha256": "033db80a48ab015039e22d47e4d6d2d62e81c09f49c6367cf1401a9b400ac9be",
       "shipped": false,
       "licenseFile": true,
       "purpose": "offline solver generation"
     },
     {
-      "id": "vendor/python-mcap@1.4.0",
+      "id": "vendor/python-mcap@1.7.0",
       "name": "mcap",
-      "version": "1.4.0",
+      "version": "1.7.0",
       "path": "python-mcap",
       "aliases": [
-        "vendor/python/mcap@1.4.0"
+        "vendor/python/mcap@1.7.0"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "067d92ed65fdce301ac9068deb2add6e51c96003e7e0ffe364c6cd1e7eabbc6e",
+      "treeSha256": "fc2e90a8418cdd9bc3d31996a73f13195b534e3400763fa4adba59f83a44b7b2",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/python-meson-python@0.21.1",
+      "id": "vendor/python-meson-python@0.22.1",
       "name": "meson-python",
-      "version": "0.21.1",
+      "version": "0.22.1",
       "path": "python-meson-python",
       "aliases": [],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "fd7f7ae1ff5c063ae8bd28631a5c3ebde0ac7d7cb4ff702b6e3638ab5acf384a",
+      "treeSha256": "a581335e40616cd12f5f9a6730c67ff66852dbc59db0f73220bc7f2e69300613",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/python-meson@1.12.1",
+      "id": "vendor/python-meson@1.13.1",
       "name": "meson",
-      "version": "1.12.1",
+      "version": "1.13.1",
       "path": "python-meson",
       "aliases": [],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "d0007aff592778f7d2bdf61d8596bb767fa38817ccf70756b63bf2016d323ca7",
+      "treeSha256": "6dba9afe5e84231e5aa0fd452091fa26a4aa324f8807ddda09133609292b7aeb",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/python-numpy@2.5.1",
+      "id": "vendor/python-numpy@2.5.5",
       "name": "numpy",
-      "version": "2.5.1",
+      "version": "2.5.5",
       "path": "python-numpy",
       "aliases": [
-        "vendor/python/numpy@2.5.1"
+        "vendor/python/numpy@2.5.5"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "deda1f1eeccf8b6439644b3ff669fada0faae96e80ad0b14f00c2a1910eb098b",
+      "treeSha256": "9cc8aec6334b98c47ff80f0c6165218a022dd2be90d24626dd83026071cc651c",
       "shipped": false,
       "licenseFile": true
     },
@@ -4869,28 +3976,28 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/python-protobuf@5.29.6",
+      "id": "vendor/python-protobuf@7.37.1",
       "name": "protobuf",
-      "version": "5.29.6",
+      "version": "7.37.1",
       "path": "python-protobuf",
       "aliases": [
-        "vendor/python/protobuf@5.29.6"
+        "vendor/python/protobuf@7.37.1"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "3696fe056d9c0b797d8cbd40d009fef1450fc0f9bfe7c0fd9905a7ccf773913f",
+      "treeSha256": "4199a789972a71757480a0d43f568bf418d6ff7f18a8dafb1ad397e4fbcc2f20",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/python-pybind11@3.0.4",
+      "id": "vendor/python-pybind11@3.1.0",
       "name": "pybind11",
-      "version": "3.0.4",
+      "version": "3.1.0",
       "path": "python-pybind11",
       "aliases": [],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "0b2c5062aeeff8825049f87c388063578480174912af72f53afaab56d838d4d4",
+      "treeSha256": "bbd810429839019134179ed71889c6fcee062b3e3667fdee856691fa4da5f521",
       "shipped": false,
       "licenseFile": true
     },
@@ -4907,16 +4014,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/python-pyparsing@3.3.3",
+      "id": "vendor/python-pyparsing@3.3.4",
       "name": "pyparsing",
-      "version": "3.3.3",
+      "version": "3.3.4",
       "path": "python-pyparsing",
       "aliases": [
-        "vendor/python/pyparsing@3.3.3"
+        "vendor/python/pyparsing@3.3.4"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "a826820b413abc6ed57322df73dadf3aaaf89cdf62aa00641b824b371bcf7da9",
+      "treeSha256": "d3a7d133d6112863914dd73cede649148cc017798b5684676c29b258bed31e77",
       "shipped": false,
       "licenseFile": true,
       "purpose": "offline solver generation"
@@ -4949,40 +4056,40 @@
       "purpose": "offline solver generation"
     },
     {
-      "id": "vendor/python-pythran@0.18.1",
+      "id": "vendor/python-pythran@0.19.0",
       "name": "pythran",
-      "version": "0.18.1",
+      "version": "0.19.0",
       "path": "python-pythran",
       "aliases": [],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "b98614d4dcdab47c93feca396f4ec8054eb325cd4b3ce5a72519dad4f832e16a",
+      "treeSha256": "5c5a9bbb766e856b73031eac1f1c2da78d5d6df1a5a82d554556284e65716d75",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/python-scikit_build_core@1.1.2",
+      "id": "vendor/python-scikit_build_core@1.2.1",
       "name": "scikit_build_core",
-      "version": "1.1.2",
+      "version": "1.2.1",
       "path": "python-scikit_build_core",
       "aliases": [],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "e6efd2242d9cc9c4379ccf8c28b1b276db4d92bec5826024417d16b49acbe4a8",
+      "treeSha256": "1eddc16eda2057dec2bbc052f3c12e7c75e5ac7f70bfbe540f33a17e1f524f5f",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/python-scipy@1.18.0",
+      "id": "vendor/python-scipy@1.18.1",
       "name": "scipy",
-      "version": "1.18.0",
+      "version": "1.18.1",
       "path": "python-scipy",
       "aliases": [
-        "vendor/python/scipy@1.18.0"
+        "vendor/python/scipy@1.18.1"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "6916910977114d37f1a41eb2815b1a55576dbe0137d55bbb24f81260204dae18",
+      "treeSha256": "65ba28eb2eb33170cd6b3d6f70a0512d0a5105a52a6aa74315486249334dbc11",
       "shipped": false,
       "licenseFile": true
     },
@@ -4999,16 +4106,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/python-setuptools@84.0.0",
+      "id": "vendor/python-setuptools@84.2.1",
       "name": "setuptools",
-      "version": "84.0.0",
+      "version": "84.2.1",
       "path": "python-setuptools",
       "aliases": [
-        "vendor/python/setuptools@84.0.0"
+        "vendor/python/setuptools@84.2.1"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "ac08a4dc9343947efc5465df3220ec6231b81257f2140d469c1905e4575ff6d8",
+      "treeSha256": "36591dad98ceec8b181099bd0b357b4e527f3c878996f197382883be041933ac",
       "shipped": false,
       "licenseFile": true
     },
@@ -5054,31 +4161,31 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/python-wrapt@1.17.3",
+      "id": "vendor/python-wrapt@2.5.2",
       "name": "wrapt",
-      "version": "1.17.3",
+      "version": "2.5.2",
       "path": "python-wrapt",
       "aliases": [
-        "vendor/python/wrapt@1.17.3"
+        "vendor/python/wrapt@2.5.2"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "91fb6665b16cb10aafa7cec970aaf2efd241a3ba78969789e916d86a516086be",
+      "treeSha256": "74347f6baff256d317ac316272811c953af663b2f4b2d6dd6afd548fea90e70c",
       "shipped": false,
       "licenseFile": true,
       "purpose": "offline solver generation"
     },
     {
-      "id": "vendor/python-zstandard@0.25.0",
+      "id": "vendor/python-zstandard@0.26.0",
       "name": "zstandard",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "path": "python-zstandard",
       "aliases": [
-        "vendor/python/zstandard@0.25.0"
+        "vendor/python/zstandard@0.26.0"
       ],
       "provenance": "upstream",
       "builder": "python-wheel",
-      "treeSha256": "d92e66ff4e621f55875a81b1eade79e4ba64329455ae55af79f3ff2c9cb88c04",
+      "treeSha256": "d50b421f2d70237c826b68e58a214b16d9c531bd40b3a434d104a9b48a589304",
       "shipped": true,
       "licenseFile": true
     },
@@ -5095,30 +4202,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-async-validator@6.0.0",
+      "id": "vendor/rc-component-async-validator@6.0.1",
       "name": "@rc-component/async-validator",
-      "version": "6.0.0",
+      "version": "6.0.1",
       "path": "rc-component-async-validator",
       "aliases": [
-        "vendor/npm/@rc-component/async-validator@6.0.0"
+        "vendor/npm/@rc-component/async-validator@6.0.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "a0b06d1a690a3bc21033497a1ee3a3318c3a47e92cb692cd149b2cdc388a297e",
+      "treeSha256": "9be3d21ffdc4920469b3e54a6f46ee83e54a32340bf42b1315d578f00d84e2b8",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-cascader@1.26.0",
+      "id": "vendor/rc-component-cascader@1.27.0",
       "name": "@rc-component/cascader",
-      "version": "1.26.0",
+      "version": "1.27.0",
       "path": "rc-component-cascader",
       "aliases": [
-        "vendor/npm/@rc-component/cascader@1.26.0"
+        "vendor/npm/@rc-component/cascader@1.27.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "6e5216ebec75cfbfa5341b01ce6d212a0864cb7838bcb11e5c2b7e6a31f73bd9",
+      "treeSha256": "0e4dd8bc6514de76c9d640dffef732f27db01ef5be4a142a03ab693cf18b75b1",
       "shipped": false,
       "licenseFile": true
     },
@@ -5151,16 +4258,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-color-picker@3.1.1",
+      "id": "vendor/rc-component-color-picker@3.2.2",
       "name": "@rc-component/color-picker",
-      "version": "3.1.1",
+      "version": "3.2.2",
       "path": "rc-component-color-picker",
       "aliases": [
-        "vendor/npm/@rc-component/color-picker@3.1.1"
+        "vendor/npm/@rc-component/color-picker@3.2.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "4897efba2094cc589063e41dacabba8dc6426d6563e897c68cb7fbbfb2d5a80f",
+      "treeSha256": "ce2907ca61bdedf97848ce8fb5ec244879ce75d04bb988c86a535f0ccfe41b54",
       "shipped": true,
       "licenseFile": true
     },
@@ -5179,44 +4286,44 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-dialog@1.10.0",
+      "id": "vendor/rc-component-dialog@1.11.0",
       "name": "@rc-component/dialog",
-      "version": "1.10.0",
+      "version": "1.11.0",
       "path": "rc-component-dialog",
       "aliases": [
-        "vendor/npm/@rc-component/dialog@1.10.0"
+        "vendor/npm/@rc-component/dialog@1.11.0"
       ],
       "provenance": "published-distribution",
       "builder": "unresolved",
-      "treeSha256": "400eebb7120ed2c4e8295ef67d818288cde6f303baa854f5e574869740b2239c",
+      "treeSha256": "6ccd4856268891532332294a453580bfb4df209f4fe21c35636e5267813f2df3",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-drawer@1.4.3",
+      "id": "vendor/rc-component-drawer@1.4.4",
       "name": "@rc-component/drawer",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "path": "rc-component-drawer",
       "aliases": [
-        "vendor/npm/@rc-component/drawer@1.4.3"
+        "vendor/npm/@rc-component/drawer@1.4.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "30a612395d328e4421f7b81950001f5d22abaf47064b4a7d3d859b873ebeec9c",
+      "treeSha256": "7ea958ac99e40d44a687ec06c86c2ba684e06cc036e757a9691dcab4354a4ee8",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-dropdown@2.0.1",
+      "id": "vendor/rc-component-dropdown@2.0.2",
       "name": "@rc-component/dropdown",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "path": "rc-component-dropdown",
       "aliases": [
-        "vendor/npm/@rc-component/dropdown@2.0.1"
+        "vendor/npm/@rc-component/dropdown@2.0.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "82d55c9ad0fd2aa7256a86b6303f35bceeceaec1658baf3d7bb7f8c9961d6b3e",
+      "treeSha256": "c78b900503a69fe5a7b867c4c2c27716eb53ffdf7da62f6c4492b316550b57ea",
       "shipped": true,
       "licenseFile": true
     },
@@ -5249,16 +4356,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-input-number@1.8.0",
+      "id": "vendor/rc-component-input-number@1.8.1",
       "name": "@rc-component/input-number",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "path": "rc-component-input-number",
       "aliases": [
-        "vendor/npm/@rc-component/input-number@1.8.0"
+        "vendor/npm/@rc-component/input-number@1.8.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "a12436f1ab77f1f9bc7a637149b9d5bfd5d0fc254cead82740770ff47bdefbd2",
+      "treeSha256": "5fe0e0fda0de879e612434e4b774135a347c7c88f4254d612d246166f7e9fad0",
       "shipped": true,
       "licenseFile": true
     },
@@ -5277,16 +4384,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-listy@1.4.0",
+      "id": "vendor/rc-component-listy@1.5.0",
       "name": "@rc-component/listy",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "path": "rc-component-listy",
       "aliases": [
-        "vendor/npm/@rc-component/listy@1.4.0"
+        "vendor/npm/@rc-component/listy@1.5.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "f161581e8390d894119aabb99100e3f2cf18d084aed94bd6a2fb905c8db8cd4b",
+      "treeSha256": "5e4319dc7a6be4bb972db3aff33fb944a2439d431ce6c757be9040d255b7117a",
       "shipped": false,
       "licenseFile": true
     },
@@ -5361,58 +4468,58 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-notification@2.1.1",
+      "id": "vendor/rc-component-notification@2.2.1",
       "name": "@rc-component/notification",
-      "version": "2.1.1",
+      "version": "2.2.1",
       "path": "rc-component-notification",
       "aliases": [
-        "vendor/npm/@rc-component/notification@2.1.1"
+        "vendor/npm/@rc-component/notification@2.2.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "1e2fedef5d3a0b96a32d3b1c40f93edfc5cbbaea8783a63f881c5573f0e06e5d",
+      "treeSha256": "3a14e1870d0349ad485e17ee7f01f0404142364b10bcce51b7792b274851d67c",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-overflow@1.0.1",
+      "id": "vendor/rc-component-overflow@1.0.2",
       "name": "@rc-component/overflow",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "path": "rc-component-overflow",
       "aliases": [
-        "vendor/npm/@rc-component/overflow@1.0.1"
+        "vendor/npm/@rc-component/overflow@1.0.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "e83a10634a901d0731fc8947fa1bd42f5a967f144ca1fc2b32b40cb413a729d6",
+      "treeSha256": "4016f3b5efbb187edacc2270d9935b0cdfb11ff2f9d74fb173632e08e9cd056b",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-pagination@1.7.0",
+      "id": "vendor/rc-component-pagination@1.8.0",
       "name": "@rc-component/pagination",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "path": "rc-component-pagination",
       "aliases": [
-        "vendor/npm/@rc-component/pagination@1.7.0"
+        "vendor/npm/@rc-component/pagination@1.8.0"
       ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "8061f87ff5e8b963ef4d087d1baab9d83a801a90925cb9301481885b86f71612",
+      "provenance": "published-distribution",
+      "builder": "unresolved",
+      "treeSha256": "013547c04c7bd3e04f6eed1521ff8668750d2481d04a33b3e6a8bc99f21f565d",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-picker@1.17.0",
+      "id": "vendor/rc-component-picker@1.18.0",
       "name": "@rc-component/picker",
-      "version": "1.17.0",
+      "version": "1.18.0",
       "path": "rc-component-picker",
       "aliases": [
-        "vendor/npm/@rc-component/picker@1.17.0"
+        "vendor/npm/@rc-component/picker@1.18.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "75ab2c6da18ebefc501ecdadb5a986f1a5887e36084623025cd83dcce13a09c3",
+      "treeSha256": "f67a9ee9f24fb04499cd7d00ccc92defbc157340846ff9d2c20c7b14c5f167ff",
       "shipped": true,
       "licenseFile": true
     },
@@ -5459,16 +4566,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-rate@1.0.1",
+      "id": "vendor/rc-component-rate@1.0.2",
       "name": "@rc-component/rate",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "path": "rc-component-rate",
       "aliases": [
-        "vendor/npm/@rc-component/rate@1.0.1"
+        "vendor/npm/@rc-component/rate@1.0.2"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "3cac6e14a4dc409ca21a5dc5464135221d7ab5d4542366a6a47a32097046be56",
+      "treeSha256": "efd32dccdee6b70cd9004a6f6cf052b56eca29c86d905f1c71dc45b8d3a28559",
       "shipped": false,
       "licenseFile": true
     },
@@ -5497,34 +4604,34 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "c7b6eac0513d37966eb422aabe90646476d40eab49ed84292dbc47c5f28ba926",
-      "shipped": true,
+      "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-select@1.12.1",
+      "id": "vendor/rc-component-select@1.13.0",
       "name": "@rc-component/select",
-      "version": "1.12.1",
+      "version": "1.13.0",
       "path": "rc-component-select",
       "aliases": [
-        "vendor/npm/@rc-component/select@1.12.1"
+        "vendor/npm/@rc-component/select@1.13.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "831aae34904848841077d428b4da33d331fdd32561368a1662adc63ee795444f",
+      "treeSha256": "ac1e6f0b9035e3b9f51c06daf0a1bd21fddd57afd1886956e54c878cb37742dc",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-slider@1.2.2",
+      "id": "vendor/rc-component-slider@1.3.0",
       "name": "@rc-component/slider",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "path": "rc-component-slider",
       "aliases": [
-        "vendor/npm/@rc-component/slider@1.2.2"
+        "vendor/npm/@rc-component/slider@1.3.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "f0975c87bfc5650310281c96b24cb781164688177382e78895dd774ae6a09238",
+      "treeSha256": "31935df3f8c7be83681bf4c8f74915bfa230ed30e9af85017dcca76208a6c22b",
       "shipped": true,
       "licenseFile": true
     },
@@ -5543,58 +4650,58 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-switch@1.0.3",
+      "id": "vendor/rc-component-switch@1.0.4",
       "name": "@rc-component/switch",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "path": "rc-component-switch",
       "aliases": [
-        "vendor/npm/@rc-component/switch@1.0.3"
+        "vendor/npm/@rc-component/switch@1.0.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "931452b9783a03813b97f0ae60f4d4cda2f728c252774015c8b6c87239b47f0f",
+      "treeSha256": "6f3d617426ea215c8fde59db9d93e41a3b56eb906518bb3429a874e650a3f012",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-table@1.12.0",
+      "id": "vendor/rc-component-table@1.13.0",
       "name": "@rc-component/table",
-      "version": "1.12.0",
+      "version": "1.13.0",
       "path": "rc-component-table",
       "aliases": [
-        "vendor/npm/@rc-component/table@1.12.0"
+        "vendor/npm/@rc-component/table@1.13.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "bc0b158633625a11878de7cc83df9a8c084eed2bd67af5361a1f3a554830c214",
+      "treeSha256": "6bf562e39d4c8f6b4aa88d0f63b3391a6a339f8f300f37292ce2053f46f7b8d8",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-tabs@2.0.0",
+      "id": "vendor/rc-component-tabs@2.1.0",
       "name": "@rc-component/tabs",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "path": "rc-component-tabs",
       "aliases": [
-        "vendor/npm/@rc-component/tabs@2.0.0"
+        "vendor/npm/@rc-component/tabs@2.1.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "abb531b7e9f7a057073afd4058b3ab17ad75a64cb7f406de1f0fe37426516011",
+      "treeSha256": "7cb01837d0a730470586df4b080c139f03375b7682370d772cb6e787e077356c",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-tooltip@1.5.2",
+      "id": "vendor/rc-component-tooltip@1.5.3",
       "name": "@rc-component/tooltip",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "path": "rc-component-tooltip",
       "aliases": [
-        "vendor/npm/@rc-component/tooltip@1.5.2"
+        "vendor/npm/@rc-component/tooltip@1.5.3"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "5b3ea40d2068060c794f216241c01e37d603b28790cb4dfb5d9df079905bb99c",
+      "treeSha256": "5a94433bfb2f93b2ba9ae7551f08e2330187f2a7424ab06bd83be64b94e6eca7",
       "shipped": true,
       "licenseFile": true
     },
@@ -5613,16 +4720,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-tree-select@1.19.0",
+      "id": "vendor/rc-component-tree-select@1.20.0",
       "name": "@rc-component/tree-select",
-      "version": "1.19.0",
+      "version": "1.20.0",
       "path": "rc-component-tree-select",
       "aliases": [
-        "vendor/npm/@rc-component/tree-select@1.19.0"
+        "vendor/npm/@rc-component/tree-select@1.20.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "5347553c83a36f3c09c6d8c05c9e5301504fbdd7b3cf6db23653ad295bbe63b7",
+      "treeSha256": "0cb18d396447a7a9e484878bc47d5b509a73e548fef2922af885bfd139cedda0",
       "shipped": false,
       "licenseFile": true
     },
@@ -5655,16 +4762,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-upload@1.1.1",
+      "id": "vendor/rc-component-upload@1.2.1",
       "name": "@rc-component/upload",
-      "version": "1.1.1",
+      "version": "1.2.1",
       "path": "rc-component-upload",
       "aliases": [
-        "vendor/npm/@rc-component/upload@1.1.1"
+        "vendor/npm/@rc-component/upload@1.2.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "71dfafcd6ad5a6a498296b9c256b33012c430164e84728dc673fb721a527fc1b",
+      "treeSha256": "8eee6a3ab5a1c2995e02a85d4f7101b0c3cbf00f054393468e2d5190af817520",
       "shipped": true,
       "licenseFile": true
     },
@@ -5683,16 +4790,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/rc-component-virtual-list@1.6.0",
+      "id": "vendor/rc-component-virtual-list@1.6.1",
       "name": "@rc-component/virtual-list",
-      "version": "1.6.0",
+      "version": "1.6.1",
       "path": "rc-component-virtual-list",
       "aliases": [
-        "vendor/npm/@rc-component/virtual-list@1.6.0"
+        "vendor/npm/@rc-component/virtual-list@1.6.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "6f8165d19a0468e3c40ec6b223f4f606c987e7dbfcfe018b318c866a5453e19c",
+      "treeSha256": "02aac4c43f15339e27d007e8939b225b97e1a672d8c2328af9ee9a42fe219614",
       "shipped": true,
       "licenseFile": true
     },
@@ -5725,20 +4832,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/react-syntax-highlighter@16.1.2",
-      "name": "react-syntax-highlighter",
-      "version": "16.1.2",
-      "path": "react-syntax-highlighter",
-      "aliases": [
-        "vendor/npm/react-syntax-highlighter@16.1.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "478cf64e537d10e7d8de2bab25c1a7e60069da4d2697db3f2a8701ed8ce128dc",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/react@19.3.1",
       "name": "react",
       "version": "19.3.1",
@@ -5753,16 +4846,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/readable-stream@3.6.2",
+      "id": "vendor/readable-stream@4.8.0",
       "name": "readable-stream",
-      "version": "3.6.2",
+      "version": "4.8.0",
       "path": "readable-stream",
       "aliases": [
-        "vendor/npm/readable-stream@3.6.2"
+        "vendor/npm/readable-stream@4.8.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "347de4752fcd10f5eb7ed85b4e96a7db2737632c4a9806f3490dcbc6595fb4bd",
+      "treeSha256": "2ef5fd47495d8685183f879c5d06e1ec561aa015721e91adfcbeea04b9c0d9bc",
       "shipped": false,
       "licenseFile": true
     },
@@ -5781,20 +4874,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/refractor@5.0.0",
-      "name": "refractor",
-      "version": "5.0.0",
-      "path": "refractor",
-      "aliases": [
-        "vendor/npm/refractor@5.0.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "90f1b8bdb6b0f0945f642f42daf1c0975ed5c436602c9cba01e5a60ca2090b6e",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/require-from-string@2.0.2",
       "name": "require-from-string",
       "version": "2.0.2",
@@ -5806,48 +4885,6 @@
       "builder": "npm-source",
       "treeSha256": "f8e087451d1d8cb9faac870c46e76bff1dc558cc4e110848c71a748cb119ee51",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/retry@0.13.1",
-      "name": "retry",
-      "version": "0.13.1",
-      "path": "retry",
-      "aliases": [
-        "vendor/npm/retry@0.13.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "1392c220b4685d60d4175f168264b65f9960de92f9e7b5f8ec0bbc83791b4146",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/robust-predicates@3.0.3",
-      "name": "robust-predicates",
-      "version": "3.0.3",
-      "path": "robust-predicates",
-      "aliases": [
-        "vendor/npm/robust-predicates@3.0.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "947ebcab7bdced2b7af0f1393068f5f39d6d43bd5c9f7da208cda333d5820687",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/roughjs@4.6.6",
-      "name": "roughjs",
-      "version": "4.6.6",
-      "path": "roughjs",
-      "aliases": [
-        "vendor/npm/roughjs@4.6.6"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "a569154e29617eaa5df67a5150f58b9b12cff73fe2da9a5ac77eff53a12e7643",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -5921,14 +4958,14 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/scipy-openblas-libs@0.3.33.112.0",
+      "id": "vendor/scipy-openblas-libs@0.3.34.481.8",
       "name": "scipy-openblas-libs",
-      "version": "0.3.33.112.0",
+      "version": "0.3.34.481.8",
       "path": "scipy-openblas-libs",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "93549dfe92923747e121e208dc34c6f89dccc7be06a9a99545d92dc4e13bf729",
+      "treeSha256": "07d0f91cf830fc9b0e1163a80439e28c7420b1dcdfdc90e53277998d6af5fc11",
       "shipped": false,
       "licenseFile": true
     },
@@ -5947,6 +4984,20 @@
       "licenseFile": true
     },
     {
+      "id": "vendor/sec-ant-readable-stream@0.7.1",
+      "name": "@sec-ant/readable-stream",
+      "version": "0.7.1",
+      "path": "sec-ant-readable-stream",
+      "aliases": [
+        "vendor/npm/@sec-ant/readable-stream@0.7.1"
+      ],
+      "provenance": "upstream",
+      "builder": "npm-source",
+      "treeSha256": "5030b2f4f34eb811ecd65ef002e8c1fdb92d97af0bf1ea11bc0bbfbf63cb738e",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
       "id": "vendor/seek-bzip@2.0.0",
       "name": "seek-bzip",
       "version": "2.0.0",
@@ -5958,6 +5009,20 @@
       "builder": "npm-source",
       "treeSha256": "c18f8b4f593813a83238f6c89b3c0274f93f7cc34ccd80981a5afb2d08434c47",
       "shipped": true,
+      "licenseFile": true
+    },
+    {
+      "id": "vendor/semver@7.8.6",
+      "name": "semver",
+      "version": "7.8.6",
+      "path": "semver",
+      "aliases": [
+        "vendor/npm/semver@7.8.6"
+      ],
+      "provenance": "upstream",
+      "builder": "npm-source",
+      "treeSha256": "26d0e1f7f19ce04a39a638196c101090fee975ddfe9dfa2e263fb6cb5c1552b8",
+      "shipped": false,
       "licenseFile": true
     },
     {
@@ -5975,114 +5040,58 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/shebang-command@2.0.0",
-      "name": "shebang-command",
-      "version": "2.0.0",
-      "path": "shebang-command",
-      "aliases": [
-        "vendor/npm/shebang-command@2.0.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "66ef459b82c89ba9295c552fea826d6827fc954d2504a89df96aeb62163a6d5d",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/shebang-regex@3.0.0",
-      "name": "shebang-regex",
-      "version": "3.0.0",
-      "path": "shebang-regex",
-      "aliases": [
-        "vendor/npm/shebang-regex@3.0.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "418f9daa61c54e91557f6241976265653d80e58f1107622ffeaf6555773e9211",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/signal-exit@3.0.7",
+      "id": "vendor/signal-exit@4.1.0",
       "name": "signal-exit",
-      "version": "3.0.7",
+      "version": "4.1.0",
       "path": "signal-exit",
       "aliases": [
-        "vendor/npm/signal-exit@3.0.7"
+        "vendor/npm/signal-exit@4.1.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "5404a1109a1b3977ad7f766ad4164c185c38fb2fb95f4fee4b33ca7e35268f96",
+      "treeSha256": "eb64ad0a92e6d3b58f4522890a1c5dfd01dc8c8cc584225c52977da86c918e09",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/simple-swizzle@0.2.4",
-      "name": "simple-swizzle",
-      "version": "0.2.4",
-      "path": "simple-swizzle",
+      "id": "vendor/sindresorhus-merge-streams@4.0.0",
+      "name": "@sindresorhus/merge-streams",
+      "version": "4.0.0",
+      "path": "sindresorhus-merge-streams",
       "aliases": [
-        "vendor/npm/simple-swizzle@0.2.4"
+        "vendor/npm/@sindresorhus/merge-streams@4.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "c46626d3b785b0fc0fb20c4c589fdc0a37d3f579187cee19b528fa00713b06cf",
-      "shipped": true,
+      "treeSha256": "9600cab89c06771f5666846ce7eaa2dbfa7426008e6d30c00e783e555a560b2e",
+      "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/source-map-js@1.2.4",
+      "id": "vendor/source-map-js@1.3.0",
       "name": "source-map-js",
-      "version": "1.2.4",
+      "version": "1.3.0",
       "path": "source-map-js",
       "aliases": [
-        "vendor/npm/source-map-js@1.2.4"
+        "vendor/npm/source-map-js@1.3.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "e8f473b13e64ab4a55e16b99ec53f2830ac812776829e731e74b9d777f886ba8",
+      "treeSha256": "1881cbd038f7f59350dae401619e77794bae2e96c943e3f979c6d06b13ae508d",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/source-map@0.6.1",
+      "id": "vendor/source-map@0.8.0",
       "name": "source-map",
-      "version": "0.6.1",
+      "version": "0.8.0",
       "path": "source-map",
       "aliases": [
-        "vendor/npm/source-map@0.6.1"
+        "vendor/npm/source-map@0.8.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "8a7e90bc5d0b145d08eed5a85e74e4d23379cfa16a9c1dd0b4755732ed7b362c",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/space-separated-tokens@2.0.2",
-      "name": "space-separated-tokens",
-      "version": "2.0.2",
-      "path": "space-separated-tokens",
-      "aliases": [
-        "vendor/npm/space-separated-tokens@2.0.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "e35dccd9eac7c1520de0b724c6ac956c4796fdd445c7a23b7458482698665ced",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/strictdom@1.0.1",
-      "name": "strictdom",
-      "version": "1.0.1",
-      "path": "strictdom",
-      "aliases": [
-        "vendor/npm/strictdom@1.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "7bdf1f340419ea70c71dd0efc04b8c369016a8d66bdad8bcb9a9b3136b88a986",
+      "treeSha256": "eb81c99f0f5d3720e868837025ed986c6fa1817e39dc1c2657b57a5711d18087",
       "shipped": false,
       "licenseFile": true
     },
@@ -6115,44 +5124,44 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/string_decoder@1.3.0",
+      "id": "vendor/string_decoder@1.4.0",
       "name": "string_decoder",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "path": "string_decoder",
       "aliases": [
-        "vendor/npm/string_decoder@1.3.0"
+        "vendor/npm/string_decoder@1.4.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "0198af51dbc6698f40925b618d358cdde571410d7f704f8e997bdeb127c7bfa1",
+      "treeSha256": "adad78cb328e633fbadb53947c5d272aedc314b6a2a7f0709d53dccba368aec3",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/stringz@2.1.0",
+      "id": "vendor/stringz@2.1.1",
       "name": "stringz",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "path": "stringz",
       "aliases": [
-        "vendor/npm/stringz@2.1.0"
+        "vendor/npm/stringz@2.1.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "c476c006537b35b7bf162caad0f0ae53b1681ee8d857d383a27cd5935a928005",
+      "treeSha256": "3300ea403ce85c0a328f0560e3219b955176e0acc46fc5fc5cb06ac5680c176f",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/strip-final-newline@2.0.0",
+      "id": "vendor/strip-final-newline@4.0.0",
       "name": "strip-final-newline",
-      "version": "2.0.0",
+      "version": "4.0.0",
       "path": "strip-final-newline",
       "aliases": [
-        "vendor/npm/strip-final-newline@2.0.0"
+        "vendor/npm/strip-final-newline@4.0.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "a8b2a1ae741152373a0894be9183b7256a97e254ec1736b79101e807a8616a63",
+      "treeSha256": "dfc23b3f0b3c6a71764d94dd20fd0973b0daeafa5e30f3d20cece096d432b033",
       "shipped": false,
       "licenseFile": true
     },
@@ -6171,20 +5180,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/supports-color@7.2.0",
-      "name": "supports-color",
-      "version": "7.2.0",
-      "path": "supports-color",
-      "aliases": [
-        "vendor/npm/supports-color@7.2.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "a48bc0d33fec52dfe1cc693b0ee731cba0af26f757f0bd5193fba292721ecbe0",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/svg-path-parser@1.1.0",
       "name": "svg-path-parser",
       "version": "1.1.0",
@@ -6195,46 +5190,18 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "adea42f0aa1b1628aab994a7878066b8305ed30c9b3d79b9f307c6937a235133",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/swc-helpers@0.5.24",
-      "name": "@swc/helpers",
-      "version": "0.5.24",
-      "path": "swc-helpers",
-      "aliases": [
-        "vendor/npm/@swc/helpers@0.5.24"
-      ],
-      "provenance": "published-distribution",
-      "builder": "unresolved",
-      "treeSha256": "165ed27f971d1802f7afcaf3b00ff02301b3c4245c82a0a04700060fd01683e7",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/table-layout@4.1.1",
-      "name": "table-layout",
-      "version": "4.1.1",
-      "path": "table-layout",
-      "aliases": [
-        "vendor/npm/table-layout@4.1.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "159194a7f9b0696be37b7d6090aaac48c32d1f1be59a65cff289d6e1fa3e9b29",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/tera-renderer@0.2.1",
+      "id": "vendor/tera-renderer@0.3.0",
       "name": "tera-renderer",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "path": "tera-renderer",
       "aliases": [],
       "provenance": "upstream",
       "builder": "unresolved",
-      "treeSha256": "f92c643d8c01d49313bb7b1102a424e24888bb35df3aaf42a4b963888b3b3a1b",
+      "treeSha256": "e193302be32f19b0b3449efe22bf2dd16df92c387a7b8fdf5509a6230d1d40ca",
       "shipped": false,
       "licenseFile": false
     },
@@ -6263,49 +5230,7 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "198805a03747f72dd325ded133f36d017f3d6d68541cbe67531faa7df8bc670c",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/throttleit@2.1.0",
-      "name": "throttleit",
-      "version": "2.1.0",
-      "path": "throttleit",
-      "aliases": [
-        "vendor/npm/throttleit@2.1.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "04018e336053eeedd6f1ac949d98fffd6a6381d718a5e4eee81d8f19fdfa0e48",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/tinyexec@1.4.0",
-      "name": "tinyexec",
-      "version": "1.4.0",
-      "path": "tinyexec",
-      "aliases": [
-        "vendor/npm/tinyexec@1.4.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "fbf295738894de5bbf19667174ea0bf0bc2a8a21ef03f2d44ab7102f85c7d6e6",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/ts-dedent@2.3.0",
-      "name": "ts-dedent",
-      "version": "2.3.0",
-      "path": "ts-dedent",
-      "aliases": [
-        "vendor/npm/ts-dedent@2.3.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "e3fade644ee4f9f7d33da5cd6710cadb011beb0c68d816ed3f3019161d685376",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -6323,58 +5248,30 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/tsx@4.23.15",
+      "id": "vendor/tsx@4.23.16",
       "name": "tsx",
-      "version": "4.23.15",
+      "version": "4.23.16",
       "path": "tsx",
       "aliases": [
-        "vendor/npm/tsx@4.23.15"
+        "vendor/npm/tsx@4.23.16"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "d5d7bd38a70e97b8b9b6f99a1aa4e033410a8fa4ae1cfa781910a89697dc4678",
+      "treeSha256": "4a5a97ac3174fefef20f7dec7c05e77b3a3f2991443055f1b1e250cd83d1458e",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/type-check@0.3.2",
+      "id": "vendor/type-check@0.4.0",
       "name": "type-check",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "path": "type-check",
       "aliases": [
-        "vendor/npm/type-check@0.3.2"
+        "vendor/npm/type-check@0.4.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "884d63c46af1fb3727e9cbac5d3b213164e34baa15a23c4b61affc56bac5ef97",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-command-line-args@5.2.3",
-      "name": "@types/command-line-args",
-      "version": "5.2.3",
-      "path": "types-command-line-args",
-      "aliases": [
-        "vendor/npm/@types/command-line-args@5.2.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "fef8231c6961250ea7b78252412c839295056677cee4ca40870b331f852ed26d",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-command-line-usage@5.0.4",
-      "name": "@types/command-line-usage",
-      "version": "5.0.4",
-      "path": "types-command-line-usage",
-      "aliases": [
-        "vendor/npm/@types/command-line-usage@5.0.4"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "5bd139c9d6ab71de37eacab4e53f42d03764092fe957bca98ac27515e9229571",
+      "treeSha256": "52d04fc9498668d819530678a2de596e9c9386b37eb40f1ca74335d0cbbc46a6",
       "shipped": false,
       "licenseFile": true
     },
@@ -6393,48 +5290,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/types-d3-axis@3.0.6",
-      "name": "@types/d3-axis",
-      "version": "3.0.6",
-      "path": "types-d3-axis",
-      "aliases": [
-        "vendor/npm/@types/d3-axis@3.0.6"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "5ba5e629f221b09b944be593ed57df5d41e4759f658de445dd72b8930f22dea7",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-d3-brush@3.0.6",
-      "name": "@types/d3-brush",
-      "version": "3.0.6",
-      "path": "types-d3-brush",
-      "aliases": [
-        "vendor/npm/@types/d3-brush@3.0.6"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "fc3f864abdbb2de334b7b73e763e71ce9d9456743a0b8f4f2f56bf36803339fe",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-d3-chord@3.0.6",
-      "name": "@types/d3-chord",
-      "version": "3.0.6",
-      "path": "types-d3-chord",
-      "aliases": [
-        "vendor/npm/@types/d3-chord@3.0.6"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "29919b53642f653e4023dd1c2484cdaba8893329b3a99040183a48d9411b6d29",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/types-d3-color@3.1.3",
       "name": "@types/d3-color",
       "version": "3.1.3",
@@ -6449,34 +5304,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/types-d3-contour@3.0.6",
-      "name": "@types/d3-contour",
-      "version": "3.0.6",
-      "path": "types-d3-contour",
-      "aliases": [
-        "vendor/npm/@types/d3-contour@3.0.6"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "fa7c7efd641fe991ca81411900f5a529a2d1ea5ecb8ff8935193b325c21a4d52",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-d3-delaunay@6.0.4",
-      "name": "@types/d3-delaunay",
-      "version": "6.0.4",
-      "path": "types-d3-delaunay",
-      "aliases": [
-        "vendor/npm/@types/d3-delaunay@6.0.4"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "b32ed4ed7240e707572db4bb3e3773e06501d7262b48d22947b860775e6b28ec",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/types-d3-dispatch@3.0.7",
       "name": "@types/d3-dispatch",
       "version": "3.0.7",
@@ -6487,20 +5314,6 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "72039c355b285eb534383fbf2a91d550ba5a3687085fba258ef41570b891a446",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-d3-drag@3.0.7",
-      "name": "@types/d3-drag",
-      "version": "3.0.7",
-      "path": "types-d3-drag",
-      "aliases": [
-        "vendor/npm/@types/d3-drag@3.0.7"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "13cdfb1fb70f8aec7571e73a890345891210e8ca9404f65cb2ff9c3c0b4a1c4a",
       "shipped": false,
       "licenseFile": true
     },
@@ -6631,20 +5444,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/types-d3-polygon@3.0.2",
-      "name": "@types/d3-polygon",
-      "version": "3.0.2",
-      "path": "types-d3-polygon",
-      "aliases": [
-        "vendor/npm/@types/d3-polygon@3.0.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "624ceab5c85063513c0d7f9bf551149889d4ab292bd68bc7fa76c955cf219d79",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/types-d3-quadtree@3.0.6",
       "name": "@types/d3-quadtree",
       "version": "3.0.6",
@@ -6701,20 +5500,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/types-d3-selection@3.0.13",
-      "name": "@types/d3-selection",
-      "version": "3.0.13",
-      "path": "types-d3-selection",
-      "aliases": [
-        "vendor/npm/@types/d3-selection@3.0.13"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "ed91b99d91820def6cac36f120313b92943469298a09408177c18447dd0b1656",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/types-d3-shape@3.2.0",
       "name": "@types/d3-shape",
       "version": "3.2.0",
@@ -6725,20 +5510,6 @@
       "provenance": "upstream",
       "builder": "npm-source",
       "treeSha256": "1e9742d9fbd2d7cf5259ca58cd0051ed387c5e9899ae32a95775ab11edb31149",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-d3-time-format@4.0.3",
-      "name": "@types/d3-time-format",
-      "version": "4.0.3",
-      "path": "types-d3-time-format",
-      "aliases": [
-        "vendor/npm/@types/d3-time-format@4.0.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "57bfaadd985efe24ba69fbeb715c3cf8eee5d030c62070b86d7f013fe0190cf0",
       "shipped": false,
       "licenseFile": true
     },
@@ -6771,44 +5542,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/types-d3-transition@3.0.9",
-      "name": "@types/d3-transition",
-      "version": "3.0.9",
-      "path": "types-d3-transition",
+      "id": "vendor/types-estree@1.0.11",
+      "name": "@types/estree",
+      "version": "1.0.11",
+      "path": "types-estree",
       "aliases": [
-        "vendor/npm/@types/d3-transition@3.0.9"
+        "vendor/npm/@types/estree@1.0.11"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "82b77991ac01caa5e5ecbed9e9c3c55f0cfc4b85ad42f7063569f1a8c6425aaa",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-d3-zoom@3.0.9",
-      "name": "@types/d3-zoom",
-      "version": "3.0.9",
-      "path": "types-d3-zoom",
-      "aliases": [
-        "vendor/npm/@types/d3-zoom@3.0.9"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "ad2109619a3c9b0717b64b051f9153dee48585ca03456922f89cbf8b0b6faba9",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-d3@7.4.3",
-      "name": "@types/d3",
-      "version": "7.4.3",
-      "path": "types-d3",
-      "aliases": [
-        "vendor/npm/@types/d3@7.4.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "24fa09d65853227cada8d577a45e653d02b7c6c8505859a881b9a01e33c0db2a",
+      "treeSha256": "05f08be9daa099f32f8e5a6c04b40ab620aa46dbb9c1bc32b1bdefe8d8a380d7",
       "shipped": false,
       "licenseFile": true
     },
@@ -6827,44 +5570,16 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/types-hast@3.0.5",
-      "name": "@types/hast",
-      "version": "3.0.5",
-      "path": "types-hast",
-      "aliases": [
-        "vendor/npm/@types/hast@3.0.5"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "30683fe18374b0d8ebc8477fe915cd38af8aa30bebc01403b610e87616b22ce6",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-node@26.6.6",
+      "id": "vendor/types-node@26.6.12",
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.12",
       "path": "types-node",
       "aliases": [
-        "vendor/npm/@types/node@26.6.6"
+        "vendor/npm/@types/node@26.6.12"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "21843a6b734eb2a4ded831d51ba371131898eff905bfd484042518b12c1fa311",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-prismjs@1.26.6",
-      "name": "@types/prismjs",
-      "version": "1.26.6",
-      "path": "types-prismjs",
-      "aliases": [
-        "vendor/npm/@types/prismjs@1.26.6"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "506faeaa9d285c3cb8e1993298b3bf8ee9a403d9e6cc273509feab9674db3baa",
+      "treeSha256": "7cf326392f5b2b91693089b6000005f95e3519cc9becf5f6e31a11479af01b77",
       "shipped": false,
       "licenseFile": true
     },
@@ -6883,149 +5598,94 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/types-react@19.3.3",
+      "id": "vendor/types-react@19.3.4",
       "name": "@types/react",
-      "version": "19.3.3",
+      "version": "19.3.4",
       "path": "types-react",
       "aliases": [
-        "vendor/npm/@types/react@19.3.3"
+        "vendor/npm/@types/react@19.3.4"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "8687dd773fed1f7b1e72992dcb272630805c97dbe52fe90c831a678e5bbaa922",
+      "treeSha256": "f1ca8b4a228859aa1e464b140827828c5c06d3c87fefcf0bc492b5f7aba35fa8",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/types-trusted-types@2.0.7",
-      "name": "@types/trusted-types",
-      "version": "2.0.7",
-      "path": "types-trusted-types",
-      "aliases": [
-        "vendor/npm/@types/trusted-types@2.0.7"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "eb372bd199f2b0a8ceaa2447e5517608062e04bb8df86ab8a91d4dc73faf4559",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-unist@3.0.3",
-      "name": "@types/unist",
-      "version": "3.0.3",
-      "path": "types-unist",
-      "aliases": [
-        "vendor/npm/@types/unist@3.0.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "df910676a1848b77dbf19eae5f53a84db8fdaf07a54ffa95a63d4a4af4b69af2",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/types-validator@13.15.10",
+      "id": "vendor/types-validator@13.15.11",
       "name": "@types/validator",
-      "version": "13.15.10",
+      "version": "13.15.11",
       "path": "types-validator",
       "aliases": [
-        "vendor/npm/@types/validator@13.15.10"
+        "vendor/npm/@types/validator@13.15.11"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "899988dac9d606075bf379ee371dcf5c5d24f7322d6258fb31c81df27d5dba06",
+      "treeSha256": "46bce96aa6bb6290d1aa718e62fd341e499f9b88681054370921ed893dc2f7d5",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/typescript@7.0.2",
+      "id": "vendor/typescript@7.1.2",
       "name": "typescript",
-      "version": "7.0.2",
+      "version": "7.1.2",
       "path": "typescript",
       "aliases": [
-        "vendor/npm/@typescript/typescript-aix-ppc64@7.0.2",
-        "vendor/npm/@typescript/typescript-darwin-arm64@7.0.2",
-        "vendor/npm/@typescript/typescript-darwin-x64@7.0.2",
-        "vendor/npm/@typescript/typescript-freebsd-arm64@7.0.2",
-        "vendor/npm/@typescript/typescript-freebsd-x64@7.0.2",
-        "vendor/npm/@typescript/typescript-linux-arm64@7.0.2",
-        "vendor/npm/@typescript/typescript-linux-arm@7.0.2",
-        "vendor/npm/@typescript/typescript-linux-loong64@7.0.2",
-        "vendor/npm/@typescript/typescript-linux-mips64el@7.0.2",
-        "vendor/npm/@typescript/typescript-linux-ppc64@7.0.2",
-        "vendor/npm/@typescript/typescript-linux-riscv64@7.0.2",
-        "vendor/npm/@typescript/typescript-linux-s390x@7.0.2",
-        "vendor/npm/@typescript/typescript-linux-x64@7.0.2",
-        "vendor/npm/@typescript/typescript-netbsd-arm64@7.0.2",
-        "vendor/npm/@typescript/typescript-netbsd-x64@7.0.2",
-        "vendor/npm/@typescript/typescript-openbsd-arm64@7.0.2",
-        "vendor/npm/@typescript/typescript-openbsd-x64@7.0.2",
-        "vendor/npm/@typescript/typescript-sunos-x64@7.0.2",
-        "vendor/npm/@typescript/typescript-win32-arm64@7.0.2",
-        "vendor/npm/@typescript/typescript-win32-x64@7.0.2",
-        "vendor/npm/typescript@7.0.2"
+        "vendor/npm/@typescript/typescript-aix-ppc64@7.1.2",
+        "vendor/npm/@typescript/typescript-android-arm64@7.1.2",
+        "vendor/npm/@typescript/typescript-darwin-arm64@7.1.2",
+        "vendor/npm/@typescript/typescript-darwin-x64@7.1.2",
+        "vendor/npm/@typescript/typescript-freebsd-arm64@7.1.2",
+        "vendor/npm/@typescript/typescript-freebsd-x64@7.1.2",
+        "vendor/npm/@typescript/typescript-linux-arm64@7.1.2",
+        "vendor/npm/@typescript/typescript-linux-arm@7.1.2",
+        "vendor/npm/@typescript/typescript-linux-loong64@7.1.2",
+        "vendor/npm/@typescript/typescript-linux-mips64el@7.1.2",
+        "vendor/npm/@typescript/typescript-linux-ppc64@7.1.2",
+        "vendor/npm/@typescript/typescript-linux-riscv64@7.1.2",
+        "vendor/npm/@typescript/typescript-linux-s390x@7.1.2",
+        "vendor/npm/@typescript/typescript-linux-x64@7.1.2",
+        "vendor/npm/@typescript/typescript-netbsd-arm64@7.1.2",
+        "vendor/npm/@typescript/typescript-netbsd-x64@7.1.2",
+        "vendor/npm/@typescript/typescript-openbsd-arm64@7.1.2",
+        "vendor/npm/@typescript/typescript-openbsd-x64@7.1.2",
+        "vendor/npm/@typescript/typescript-sunos-x64@7.1.2",
+        "vendor/npm/@typescript/typescript-win32-arm64@7.1.2",
+        "vendor/npm/@typescript/typescript-win32-x64@7.1.2",
+        "vendor/npm/typescript@7.1.2"
       ],
       "provenance": "upstream",
       "builder": "go-binary",
-      "treeSha256": "fac8d452d7aa98216cba890b6debb25c9aaae9dd43eed629e1ec1532cb56ec67",
+      "treeSha256": "e838361e3e34035e59c94dde2800c86a5984df524fe557f830a2e0b4d8149b43",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/typical@7.3.0",
-      "name": "typical",
-      "version": "7.3.0",
-      "path": "typical",
-      "aliases": [
-        "vendor/npm/typical@7.3.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "199b5c8a03da40dbbf29315e542beb43ea44cc9ddd74149eb805a932eb61e169",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/undici-types@8.9.0",
+      "id": "vendor/undici-types@8.14.1",
       "name": "undici-types",
-      "version": "8.9.0",
+      "version": "8.14.1",
       "path": "undici-types",
       "aliases": [
-        "vendor/npm/undici-types@8.9.0"
+        "vendor/npm/undici-types@8.14.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "1e712b7ad7e60f437d77d252497c83af4684651b0b1ccac3752b06d325dc4a51",
+      "treeSha256": "cc13ca775eed479ef3013f22ddeeb1e1d09a648139ea4711c38302b628c47999",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/undici@6.29.1",
-      "name": "undici",
-      "version": "6.29.1",
-      "path": "undici",
+      "id": "vendor/unicorn-magic@0.4.1",
+      "name": "unicorn-magic",
+      "version": "0.4.1",
+      "path": "unicorn-magic",
       "aliases": [
-        "vendor/npm/undici@6.29.1"
+        "vendor/npm/unicorn-magic@0.4.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "d11d12594a1b11c4258f512ec3f046297899464de9c89b2b437b45c9829b7602",
+      "treeSha256": "390c0caaa0a2a867762009e58ab7fff1f02cac137bccb62a3992d1b832248ff3",
       "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/upsetjs-venn.js@2.0.0",
-      "name": "@upsetjs/venn.js",
-      "version": "2.0.0",
-      "path": "upsetjs-venn.js",
-      "aliases": [
-        "vendor/npm/@upsetjs/venn.js@2.0.0"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "712094e1b3857117f1b619b916ba7d9ee152a1388cde34491a6e8eb94fe74b1a",
-      "shipped": true,
       "licenseFile": true
     },
     {
@@ -7071,20 +5731,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/uuid@14.0.3",
-      "name": "uuid",
-      "version": "14.0.3",
-      "path": "uuid",
-      "aliases": [
-        "vendor/npm/uuid@14.0.3"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "87fa221d2058f7346668fd8086a5193610709907284280b84baba666f32b70d0",
-      "shipped": true,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/validator@13.15.35",
       "name": "validator",
       "version": "13.15.35",
@@ -7099,70 +5745,84 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/vercel-blob@2.9.0",
+      "id": "vendor/vercel-blob@3.0.1",
       "name": "@vercel/blob",
-      "version": "2.9.0",
+      "version": "3.0.1",
       "path": "vercel-blob",
       "aliases": [
-        "vendor/npm/@vercel/blob@2.9.0"
+        "vendor/npm/@vercel/blob@3.0.1"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "453b7191deb96c34bd2df063d5f394ca3f310b1d91ec2d7e1d97b1cf6e1d4f66",
+      "treeSha256": "22d82e5fea605afeb21afcf8b4a59fe7d1190f3624278da980f10ea0ad0c9e1a",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/vercel-cli-config@0.3.1",
+      "id": "vendor/vercel-cli-config@0.6.4",
       "name": "@vercel/cli-config",
-      "version": "0.3.1",
+      "version": "0.6.4",
       "path": "vercel-cli-config",
       "aliases": [
-        "vendor/npm/@vercel/cli-config@0.3.1"
+        "vendor/npm/@vercel/cli-config@0.6.4"
       ],
       "provenance": "project-pinned-source",
       "builder": "npm-source",
-      "treeSha256": "ca0c83b59012ed40351b8545ffbd3f8cac69ade6db846dac4ef0ad192e9176af",
+      "treeSha256": "22b9969e1d87dba1718b6d9c263d724619e944a7609ea958c4bcdf5a4bc6b7e0",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/vercel-cli-exec@1.0.1",
+      "id": "vendor/vercel-cli-exec@2.0.4",
       "name": "@vercel/cli-exec",
-      "version": "1.0.1",
+      "version": "2.0.4",
       "path": "vercel-cli-exec",
       "aliases": [
-        "vendor/npm/@vercel/cli-exec@1.0.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "e0057abfa69724c97c18acfa6055711092e2c286c277e299a56122b277334557",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/vercel-oidc@3.8.10",
-      "name": "@vercel/oidc",
-      "version": "3.8.10",
-      "path": "vercel-oidc",
-      "aliases": [
-        "vendor/npm/@vercel/oidc@3.8.10"
+        "vendor/npm/@vercel/cli-exec@2.0.4"
       ],
       "provenance": "project-pinned-source",
       "builder": "npm-source",
-      "treeSha256": "0cb93618b2d1c3f808b0d73bc6520129d68e3531d8420cb94951ff161aaa8981",
+      "treeSha256": "f0581660cc0fec0b62f44399674005a3edac6362406e971481101bb40c36ea4f",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/vercel-style-guide@4.0.2",
+      "id": "vendor/vercel-oidc@6.0.8",
+      "name": "@vercel/oidc",
+      "version": "6.0.8",
+      "path": "vercel-oidc",
+      "aliases": [
+        "vendor/npm/@vercel/oidc@6.0.8"
+      ],
+      "provenance": "project-pinned-source",
+      "builder": "npm-source",
+      "treeSha256": "6ac78b6ecd2099d7431af905f4cccfad06484c9bd7eb0c5d749214884e788dfd",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "vendor/vercel-style-guide@6.0.0",
       "name": "@vercel/style-guide",
-      "version": "4.0.2",
+      "version": "6.0.0",
       "path": "vercel-style-guide",
       "aliases": [],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "f1e58e9d9444619dbb1d3ea52f3f960a1ce828cc1b89d8f90b1e04e9265a91cb",
+      "treeSha256": "3b6fa5a5b3898caedc029c4b6dd0006f76222b982a8dcbd51bc41a4bf28a289a",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "vendor/which-command@0.1.0",
+      "name": "which-command",
+      "version": "0.1.0",
+      "path": "which-command",
+      "aliases": [
+        "vendor/npm/which-command@0.1.0"
+      ],
+      "provenance": "upstream",
+      "builder": "npm-source",
+      "treeSha256": "ab81b290c99d88c6ae9501fc3cd6db39d713475b8d22a211cf1eab9c1c6f4180",
       "shipped": false,
       "licenseFile": true
     },
@@ -7181,20 +5841,6 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/which@2.0.2",
-      "name": "which",
-      "version": "2.0.2",
-      "path": "which",
-      "aliases": [
-        "vendor/npm/which@2.0.2"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "9e814e1c13c2ba9bbf9801902b514825152eee2cc9be8aaffb0b625b9d44b34b",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
       "id": "vendor/word-wrap@1.2.5",
       "name": "word-wrap",
       "version": "1.2.5",
@@ -7209,58 +5855,44 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/wordwrapjs@5.1.1",
-      "name": "wordwrapjs",
-      "version": "5.1.1",
-      "path": "wordwrapjs",
-      "aliases": [
-        "vendor/npm/wordwrapjs@5.1.1"
-      ],
-      "provenance": "upstream",
-      "builder": "npm-source",
-      "treeSha256": "e3457bd795d48252fe5a2d39889dd71ba7fe7633b9bf00f83f4c683101e31110",
-      "shipped": false,
-      "licenseFile": true
-    },
-    {
-      "id": "vendor/xdg-app-paths@5.5.1",
+      "id": "vendor/xdg-app-paths@8.3.0",
       "name": "xdg-app-paths",
-      "version": "5.5.1",
+      "version": "8.3.0",
       "path": "xdg-app-paths",
       "aliases": [
-        "vendor/npm/xdg-app-paths@5.5.1"
+        "vendor/npm/xdg-app-paths@8.3.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "790233cbd518191fedef47de09a863fd6390b90be8102319dd548fccb20249ba",
+      "treeSha256": "f079fa8aabb9e18a57a7bc19b5e9c80726af450324ae48aa7cab3ffbe409e007",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/xdg-portable@7.3.0",
+      "id": "vendor/xdg-portable@10.6.0",
       "name": "xdg-portable",
-      "version": "7.3.0",
+      "version": "10.6.0",
       "path": "xdg-portable",
       "aliases": [
-        "vendor/npm/xdg-portable@7.3.0"
+        "vendor/npm/xdg-portable@10.6.0"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "d383a21b29977293c5b9971025bab18c6d7e8500f25c301d7be26cf041bcc970",
+      "treeSha256": "d353e0fc493abef905e4cab985ed3a046d40e973f4dbf8967affd24bf0391c9f",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/xstate@5.33.4",
+      "id": "vendor/xstate@5.33.5",
       "name": "xstate",
-      "version": "5.33.4",
+      "version": "5.33.5",
       "path": "xstate",
       "aliases": [
-        "vendor/npm/xstate@5.33.4"
+        "vendor/npm/xstate@5.33.5"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "2462f377ccbeb245fff78b06b3aac0b27f615661ded9749c4eb17df751b06e90",
+      "treeSha256": "9dc873607a88ff5b6559fa3275712adb496b644d82248da60970936dad42ba2f",
       "shipped": true,
       "licenseFile": true
     },
@@ -7279,52 +5911,67 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/xz@5.2.3",
+      "id": "vendor/xz@5.8.5",
       "name": "xz",
-      "version": "5.2.3",
+      "version": "5.8.5",
       "path": "xz",
       "aliases": [],
       "provenance": "upstream",
       "builder": "configure-make",
-      "treeSha256": "159510c0421807b54e30ea7fd7e6d316e6349f829cef18d6dcd079097e14c3f0",
+      "treeSha256": "2723917b37eafbdbcb15aaa69a99fcb729837ffcc0eb45402fe1c833b02621e4",
       "shipped": false,
       "licenseFile": true
     },
     {
-      "id": "vendor/zip.js-zip.js@2.15.0",
+      "id": "vendor/yoctocolors@2.2.0",
+      "name": "yoctocolors",
+      "version": "2.2.0",
+      "path": "yoctocolors",
+      "aliases": [
+        "vendor/npm/yoctocolors@2.2.0"
+      ],
+      "provenance": "upstream",
+      "builder": "npm-source",
+      "treeSha256": "3669918f69fe2928e8c0a6a5d4ea3d6181a80b7968c37442474e6eec51b97572",
+      "shipped": false,
+      "licenseFile": true
+    },
+    {
+      "id": "vendor/zip.js-zip.js@2.31.0",
       "name": "@zip.js/zip.js",
-      "version": "2.15.0",
+      "version": "2.31.0",
       "path": "zip.js-zip.js",
       "aliases": [],
       "provenance": "upstream",
-      "builder": "unresolved",
-      "treeSha256": "d90afeff7a7b3fe92c47dace9052652e7026d4f416b1e559bcb7931d7863a4f6",
+      "builder": "zip-library",
+      "treeSha256": "a69342082732e360e76f9be77975d952e503045f3b8760374b4edb09728f9cfb",
       "shipped": false,
-      "licenseFile": true
+      "licenseFile": true,
+      "purpose": "standalone ZIP library"
     },
     {
-      "id": "vendor/zlib@1.3.1",
+      "id": "vendor/zlib@1.4",
       "name": "zlib",
-      "version": "1.3.1",
+      "version": "1.4",
       "path": "zlib",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "926832ca183650fced7aaf74387b53a2e63ceeb6a508c3cb78f9fa9018040a02",
+      "treeSha256": "622dba63db44b1c193addf421aed1da1dff09b4d8cab84ca11483495324485af",
       "shipped": true,
       "licenseFile": true
     },
     {
-      "id": "vendor/zod@4.6.6",
+      "id": "vendor/zod@4.6.7",
       "name": "zod",
-      "version": "4.6.6",
+      "version": "4.6.7",
       "path": "zod",
       "aliases": [
-        "vendor/npm/zod@4.6.6"
+        "vendor/npm/zod@4.6.7"
       ],
       "provenance": "upstream",
       "builder": "npm-source",
-      "treeSha256": "f13b4e75d9010b67eb3b84e78461b678549f81ad02e1b2732699ac8f0589ed48",
+      "treeSha256": "8ddacb30d7f9724b14427538620f1840202d4d511454a5ddb2eaf33a133d5b28",
       "shipped": false,
       "licenseFile": true
     },
@@ -7343,14 +5990,14 @@
       "licenseFile": true
     },
     {
-      "id": "vendor/zstandard@1.5.7",
+      "id": "vendor/zstandard@1.6.0",
       "name": "zstandard",
-      "version": "1.5.7",
+      "version": "1.6.0",
       "path": "zstandard",
       "aliases": [],
       "provenance": "upstream",
       "builder": "cmake",
-      "treeSha256": "20921ad259ab771c8cb05fab5f57f13cec406b6c7d4f4c64950bbf52d7d4c07f",
+      "treeSha256": "0f053673e92a62a962bf6882168577708156512a63b773e5de3c67152ec651cb",
       "shipped": true,
       "licenseFile": true
     }

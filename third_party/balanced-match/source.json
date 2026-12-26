@@ -1,13 +1,14 @@
 {
   "name": "balanced-match",
-  "version": "4.0.4",
+  "version": "5.0.2",
   "kind": "upstream",
-  "origin": "git://github.com/juliangruber/balanced-match.git",
-  "revision": "adf286f7c6142102f932c8d7c7066463741a0036",
+  "origin": "https://github.com/juliangruber/balanced-match",
+  "revision": "b3ca96de4ab538c94a086c37daa1bfeab3d5d450",
   "distributions": [
-    "balanced-match/distfiles/balanced-match-4.0.4.tgz"
+    "balanced-match/distfiles/balanced-match-5.0.2.tgz"
   ],
-  "archiveSha256": "0bada29cb569d91561d8e2283646571c43e8cb5ff2eb068a43996e2f753030b2",
-  "archiveUrl": "https://codeload.github.com/juliangruber/balanced-match/tar.gz/adf286f7c6142102f932c8d7c7066463741a0036",
-  "localArchive": "balanced-match/source.tar.gz"
+  "archiveSha256": "e91fbbe84c86d1ba204d924162b598bd474993df10fd6293620d05db926efd59",
+  "archiveUrl": "https://codeload.github.com/juliangruber/balanced-match/tar.gz/b3ca96de4ab538c94a086c37daa1bfeab3d5d450",
+  "localArchive": "balanced-match/source.tar.gz",
+  "revisionEvidence": "upstream v5.0.2"
 }

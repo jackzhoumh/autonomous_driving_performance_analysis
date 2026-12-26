@@ -7,6 +7,7 @@ import {cycleSource, qualitySources} from '../../curve-source';
 import {bindChartDownload} from '../../chart-download';
 import product from '../../../../base/i18n/product.json';
 import { chartFor, swatch, type Curve } from '../../../../ui/chart';
+import {seriesFilter} from '../../../../ui/series-filter';
 import { headingSeriesLabels, t } from '../../../../base/i18n/i18n';
 import { headingColor, signalColor } from '../../../../ui/palette';
 import { finite, predictionTimeRange } from '../../../../base/util';
@@ -151,6 +152,7 @@ export function createHeadingPanel(state: PageState, integrationHelp: PlanningIn
       $('seriesSwitches').append(card);
     }
   }
+  let updateFilter:(()=>void)|undefined;
   function renderHeading(reset = true) {
     roads.refresh(reset);
     const fill = xyFill(), selected = selectedHeadings();
@@ -179,6 +181,9 @@ export function createHeadingPanel(state: PageState, integrationHelp: PlanningIn
     const curves = headingCurves(true, fill,selected,projected);
     const all = curves.map(curve => ({ ...curve, points: curve.points.map(p => ({ ...p, source: p.source ? headingSource(p.source) : undefined })) }));
     const plotted=all.filter(c=>selection.visible[c.id]);
+    updateFilter?.();
+    buttonById('headingSvg').dataset.empty=String(!plotted.some(c=>c.points.some(p=>finite(p.y))) && !state.cycle?.vehiclePoses);
+    if (buttonById('headingSvg').dataset.empty==='true') buttonById('headingSvg').disabled=true;
     heading.reading={all,context:state.cycle,clock:'prediction',unit:'°'};
     heading.setPoses(state.cycle, selection.frame);
     heading.set(plotted, [t('相对参考匹配起点 / 本周期节点的时间（s）'), t(headingAxis(selection.frame))], false,
@@ -213,6 +218,10 @@ export function createHeadingPanel(state: PageState, integrationHelp: PlanningIn
   }
   function bind() {
     initializeHeadingSwitches();
+    updateFilter=seriesFilter($('seriesSwitches'),()=>{
+      for (const key of seriesKeys) selection.visible[key]=inputById('series-'+key).checked;
+      renderHeading(false);
+    });
     roads.bind();
     for (const [id, condition] of [['roadOnly', roadKey], ['showAll', () => true], ['hideAll', () => false], ['bodyOnly', (k: string) => k.endsWith('body')], ['travelOnly', (k: string) => k.endsWith('travel')]] as const) $(id).onclick = () => { for (const key of seriesKeys) selection.visible[key] = condition(key); renderHeading(); };
     bindChartDownload($('headingSvg'),'control-headings.svg',()=>heading.export(t(product['zh-CN']) + ' · ' + t('控制序号 {0}', state.cycle?.meta.seq ?? '—')));

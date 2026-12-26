@@ -1,16 +1,15 @@
 {
   "name": "@emotion/unitless",
-  "version": "0.7.5",
+  "version": "0.10.0",
   "kind": "upstream",
   "origin": "https://github.com/emotion-js/emotion",
-  "revision": "6dd425bd1b8db7ab5144cca81b592639a68af2cb",
+  "revision": "3f468846855ed1c6092922a6317a6f5df0ba8dcc",
   "distributions": [
-    "emotion-unitless/distfiles/unitless-0.7.5.tgz"
+    "emotion-unitless/distfiles/unitless-0.10.0.tgz"
   ],
-  "archiveSha256": "3f8eb86c8989b71b8db0d6c9bf92c7012f8496c810f2e46cf34fb99a8c634567",
-  "archiveUrl": "https://codeload.github.com/emotion-js/emotion/tar.gz/6dd425bd1b8db7ab5144cca81b592639a68af2cb",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "emotion-unitless/emotion-js-emotion-6dd425bd1b8db7ab5144cca81b592639a68af2cb.tar.gz",
-  "revisionEvidence": "refs/tags/@emotion/unitless@0.7.5",
+  "archiveSha256": "7debdf55802e98ccca1fcd47f1e7cf1daea65b8d998f0b5bef59dc4a6c5f9c66",
+  "archiveUrl": "https://codeload.github.com/emotion-js/emotion/tar.gz/3f468846855ed1c6092922a6317a6f5df0ba8dcc",
+  "localArchive": "emotion-unitless/source.tar.gz",
+  "revisionEvidence": "publisher gitHead",
   "subdirectory": "packages/unitless"
 }

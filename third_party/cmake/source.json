@@ -1,11 +1,11 @@
 {
   "kind": "upstream",
   "name": "cmake",
-  "version": "3.28.3",
-  "revision": "v3.28.3",
-  "archiveSha256": "0a392a318df22a7449fa95a185cd18795bb5d9825b40fae734ff95c191a2294c",
-  "archiveUrl": "https://codeload.github.com/Kitware/CMake/tar.gz/v3.28.3",
-  "origin": "https://codeload.github.com/Kitware/CMake/tar.gz/v3.28.3",
+  "version": "4.5.2",
+  "revision": "0bca5ed0ddac81c0201c8ff9979e495cf16c7ca0",
+  "archiveSha256": "a507fbbcf88599f96e6f3469abde560e4c5790219ac45fb697fe4be8cf6bb87e",
+  "archiveUrl": "https://codeload.github.com/Kitware/CMake/tar.gz/refs/tags/v4.5.2",
+  "origin": "https://codeload.github.com/Kitware/CMake/tar.gz/refs/tags/v4.5.2",
   "distributions": [],
   "localArchive": "cmake/source.tar.gz"
 }

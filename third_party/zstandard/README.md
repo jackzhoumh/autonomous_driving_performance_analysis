@@ -1,11 +1,11 @@
-# zstandard 1.5.7
+# zstandard 1.6.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | zstandard |
-| Version | 1.5.7 |
+| Version | 1.6.0 |
 | URL | https://github.com/meta/zstd |
-| Revision | v1.5.7 |
+| Revision | 916e8e70b33317d469a41ee837e47317807815c8 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/zstandard@1.5.7
-npm run review -- --target vendor/zstandard@1.5.7
+npm run build:target -- vendor/zstandard@1.6.0
+npm run review -- --target vendor/zstandard@1.6.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

@@ -1,11 +1,11 @@
-# undici-types 8.9.0
+# undici-types 8.14.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | undici-types |
-| Version | 8.9.0 |
-| URL | git+https://github.com/nodejs/undici.git |
-| Revision | 21a8e1ed1843e74c3004a2926c12bb0ceaca6b71 |
+| Version | 8.14.1 |
+| URL | https://github.com/nodejs/undici |
+| Revision | 25e65a1af44afaa2e1d4c616a5f66b0ed758145f |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/undici-types@8.9.0
-npm run review -- --target vendor/undici-types@8.9.0
+npm run build:target -- vendor/undici-types@8.14.1
+npm run review -- --target vendor/undici-types@8.14.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

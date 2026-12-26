@@ -1,11 +1,11 @@
-# @rc-component/select 1.12.1
+# @rc-component/select 1.13.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @rc-component/select |
-| Version | 1.12.1 |
+| Version | 1.13.0 |
 | URL | https://github.com/react-component/select |
-| Revision | b596b870ded84be8cc2b2bb6e4d2975cfff34db2 |
+| Revision | 4fd47c4ea564d32395d3dd52488f5a7ce4a7ca96 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/rc-component-select@1.12.1
-npm run review -- --target vendor/rc-component-select@1.12.1
+npm run build:target -- vendor/rc-component-select@1.13.0
+npm run review -- --target vendor/rc-component-select@1.13.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

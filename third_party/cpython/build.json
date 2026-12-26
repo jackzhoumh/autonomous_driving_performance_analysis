@@ -1,6 +1,6 @@
 {
   "builder": "configure-make",
-  "id": "toolchain/cpython@3.12.3",
+  "id": "toolchain/cpython@3.15.3",
   "sourceDirectory": "cpython/src",
-  "treeSha256": "f0bc38ee67d2139f33ef23f8b892fff87ce96c438e26e5f4a26ac74bdacf0169"
+  "treeSha256": "d0700fc7e815b44e495fe5a95a23bf3a7235b911c4c10a719c69928fb9c02614"
 }

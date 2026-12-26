@@ -1,11 +1,11 @@
-# cmake 3.28.3
+# cmake 4.5.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | cmake |
-| Version | 3.28.3 |
-| URL | https://codeload.github.com/Kitware/CMake/tar.gz/v3.28.3 |
-| Revision | v3.28.3 |
+| Version | 4.5.2 |
+| URL | https://codeload.github.com/Kitware/CMake/tar.gz/refs/tags/v4.5.2 |
+| Revision | 0bca5ed0ddac81c0201c8ff9979e495cf16c7ca0 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- toolchain/cmake@3.28.3
-npm run review -- --target toolchain/cmake@3.28.3
+npm run build:target -- toolchain/cmake@4.5.2
+npm run review -- --target toolchain/cmake@4.5.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

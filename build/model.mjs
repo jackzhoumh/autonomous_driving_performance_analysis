@@ -34,6 +34,26 @@ function run(command, argv, cwd = work, env = {}) {
   if (result.error) throw result.error;
   if (result.status !== 0) throw Error(command + ' failed: ' + result.status);
 }
+// Tera 2 parses the whole glob before rendering a single-phase solver.
+// Change only our temporary template tree, leaving caller-supplied tools alone.
+async function prepareTeraTemplates(framework) {
+  const templates = path.join(framework, 'interfaces/acados_template/acados_template/c_templates_tera');
+  for (const file of await fs.readdir(templates, {recursive: true, withFileTypes: true})) {
+    if (!file.isFile()) continue;
+    const filename = path.join(file.parentPath, file.name);
+    // MATLAB and multi-phase generators use the removed concat filter.
+    if (['acados_mex_set.in.c', 'acados_solver_sfun.in.c', 'make_sfun.in.m',
+         'main_multi.in.c', 'acados_multi_solver.in.c'].includes(file.name)) {
+      await fs.unlink(filename);
+      continue;
+    }
+    const original = await fs.readFile(filename, 'utf8');
+    const adapted = original
+        .replace(/\bis (?:not )?(?:containing|starting_with)\((?!pat=)/g, '$&pat=')
+        .replaceAll('replace(from="\\",', 'replace(from="\\\\",');
+    if (original !== adapted) await fs.writeFile(filename, adapted);
+  }
+}
 async function acadosSdk(framework) {
   if (args['wasm-sdk']) return path.resolve(args['wasm-sdk']);
   const prefix = path.join(work,'sdk');
@@ -79,6 +99,7 @@ async function buildB() {
       if (!binary) throw Error('No archived Tera renderer for '+host);
       renderer = path.join(root,'third_party',binary.localArchive);
       if (await digest(renderer) !== binary.sha256) throw Error('Template renderer digest mismatch');
+      if (tools.version === '0.3.0') await prepareTeraTemplates(framework);
     }
     provenance.rendererSha256 = await digest(renderer);
     const python = args.python ?? process.env.ACADOS_PYTHON ?? execFileSync(pythonCommand,
@@ -132,8 +153,9 @@ async function buildB() {
 }
 async function buildA() {
   if (!acado) throw Error('Missing ACADO reference configuration');
-  const toolkit = path.resolve(args['toolkit-source'] ?? process.env.ACADO_TOOLKIT_SOURCE ??
-    path.join(root,'third_party/acado/src'));
+  const registered = path.join(root,'third_party/acado');
+  let toolkit = path.resolve(args['toolkit-source'] ?? process.env.ACADO_TOOLKIT_SOURCE ??
+    path.join(registered,'src'));
   const generator = path.resolve(folder,args['acado-generator'] ?? acado.generator);
   const hash = await digest(generator);
   if (acado.sourceSha256 && hash !== acado.sourceSha256) throw Error('ACADO generator digest differs from model registration');
@@ -142,6 +164,18 @@ async function buildA() {
   let hostBuild = path.join(toolkit,'build');
   if (!await fs.stat(path.join(hostBuild,'lib')).then(s=>s.isDirectory(),()=>false)) {
     hostBuild = path.join(work,'acado-build');
+    // Apply the registered CMake compatibility patches to a private copy.
+    if (toolkit === path.join(registered, 'src')) {
+      const metadata = JSON.parse(await fs.readFile(path.join(registered, 'source.json'), 'utf8'));
+      const copy = path.join(work, 'acado-source');
+      await fs.cp(toolkit, copy, {recursive: true, verbatimSymlinks: true});
+      for (const patch of metadata.buildPatches ?? []) {
+        const file = path.join(registered, patch.file);
+        if (await digest(file) !== patch.sha256) throw Error('ACADO patch digest differs');
+        run('git', ['apply', '--no-index', '--', file], copy);
+      }
+      toolkit = copy;
+    }
     run('cmake',['-S',toolkit,'-B',hostBuild,'-DACADO_WITH_EXAMPLES=OFF','-DCMAKE_BUILD_TYPE=Release']);
     run('cmake',['--build',hostBuild,'--parallel','4','--target','acado_toolkit_s']);
   }

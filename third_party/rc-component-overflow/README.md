@@ -1,11 +1,11 @@
-# @rc-component/overflow 1.0.1
+# @rc-component/overflow 1.0.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @rc-component/overflow |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | URL | https://github.com/react-component/overflow |
-| Revision | 3636d9e68493d6937e050363e5e24d9d380d3acd |
+| Revision | 3348dfe704f079f80d3f9bce9e716a9145fb8ed1 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/rc-component-overflow@1.0.1
-npm run review -- --target vendor/rc-component-overflow@1.0.1
+npm run build:target -- vendor/rc-component-overflow@1.0.2
+npm run review -- --target vendor/rc-component-overflow@1.0.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

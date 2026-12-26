@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/event-target-shim@6.0.2",
+  "sourceDirectory": "event-target-shim/src",
+  "treeSha256": "f784d0d5c60eeede14a859dbf93d58369e281ed11f29c5253db86e002c40419f"
+}

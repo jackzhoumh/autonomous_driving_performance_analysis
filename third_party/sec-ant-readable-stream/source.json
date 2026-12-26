@@ -1,0 +1,14 @@
+{
+  "name": "@sec-ant/readable-stream",
+  "version": "0.7.1",
+  "kind": "upstream",
+  "origin": "https://github.com/Sec-ant/readable-stream",
+  "revision": "48d0fb8fcc338ab0b076a1a844ce2fa03c7ce2fd",
+  "distributions": [
+    "sec-ant-readable-stream/distfiles/readable-stream-0.7.1.tgz"
+  ],
+  "archiveSha256": "e07ab6aa8dc614876dad5c9ffb346b5c59b2903fe29946edc53c2cf58007e534",
+  "archiveUrl": "https://codeload.github.com/Sec-ant/readable-stream/tar.gz/48d0fb8fcc338ab0b076a1a844ce2fa03c7ce2fd",
+  "localArchive": "sec-ant-readable-stream/source.tar.gz",
+  "revisionEvidence": "upstream v0.7.1"
+}

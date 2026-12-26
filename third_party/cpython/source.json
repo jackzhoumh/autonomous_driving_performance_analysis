@@ -1,13 +1,13 @@
 {
   "name": "cpython",
-  "version": "3.12.3",
+  "version": "3.15.3",
   "kind": "upstream",
   "origin": "https://github.com/python/cpython",
-  "revision": "v3.12.3",
+  "revision": "v3.15.3",
   "distributions": [
     null
   ],
-  "archiveSha256": "5c91f5e64a3c85c582cd0454edafb820d4f6226a8eab232cd05185de60350c8d",
-  "archiveUrl": "https://codeload.github.com/python/cpython/tar.gz/v3.12.3",
-  "localArchive": "cpython/source.tar.gz"
+  "archiveSha256": "56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8",
+  "archiveUrl": "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tar.xz",
+  "localArchive": "cpython/source.tar.xz"
 }

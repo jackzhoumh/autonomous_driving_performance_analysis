@@ -1,7 +1,7 @@
 {
-  "builder": "npm-source",
-  "subdirectory": "",
-  "id": "vendor/rc-component-pagination@1.7.0",
+  "builder": "unresolved",
+  "reason": "The publisher commit was unavailable and the upstream release tag identifies a different package version. Verify the exact npm distribution using the locked SHA-512.",
+  "id": "vendor/rc-component-pagination@1.8.0",
   "sourceDirectory": "rc-component-pagination/src",
-  "treeSha256": "8061f87ff5e8b963ef4d087d1baab9d83a801a90925cb9301481885b86f71612"
+  "treeSha256": "013547c04c7bd3e04f6eed1521ff8668750d2481d04a33b3e6a8bc99f21f565d"
 }

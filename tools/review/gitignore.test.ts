@@ -236,7 +236,7 @@ test('feature gitignore files govern local artifacts without ignoring archived s
       localArchive: string;
       downloadOnly?: boolean;
       submoduleSources?: Record<string, {localArchive: string; downloadOnly?: boolean}>;
-      validationSdks?: Record<string, {archive: string}>;
+      validationSdks?: Record<string, {archive: string; cache?: string}>;
     };
     const platformOnly = library.purpose === 'platform-verification';
     for (const {localArchive, downloadOnly} of [descriptor, ...Object.values(descriptor.submoduleSources ?? {})]) {
@@ -250,8 +250,8 @@ test('feature gitignore files govern local artifacts without ignoring archived s
       for (const file of ['source.json', 'build.json', 'LICENSE', 'README.md']) {
         allControlledFiles.push(path.posix.join(version, file));
       }
-      for (const {archive} of Object.values(descriptor.validationSdks ?? {})) {
-        platformArchives.push(path.posix.join(version, archive));
+      for (const {archive, cache} of Object.values(descriptor.validationSdks ?? {})) {
+        platformArchives.push(cache ?? path.posix.join(version, archive));
       }
     }
   }
@@ -328,8 +328,8 @@ test('feature gitignore files govern local artifacts without ignoring archived s
       path.posix.join('third_party', sampleNpm.file),
       path.posix.join('third_party', sampleWheel.file),
       'third_party/glog/src/src/logging.cc',
-      'buildtools/seeds/linux-x64/go1.26.1.linux-amd64.tar.gz',
-      'buildtools/seeds/win32-x64/node-v22.23.1-win-x64.zip',
+      'buildtools/seeds/linux-x64/go1.27.5.linux-amd64.tar.gz',
+      'buildtools/seeds/win32-x64/node-v26.15.1-win-x64.zip',
       'third_party/live2d-cubism-core/distfiles/live2dcubismcore.min.js',
       'third_party/live2d-cubism-core/live2dcubismcore.d.ts',
       'third_party/live2d-cubism-web-samples/Samples/Resources/Model.moc3',

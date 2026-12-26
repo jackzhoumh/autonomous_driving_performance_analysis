@@ -17,8 +17,10 @@ async function loadRecording(page, file) {
   await page.locator('#files').setInputFiles({
     name: file.name, mimeType: 'application/octet-stream', buffer: Buffer.from(await file.arrayBuffer()),
   });
-  await page.waitForFunction(() => !document.querySelector('#timelinePanel').hidden &&
-    document.querySelector('#trajectoryMode').textContent.includes('未知'));
+  await page.waitForFunction(name => document.querySelector('#importStatus').hidden &&
+    document.querySelector('#fileSummary').textContent.includes(name) &&
+    !document.querySelector('#timelinePanel').hidden && document.querySelector('#cycleLoadStatus').dataset.state==='ready' &&
+    document.querySelector('#trajectoryMode').textContent.includes('未知'), file.name);
 }
 
 async function openSettings(page, tab = 'sources') {

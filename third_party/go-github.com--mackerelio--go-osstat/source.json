@@ -1,13 +1,14 @@
 {
   "name": "github.com/mackerelio/go-osstat",
-  "version": "v0.2.7",
+  "version": "v0.2.9",
   "kind": "upstream",
-  "origin": "https://pkg.go.dev/github.com/mackerelio/go-osstat@v0.2.7",
-  "revision": "v0.2.7",
+  "origin": "https://pkg.go.dev/github.com/mackerelio/go-osstat@v0.2.9",
+  "revision": "v0.2.9",
   "goModule": "github.com/mackerelio/go-osstat",
-  "goSum": "h1:TCavZi10wF49bT6iQZ9eT2keGZQpC69MTDfdJej5e94=",
-  "goModSum": "h1:dwpYh5pIPmvk+IEwBKNIWRFMB92mrC08CmXOhDC7nQk=",
-  "archiveSha256": "0caac3de4d3a63829ed97214fccbc0e0eb7e770c037dc4c8c4dec9e91672f01c",
+  "goSum": "h1:5/uNMtTMk6zPBLZmnMhlWVFTTXX1sNO2uBWs5pHmHyI=",
+  "goModSum": "h1:dTwU/ovqMycVFGcj/QAx954Z6VxEnrgb7cIP9fTIReg=",
+  "archiveSha256": "8f88e54900df3041b0e8064266c50485e4a3d10fb6818040387f3b9a58fe9fb8",
   "distributions": [],
-  "localArchive": "go-github.com--mackerelio--go-osstat/v0.2.7.zip"
+  "localArchive": "go-github.com--mackerelio--go-osstat/v0.2.9.zip",
+  "archiveUrl": "https://proxy.golang.org/github.com/mackerelio/go-osstat/@v/v0.2.9.zip"
 }

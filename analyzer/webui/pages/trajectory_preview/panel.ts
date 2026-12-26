@@ -1,3 +1,5 @@
+import {ChartComparison} from '../../../../ui/chart-comparison';
+import {seriesFilter} from '../../../../ui/series-filter';
 import {trajectoryBodyCurve} from '../../localization-headings';
 import {inputPaths, issueText, planningInputs} from '../../planning-readout';
 import {analysisVersion} from '../../../../components/analysis/statistics/signals';
@@ -147,6 +149,8 @@ export function createTrajectoryPanel(state: PageState, snapshots: Map<string, C
       renderTrajectorySource(id, cycle, cycle?.trajectorySources[kind], available);
     }
   }
+  let previewFilter: (()=>void)|undefined, sequenceFilter: (()=>void)|undefined;
+  let comparison:ChartComparison;
   function renderTrajectorySequence(reset = true) {
     const cycle = state.cycle, ego = selection.frame === 'ego';
     const integral = cycle?.planningIntegrals[state.profile.defaults.trajectoryIntegrationAnchor].coordinates;
@@ -191,15 +195,31 @@ export function createTrajectoryPanel(state: PageState, snapshots: Map<string, C
       chart.reading={context:cycle,all:axisAll,clock:'prediction',unit:'m'};
       chart.set(axisCurves, [t('预测时间（s）'), label], false, reset, cycle ? predictionTimeRange(axisCurves, cycle.horizon) : undefined);
     }
+    sequenceFilter?.();
+    comparison?.refresh();
   }
   function renderTrajectory(reset = true) {
     renderTrajectorySources();
+    previewFilter?.();
     const cycles = trajectoryCycles(), enabled = enabledTrajectories();
     const candidates = trajectoryCurves(trajectoryCycles(true), [...trajectorySeries]);
     // Keep drawing and export order cycle-first. Group readouts by the signal switches.
     const all = trajectorySeries.flatMap(([key]) => candidates.filter(c => c.signal === 'trajectory.' + key));
     const visible = new Set(cycles.flatMap(c => enabled.map(([key]) => c.meta.id + ':' + key)));
     const curves = candidates.filter(c => visible.has(c.id)), ego = selection.frame === 'ego';
+    const nodes = curves.some(c => c.points.some(p => finite(p.x) && finite(p.y)));
+    const csv = buttonById('trajectoryCsv'), svg = buttonById('trajectorySvg');
+    csv.dataset.empty = String(!nodes);
+    svg.dataset.empty = String(!nodes && !state.cycle?.vehiclePoses);
+    $('trajectoryScope').textContent = !state.dataset ? t('请先添加录包，再选择控制周期。')
+      : !state.cycle ? t('当前时刻无有效控制周期')
+      : !nodes ? t('请勾选有数据的轨迹后导出 CSV。')
+      : [t('主选周期'),cycleLabel(state.cycle),t(ego?'自车坐标':'地图坐标'),
+         t('CSV 包含 {0} 个可见周期的勾选轨迹，SVG 使用当前视窗。',cycles.length)].join(' · ');
+    csv.disabled = !nodes;
+    svg.disabled = svg.dataset.empty === 'true';
+    buttonById('pin').disabled = !state.cycle || selection.pinned.includes(state.cycle.meta.id);
+    buttonById('clearPins').disabled = !selection.pinned.length;
     renderTrajectoryComparison(cycles, enabled);
     trajectory.reading={context:state.cycle,all,clock:'absolute',unit:'m',prompt:planarChartHint(ego)};
     trajectory.setPoses(state.cycle, selection.frame);
@@ -277,12 +297,23 @@ export function createTrajectoryPanel(state: PageState, snapshots: Map<string, C
         () => integralHelpContent('trajectoryIntegrationAnchor')) : card;
       $('trajectorySequenceSwitches').append(choice);
     }
+    previewFilter=seriesFilter($('trajPlanning').closest<HTMLElement>('.series-switches')!,()=>renderTrajectory(false));
+    const sequenceHost=$('trajectorySequenceSwitches');
+    sequenceFilter=seriesFilter(sequenceHost,()=>renderTrajectorySequence(false));
+    comparison=new ChartComparison(sequenceHost,[
+      {chart:trajectoryCoordinates.x,label:()=>t('X 坐标序列')},
+      {chart:trajectoryCoordinates.y,label:()=>t('Y 坐标序列')},
+      {chart:trajectorySequence,label:()=>t('平面轨迹图')},
+      {chart:trajectoryHeading,label:()=>t('定位输出车身航向角'),legend:$('trajectoryHeadingLegend')},
+    ]);
     $('fitTrajectorySequence').onclick = () => {
       trajectorySequence.fit(); trajectoryCoordinates.x.fit(); trajectoryCoordinates.y.fit(); trajectoryHeading.fit();
     };
 
     bindChartDownload($('trajectorySvg'),'control-trajectories.svg',()=>trajectory.export(t(product['zh-CN']) + ' · ' + t(selection.frame === 'ego' ? '自车坐标' : '地图坐标')));
-    $('trajectoryCsv').onclick = () => { const rows: unknown[][] = [['series', 'frame', 'prediction_time_s', 'x_m', 'y_m',
+    $('trajectoryCsv').onclick = () => {
+      if (!state.cycle || buttonById('trajectoryCsv').disabled) return;
+      const rows: unknown[][] = [['series', 'frame', 'prediction_time_s', 'x_m', 'y_m',
       'control_id','file_id','channel','series_key','time_base_s','quality','solve_validity','evidence_only','break_before','analysis_version']];
       for (const cycle of trajectoryCycles()) for (const c of trajectoryCurves([cycle])) {
         const key = c.signal!.slice('trajectory.'.length) as TrajectoryKind;
@@ -291,7 +322,7 @@ export function createTrajectoryPanel(state: PageState, snapshots: Map<string, C
           cycle.meta.id,cycle.meta.file,cycle.meta.channel,key,source.timeBase,p.quality,cycle.solveValidity,
           !!source.evidenceOnly,!!p.breakBefore,analysisVersion]);
       }
-      downloadCsv('control-trajectories.csv', rows); };
+      if (rows.length > 1) downloadCsv('control-trajectories.csv', rows); };
   }
   return {bind, renderTrajectory, renderTrajectorySequence};
 }

@@ -1,11 +1,11 @@
-# github.com/yuin/goldmark v1.4.13
+# github.com/yuin/goldmark v1.8.8
 
 | Item | Recorded value |
 | --- | --- |
 | Name | github.com/yuin/goldmark |
-| Version | v1.4.13 |
-| URL | https://pkg.go.dev/github.com/yuin/goldmark@v1.4.13 |
-| Revision | v1.4.13 |
+| Version | v1.8.8 |
+| URL | https://pkg.go.dev/github.com/yuin/goldmark@v1.8.8 |
+| Revision | v1.8.8 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/go-github.com--yuin--goldmark@v1.4.13
-npm run review -- --target vendor/go-github.com--yuin--goldmark@v1.4.13
+npm run build:target -- vendor/go-github.com--yuin--goldmark@v1.8.8
+npm run review -- --target vendor/go-github.com--yuin--goldmark@v1.8.8
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

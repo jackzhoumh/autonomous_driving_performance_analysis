@@ -65,6 +65,9 @@ export class MpcParameterEditor {
     }
   }
   private showIssue() {
+    for (const entry of this.entries) {
+      entry.input.toggleAttribute('data-override',entry.input.value.trim()!=='' && !this.invalid);
+    }
     const issue = $('mpcParamError');
     issue.hidden = !this.invalid;
     issue.textContent = this.invalid ? translate(errorNotice(this.invalid)) : '';

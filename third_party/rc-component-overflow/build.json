@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/rc-component-overflow@1.0.1",
+  "id": "vendor/rc-component-overflow@1.0.2",
   "sourceDirectory": "rc-component-overflow/src",
-  "treeSha256": "e83a10634a901d0731fc8947fa1bd42f5a967f144ca1fc2b32b40cb413a729d6"
+  "treeSha256": "4016f3b5efbb187edacc2270d9935b0cdfb11ff2f9d74fb173632e08e9cd056b"
 }

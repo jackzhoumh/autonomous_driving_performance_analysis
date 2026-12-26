@@ -1,11 +1,11 @@
-# optionator 0.8.3
+# optionator 0.9.4
 
 | Item | Recorded value |
 | --- | --- |
 | Name | optionator |
-| Version | 0.8.3 |
-| URL | git://github.com/gkz/optionator.git |
-| Revision | 80318611b86ad28a38671f811d6c80bf564cdbda |
+| Version | 0.9.4 |
+| URL | https://github.com/gkz/optionator |
+| Revision | 4babe25432de186943d78f8f69875d1255802f72 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/optionator@0.8.3
-npm run review -- --target vendor/optionator@0.8.3
+npm run build:target -- vendor/optionator@0.9.4
+npm run review -- --target vendor/optionator@0.9.4
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

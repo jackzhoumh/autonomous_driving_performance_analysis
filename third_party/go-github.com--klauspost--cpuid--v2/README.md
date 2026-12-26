@@ -1,11 +1,11 @@
-# github.com/klauspost/cpuid/v2 v2.2.10
+# github.com/klauspost/cpuid/v2 v2.4.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | github.com/klauspost/cpuid/v2 |
-| Version | v2.2.10 |
-| URL | https://pkg.go.dev/github.com/klauspost/cpuid/v2@v2.2.10 |
-| Revision | v2.2.10 |
+| Version | v2.4.2 |
+| URL | https://pkg.go.dev/github.com/klauspost/cpuid/v2@v2.4.2 |
+| Revision | v2.4.2 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/go-github.com--klauspost--cpuid--v2@v2.2.10
-npm run review -- --target vendor/go-github.com--klauspost--cpuid--v2@v2.2.10
+npm run build:target -- vendor/go-github.com--klauspost--cpuid--v2@v2.4.2
+npm run review -- --target vendor/go-github.com--klauspost--cpuid--v2@v2.4.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

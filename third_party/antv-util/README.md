@@ -1,11 +1,11 @@
-# @antv/util 3.3.11
+# @antv/util 3.3.12
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @antv/util |
-| Version | 3.3.11 |
+| Version | 3.3.12 |
 | URL | https://github.com/antvis/util |
-| Revision | 426c79b89406cb6597575829f26fa93024e96fcc |
+| Revision | 2697972caaa0b896878b1a61876da0e5aea889a9 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/antv-util@3.3.11
-npm run review -- --target vendor/antv-util@3.3.11
+npm run build:target -- vendor/antv-util@3.3.12
+npm run review -- --target vendor/antv-util@3.3.12
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

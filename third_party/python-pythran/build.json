@@ -1,6 +1,6 @@
 {
   "builder": "python-wheel",
-  "id": "vendor/python-pythran@0.18.1",
+  "id": "vendor/python-pythran@0.19.0",
   "sourceDirectory": "python-pythran/src",
-  "treeSha256": "b98614d4dcdab47c93feca396f4ec8054eb325cd4b3ce5a72519dad4f832e16a"
+  "treeSha256": "5c5a9bbb766e856b73031eac1f1c2da78d5d6df1a5a82d554556284e65716d75"
 }

@@ -1,13 +1,14 @@
 {
   "name": "golang.org/x/sync",
-  "version": "v0.21.0",
+  "version": "v0.25.0",
   "kind": "upstream",
-  "origin": "https://pkg.go.dev/golang.org/x/sync@v0.21.0",
-  "revision": "v0.21.0",
+  "origin": "https://pkg.go.dev/golang.org/x/sync@v0.25.0",
+  "revision": "v0.25.0",
   "goModule": "golang.org/x/sync",
-  "goSum": "h1:HLII4xRRTtCRkxYp4HNFF0Js/Og6q2i++KXbg0gHCwM=",
-  "goModSum": "h1:9xrNwdLfx4jkKbNva9FpL6vEN7evnE43NNNJQ2LF3+0=",
-  "archiveSha256": "ee65459023de7f24836f6e2123144b5329bd0a4d05a87c3c448509378e2e6be7",
+  "goSum": "h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=",
+  "goModSum": "h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=",
+  "archiveSha256": "c27da17d7e217dec0c2f8c715e5ce2b92815fa76fc08da13c41a73dd6a67dfe0",
   "distributions": [],
-  "localArchive": "go-golang.org--x--sync/v0.21.0.zip"
+  "localArchive": "go-golang.org--x--sync/v0.25.0.zip",
+  "archiveUrl": "https://proxy.golang.org/golang.org/x/sync/@v/v0.25.0.zip"
 }

@@ -1,3 +1,4 @@
+import {normalizeWorkbench,type WorkbenchLayout} from '../common/workbench';
 import { setLanguage, t, translate, type Language, type UiMessage } from '../../base/i18n/i18n';
 import product from '../../base/i18n/product.json';
 import type { AnalysisTab } from '../../components/contracts/types';
@@ -8,7 +9,7 @@ import {accessOperation} from '../../components/security/access';
 import {trackButtonWork} from './logging/button-timing';
 
 type Theme = 'light' | 'dark';
-interface AppearancePreferences { locale: Language; theme: Theme; tabLayout: TabLayout; startupDiagnostics?: boolean; }
+interface AppearancePreferences { workbench: WorkbenchLayout; locale: Language; theme: Theme; tabLayout: TabLayout; startupDiagnostics?: boolean; }
 export const analysisTabs = new Map([...$('tabs').querySelectorAll<HTMLButtonElement>('[data-tab]')].map(button => {
   const id = button.dataset.tab as AnalysisTab;
   return [id, {label: button.textContent!, page: $(id + 'Page')}] as const;
@@ -20,6 +21,7 @@ const preferences = loadPreferences();
 function loadPreferences(): AppearancePreferences {
   const saved = settingsCache.read('appearance');
   return {
+    workbench:normalizeWorkbench(saved?.workbench),
     locale: saved?.locale === 'en' ? 'en' : 'zh-CN',
     theme: saved?.theme === 'dark' ? 'dark' : 'light',
     tabLayout: normalizeTabLayout(saved, defaultTabOrder),
@@ -30,6 +32,12 @@ function loadPreferences(): AppearancePreferences {
 function savePreferences(before: object, after: object) {
   void trackButtonWork(settingsCache.save([{group: 'appearance', before, after}], accessOperation('page')))
       .catch(reason => { if (reason?.name !== 'AbortError') throw reason; });
+}
+
+export function saveWorkbench(layout:WorkbenchLayout) {
+  const before = preferences.workbench;
+  preferences.workbench = layout;
+  savePreferences({workbench:before}, {workbench:layout});
 }
 
 export function analysisTabLayout(): TabLayout { return preferences.tabLayout; }

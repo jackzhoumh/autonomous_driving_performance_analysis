@@ -67,9 +67,18 @@ export async function checkWorkbenchLayout(page, {width, height, locale, shots})
   const more = settings.getByRole('button', {name:/More|更多/});
   if (phone) {
     await more.press('ArrowDown');
-    await page.getByRole('menu').waitFor();
+    const menu = page.getByRole('menu');
+    await menu.waitFor();
+    // Wait for keyboard autofocus. Escape dismisses the focused item's hint first.
+    await menu.locator('[role="menuitem"]:focus').waitFor();
+    const hint = page.getByRole('tooltip');
+    await hint.waitFor();
     await page.keyboard.press('Escape');
-    await page.getByRole('menu').waitFor({state:'hidden'});
+    await hint.waitFor({state:'hidden'});
+    assert(await menu.isVisible());
+    await page.keyboard.press('Escape');
+    await menu.waitFor({state:'hidden'});
+    assert(await more.evaluate(button => button === document.activeElement));
     assert(await page.locator('#settingsDialog').isVisible());
     await more.tap();
     await page.getByRole('menuitem', {name:locale === 'en' ? /licen/i : /许可/}).tap();

@@ -1,9 +1,15 @@
+import {closeHintPanel} from './curve-source';
 import {Button, Dropdown, Tabs} from 'antd';
 import {useLayoutEffect, useRef, useState, type KeyboardEvent} from 'react';
 import {flushSync} from 'react-dom';
 import {createRoot} from 'react-dom/client';
 import {t} from '../base/i18n/i18n';
 import {AntProvider} from './ant-provider';
+
+const glyphs:Record<string,string> = {
+  trajectory:'⌖', localizationPose:'⊕', trajectorySequence:'XY', heading:'θ', speed:'v',
+  controlErrors:'Δ', faults:'!', obstacles:'▱', statistics:'Σ', runtimeState:'⇄', timing:'◷', cilqrCost:'Ci', solver:'M',
+};
 
 interface WorkbenchTab<K extends string> {
   key: K;
@@ -45,6 +51,7 @@ export function createWorkbenchTabs<K extends string>(
         tabs.forEach((tab, index) => {
           const {key, label, panel} = items[index]!;
           tab.dataset.guideChapter = key;
+          if (scope==='analysis') tab.dataset.icon = glyphs[key] ?? '';
           if (document.getElementById(tabId(key)) !== tab) tab.setAttribute('id', tabId(key));
           if (tab.getAttribute('aria-controls') !== panel.id) tab.setAttribute('aria-controls', panel.id);
           if (tab.getAttribute('aria-label') !== label) tab.setAttribute('aria-label', label);
@@ -95,6 +102,10 @@ export function createWorkbenchTabs<K extends string>(
       };
     }, [items, active, vertical]);
 
+    function openMore(open:boolean) {
+      if (open && moreButton.current) closeHintPanel(moreButton.current);
+      setMenuOpen(open);
+    }
     function navigate(key: K) {
       setMenuOpen(false);
       choose(key);
@@ -142,14 +153,14 @@ export function createWorkbenchTabs<K extends string>(
                     className={active === key ? 'active' : undefined}>{label}</span>}))}/>
         </div>
       </div>
-      {more && <Dropdown trigger={['click']} open={menuOpen} onOpenChange={setMenuOpen}
+      {more && <Dropdown trigger={['click']} open={menuOpen} onOpenChange={openMore}
           autoFocus destroyOnHidden placement="bottomRight"
           getPopupContainer={trigger => trigger.closest<HTMLElement>('dialog[open]') ?? host}
           menu={{items: items.filter(item => clipped.includes(item.key)).map(({key, label}) => ({key, label})),
             onClick: ({key}) => navigate(key as K)}}>
         <Button data-help="more-tabs" ref={moreButton} type="text" aria-haspopup="menu" aria-expanded={menuOpen}
             onKeyDown={event => {
-              if (event.key === 'ArrowDown') { event.preventDefault(); setMenuOpen(true); }
+              if (event.key === 'ArrowDown') { event.preventDefault(); openMore(true); }
             }}>{t('更多')} ▾</Button>
       </Dropdown>}
     </div>;

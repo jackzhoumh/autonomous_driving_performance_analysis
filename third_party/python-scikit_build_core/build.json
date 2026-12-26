@@ -1,6 +1,6 @@
 {
   "builder": "python-wheel",
-  "id": "vendor/python-scikit_build_core@1.1.2",
+  "id": "vendor/python-scikit_build_core@1.2.1",
   "sourceDirectory": "python-scikit_build_core/src",
-  "treeSha256": "e6efd2242d9cc9c4379ccf8c28b1b276db4d92bec5826024417d16b49acbe4a8"
+  "treeSha256": "1eddc16eda2057dec2bbc052f3c12e7c75e5ac7f70bfbe540f33a17e1f524f5f"
 }

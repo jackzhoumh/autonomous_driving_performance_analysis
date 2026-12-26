@@ -284,7 +284,17 @@ export async function checkRuntimeLogs(browser, url, { language, width, file }) 
     await page.getByRole('button', {name:language === 'en' ? 'Add files (multiple selection)' : '添加文件（可多选）', exact:true}).click();
     await (await choosing).setFiles(sample);
     await page.locator('#cycleLoadStatus[data-state="ready"]').waitFor({ timeout: 120000 });
-    await page.waitForFunction(() => document.querySelector('#logRows').innerText.match(/控制周期加载完成|Control cycle loaded/));
+    await page.waitForFunction(() => document.querySelector('#logRows').innerText.match(/控制周期加载完成|Control cycle loaded/)).catch(async error=>{
+      const detail=await page.evaluate(()=>{
+        const viewport=document.querySelector('#logScroll');
+        return {rows:document.querySelectorAll('#logRows tr[data-level]').length, top:viewport.scrollTop,
+          height:viewport.clientHeight,content:viewport.scrollHeight,scope:document.querySelector('#logScope').selectedIndex,
+          floating:!document.querySelector('#logFloat').hidden,
+          levels:[...document.querySelectorAll('#logDisplayLevels input:checked')].map(e=>e.value)};
+      });
+      console.error('Visible log state',detail);
+      throw error;
+    });
     if (width > 400 && file) {
       const before = await readLogs(page);
       const range = await page.locator('#timeline').boundingBox();

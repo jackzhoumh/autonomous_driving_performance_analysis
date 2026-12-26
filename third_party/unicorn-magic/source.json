@@ -1,0 +1,14 @@
+{
+  "name": "unicorn-magic",
+  "version": "0.4.1",
+  "kind": "upstream",
+  "origin": "https://github.com/sindresorhus/unicorn-magic",
+  "revision": "c81748a4cd8d8805786b99eefc10aec29759cefa",
+  "distributions": [
+    "unicorn-magic/distfiles/unicorn-magic-0.4.1.tgz"
+  ],
+  "archiveSha256": "4b0625a4a6093b9c7dab9870a765297d79eafefd7481c951a671286dbbbfc120",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/unicorn-magic/tar.gz/c81748a4cd8d8805786b99eefc10aec29759cefa",
+  "localArchive": "unicorn-magic/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

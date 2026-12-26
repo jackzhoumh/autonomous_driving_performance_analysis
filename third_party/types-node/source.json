@@ -1,16 +1,15 @@
 {
   "name": "@types/node",
-  "version": "26.6.6",
+  "version": "26.6.12",
   "kind": "upstream",
   "origin": "https://github.com/DefinitelyTyped/DefinitelyTyped",
-  "revision": "abfd87afc9bfead6b07c24babc07d31aa39655ee",
+  "revision": "a690570ae7a9786bed6cab227f50fecb0122f7d0",
   "distributions": [
-    "types-node/distfiles/node-26.6.6.tgz"
+    "types-node/distfiles/node-26.6.12.tgz"
   ],
-  "archiveSha256": "e84b588e2ca88c1c6990193dfbfcf6661da3f6ad9054bb4c452c4734b7f3ea6d",
-  "archiveUrl": "https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/abfd87afc9bfead6b07c24babc07d31aa39655ee",
-  "archiveSubdirectory": "types/node",
-  "subdirectory": "",
-  "versionEvidence": "Records the exact upstream revision or verifies every shipped declaration/source file against this revision.",
-  "localArchive": "types-node/source.tar.gz"
+  "archiveSha256": "7e9baae1b334569fcc6b8079c94a9133dcd05864437925a205ef256a7355517a",
+  "archiveUrl": "https://codeload.github.com/DefinitelyTyped/DefinitelyTyped/tar.gz/a690570ae7a9786bed6cab227f50fecb0122f7d0",
+  "localArchive": "types-node/source.tar.gz",
+  "revisionEvidence": "DefinitelyTyped source tree checked against the shipped declaration files.",
+  "archiveSubdirectory": "types/node"
 }

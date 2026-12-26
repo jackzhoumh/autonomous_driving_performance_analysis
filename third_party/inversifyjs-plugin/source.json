@@ -1,14 +1,15 @@
 {
   "name": "@inversifyjs/plugin",
-  "version": "0.2.0",
+  "version": "0.3.3",
   "kind": "upstream",
   "origin": "https://github.com/inversify/monorepo",
-  "revision": "55f8b6d9dc130741c866656be20a4b90671ac66a",
+  "revision": "436a555c57e75202572b617ea4e5dc39b489812b",
   "distributions": [
-    "inversifyjs-plugin/distfiles/plugin-0.2.0.tgz"
+    "inversifyjs-plugin/distfiles/plugin-0.3.3.tgz"
   ],
-  "archiveSha256": "79582346ce3ab68accc58e15f54a77422862edb6f2cacd4a3fd60c9693ef1ca0",
-  "subdirectory": "packages/container/libraries/plugin",
-  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/55f8b6d9dc130741c866656be20a4b90671ac66a",
-  "localArchive": "inversifyjs-plugin/source.tar.gz"
+  "archiveSha256": "ba7fb2e0ecda88a3447e5ec036fcc84b74291190d57bae2de44e87ebf7c8f063",
+  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/436a555c57e75202572b617ea4e5dc39b489812b",
+  "localArchive": "inversifyjs-plugin/source.tar.gz",
+  "revisionEvidence": "upstream @inversifyjs/plugin@0.3.3",
+  "subdirectory": "packages/container/libraries/plugin"
 }

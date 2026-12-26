@@ -1,3 +1,4 @@
+import {ChartComparison} from '../../../../ui/chart-comparison';
 import {Button, Checkbox, InputNumber, Select} from 'antd';
 import {createRoot} from 'react-dom/client';
 import {t, errorNotice, translate} from '../../../../base/i18n/i18n';
@@ -52,6 +53,9 @@ export class ControlErrorsPanel {
   private status = '';
   private endAction?: ReturnType<ButtonTiming['hold']>;
   private drawn = false;
+  private compare?: ChartComparison;
+  private touched=false;
+  private expand?:HTMLButtonElement;
   constructor(private readonly state: PageState, private readonly current: () => CycleMeta | undefined,
       private readonly query: (q: Query) => Promise<ControlErrorResult>, private readonly cancel: () => void,
       private readonly load: (state: LoadState) => void) {
@@ -60,6 +64,8 @@ export class ControlErrorsPanel {
   }
   setDataset(value?: DatasetInfo) {
     this.invalidate();
+    this.compare?.stop();
+    this.touched=false;
     this.dataset = value;
     this.file = undefined;
     this.loadedWindow = undefined; this.result = undefined; this.groups = []; this.sources.clear();
@@ -88,11 +94,49 @@ export class ControlErrorsPanel {
       host.dataset.errorMetric = m.key;
       const grid = text('div','','error-pair'), timeHost = text('div','','error-time');
       const densityHost = text('div',''), cumulativeHost = text('div','');
-      grid.append(timeHost, densityHost, cumulativeHost); host.append(heading, notice, grid);
+      grid.append(timeHost, densityHost, cumulativeHost);
+      const toggle=document.createElement('button');
+      toggle.type='button'; toggle.dataset.metricExpand='';toggle.dataset.help='metric-detail';
+      grid.hidden=true;
+      toggle.onclick=()=>{
+        this.touched=true;
+        grid.hidden=!grid.hidden;
+        toggle.setAttribute('aria-expanded',String(!grid.hidden));
+        this.expandLabel();
+      };
+      host.append(heading,toggle,notice,grid);
       $('controlErrorsDetails').append(host);
       this.details.set(m.key, {host,heading,notice,time:figure(timeHost, 'errorsTime' + m.key, 425),
         density:figure(densityHost, 'errorsDensity' + m.key, 260), cumulative:figure(cumulativeHost, 'errorsCdf' + m.key, 260)});
     }
+    this.compare=new ChartComparison($('controlErrorsTable'),[
+      ...(['time','density','cumulative'] as const).flatMap(kind=>controlMetrics.map(m=>{
+        const f=this.details.get(m.key)![kind];
+        return {chart:f.chart,legend:f.legend,enabled:()=>this.selected.has(m.key),
+          label:()=>kind==='time' ? this.label(m) : this.label(m)+' · '+f.heading.textContent};
+      })),
+      ...[...this.trends.values()].map(f=>({chart:f.chart,legend:f.legend,label:()=>f.heading.textContent!})),
+    ]);
+    const expand=document.createElement('button');
+    this.expand=expand;
+    expand.dataset.help='metric-detail';expand.type='button';
+    expand.onclick=()=>{
+      this.touched=true;
+      const open=Array.from(this.details.values()).some(d=>!d.host.hidden && d.host.querySelector('.error-pair')?.hasAttribute('hidden'));
+      for(const d of this.details.values()) {
+        d.host.querySelector<HTMLElement>('.error-pair')!.hidden=!open;
+        d.host.querySelector('button')!.setAttribute('aria-expanded',String(open));
+      }
+      expand.textContent=t(open?'全部收起':'全部展开');
+    };
+    $('controlErrorsDetails').before(expand);
+  }
+  private expandLabel() {
+    if (!this.expand) return;
+    const shown=[...this.details.values()].filter(d=>!d.host.hidden);
+    this.expand.disabled=!shown.length;
+    this.expand.textContent=t(shown.length && shown.every(d=>!d.host.querySelector<HTMLElement>('.error-pair')!.hidden)
+      ? '全部收起' : '全部展开');
   }
   private window(): Query | undefined {
     const cycles = this.dataset?.cycles, center = this.current();
@@ -209,7 +253,13 @@ export class ControlErrorsPanel {
         <Checkbox checked={this.selected.has(metric.key)} onChange={e=>{
           if (e.target.checked) this.selected.add(metric.key); else this.selected.delete(metric.key);
           this.draw(false,metric);
-        }}>{cells[0]}</Checkbox></span>,...cells.slice(1).map((value,i)=><>
+        }}>{cells[0]}</Checkbox>
+        <Button size="small" type="link" data-help="metric-detail" disabled={!this.selected.has(metric.key)}
+          onClick={()=>{
+            const host=this.details.get(metric.key)!.host, button=host.querySelector('button')!;
+            if(button.getAttribute('aria-expanded')!=='true')button.click();
+            button.scrollIntoView({block:'start'});button.focus({preventScroll:true});
+          }}>{t('详情')}</Button></span>,...cells.slice(1).map((value,i)=><>
           <span className="error-stat-label" aria-hidden="true">{titles[i+1]}</span>
           <span title={finite(stats[i-3]) ? String(stats[i-3]) : undefined}>{value}</span></>)]
     })));
@@ -255,6 +305,7 @@ export class ControlErrorsPanel {
     if (!this.details.size) return;
     const grouped = new Map<string,Curve[]>(), candidates = new Map<string,Curve[]>();
     const q = this.loadedWindow, range: [number,number] | undefined = q && q.end > q.start ? [q.start,q.end] : undefined;
+    let opened=false;
     for (const [i, metric] of controlMetrics.entries()) {
       if (changed && metric.unit!==changed.unit) continue;
       const key = commandKey(metric.key, this.mpc), detail = this.details.get(metric.key)!;
@@ -267,6 +318,14 @@ export class ControlErrorsPanel {
       detail.host.hidden = !this.selected.has(metric.key);
       if (detail.host.hidden) continue;
       const d = this.result?.distributions[key];
+      const grid=detail.host.querySelector<HTMLElement>('.error-pair')!;
+      if (!this.touched && !changed) {
+        grid.hidden=opened || !d?.count;
+        if (!grid.hidden) opened=true;
+      }
+      const toggle=detail.host.querySelector('button')!;
+      toggle.setAttribute('aria-expanded',String(!grid.hidden));
+      toggle.setAttribute('aria-label',t('展开或收起 {0}',label));
       detail.notice.textContent = d?.count ? t('有效样本 {0} / {1}',d.count,this.result!.samples.length) :
         !this.result ? t('打开数据包后，选择控制周期查看。') : !this.result.samples.length ? t('所选来源在该时窗内没有控制周期') :
         t('没有有效样本') + ' · ' + emptyReason(key,this.result.samples);
@@ -286,6 +345,8 @@ export class ControlErrorsPanel {
       this.trends.get(unit)!.chart.reading={context:this.result,clock:'record',unit,all:candidates.get(unit)};
       drawFigure(this.trends.get(unit)!,t('误差总览（{0}）',displayUnit(unit)),grouped.get(unit) ?? [],[t(timeAxis),displayUnit(unit)],reset,range);
     }
+    this.compare?.refresh();
+    this.expandLabel();
     this.drawTable(); if (!changed) this.updateCursor(); this.showStatus(); this.drawn = true;
     buttonById('controlErrorsCsv').disabled = !!this.status || !this.result?.samples.length;
     buttonById('controlErrorsSvg').disabled = !!this.status || !this.result?.samples.length || !this.selected.size;

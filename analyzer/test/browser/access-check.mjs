@@ -15,6 +15,7 @@ import { decode91 } from '../../../components/security/release-payload.ts';
 import { expand } from '../../../components/security/xz.ts';
 import { compressSections, protectBusiness } from '../../../build/protect-build.mjs';
 import { MAX_AGE, decryptPayload, matchesCredential, passwordMaterial, unwrapContentKey } from '../../../components/security/format.ts';
+import {DEFAULT_PROFILE} from '../../common/profile.ts';
 import { upgradeFixture } from '../../../testing/fixtures/upgrade-fixture.ts';
 import { testPassword, unlock } from './login.mjs';
 import {settingsRecord, waitForSettingsRecord} from './settings-record.mjs';
@@ -341,7 +342,13 @@ try {
   await wrong(passwords.page);
   await unlock(page, 'settings', passwords.settings);
   assert.equal(await page.locator('#bindingKey').inputValue(), 'planningDiagonal');
-  await page.locator('#settings-tab-profile').click(); await page.locator('#profileName').fill('expiry draft');
+  await page.locator('#settings-tab-profile').click();
+  // Renames no longer prepare a worker. Use a real analysis change for the expiry boundary.
+  const proposal=structuredClone(DEFAULT_PROFILE);
+  proposal.name='expiry draft';
+  proposal.defaults.cacheMiB+=1;
+  await page.locator('#profileFile').setInputFiles({name:'pending.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(proposal))});
+  await page.waitForFunction(()=>document.querySelector('#profileName').value==='expiry draft');
   await page.locator('#settings-tab-sources').click();
   await page.locator('#settingsLeaveDialog[open]').waitFor();
   await advance(start + MAX_AGE - 1);

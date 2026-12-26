@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/undici-types@8.9.0",
+  "id": "vendor/undici-types@8.14.1",
   "sourceDirectory": "undici-types/src",
-  "treeSha256": "1e712b7ad7e60f437d77d252497c83af4684651b0b1ccac3752b06d325dc4a51"
+  "treeSha256": "cc13ca775eed479ef3013f22ddeeb1e1d09a648139ea4711c38302b628c47999"
 }

@@ -13,8 +13,9 @@ import {settingsRecord} from './settings-record.mjs';
 import {headingMcap} from '../../../testing/fixtures/travel-fixture.ts';
 
 const outputs = path.join(projectDir, 'output/playwright');
-const rootUrl = pathToFileURL(path.join(projectDir, releaseFilename)).href;
-const distUrl = pathToFileURL(path.join(projectDir, 'dist', releaseFilename)).href;
+const testUrl = process.env.SETTINGS_CACHE_HTML && pathToFileURL(path.resolve(process.env.SETTINGS_CACHE_HTML)).href;
+const rootUrl = testUrl || pathToFileURL(path.join(projectDir, releaseFilename)).href;
+const distUrl = testUrl || pathToFileURL(path.join(projectDir, 'dist', releaseFilename)).href;
 const problems = [];
 
 async function openPage(context, url) {
@@ -167,9 +168,13 @@ async function lifecycle(browser, tier) {
     if (tier === 'indexedDB') {
       assert.equal((await settingsRecord(page, 'profile')).defaults.tooltipDelaySec, 0);
       const mascot = await settingsRecord(page, 'mascot');
-      assert.equal(mascot.width, 312);
-      assert.equal(mascot.enabled, false);
-      assert.equal(mascot.offsetX, 0);
+      if (await page.locator('#settings-tab-mascot').count()) {
+        assert.equal(mascot.width, 312);
+        assert.equal(mascot.enabled, false);
+        assert.equal(mascot.offsetX, 0);
+      } else {
+        assert.equal(mascot, undefined, 'Public builds must ignore legacy mascot preferences');
+      }
     }
     await page.locator('#profileName').fill('discard me');
     await page.keyboard.press('Escape');

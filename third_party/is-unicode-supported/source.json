@@ -1,0 +1,14 @@
+{
+  "name": "is-unicode-supported",
+  "version": "2.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/sindresorhus/is-unicode-supported",
+  "revision": "e0373335038856c63034c8eef6ac43ee3827a601",
+  "distributions": [
+    "is-unicode-supported/distfiles/is-unicode-supported-2.1.0.tgz"
+  ],
+  "archiveSha256": "76e7e708962acf8ddd3b1faa674c56eb97c1eedfb635869fc612b436086c582a",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/is-unicode-supported/tar.gz/e0373335038856c63034c8eef6ac43ee3827a601",
+  "localArchive": "is-unicode-supported/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

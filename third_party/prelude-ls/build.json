@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/prelude-ls@1.1.2",
+  "id": "vendor/prelude-ls@1.2.1",
   "sourceDirectory": "prelude-ls/src",
-  "treeSha256": "fd99be613f3074d768a0559a0c69f7a7c831d3b8a630159139010f4dbf5e8e89"
+  "treeSha256": "68ad5a607747aba384f08456a233f486fd2440b7c391643d44c66c03ec9b313e"
 }

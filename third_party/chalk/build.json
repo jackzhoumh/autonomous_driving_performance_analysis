@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/chalk@4.1.2",
+  "id": "vendor/chalk@6.0.1",
   "sourceDirectory": "chalk/src",
-  "treeSha256": "86ec02ed9d649d40542c84aadd7bd596b17d08a1aef4afc0be297fc79c5ffe20"
+  "treeSha256": "975116c7c8968dea60d7200137881b7451ca3ec7151285301299c54119181179"
 }

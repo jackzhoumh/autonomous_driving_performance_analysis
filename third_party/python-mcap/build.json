@@ -1,6 +1,6 @@
 {
   "builder": "python-wheel",
-  "id": "vendor/python-mcap@1.4.0",
+  "id": "vendor/python-mcap@1.7.0",
   "sourceDirectory": "python-mcap/src",
-  "treeSha256": "067d92ed65fdce301ac9068deb2add6e51c96003e7e0ffe364c6cd1e7eabbc6e"
+  "treeSha256": "fc2e90a8418cdd9bc3d31996a73f13195b534e3400763fa4adba59f83a44b7b2"
 }

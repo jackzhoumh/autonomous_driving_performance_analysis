@@ -1,11 +1,11 @@
-# @emotion/hash 0.8.0
+# @emotion/hash 0.9.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @emotion/hash |
-| Version | 0.8.0 |
+| Version | 0.9.2 |
 | URL | https://github.com/emotion-js/emotion |
-| Revision | 870211a6ad23278586b9e4616b158a3ebccf02c7 |
+| Revision | d57cfcb6daf48fc5458f91b4db2e072fbc2863e4 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/emotion-hash@0.8.0
-npm run review -- --target vendor/emotion-hash@0.8.0
+npm run build:target -- vendor/emotion-hash@0.9.2
+npm run review -- --target vendor/emotion-hash@0.9.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

@@ -10,7 +10,7 @@ const coreFile = path.resolve(process.env.LIVE2D_CORE_DIR ||
   path.join(here, 'third_party/live2d-cubism-core/src'), 'live2dcubismcore.min.js');
 
 /**
- * Esbuild plugin exposing the official Live2D Cubism Web Framework (5-r.5) and
+ * Esbuild plugin exposing the official Live2D Cubism Web Framework (5-r.6) and
  * Live2D Cubism Core (06.00.0001) as 'live2d-cubism-runtime', with all official WebGL
  * GLSL shaders inlined so zero runtime network requests occur.
  */
@@ -80,6 +80,7 @@ export { CubismFramework } from ${fw('live2dcubismframework.ts')};
 export { CubismModelSettingJson } from ${fw('cubismmodelsettingjson.ts')};
 export { CubismUserModel } from ${fw('model/cubismusermodel.ts')};
 export { CubismModel } from ${fw('model/cubismmodel.ts')};
+export { CubismMoc } from ${fw('model/cubismmoc.ts')};
 export { CubismMatrix44 } from ${fw('math/cubismmatrix44.ts')};
 export { CubismModelMatrix } from ${fw('math/cubismmodelmatrix.ts')};
 export { CubismTargetPoint } from ${fw('math/cubismtargetpoint.ts')};

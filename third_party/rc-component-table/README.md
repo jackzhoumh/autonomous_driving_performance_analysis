@@ -1,11 +1,11 @@
-# @rc-component/table 1.12.0
+# @rc-component/table 1.13.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @rc-component/table |
-| Version | 1.12.0 |
+| Version | 1.13.0 |
 | URL | https://github.com/react-component/table |
-| Revision | 7977f2b45a501728dddf0853466c1a013a7190dc |
+| Revision | 71136b0024ff0020f36fd77cebc82dbd3fa7e367 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/rc-component-table@1.12.0
-npm run review -- --target vendor/rc-component-table@1.12.0
+npm run build:target -- vendor/rc-component-table@1.13.0
+npm run review -- --target vendor/rc-component-table@1.13.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

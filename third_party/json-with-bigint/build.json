@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/json-with-bigint@3.5.14",
+  "sourceDirectory": "json-with-bigint/src",
+  "treeSha256": "6be195c2a9fcc9a8bde701598ad4b629696bd96fdcaf1f2b22420281bae1ea55"
+}

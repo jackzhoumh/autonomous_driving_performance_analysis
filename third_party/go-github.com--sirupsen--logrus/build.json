@@ -1,6 +1,6 @@
 {
   "builder": "go-module",
-  "id": "vendor/go-github.com--sirupsen--logrus@v1.9.3",
+  "id": "vendor/go-github.com--sirupsen--logrus@v1.10.2",
   "sourceDirectory": "go-github.com--sirupsen--logrus/src",
-  "treeSha256": "f49c6a29ef82963818ec17a2c00783ffc41b574c1258822912b4632bb55c54af"
+  "treeSha256": "c01e4e954d7488d8297f8a97f0c792e9fcb511100b57a4cdd4f80c76998256da"
 }

@@ -1,0 +1,14 @@
+{
+  "name": "@sindresorhus/merge-streams",
+  "version": "4.0.0",
+  "kind": "upstream",
+  "origin": "https://github.com/sindresorhus/merge-streams",
+  "revision": "2d317a4303c6188ada0dcb9edb737e01bf576c28",
+  "distributions": [
+    "sindresorhus-merge-streams/distfiles/merge-streams-4.0.0.tgz"
+  ],
+  "archiveSha256": "f472e68f26645febf7310ae4f8cea0f32d54bd1929753d337c896ee64b0e94a5",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/merge-streams/tar.gz/2d317a4303c6188ada0dcb9edb737e01bf576c28",
+  "localArchive": "sindresorhus-merge-streams/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

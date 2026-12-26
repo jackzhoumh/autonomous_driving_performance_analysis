@@ -1,11 +1,11 @@
-# nanoid 3.3.20
+# nanoid 6.0.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | nanoid |
-| Version | 3.3.20 |
-| URL | git+https://github.com/ai/nanoid.git |
-| Revision | d76f633e0201c1299d735a6544c4c4a05c882f0b |
+| Version | 6.0.2 |
+| URL | https://github.com/ai/nanoid |
+| Revision | 3167e108865702c0539d8e552365ed840ac9d8d9 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/nanoid@3.3.20
-npm run review -- --target vendor/nanoid@3.3.20
+npm run build:target -- vendor/nanoid@6.0.2
+npm run review -- --target vendor/nanoid@6.0.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

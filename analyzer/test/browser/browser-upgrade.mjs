@@ -44,7 +44,16 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, offline: true });
   const page = await context.newPage();
   const errors = [], network = [];
-  page.on('pageerror', err => errors.push(err.message));
+  page.on('pageerror', err => {
+    errors.push(err.message);
+    console.error(err.stack);
+    void page.evaluate(()=>({
+      page:document.querySelector('[role="tab"][aria-selected=true]')?.getAttribute('aria-label'),
+      sequence:document.querySelector('#seqInput')?.value,
+      focus:document.activeElement?.getAttribute('aria-label'),
+      dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),
+    })).then(info=>console.error('Page state',info),()=>{});
+  });
   page.on('request', request => { if (/^https?:/.test(request.url())) network.push(request.url()); });
   // Exercise the portable download route without a native file picker in headless mode.
   await page.addInitScript(() => Object.defineProperty(window, 'showSaveFilePicker', { configurable: true, value: undefined }));

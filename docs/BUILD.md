@@ -4,28 +4,38 @@
 
 ## 构建环境与离线依赖
 
-在项目根目录使用 Node.js 22.15 或更高的 22.x、npm 和 CPython 3.12（含 venv）。`npm run build` 首次运行时按锁定摘要准备所需依赖，并展开目标需要的源码包。完整浏览器验收使用 Playwright 和主机上的 Microsoft Edge。附件预览回放也支持通过 `--executable` 指定本机的 Playwright WebKit。[依赖清单](../package.json) · [锁定版本](../package-lock.json)
+在项目根目录使用 Node.js 26.15.1 和带 venv 的 CPython 3.15.3。可用 Node 自带的 npm 启动脚本，项目安装依赖时使用独立校验的 npm 12.2.3 和 pip 26.3.1。`npm run build` 首次运行时按锁定摘要准备所需依赖，并展开目标需要的源码包。完整浏览器验收使用 Playwright 和主机上的 Microsoft Edge。附件预览回放也支持通过 `--executable` 指定本机的 Playwright WebKit。[依赖清单](../package.json) · [锁定版本](../package-lock.json) · [版本变更及兼容性例外](dependency-versions.tsv)
+
+Linux 宿主只有系统 Python 3.12 时，可按 GitLab 流程安装开发头文件，执行 `python3 -B buildtools/prepare-cpython.py` 从本地归档编译 CPython 3.15.3。构建脚本优先使用显式的 `ANALYSIS_BOOTSTRAP_PYTHON`，然后查找 `out/cpython/bin/python3`。Windows 和 macOS 使用对应架构的标准 CPython 3.15。切换 Python 小版本后需使用新的虚拟环境。旧版离线包与新锁文件不匹配时，请从已备齐依赖的环境重新执行 `npm run vendor:bundle`。
+
+Linux 实测使用 GCC 16.2.0、GNU Make 4.4.1、Go 1.27.5、CMake 4.5.2、Ninja 1.13.2 和 Emscripten 7.0.5。LLVM 和 Binaryen 的修订必须与 [Emscripten SDK](../buildtools/wasm-tools.json) 配套。Protobuf C++ 7.37.1 通过 CMake 链接本地 Abseil 20260817.0 和 utf8_range。构建 ACADO 时只在工作副本上应用兼容 CMake 4 的补丁。acados 0.6.2 使用 t_renderer 0.3.0。在生成单阶段求解器的临时目录中，构建程序补上 Tera 2 的命名参数和路径转义，移出使用旧版 `concat` 的多阶段及 MATLAB 模板。显式提供 `--renderer` 或 `TERA_PATH` 时由调用方配套模板。上游 0.3.0 标签的 Cargo 文件仍写着 0.2.1，以[各平台发行件摘要](../third_party/tera-renderer/source.json)为准。
 
 本机和构建服务器共用一个锁文件，npm 归档路径均从工程根目录解析，使用 `file:third_party/…`。在新检出目录只需安装 npm 依赖时，按以下顺序核对锁文件、准备归档和安装。
 
 ```sh
 node tools/vendor/offline-deps.mjs --verify-npm-lock
 python3 -B tools/vendor/build-inputs.py npm
-npm ci --offline --include=dev --include=optional
+python3 -B buildtools/package_managers.py npm node ci --offline --include=dev --include=optional
 ```
+
+`npm run vendor:outdated` 联网只读核对锁定版本。使用 `npm run --silent vendor:outdated -- --json` 输出机器可读记录。命令需要已安装的项目依赖、Python 和 Git。npm 排除预发布和弃用版本，分别报告最新正式版、所有父包同时允许的最高正式版及超出范围的父包。无交集时 `compatible` 为 `null`。工具会单列随 SDK 固定的修订、授权组件、定制源码和发行轮的来源记录。查询失败会返回非零状态，离线安装和构建不会触发该检查。
+
+离线安装使用已校验的 esbuild 和 lzma-native 预编译件，禁用两者的安装脚本。需要重建 Node 兼容包时，从相应 `source.json` 中的 `projectBuild.upstreamDistribution` 取得原包，用 `python3 tools/vendor/repack-compat.py <库目录名> <原包> <输出包>` 重打包。工具核对上游摘要和调用次数。将产物与 [npm 清单](../third_party/manifest.json) 中的 SHA-512 对比，再运行 `node --import tsx --test tools/vendor/compatibility.test.ts`。
+
+Python lz4 4.4.5 缺少 CPython 3.15 的三平台发行轮。优先使用离线包内的项目轮。缺失时，联网准备验收环境会尝试使用锁定的 Zig 和宿主 Python 开发头文件编译，再按清单验收摘要。三平台基准轮在 Linux x64 上用 Zig 0.17.1 和 liblz4 1.12.0 生成。独立复编前用 `python3 -B tools/vendor/build-inputs.py source python-lz4 liblz4` 展开源码，再运行 `python3 tools/vendor/lz4_wheel.py <平台> --zig <Zig路径> --include <Python头文件目录> --output <输出目录>`。平台取 `linux-x64`、`win32-x64`、`darwin-arm64`。Windows 需同时提供相邻的 `libs/python315.lib`。按[头文件来源及摘要](../third_party/python-lz4/source.json)核对 SDK，生成文件与[三平台清单](../third_party/manifest.json)一致后才可放入 `third_party/python-lz4/distfiles/`。
 
 每个库使用 `third_party/<库>/`，清单和构建目标 ID 记录唯一版本。小于 90 MiB 的源码归档可随 Git 交付。需要大型归档时，构建复用已校验缓存，缺件时优先按锁定 URL 联网下载至 `out/vendor-cache/`。联网失败可回退到 `ANALYSIS_DEPS_BUNDLE` 指定的离线包或默认的 `out/vendor-inputs.tar.gz`。用 `npm run vendor:bundle` 导出经过校验的依赖包，用 `npm run deps:offline` 验证离线安装。更新依赖时同步维护锁文件、摘要、配方和许可。[第三方清单](../third_party/manifest.json) · [构建输入准备](../tools/vendor/build-inputs.py)
 
-Tera 渲染器 v0.2.1 未附再分发许可，仅保留[来源与校验值](../third_party/tera-renderer/source.json)。普通网页构建使用项目预生成的求解器，无须该工具。重新生成模型时才按宿主从上游获取工具。生成器源码、本地可执行文件和 SDK 私有部分不得进入 Git、公开网页或对外分发的离线包。
+Tera 渲染器 v0.3.0 未附再分发许可，仅保留[来源与校验值](../third_party/tera-renderer/source.json)。普通网页构建使用项目预生成的求解器，无须该工具。重新生成模型时才按宿主从上游获取工具。生成器源码、本地可执行文件和 SDK 私有部分不得进入 Git、公开网页或对外分发的离线包。
 
 ## 本地与服务器构建
 
 | 场景 | 命令 | 默认结果 |
 | --- | --- | --- |
-| 开发机 | `npm run build` | 带 Live2D 的页面，仅在 `out/local-mascot/` 生成 |
+| 开发机 | `npm run build` | 默认编入 Live2D，同时写入 `dist/index.html` 和 `dist/autonomous_driving_performance_analysis.html` |
 | GitHub Actions 或 GitLab CI | `npm run build` | 不含 Live2D 的公开网页 |
 | 任意环境的公开版 | `npm run build:no-mascot` | 生成发布副本，双免密时更新根首页 |
-| 具备 Core 的开发环境 | `npm run build:local-mascot` | 强制启用本地运行时，不写入公开目录 |
+| 具备 Core 的开发环境 | `npm run build:local-mascot` | 强制编入 Live2D，写入同一对 `dist/` 文件，保留根首页 |
 
 `mascot.enabled` 默认是 `"auto"`。本地按摘要核验 Web Framework，可从上游取得或由 `LIVE2D_FRAMEWORK_ARCHIVE` 指定。Core 由使用者提供，设置 `LIVE2D_CORE_DIR` 指向官方 Core 所在目录，或使用已校验的本地缓存。详见[运行时准备与开关优先级](features/mascot.md)。站点登记和预演一律使用公开版。
 
@@ -33,7 +43,11 @@ Tera 渲染器 v0.2.1 未附再分发许可，仅保留[来源与校验值](../t
 
 `npm run build` 在交互终端分别读取网页和设置口令，输入时关闭回显。直接回车即将该入口设为免密。非交互构建可通过 `CONTROL_ANALYSIS_PAGE_PASSWORD` 和 `CONTROL_ANALYSIS_SETTINGS_PASSWORD` 提供口令。变量未设置时，有效的免密记录及无记录的新检出默认使用空值，已登记非空口令的入口要求显式提供对应变量。构建将盐与验证值保存在 Git 忽略的 `out/auth-credentials.json`，用于同一口令的后续构建。
 
-公开版双免密构建生成逐字节相同的 `index.html`、`dist/index.html` 和 `dist/autonomous_driving_performance_analysis.html`。任一口令非空时，本机构建输出到 Git 忽略的 `dist/`，也可通过 `--out` 指定交付文件。仓库根目录的 `index.html` 专用于双免密版本，登记发布前会验证两个授权域。
+**本地完整版**在一次构建中完成一次编译、加密与启动摘要封装，随后将同一份 HTML 写入 `dist/index.html` 和 `dist/autonomous_driving_performance_analysis.html`。两份文件使用相同的网页和设置口令，可以用 `cmp dist/index.html dist/autonomous_driving_performance_analysis.html` 比较。两次独立构建的密文和摘要可以不同。默认构建不再写入旧的 `out/local-mascot/` 副本，也不会覆盖根首页、同步至 Century 或发布到 Pages。缺少 Core 时构建失败，保留原成品。
+
+**公开构建**显式运行 `npm run build:no-mascot` 会替换这两个 `dist/` 文件。双免密时还会更新根目录 `index.html`，三份文件逐字节相同。任一口令非空时保留原根首页。要恢复本地完整版，再执行 `npm run build`。公开发布前请确认选用不含 Live2D 的构建，登记时会核验两个授权域。
+
+指定 `--out` 可隔离临时测试。含看板娘的单文件测试用 `npm run build:local-mascot -- --out out/local-mascot/check.html`，显式指定任一标准 `dist/` 文件仍会成对更新。无看板娘的自定义输出沿用原规则。测试命令 `test:startup`、`test:preview` 默认检查两份 `dist/` 网页，遇到双免密公开构建时同时核对根首页。用 `--release <文件>` 单独验收指定成品。[输出规则](../build/release-files.ts) · [发布与回滚测试](../build/release-files.test.ts)
 
 需要同步到 Century 工具目录时，先通过 `CENTURY_ROOT` 指定其源码检出目录。从独立目录运行 `npm run build:century` 会把同一次加密生成的 HTML 同步到 Century 工具目录及其 `dist/` 中原有的产品同名文件，以及本机映射 `legacy-output` 指定目录中的两个分析入口。未配置该目录时只更新工具目录和它的 `dist/`。在 Century 原工具目录构建时也会同步这些入口。[构建脚本](../build/build.mjs)
 
@@ -73,11 +87,11 @@ npm run build
 
 构建成功后，新模型的源码与产物摘要写入 `out/<平台>/release/models/<模型标识>/`。常规 HTML 构建读取登记结果和随工程归档的模型。生产四轮转向 ACADO 生成器为 `mpc_4ws.cpp`，SHA-256 为 `0a436fa53b786d94a19596f6958b22c5a7076754a27e1f3c1148fe23f7b7ddba`。[模型清单和来源](../components/analysis/mpc/models/century-4ws/model.json) · [ACADO 代码生成](https://acado.github.io/cgt_overview.html) · [acados 代码生成](https://docs.acados.org/embedded_workflow/)
 
-模型生成的离线 Python 3.12 wheel 按三个宿主平台分别登记，每个平台按清单校验并安装 16 个包。登记模型的通道含义、录包输入和双后端对照见 [MPC分析](features/mpc.md)。[生成依赖](../third_party/model-python.json)
+模型生成的离线 Python 3.15 wheel 按三个宿主平台分别登记，每个平台按清单校验并安装 16 个包。登记模型的通道含义、录包输入和双后端对照见 [MPC分析](features/mpc.md)。[生成依赖](../third_party/model-python.json)
 
 ## 重编原生组件
 
-日志 WASM 使用项目统一的 Emscripten 7.0.0 SDK 和 Google glog 0.7.1。运行 `npm run build:logging` 可从源码重建，`npm run test:logs` 可检查成品的日志与压缩缓存。若提供 `ANALYSIS_EMCC`，构建会核对 Emscripten、LLVM 和 Binaryen 修订。[构建来源和哈希](../components/logging/prebuilt/provenance.json) · [原生许可](../third_party/notices/glog.txt)
+日志 WASM 使用项目统一的 Emscripten 7.0.5 SDK 和 Google glog 0.7.1。运行 `npm run build:logging` 可从源码重建，`npm run test:logs` 可检查成品的日志与压缩缓存。若提供 `ANALYSIS_EMCC`，构建会核对 Emscripten、LLVM 和 Binaryen 修订。[构建来源和哈希](../components/logging/prebuilt/provenance.json) · [原生许可](../third_party/notices/glog.txt)
 
 源码包带有重建求解器所需的 ACADO 生成源码、桥接层及 qpOASES 源码。重编时安装 Emscripten，可用 `ANALYSIS_EMCC` 指定 `emcc`。
 
@@ -86,7 +100,7 @@ npm run build:solver
 npm run build
 ```
 
-本版求解器 WASM 使用 Emscripten 7.0.0 和工程相对路径构建。迁移前 Century 的 `modules/control/controller/acado/` 对应本工程的 `components/analysis/mpc/native/acado/`，`third_party/qpoases/` 对应 `third_party/qpoases/src/`，工具桥接文件对应 `components/analysis/mpc/native/solver_bridge.cpp`。迁移时已核对全部 13 个编译单元的 SHA-256。[原生构建记录](../components/analysis/mpc/prebuilt/provenance.json)
+本版求解器 WASM 使用 Emscripten 7.0.5 和工程相对路径构建。迁移前 Century 的 `modules/control/controller/acado/` 对应本工程的 `components/analysis/mpc/native/acado/`，`third_party/qpoases/` 对应 `third_party/qpoases/src/`，工具桥接文件对应 `components/analysis/mpc/native/solver_bridge.cpp`。迁移时已核对全部 13 个编译单元的 SHA-256。[原生构建记录](../components/analysis/mpc/prebuilt/provenance.json)
 
 ## 构建与回归验证
 
@@ -183,3 +197,9 @@ npm run test:browser
 发布格式 v4 为原始 HTML、飞书和金山文档分别保留 SHA-512 摘要。原始网页保留 CSP，金山入口要求在对应位置出现已登记的完整替换注释。飞书入口从同一次启动快照核验四个实际节点的完整内容、属性和次序，然后校验带位置标记和宿主指纹的整页。任一校验不通过就停止。预览结构校验不能证明文件来源，分发时请另行核对可信渠道提供的整文件摘要。
 
 正常构建、发布和打开网页均不需要飞书原始脚本。只有回放真实宿主的测试需要将环境变量 `FEISHU_TEST_CAPTURE` 指向仓库外的、获准用于测试的 gzip 样本。测试在使用前核对固定的 SHA-512，缺失或不符时会明确报错。不要把宿主脚本、样本或含样本的测试网页加入仓库。测试记录需要区别本地回放与真实客户端结果。
+
+## 工作台回归与同版本数值对照
+
+在公开版和本地版成品生成后运行 `npm run test:workbench`。等待可用的页面和求解结果后，再运行 `npm run test:equivalence -- 旧版.html index.html --workbench`。同一版本的两份网页均须包含 13 个分析页，使用 `sample-c` 的双格式文件验证选择、导出和 MPC 后端状态与控制向量。旧迁移模式用于历史页面集合。
+
+工作台性能对照命令为 `npm run test:workflow -- 旧版.html index.html artifacts/workflow-performance /path/to/sample-b --workbench`。保持跨版本完整查询摘要一致，并在五轮交替测量中采集重复查询、逐场景渲染进程 PSS 和交互延迟。报告保留既有相对改善目标和当前阶段使用的绝对目标。性能门槛未通过时，命令返回非零，须在验收记录中保留差异。

@@ -1,14 +1,11 @@
 {
   "name": "zlib",
-  "version": "1.3.1",
+  "version": "1.4",
   "kind": "upstream",
   "origin": "https://github.com/madler/zlib",
-  "revision": "v1.3.1",
+  "revision": "99623ef7097352da7993ba614161fd6a311e046e",
   "distributions": [],
-  "archiveUrl": "https://zlib.net/fossils/zlib-1.3.1.tar.gz",
-  "archiveSha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
-  "localArchive": "zlib/zlib-1.3.1.tar.gz",
-  "sourceRenames": {
-    "zconf.h": "zconf.h.included"
-  }
+  "archiveUrl": "https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.4",
+  "archiveSha256": "4331355048e286908260fdbeaa0b8cf75ceaf2907c75855a093a6487c7032aaa",
+  "localArchive": "zlib/zlib-1.4.tar.gz"
 }

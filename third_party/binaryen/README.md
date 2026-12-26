@@ -1,11 +1,11 @@
-# binaryen a9141c8ccdd082009c61970e715c02a8652a3f6f
+# binaryen 9db90750b6795d4bd6bac7ba15054634f5c17ffd
 
 | Item | Recorded value |
 | --- | --- |
 | Name | binaryen |
-| Version | a9141c8ccdd082009c61970e715c02a8652a3f6f |
-| URL | https://codeload.github.com/WebAssembly/binaryen/tar.gz/a9141c8ccdd082009c61970e715c02a8652a3f6f |
-| Revision | a9141c8ccdd082009c61970e715c02a8652a3f6f |
+| Version | 9db90750b6795d4bd6bac7ba15054634f5c17ffd |
+| URL | https://codeload.github.com/WebAssembly/binaryen/tar.gz/9db90750b |
+| Revision | 9db90750b6795d4bd6bac7ba15054634f5c17ffd |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- toolchain/binaryen@a9141c8ccdd082009c61970e715c02a8652a3f6f
-npm run review -- --target toolchain/binaryen@a9141c8ccdd082009c61970e715c02a8652a3f6f
+npm run build:target -- toolchain/binaryen@9db90750b6795d4bd6bac7ba15054634f5c17ffd
+npm run review -- --target toolchain/binaryen@9db90750b6795d4bd6bac7ba15054634f5c17ffd
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

@@ -1,7 +1,7 @@
 {
   "kind": "upstream",
   "name": "Cython",
-  "version": "3.2.9",
+  "version": "3.3.2",
   "origin": {
     "Bug Tracker": "https://github.com/cython/cython/issues/",
     "Documentation": "https://cython.readthedocs.io/",
@@ -10,14 +10,16 @@
     "Source Code": "https://github.com/cython/cython",
     "User Group": "https://groups.google.com/g/cython-users"
   },
-  "archiveSha256": "d249c9022ab13286b17bd66f30609e800c5f95efeecb06168990c7a66cecde6c",
-  "archiveUrl": "https://files.pythonhosted.org/packages/f6/de/db48b8870e766cfea809986cc50c1e986c663a9ab7bafd0ac1a2512c4a26/cython-3.2.9.tar.gz",
+  "archiveSha256": "e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3",
+  "archiveUrl": "https://files.pythonhosted.org/packages/98/de/dff7f5fcfd06a947b16bbd66568e3e8f291cd9a17c35fd04b43b5a7ad3bf/cython-3.3.2.tar.gz",
   "distributions": [
-    "python-cython/distfiles/cython-3.2.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+    "python-cython/distfiles/cython-3.3.2-cp315-cp315-macosx_11_0_arm64.whl",
+    "python-cython/distfiles/cython-3.3.2-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "python-cython/distfiles/cython-3.3.2-cp315-cp315-win_amd64.whl"
   ],
   "pythonBackend": true,
-  "wheelUrl": "https://files.pythonhosted.org/packages/56/1b/c04520ac7f3157aa12a69b632c16261170dac9fab6c48608cc004b8f1b17/cython-3.2.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
-  "wheelSha256": "23e80bc885c599e72072e18d0746df82d394b73100c1e153cda7359e6e59fe09",
+  "wheelUrl": "https://files.pythonhosted.org/packages/f8/0d/38780c65105b2c0eab00e1d51d92c8e9a1f758558f4a107c0354dff5af16/cython-3.3.2-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "wheelSha256": "f87d479106fa67bf06808ae80e6c02eefa0e0ebf597e42e6a8653b038372d18f",
   "license": "Apache-2.0",
-  "localArchive": "python-cython/cython-3.2.9.tar.gz"
+  "localArchive": "python-cython/cython-3.3.2.tar.gz"
 }

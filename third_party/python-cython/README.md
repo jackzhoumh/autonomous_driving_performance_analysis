@@ -1,9 +1,9 @@
-# Cython 3.2.9
+# Cython 3.3.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | Cython |
-| Version | 3.2.9 |
+| Version | 3.3.2 |
 | URL | https://github.com/cython/cython/issues/, https://cython.readthedocs.io/, https://cython.readthedocs.io/en/latest/src/donating.html, https://cython.org/, https://github.com/cython/cython, https://groups.google.com/g/cython-users |
 | Revision | See the source archive digest in source.json |
 | Update Mechanism | Explicit maintainer refresh and independent review |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/python-cython@3.2.9
-npm run review -- --target vendor/python-cython@3.2.9
+npm run build:target -- vendor/python-cython@3.3.2
+npm run review -- --target vendor/python-cython@3.3.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

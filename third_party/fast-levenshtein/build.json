@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/fast-levenshtein@2.0.6",
+  "id": "vendor/fast-levenshtein@3.0.0",
   "sourceDirectory": "fast-levenshtein/src",
-  "treeSha256": "6d2ed145b9a268197b136d85fdae78a964864d9fbecac26dab305ffa8182832b"
+  "treeSha256": "e509a4103f4c34e3d345dfed665932c248a8e995591b5e77bbb9d4bbab6499a8"
 }

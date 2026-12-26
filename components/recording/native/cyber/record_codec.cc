@@ -12,9 +12,9 @@
 #include <google/protobuf/io/zero_copy_stream_impl_lite.h>
 #include <google/protobuf/wire_format_lite.h>
 
-namespace pb = google::protobuf;
-using Input = pb::io::CodedInputStream;
-using Wire = pb::internal::WireFormatLite;
+namespace protobuf = google::protobuf;
+using Input = protobuf::io::CodedInputStream;
+using Wire = protobuf::internal::WireFormatLite;
 namespace {
 struct Span {
   uint32_t topic = 0, topic_size = 0, low = 0, high = 0, body = 0, body_size = 0;
@@ -54,7 +54,7 @@ bool Envelope(Input* input, Span* span) {
 // Python descriptor pools also accept explicitly named map-entry descriptors.
 // C++ requires the synthetic name inferred from the map field. Normalize a
 // private copy; fingerprints and exported descriptor bytes remain original.
-void NormalizeMaps(pb::DescriptorProto* owner, const std::string& prefix) {
+void NormalizeMaps(protobuf::DescriptorProto* owner, const std::string& prefix) {
   const std::string path = prefix + "." + owner->name();
   for (auto& child : *owner->mutable_nested_type()) {
     if (child.options().map_entry()) {
@@ -76,21 +76,21 @@ void NormalizeMaps(pb::DescriptorProto* owner, const std::string& prefix) {
 }
 
 struct Schema {
-  pb::DescriptorPool pool{pb::DescriptorPool::generated_pool()};
-  pb::DynamicMessageFactory factory{&pool};
-  const pb::Descriptor* descriptor = nullptr;
+  protobuf::DescriptorPool pool{protobuf::DescriptorPool::generated_pool()};
+  protobuf::DynamicMessageFactory factory{&pool};
+  const protobuf::Descriptor* descriptor = nullptr;
 };
 
-bool KnownEnum(const pb::FieldDescriptor* field, Input* input) {
+bool KnownEnum(const protobuf::FieldDescriptor* field, Input* input) {
   uint64_t value;
   return input->ReadVarint64(&value) &&
-      (field->file()->syntax() != pb::FileDescriptor::SYNTAX_PROTO2 ||
+      (!field->enum_type()->is_closed() ||
        field->enum_type()->FindValueByNumber(static_cast<int32_t>(value)));
 }
 
 // Validate each original occurrence before protobuf merging can discard a
 // previous map value or oneof member. Required fields apply after the merge.
-bool Recognizes(const pb::Descriptor* desc, Input* input, int end_group, unsigned depth) {
+bool Recognizes(const protobuf::Descriptor* desc, Input* input, int end_group, unsigned depth) {
   if (depth > 100) return false;
   for (uint32_t tag; (tag = input->ReadTag()) != 0;) {
     const int number = Wire::GetTagFieldNumber(tag);
@@ -104,7 +104,7 @@ bool Recognizes(const pb::Descriptor* desc, Input* input, int end_group, unsigne
     if (wire == Wire::WIRETYPE_LENGTH_DELIMITED && field->is_packable()) {
       uint32_t size;
       if (!input->ReadVarint32(&size) || size > INT32_MAX) return false;
-      if (type != pb::FieldDescriptor::TYPE_ENUM) {
+      if (type != protobuf::FieldDescriptor::TYPE_ENUM) {
         if (!input->Skip(static_cast<int>(size))) return false;
       } else {
         auto limit = input->PushLimit(static_cast<int>(size));
@@ -113,16 +113,16 @@ bool Recognizes(const pb::Descriptor* desc, Input* input, int end_group, unsigne
       }
     } else if (wire != expected) {
       return false;
-    } else if (type == pb::FieldDescriptor::TYPE_MESSAGE) {
+    } else if (type == protobuf::FieldDescriptor::TYPE_MESSAGE) {
       uint32_t size;
       if (!input->ReadVarint32(&size) || size > INT32_MAX) return false;
       auto limit = input->PushLimit(static_cast<int>(size));
       if (!Recognizes(field->message_type(),input,0,depth+1) ||
           input->BytesUntilLimit() != 0) return false;
       input->PopLimit(limit);
-    } else if (type == pb::FieldDescriptor::TYPE_GROUP) {
+    } else if (type == protobuf::FieldDescriptor::TYPE_GROUP) {
       if (!Recognizes(field->message_type(),input,number,depth+1)) return false;
-    } else if (type == pb::FieldDescriptor::TYPE_ENUM) {
+    } else if (type == protobuf::FieldDescriptor::TYPE_ENUM) {
       if (!KnownEnum(field,input)) return false;
     } else if (!Wire::SkipField(input,tag)) return false;
   }
@@ -178,16 +178,16 @@ int adpa_add_message(const char* topic, uint32_t lo, uint32_t hi, const void* da
   if (size < 0) return -1;
   std::string message;
   {
-    pb::io::StringOutputStream output(&message);
-    pb::io::CodedOutputStream writer(&output);
+    protobuf::io::StringOutputStream output(&message);
+    protobuf::io::CodedOutputStream writer(&output);
     Wire::WriteString(1,topic,&writer);
     Wire::WriteUInt64(2,(static_cast<uint64_t>(hi) << 32) | lo,&writer);
     Wire::WriteTag(3,Wire::WIRETYPE_LENGTH_DELIMITED,&writer);
     writer.WriteVarint32(static_cast<uint32_t>(size));
     writer.WriteRaw(data,size);
   }
-  pb::io::StringOutputStream output(&encoded);
-  pb::io::CodedOutputStream writer(&output);
+  protobuf::io::StringOutputStream output(&encoded);
+  protobuf::io::CodedOutputStream writer(&output);
   Wire::WriteBytes(1,message,&writer);
   return 0;
 }
@@ -195,10 +195,10 @@ const char* adpa_chunk_bytes() { return encoded.data(); }
 int adpa_chunk_size() { return static_cast<int>(encoded.size()); }
 
 Schema* adpa_schema(const void* bytes, int size, const char* name) {
-  pb::FileDescriptorSet set;
+  protobuf::FileDescriptorSet set;
   if (!set.ParseFromArray(bytes,size)) return nullptr;
   auto schema = std::make_unique<Schema>();
-  std::vector<const pb::FileDescriptorProto*> pending;
+  std::vector<const protobuf::FileDescriptorProto*> pending;
   for (auto& file : *set.mutable_file()) {
     const std::string prefix = file.package().empty() ? "" : "." + file.package();
     for (auto& message : *file.mutable_message_type()) NormalizeMaps(&message,prefix);
@@ -222,7 +222,7 @@ Schema* adpa_schema(const void* bytes, int size, const char* name) {
 void adpa_free_schema(Schema* schema) { delete schema; }
 int adpa_validate(Schema* schema, const uint8_t* bytes, int size, int evidence) {
   if (!schema || size < 0) return 0;
-  std::unique_ptr<pb::Message> value(schema->factory.GetPrototype(schema->descriptor)->New());
+  std::unique_ptr<protobuf::Message> value(schema->factory.GetPrototype(schema->descriptor)->New());
   if (!value->ParsePartialFromArray(bytes,size)) return -1;
   if (!value->IsInitialized()) return -2;
   if (!evidence) return 1;

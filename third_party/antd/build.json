@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/antd@6.7.2",
+  "id": "vendor/antd@6.7.5",
   "sourceDirectory": "antd/src",
-  "treeSha256": "5a2bce8a1d17d9480acf8155d76326c9e1ae1732a82c02f278723c12b4a181a6"
+  "treeSha256": "c54af723be6d7fe1913eb6d3122fad2b7a3124e6762411f5bd5612345d07a860"
 }

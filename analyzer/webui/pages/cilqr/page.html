@@ -1,6 +1,7 @@
 <section id="cilqrCostPage" class="panel page" hidden>
   <h2>CiLQR分析</h2>
   <p id="cilqrCostMeta" class="muted" role="status"></p>
+  <div id="costPath" hidden data-help="cost-path"><svg id="costTraceChart" aria-label="各轮总代价"></svg><div id="costTraceHover" class="hover"></div></div>
   <div class="row options">
     <label>迭代轮次 <select id="cilqrIteration" data-jump="迭代轮次"></select></label>
     <label>分项排序 <select id="cilqrCostSort"><option value="value">本轮代价降序</option><option value="change">变化量绝对值降序</option></select></label>

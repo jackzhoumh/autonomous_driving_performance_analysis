@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/tree-select",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "kind": "upstream",
   "origin": "https://github.com/react-component/tree-select",
-  "revision": "3e05e7270a1b083d2aebc92f3e2ecde619c438fb",
+  "revision": "0fbfa68369408df352b157bcf4409b330502f3b1",
   "distributions": [
-    "rc-component-tree-select/distfiles/tree-select-1.19.0.tgz"
+    "rc-component-tree-select/distfiles/tree-select-1.20.0.tgz"
   ],
-  "archiveSha256": "8c48b8440bad96160a077cf02c5dfa5a365928ce1ba3f52f37738e072450de31",
-  "archiveUrl": "https://codeload.github.com/react-component/tree-select/tar.gz/3e05e7270a1b083d2aebc92f3e2ecde619c438fb",
-  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
-  "localArchive": "rc-component-tree-select/react-component-tree-select-3e05e7270a1b083d2aebc92f3e2ecde619c438fb.tar.gz",
+  "archiveSha256": "71dee0b477f0012a6f8f59d50572457f18d122f8188330124e7e99f42e5021b5",
+  "archiveUrl": "https://codeload.github.com/react-component/tree-select/tar.gz/0fbfa68369408df352b157bcf4409b330502f3b1",
+  "localArchive": "rc-component-tree-select/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

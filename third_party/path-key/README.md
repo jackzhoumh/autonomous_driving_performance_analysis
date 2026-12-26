@@ -1,11 +1,11 @@
-# path-key 3.1.1
+# path-key 4.0.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | path-key |
-| Version | 3.1.1 |
-| URL | git+https://github.com/sindresorhus/path-key.git |
-| Revision | caea269db3a5eb0c09c793f4be5435312971d2fa |
+| Version | 4.0.0 |
+| URL | https://github.com/sindresorhus/path-key |
+| Revision | d5ad08865acad539d2d64655f14987a7ad764451 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/path-key@3.1.1
-npm run review -- --target vendor/path-key@3.1.1
+npm run build:target -- vendor/path-key@4.0.0
+npm run review -- --target vendor/path-key@4.0.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

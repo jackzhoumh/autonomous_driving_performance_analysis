@@ -1,13 +1,22 @@
 {
   "name": "javascript-obfuscator",
-  "version": "5.10.1",
+  "version": "5.12.3",
   "kind": "upstream",
-  "origin": "git+https://github.com/javascript-obfuscator/javascript-obfuscator.git",
-  "revision": "4db5ea3da717f8a4b1aafee6a8fabaeab1804659",
+  "origin": "https://github.com/javascript-obfuscator/javascript-obfuscator",
+  "revision": "2dbea650cd9885cfa4b7ed044b0e7958e1ef8dc9",
   "distributions": [
-    "javascript-obfuscator/distfiles/javascript-obfuscator-5.10.1.tgz"
+    "javascript-obfuscator/javascript-obfuscator-5.12.3-adpa.tgz"
   ],
-  "archiveSha256": "e7d55bd67985362a1a52c9a1e9952f86466b68a837e16f466c7a681f106658c5",
-  "archiveUrl": "https://codeload.github.com/javascript-obfuscator/javascript-obfuscator/tar.gz/4db5ea3da717f8a4b1aafee6a8fabaeab1804659",
-  "localArchive": "javascript-obfuscator/source.tar.gz"
+  "archiveSha256": "d7b0c57f7652ce4b4e5f3c661f83e4da7bfc29fd47a590f65ab40b4549200427",
+  "archiveUrl": "https://codeload.github.com/javascript-obfuscator/javascript-obfuscator/tar.gz/2dbea650cd9885cfa4b7ed044b0e7958e1ef8dc9",
+  "localArchive": "javascript-obfuscator/source.tar.gz",
+  "revisionEvidence": "publisher gitHead",
+  "projectBuild": {
+    "upstreamDistribution": {
+      "url": "https://registry.npmjs.org/javascript-obfuscator/-/javascript-obfuscator-5.12.3.tgz",
+      "integrity": "sha512-AHdvt7Ny9/PfuqmC3MS4tL15UO9G1rX74fTCml6cTbLp7Tfv9mqg3tgxOBkM7wd6Ro5FmATOiGk3j77nGE3d/w=="
+    },
+    "compatibility": "Use synchronous load and unbindAll in Inversify 8. Repack with tools/vendor/repack-compat.py."
+  },
+  "sourceIssue": "The Node and CLI distribution entries use Inversify 8 synchronous APIs. Regenerate the local tarball with tools/vendor/repack-compat.py from the verified publisher tarball."
 }

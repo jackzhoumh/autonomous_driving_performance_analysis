@@ -1,11 +1,11 @@
-# xdg-portable 7.3.0
+# xdg-portable 10.6.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | xdg-portable |
-| Version | 7.3.0 |
-| URL | git+https://github.com/rivy/js.xdg-portable.git |
-| Revision | ee52d71c877570fffe103d7d8b0c74b9450ddb00 |
+| Version | 10.6.0 |
+| URL | https://github.com/rivy/js.xdg-portable |
+| Revision | 21f96aacc6d31a79f3d4dd3fb9083d920948e1d5 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/xdg-portable@7.3.0
-npm run review -- --target vendor/xdg-portable@7.3.0
+npm run build:target -- vendor/xdg-portable@10.6.0
+npm run review -- --target vendor/xdg-portable@10.6.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

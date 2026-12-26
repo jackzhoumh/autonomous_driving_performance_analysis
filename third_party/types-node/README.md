@@ -1,11 +1,11 @@
-# @types/node 26.6.6
+# @types/node 26.6.12
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @types/node |
-| Version | 26.6.6 |
+| Version | 26.6.12 |
 | URL | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| Revision | abfd87afc9bfead6b07c24babc07d31aa39655ee |
+| Revision | a690570ae7a9786bed6cab227f50fecb0122f7d0 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/types-node@26.6.6
-npm run review -- --target vendor/types-node@26.6.6
+npm run build:target -- vendor/types-node@26.6.12
+npm run review -- --target vendor/types-node@26.6.12
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

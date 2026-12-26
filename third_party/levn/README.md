@@ -1,11 +1,11 @@
-# levn 0.3.0
+# levn 0.4.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | levn |
-| Version | 0.3.0 |
-| URL | git://github.com/gkz/levn.git |
-| Revision | a92b9acf928282ba81134b4ae8e6a5f29e1f5e1e |
+| Version | 0.4.1 |
+| URL | https://github.com/gkz/levn |
+| Revision | eb1040d2ec21bc3655ee140f38eb880adcd77134 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/levn@0.3.0
-npm run review -- --target vendor/levn@0.3.0
+npm run build:target -- vendor/levn@0.4.1
+npm run review -- --target vendor/levn@0.4.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

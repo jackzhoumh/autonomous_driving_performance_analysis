@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/human-signals@2.1.0",
+  "id": "vendor/human-signals@8.0.1",
   "sourceDirectory": "human-signals/src",
-  "treeSha256": "2f5d7580ba225301eff96f16f333bf433653e1cc02233ae1cd84c06ba583aa59"
+  "treeSha256": "0f390fc9a5f6794a04e7b74c5280f5b34e3435a15c420695e5d5cb6fad01a303"
 }

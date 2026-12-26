@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-plain-obj@4.1.0",
+  "sourceDirectory": "is-plain-obj/src",
+  "treeSha256": "7bd6ee796df8f47df2e3148c1498971122315732b5ef99c3a88e4e36c1897016"
+}

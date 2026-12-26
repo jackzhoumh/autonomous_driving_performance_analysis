@@ -29,8 +29,9 @@ function Manual({initial, sections, close, host}:{initial:string;sections:Chapte
       if (item.top<bounds.top || item.bottom>bounds.bottom) nav.scrollTop+=item.top-bounds.top-nav.clientHeight/2;
     }
     const pane=reading.current;
-    if (!pane || query) return;
+    if (!pane) return;
     pane.scrollTop=0;
+    if (words.length) return;
     const item=Array.from(pane.querySelectorAll<HTMLElement>('[data-guide-article]')).find(el=>el.dataset.guideArticle===entry);
     if (item) { pane.scrollTop+=item.getBoundingClientRect().top-pane.getBoundingClientRect().top; item.focus({preventScroll:true}); }
     else if (entry) pane.focus({preventScroll:true});

@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/is-unicode-supported@2.1.0",
+  "sourceDirectory": "is-unicode-supported/src",
+  "treeSha256": "73cabe71237304a12a501a8b9f8614f2b3ffa72a33186ac14d3e38a6f18ed084"
+}

@@ -9,7 +9,9 @@
 <ul id="recordingReport" aria-live="polite" hidden></ul>
 <div data-workspace-alert><span id="error" hidden></span></div><div id="fileSummary" class="file-summary"></div>
 <div id="analysisWorkspace">
+<dialog id="inspectorDrawer" aria-labelledby="inspectorHeading"><div class="row"><h3 id="inspectorHeading"></h3><button id="closeInspector" aria-label="关闭">×</button></div><div id="drawerContents"></div></dialog>
 <div id="analysisNavigation">
+<div data-timeline-toggle><button id="toggleTools" data-help="timeline-tools" type="button" aria-controls="timelinePanel" aria-expanded="false">更多操作</button></div>
 <section id="timelinePanel" class="panel timeline-panel" hidden>
  <div class="timeline-tools">
   <label id="timelineSourceField" data-help="timelineSignalSource" hidden>信号来源 <select id="timelineSignalSource"></select></label>
@@ -37,9 +39,16 @@
  <div class="table-scroll" id="replanTable"><table><thead><tr><th>来源文件</th><th id="eventKindHeading">端点</th><th id="eventSeqHeading">规划序号</th><th id="eventTimeHeading">规划录包时间（s）</th><th>控制录包时间（s）</th><th>关联方式</th><th id="eventLevelHeading" hidden>AEB 告警等级</th><th>定位控制周期</th></tr></thead><tbody id="replanRows"></tbody></table></div>
  <button id="moreReplans" hidden>显示更多时刻</button>
 </dialog>
+<select id="quickSections" aria-label="本页快速跳转" data-help="jump-section"></select>
 <nav id="tabs" class="tabs" aria-label="分析标签页"><button data-tab="trajectory" class="active">轨迹预览</button><button data-tab="localizationPose">定位位姿</button><button data-tab="trajectorySequence">轨迹序列</button><button data-tab="heading">航向序列</button><button data-tab="speed">速度序列</button><button data-tab="controlErrors">控制误差</button><button data-tab="faults">故障列表</button><button data-tab="obstacles">障碍物信息</button><button data-tab="statistics">统计分析</button><button data-tab="runtimeState">运行状态</button><button data-tab="timing">运行耗时</button><button data-tab="cilqrCost">CiLQR分析</button><button data-tab="solver">MPC分析</button></nav>
 </div>
 <p id="noAnalysisTabs" class="panel muted" role="status" hidden>所有分析标签页已关闭。可在设置的「标签页显示」中重新开启。</p>
+<div id="cycleNotice" hidden role="status"><span></span><button id="retryCycle" type="button">重试</button></div>
+<dialog id="frameChoices" aria-labelledby="frameChoiceTitle">
+  <h3 id="frameChoiceTitle">选择匹配的来源帧</h3>
+  <select id="frameOptions" size="7" aria-labelledby="frameChoiceTitle"></select>
+  <div class="row"><button type="button" id="cancelFrame">取消</button><button type="button" class="primary" id="confirmFrame">定位</button></div>
+</dialog>
 <div id="analysisSections" class="section-layout">
 <!-- include pages/heading/page.html -->
 <!-- include pages/trajectory_preview/page.html -->
@@ -54,6 +63,7 @@
 <!-- include pages/timing/page.html -->
 <!-- include pages/cilqr/page.html -->
 <!-- include pages/mpc/page.html -->
+<aside id="analysisInspector" hidden><h3></h3><div></div></aside>
 <nav id="analysisSectionNav" class="section-nav" aria-label="本页快速跳转"><strong>本页快速跳转</strong><div></div></nav>
 </div>
 <footer><span id="buildInfo"></span><span>文件与计算留在浏览器中 · 所有工具均内置于此 HTML</span></footer>
@@ -87,7 +97,7 @@
     <div class="conversion-output-actions"><button id="conversionZip" type="button">下载 ZIP 压缩包</button><button id="conversionSaveDirectory" class="primary" hidden>保存到目录</button></div></div>
 </dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
-  <form method="dialog"><div class="row"><h2 id="settingsTitle">信号映射与分析设置</h2><button type="button" data-guide-open="settings">帮助</button><button value="cancel" aria-label="关闭设置">✕</button></div></form>
+  <form method="dialog"><div class="row"><h2 id="settingsTitle">信号映射与分析设置</h2><button type="button" data-guide-open="settings">帮助</button><button id="dismissSettings" value="cancel" aria-label="关闭设置">✕</button></div></form>
   <div id="settingsLayout">
   <nav id="settingsTabs" class="settings-tabs" aria-label="设置标签页"></nav>
   <div id="settingsBody" class="settings-body">

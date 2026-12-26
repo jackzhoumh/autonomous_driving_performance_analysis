@@ -6,11 +6,12 @@ export type Fields = (name:string, value:unknown, unit?:string) => void;
 export interface ReadingOptions {
   /** Change the context when the backing query or selected cycle changes. */
   context?: unknown;
-  clock?: 'record'|'prediction'|'absolute'|'solve'|'frequency'|'geometry'|'distribution';
+  clock?: 'record'|'prediction'|'absolute'|'solve'|'frequency'|'iteration'|'geometry'|'distribution';
   unit?: string;
   /** All sources in selector order, including those hidden on the plot. */
   all?: Curve[];
   prompt?: string;
+  onPick?: (curve:Curve,point:CurvePoint)=>void;
   summary?: (time:number, add:Fields)=>void;
 }
 const populated = (point?:CurvePoint) => !!point && finite(point.x) && finite(point.y);
@@ -235,6 +236,7 @@ export class ChartReadout {
     if (explicit) this.manualSmall=false;
     this.activate();
     this.refresh();
+    this.host.dispatchEvent(new Event('chart-reading',{bubbles:true}));
     this.sync();
   }
   private at(curve:Curve):CurvePoint|undefined {
@@ -297,7 +299,7 @@ export class ChartReadout {
       this.curves.find(c=>populated(this.at(c))) ?? this.curves[0];
     if (!first) return;
     const chosen=this.at(first);
-    const axis=clock==='frequency'?'Hz':clock==='distribution'?this.options.unit:clock==='geometry'?'':'s';
+    const axis=clock==='iteration'?'#':clock==='frequency'?'Hz':clock==='distribution'?this.options.unit:clock==='geometry'?'':'s';
     const time=axis?seconds(hit.time)+' '+axis:'';
     this.host.dataset.readingTime=seconds(hit.time);
     if (first.pose) this.host.dataset.poseReadingTime=seconds(hit.time);

@@ -1,15 +1,14 @@
 {
   "name": "compute-scroll-into-view",
-  "version": "3.2.2",
+  "version": "4.0.0",
   "kind": "upstream",
   "origin": "https://github.com/scroll-into-view/compute-scroll-into-view",
-  "revision": "036bf258b67b517c1d6f40cbfe4f38afd2ea9ec7",
+  "revision": "0082ada5690a874efb9f5565fe2c576c886c1e29",
   "distributions": [
-    "compute-scroll-into-view/distfiles/compute-scroll-into-view-3.2.2.tgz"
+    "compute-scroll-into-view/distfiles/compute-scroll-into-view-4.0.0.tgz"
   ],
-  "archiveSha256": "3a0d9b4d4e30c8e4ac918e602628ae028687c30d1708171fd4eb03ef9a69c961",
-  "archiveUrl": "https://codeload.github.com/scroll-into-view/compute-scroll-into-view/tar.gz/036bf258b67b517c1d6f40cbfe4f38afd2ea9ec7",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "compute-scroll-into-view/scroll-into-view-compute-scroll-into-view-036bf258b67b517c1d6f40cbfe4f38afd2ea9ec7.tar.gz",
-  "revisionEvidence": "refs/tags/v3.2.2"
+  "archiveSha256": "37ff587bc8b9cb68d4b6394827c3a8467ab5e2fa211d69a34ed6c70fc7ac3eae",
+  "archiveUrl": "https://codeload.github.com/scroll-into-view/compute-scroll-into-view/tar.gz/0082ada5690a874efb9f5565fe2c576c886c1e29",
+  "localArchive": "compute-scroll-into-view/source.tar.gz",
+  "revisionEvidence": "upstream v4.0.0"
 }

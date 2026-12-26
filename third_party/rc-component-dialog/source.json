@@ -1,18 +1,17 @@
 {
   "name": "@rc-component/dialog",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "kind": "published-distribution",
-  "origin": "git@github.com:react-component/dialog.git",
-  "revision": "1.10.0",
+  "origin": "git+https://github.com/react-component/dialog.git",
+  "revision": "1.11.0",
   "distributions": [
-    "rc-component-dialog/distfiles/dialog-1.10.0.tgz"
+    "rc-component-dialog/distfiles/dialog-1.11.0.tgz"
   ],
-  "archiveSha256": "6d4330859616ebae83430772f5a9f0aa8821735150f002cfb73530a9b4d5ea16",
-  "archiveUrl": "https://registry.npmjs.org/@rc-component/dialog/-/dialog-1.10.0.tgz",
-  "sourceIssue": "The publisher commit returned HTTP 404. The tag @rc-component/dialog@1.10.0 points to 3ebf65ce693a3b5795b2b66c691493cc0c43b356, whose package manifest declares 1.9.0.",
+  "archiveSha256": "d4c6e4a055426d75bcd8c02e5ce19504475195b93492936dc3ebb59133dac850",
+  "archiveUrl": "https://registry.npmjs.org/@rc-component/dialog/-/dialog-1.11.0.tgz",
+  "sourceIssue": "The publisher commit was unavailable and the upstream release tag identifies a different package version. Verify the exact npm distribution using the locked SHA-512.",
   "upstreamCheck": {
-    "repository": "https://github.com/react-component/dialog",
-    "publisherCommit": "c60ce22c65f6546f360f035d91dcba6b2f0352b3",
+    "publisherCommit": "e622cf9d78691bd83c26013dbd1237438269721c",
     "result": "unverified"
   }
 }

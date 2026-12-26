@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "packages/blob",
-  "id": "vendor/vercel-blob@2.9.0",
+  "id": "vendor/vercel-blob@3.0.1",
   "sourceDirectory": "vercel-blob/src",
-  "treeSha256": "453b7191deb96c34bd2df063d5f394ca3f310b1d91ec2d7e1d97b1cf6e1d4f66"
+  "treeSha256": "22d82e5fea605afeb21afcf8b4a59fe7d1190f3624278da980f10ea0ad0c9e1a"
 }

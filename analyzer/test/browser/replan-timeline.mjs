@@ -237,7 +237,9 @@ export async function checkReplanTimeline(browser, url, { width, single, continu
         const name = rows.first().locator('.moment-file');
         assert(await name.evaluate(el => el.scrollWidth > el.clientWidth));
         if (mobile) await name.tap(); else await name.focus();
-        assert(await name.evaluate(el => el === document.activeElement && el.scrollWidth <= el.clientWidth && el.innerText === el.title));
+        const expanded=await name.evaluate(el=>({focused:el===document.activeElement,scroll:el.scrollWidth,width:el.clientWidth,
+          text:el.innerText, title:el.title, hint:el.dataset.hintTitle}));
+        assert(expanded.focused && expanded.scroll<=expanded.width && expanded.text===(expanded.title||expanded.hint),JSON.stringify(expanded));
       }
       await page.locator('#closeReplans').press('Enter');
     }

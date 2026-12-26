@@ -9,7 +9,9 @@
     <button id="timingCancel" hidden>取消</button>
   </div>
   <p id="timingStatus" class="muted" role="status">打开数据包后查看运行耗时。</p>
-  <div class="row options"><input id="timingFilter" type="search" placeholder="筛选组件、环节或字段" aria-label="筛选耗时项目"></div>
+  <div class="row options"><input id="timingFilter" type="search" placeholder="筛选组件、环节或字段" aria-label="筛选耗时项目">
+    <label data-help="sort-timings">排序 <select id="timingSort"><option value="">原始顺序</option><option value="mean">均值降序</option><option value="max">最大值降序</option><option value="p95">P95 降序</option><option value="count">样本量降序</option></select></label>
+    <button id="timingLocate" type="button" data-help="timing-locate" disabled>定位选中采样点</button></div>
   <h3>组件耗时</h3><div id="timingComponents" class="table-scroll"></div>
   <h3>规划内部耗时</h3><div id="timingPlanning" class="table-scroll"></div>
   <h3>控制内部耗时</h3><div id="timingControl" class="table-scroll"></div>

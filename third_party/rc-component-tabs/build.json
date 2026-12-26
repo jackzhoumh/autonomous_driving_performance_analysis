@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/rc-component-tabs@2.0.0",
+  "id": "vendor/rc-component-tabs@2.1.0",
   "sourceDirectory": "rc-component-tabs/src",
-  "treeSha256": "abb531b7e9f7a057073afd4058b3ab17ad75a64cb7f406de1f0fe37426516011"
+  "treeSha256": "7cb01837d0a730470586df4b080c139f03375b7682370d772cb6e787e077356c"
 }

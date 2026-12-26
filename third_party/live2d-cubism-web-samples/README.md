@@ -1,11 +1,11 @@
-# live2d-cubism-web-samples 5-r.5
+# live2d-cubism-web-samples 5-r.6
 
 | Item | Recorded value |
 | --- | --- |
 | Name | Live2D Cubism Web Samples (Official Sample Models) |
-| Version | 5-r.5 |
+| Version | 5-r.6 |
 | URL | https://github.com/Live2D/CubismWebSamples |
-| Revision | 5-r.5 |
+| Revision | 5-r.6 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | Live2D Open Software License / Live2D Free Material License |
 | License File | [LICENSE](LICENSE) |

@@ -1,11 +1,11 @@
-# @rc-component/slider 1.2.2
+# @rc-component/slider 1.3.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @rc-component/slider |
-| Version | 1.2.2 |
+| Version | 1.3.0 |
 | URL | https://github.com/react-component/slider |
-| Revision | b36d9e8df5dda37a687b43db710ad0968585648d |
+| Revision | 5577b276184e927658beaa91a79f3fec3b0f78ae |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/rc-component-slider@1.2.2
-npm run review -- --target vendor/rc-component-slider@1.2.2
+npm run build:target -- vendor/rc-component-slider@1.3.0
+npm run review -- --target vendor/rc-component-slider@1.3.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

@@ -1,0 +1,12 @@
+{
+  "name": "liblz4",
+  "version": "1.12.0",
+  "kind": "upstream",
+  "origin": "https://github.com/lz4/lz4",
+  "revision": "v1.12.0",
+  "distributions": [],
+  "archiveUrl": "https://codeload.github.com/lz4/lz4/tar.gz/refs/tags/v1.12.0",
+  "archiveSha256": "90da509d3f0e5d4c6457ab1046a32c986a8e0785ab899086df1cffbcc2220954",
+  "localArchive": "liblz4/lz4-1.12.0.tar.gz",
+  "license": "BSD-2-Clause (lib)"
+}

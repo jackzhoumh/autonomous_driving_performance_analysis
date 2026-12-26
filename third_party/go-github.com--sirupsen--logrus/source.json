@@ -1,13 +1,14 @@
 {
   "name": "github.com/sirupsen/logrus",
-  "version": "v1.9.3",
+  "version": "v1.10.2",
   "kind": "upstream",
-  "origin": "https://pkg.go.dev/github.com/sirupsen/logrus@v1.9.3",
-  "revision": "v1.9.3",
+  "origin": "https://pkg.go.dev/github.com/sirupsen/logrus@v1.10.2",
+  "revision": "v1.10.2",
   "goModule": "github.com/sirupsen/logrus",
-  "goSum": "h1:dueUQJ1C2q9oE3F7wvmSGAaVtTmUizReu6fjN8uqzbQ=",
-  "goModSum": "h1:naHLuLoDiP4jHNo9R0sCBMtWGeIprob74mVsIT4qYEQ=",
-  "archiveSha256": "4501f4e6b858bfdd997671fcdd2f647a3178b29b6b4d1344caa7c07517121dd0",
+  "goSum": "h1:G2SED73/qrAu6YwbdxOD6peLkCBI3z7L+ykJFTXJBBo=",
+  "goModSum": "h1:SLEg8TqYulVKKfIGHldVp2K2aYz2DKSVBq4g/H5bR7Q=",
+  "archiveSha256": "73a40737da86682dd536ec2c87dff0f589eeeed81873362b08ed009818747b52",
   "distributions": [],
-  "localArchive": "go-github.com--sirupsen--logrus/v1.9.3.zip"
+  "localArchive": "go-github.com--sirupsen--logrus/v1.10.2.zip",
+  "archiveUrl": "https://proxy.golang.org/github.com/sirupsen/logrus/@v/v1.10.2.zip"
 }

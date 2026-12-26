@@ -59,6 +59,11 @@ function makeFigure(axis: PoseAxis, rerender: () => void): Figure {
   hover.dataset.poseReadout = axis;
   hover.setAttribute('role', 'region');
   host.append(switches, legend, title, svg, hover);
+  if(axis==='x'||axis==='yaw') {
+    const group=text('h3',t(axis==='x'?'位置序列':'姿态序列'));
+    group.dataset.jumpIgnore='';
+    $('localizationPoseCharts').append(group);
+  }
   $('localizationPoseCharts').append(host);
   const cards: Figure['cards'] = new Map();
   for (const source of poseSources.filter(key => poseSourceSupports(axis, key))) {
@@ -307,6 +312,23 @@ export class LocalizationPosePanel {
     $('localizationPoseStatus').textContent = this.status ? translate(this.status) : result
       ? [view, result.file, frameNote, empty && t('时窗内没有可读定位位姿。'), ...notes].filter(Boolean).join(' · ')
       : t('打开录包后，在主时间轴选择起始帧。');
+    const headings=$('localizationPoseCharts').querySelectorAll(':scope > h3');
+    headings.forEach((h,i)=>h.textContent=t(i?'姿态序列':'位置序列'));
+    const brief=$('poseSummary');
+    brief.replaceChildren(...displayed.map(({stream,points})=>{
+      const first=points.raw[0];
+      const line=text('div','');
+      const motion=stream.curves.localization.points.find(p=>p.step?.kind==='localization')?.step;
+      const v=(values:readonly (number|undefined)[])=>values.map(v=>numberText(v,4)).join(' / ');
+      line.append(text('strong',stream.topic+' ['+stream.channel+']'));
+      if(first)line.append(text('span',numberText(first.point.t,9)+' s'),
+        text('span','XYZ  '+v(['x','y','z'].map(k=>posePlotValue(first,k as PoseAxis,'raw')))+' m'),
+        text('span','Yaw / Pitch / Roll  '+v(['yaw','pitch','roll'].map(k=>posePlotValue(first,k as PoseAxis,'raw')))+' °'));
+      if(motion?.kind==='localization')line.append(text('span',t('递推输入')+' @ '+numberText(motion.input.t,9)+' s'),
+        text('span','v ('+(motion.velocityFrame ?? '—')+')  '+v(motion.velocity)+' m/s'),
+        text('span','ω ('+(motion.omegaFrame ?? '—')+')  '+v(motion.omega)+' rad/s'));
+      return line;
+    }));
     this.refreshPoses();
     for (const [axis, figure] of this.figures) {
       const title = `${t(poseQuantityLabels[axis])} (${poseUnit(axis)})`;

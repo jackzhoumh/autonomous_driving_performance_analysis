@@ -1,13 +1,14 @@
 {
   "name": "node-addon-api",
-  "version": "3.2.1",
+  "version": "8.9.2",
   "kind": "upstream",
-  "origin": "git://github.com/nodejs/node-addon-api.git",
-  "revision": "a0c0492f7ceee6a35de9b272ba2231824a61beca",
+  "origin": "https://github.com/nodejs/node-addon-api",
+  "revision": "2faf3294972dfcb3707fd5e28d451485f19e3dad",
   "distributions": [
-    "node-addon-api/distfiles/node-addon-api-3.2.1.tgz"
+    "node-addon-api/distfiles/node-addon-api-8.9.2.tgz"
   ],
-  "archiveSha256": "ec6518bdd96a63f70265c27e2b4c64bd135e9de6f13461efba60f7eaa41d71fe",
-  "archiveUrl": "https://codeload.github.com/nodejs/node-addon-api/tar.gz/a0c0492f7ceee6a35de9b272ba2231824a61beca",
-  "localArchive": "node-addon-api/source.tar.gz"
+  "archiveSha256": "83f9a390a5da601117e717027bec10ea259318530c624a1e00c2db79b5e67a7c",
+  "archiveUrl": "https://codeload.github.com/nodejs/node-addon-api/tar.gz/2faf3294972dfcb3707fd5e28d451485f19e3dad",
+  "localArchive": "node-addon-api/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

@@ -1,11 +1,11 @@
-# @foxglove/wasm-lz4 1.0.2
+# @foxglove/wasm-lz4 1.1.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @foxglove/wasm-lz4 |
-| Version | 1.0.2 |
-| URL | git+https://github.com/cruise-automation/wasm-lz4.git |
-| Revision | 5e9a62975497ff655563b1f0e86b1d3604759c9f |
+| Version | 1.1.1 |
+| URL | https://github.com/cruise-automation/wasm-lz4 |
+| Revision | f5d6645edabf0d58c148ef2f96703158706a33c5 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/foxglove-wasm-lz4@1.0.2
-npm run review -- --target vendor/foxglove-wasm-lz4@1.0.2
+npm run build:target -- vendor/foxglove-wasm-lz4@1.1.1
+npm run review -- --target vendor/foxglove-wasm-lz4@1.1.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

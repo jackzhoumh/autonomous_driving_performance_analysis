@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/events@3.3.0",
+  "sourceDirectory": "events/src",
+  "treeSha256": "0e3423999f8a259c5e224dc5bcfc3c0bfac4c3f40e08f9749431d29729d5c68a"
+}

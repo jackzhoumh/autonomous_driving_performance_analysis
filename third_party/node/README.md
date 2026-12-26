@@ -1,11 +1,11 @@
-# node 22.23.1
+# node 26.15.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | node |
-| Version | 22.23.1 |
+| Version | 26.15.1 |
 | URL | https://github.com/nodejs/node |
-| Revision | v22.23.1 |
+| Revision | v26.15.1 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- toolchain/node@22.23.1
-npm run review -- --target toolchain/node@22.23.1
+npm run build:target -- toolchain/node@26.15.1
+npm run review -- --target toolchain/node@26.15.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

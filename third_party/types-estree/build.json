@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/types-estree@1.0.11",
+  "sourceDirectory": "types-estree/src",
+  "treeSha256": "05f08be9daa099f32f8e5a6c04b40ab620aa46dbb9c1bc32b1bdefe8d8a380d7"
+}

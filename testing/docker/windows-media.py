@@ -23,7 +23,9 @@ def go_inputs(compiler, deps, catalog, temporary):
     """Collect files selected by Go for the actual Windows build, including embeds."""
     inputs = set()
     for library, target in (("esbuild", "esbuild"), ("typescript", "tsgo")):
-        source = deps / library / "src"
+        recipe = json.loads((deps / library / "build.json").read_text(encoding="utf-8"))
+        source = deps / library / "src" / recipe.get("subdirectory", "")
+        inputs.add(deps / library / "build.json")
         mod = temporary / (target + ".mod")
         for item in catalog:
             if "goModule" in item:
@@ -45,7 +47,7 @@ def go_inputs(compiler, deps, catalog, temporary):
         prepare_go_modfile(compiler, deps, source, catalog, mod, env)
         data = subprocess.check_output([
             compiler, "list", "-deps", "-json", "-buildvcs=false",
-            "-mod=readonly", "-modfile", mod, "./cmd/" + target
+            "-mod=readonly", "-modfile", mod, recipe["entry"]
         ],
                                        cwd=source,
                                        env=env,
@@ -80,7 +82,7 @@ def prepare(snapshot, destination, browser, baseline):
         for k in ("node", "go")
     }
     sources["python.zip"] = (ROOT / python["archive"], python["sha256"])
-    sources["zig.zip"] = (zig / sdk["archive"], sdk["sha256"])
+    sources["zig.zip"] = (ROOT / sdk["cache"], sdk["sha256"])
     if browser:
         receipt = json.loads((browser.parent / "browser.json").read_text())
         sources["browser.zip"] = (browser, receipt["sha256"])

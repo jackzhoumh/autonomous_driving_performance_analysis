@@ -1,11 +1,11 @@
-# is-stream 2.0.1
+# is-stream 4.0.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | is-stream |
-| Version | 2.0.1 |
-| URL | git+https://github.com/sindresorhus/is-stream.git |
-| Revision | fb8caed475b4107cee3c22be3252a904020eb2d4 |
+| Version | 4.0.1 |
+| URL | https://github.com/sindresorhus/is-stream |
+| Revision | 0868e196b222faa5e4b58c86c5bc6c480a94a966 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/is-stream@2.0.1
-npm run review -- --target vendor/is-stream@2.0.1
+npm run build:target -- vendor/is-stream@4.0.1
+npm run review -- --target vendor/is-stream@4.0.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

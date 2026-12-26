@@ -1,16 +1,14 @@
+import {checkCancelled,detail,directoryVersion,listProtos} from './proto-directory';
 import {ScalarType} from '@bufbuild/protobuf';
 import type {DescriptorProto} from '@bufbuild/protobuf/wkt';
 import {projectCompiler} from './project-compiler';
 import protobuf from 'protobufjs';
 import 'protobufjs/ext/descriptor/index.js';
-import { message, UiError, type UiMessage } from '../../base/i18n/i18n';
-import type { ProjectProtoFile, ProjectProtoInput, ProjectProtoReport, SchemaInfo } from '../contracts/types';
+import { message, type UiMessage } from '../../base/i18n/i18n';
+import type { ProjectProtoInput, ProjectProtoReport, SchemaInfo } from '../contracts/types';
 
 type Definition = protobuf.Type | protobuf.Enum;
 type Progress = (copy: UiMessage, fraction: number) => void;
-type DirectoryEntries = FileSystemDirectoryHandle & {
-  entries(): AsyncIterableIterator<[string, FileSystemDirectoryHandle | FileSystemFileHandle]>;
-};
 interface ProjectType { type?: protobuf.Type; descriptor?: Uint8Array; issue?: UiMessage; }
 export interface EffectiveSchema { type?: protobuf.Type; descriptor?: Uint8Array; info: SchemaInfo; }
 
@@ -20,14 +18,6 @@ export function protobufRootFromDescriptor(bytes: Uint8Array): protobuf.Root {
   };
   // Profiles and recorded field paths use the field names from the descriptor.
   return root.fromDescriptor(bytes, {keepCase: true});
-}
-
-function detail(copy: UiMessage, reason: unknown): UiMessage {
-  return { ...copy, detail: reason instanceof Error ? reason.message : String(reason) };
-}
-
-function checkCancelled(cancelled: () => boolean) {
-  if (cancelled()) throw new UiError(message('操作已取消'));
 }
 
 /** Resolve only paths inside the chosen directory. */
@@ -42,32 +32,6 @@ function relativePath(path: string): string | undefined {
     } else parts.push(part);
   }
   return parts.join('/') || undefined;
-}
-
-async function listProtos(input: ProjectProtoInput, report: ProjectProtoReport, cancelled: () => boolean) {
-  if ('issue' in input) { report.issues.push(input.issue); return []; }
-  if ('files' in input) return input.files;
-  const files: ProjectProtoFile[] = [];
-  const pending = [{ directory: input.handle, prefix: '' }];
-  while (pending.length) {
-    const { directory, prefix } = pending.pop()!;
-    try {
-      for await (const [name, entry] of (directory as DirectoryEntries).entries()) {
-        checkCancelled(cancelled);
-        const path = prefix + name;
-        if (entry.kind === 'directory') {
-          pending.push({ directory: entry as FileSystemDirectoryHandle, prefix: path + '/' });
-        } else if (name.endsWith('.proto')) {
-          try { files.push({ path, file: await (entry as FileSystemFileHandle).getFile() }); }
-          catch (reason) { report.issues.push(detail(message('无法读取项目协议 {0}', path), reason)); }
-        }
-      }
-    } catch (reason) {
-      checkCancelled(cancelled);
-      report.issues.push(detail(message('无法读取项目目录 {0}', prefix || input.name), reason));
-    }
-  }
-  return files;
 }
 
 /** Index declarations independently, then resolve only one message's import graph at a time. */
@@ -86,6 +50,7 @@ export class ProjectProtoCatalog {
     const catalog = new ProjectProtoCatalog(input.name);
     progress(message('正在扫描项目 Proto 目录…'), 0);
     const files = await listProtos(input, catalog.report, cancelled);
+    if ('handle' in input) catalog.report.directoryVersion=directoryVersion(files);
     if (files.length) catalog.compiler = await projectCompiler();
     for (const { path: rawPath, file } of files) {
       checkCancelled(cancelled);

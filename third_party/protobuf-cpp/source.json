@@ -1,10 +1,20 @@
 {
   "name": "protobuf-cpp",
-  "version": "3.21.12",
+  "version": "7.37.1",
   "origin": "https://github.com/protocolbuffers/protobuf",
   "kind": "upstream",
-  "revision": "v21.12",
+  "revision": "v37.1",
   "distributions": [],
-  "localArchive": "protobuf-cpp/protobuf-v21.12.tar.gz",
-  "archiveSha256": "22fdaf641b31655d4b2297f9981fa5203b2866f8332d3c6333f6b0107bb320de"
+  "localArchive": "protobuf-cpp/protobuf-v37.1.tar.gz",
+  "archiveSha256": "8925a1372fbf57fdacf5968eb957f8f0812b25bbe4a683021cee06ce1073fad7",
+  "archiveUrl": "https://codeload.github.com/protocolbuffers/protobuf/tar.gz/refs/tags/v37.1",
+  "submoduleSources": {
+    "third_party/abseil-cpp": {
+      "url": "https://github.com/abseil/abseil-cpp",
+      "revision": "2065f4ded0558c6f89fee67c8e5228feb4eb960e",
+      "archiveUrl": "https://codeload.github.com/abseil/abseil-cpp/tar.gz/refs/tags/20260817.0",
+      "sha256": "f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d",
+      "localArchive": "protobuf-cpp/abseil-cpp-20260817.0.tar.gz"
+    }
+  }
 }

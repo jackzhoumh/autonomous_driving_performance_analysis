@@ -2,6 +2,7 @@ import {createTaskProgress} from '../../ui/task-progress';
 import {intakeView} from '../webui/conversion/intake-view';
 import {exitChartFullscreen,onPlotLoadChange,setChartSampler} from '../../ui/chart';
 import {createAnalysisTabs} from '../webui/analysis-tabs';
+import {installWorkbench,refreshInspector} from '../webui/workbench';
 import {createWorkspaceHeader} from '../webui/workspace-header';
 import { RuntimeLogger } from '../../components/logging/runtime-logger';
 import { ButtonTiming, chooseButtonFile, currentButton, duringButton, installButtonTiming, keyboardButton, selectedButtonFile, trackButtonWork } from '../webui/logging/button-timing';
@@ -54,6 +55,7 @@ const logger = new RuntimeLogger(logHistoryName, profile.defaults.logging ?? def
 const logPanel = new LogPanel(logger);
 let info: DatasetInfo | undefined, current: CycleView | undefined, activeIndex = -1, serial = 0, revision = 0;
 let sourceVersion = 0;
+let workspaceBusy = false;
 let centeredWindowPending = false;
 const dirtyPages = new Map<AnalysisTab, boolean>();
 const pageLoads = new Map<AnalysisTab, LoadState>();
@@ -105,7 +107,36 @@ function ensureLocalizationHeadings() {
   });
 }
 
+// The displayed snapshot may outlive the last selection while the worker is busy.
+function syncCycleActions() {
+  const cycle = selectedCycle();
+  const valid = !!cycle && cycleLoad === 'ready' && !!worker;
+  const notice = $('cycleNotice');
+  const pending = !!selection.primary && !valid;
+  if (selection.tab === 'statistics') statsPanel.exportsEnabled();
+  notice.hidden = !pending || !['trajectory','heading','speed','trajectorySequence','solver','cilqrCost','statistics','faults'].includes(selection.tab ?? '');
+  if (!notice.hidden) {
+    const next = info?.cycles[activeIndex]?.seq ?? '—';
+    notice.querySelector('span')!.textContent = cycleLoad === 'failed'
+      ? t('周期 {0} 读取失败，当前结果不可用。', next)
+      : current ? t('正在加载周期 {0}，上次结果为周期 {1}。', next, current.meta.seq ?? '—') : t('正在加载周期 {0}。', next);
+    $('retryCycle').hidden = cycleLoad !== 'failed';
+  }
+  buttonById('pin').disabled = !valid || selection.pinned.includes(selection.primary!);
+  buttonById('clearPins').disabled = !selection.pinned.length;
+  buttonById('statsRun').disabled = !info?.cycles.length || workspaceBusy || !worker;
+  for (const id of ['trajectoryCsv','trajectorySvg','speedCsv','speedSvg','headingCsv','headingSvg']) {
+    const button = buttonById(id);
+    const heading = id.startsWith('heading');
+    const page = heading ? 'heading' : id.startsWith('speed') ? 'speed' : 'trajectory';
+    button.disabled = !valid || selection.tab !== page || button.dataset.empty === 'true' ||
+      (heading && (!headingWindows.has(cycle!) || pageLoads.get('heading') === 'loading' || pageLoads.get('heading') === 'failed')) ||
+      (id.endsWith('Svg') && !!analysisTabs.get(page)?.page.querySelector('svg[data-plot-state="failed"]'));
+  }
+}
 function updateLoadStatus() {
+  syncCycleActions();
+  refreshInspector();
   let state = selection.tab === 'localizationPose' ? 'ready' as LoadState : cycleLoad;
   if (state === 'ready' && selection.tab) {
     state = pageLoads.get(selection.tab) ?? 'ready';
@@ -184,8 +215,8 @@ const pageState = {
     return result;
   },
   selection,
-  get cycle() { return current; },
-  get localizationHeadings() { return current && headingWindows.get(current); },
+  get cycle() { return selectedCycle(); },
+  get localizationHeadings() { const cycle=selectedCycle(); return cycle && headingWindows.get(cycle); },
   get dataset() { return info; },
   get profile() { return profile; },
 };
@@ -288,7 +319,7 @@ function rpc(kind: string, data: Record<string, unknown> = {}, transfer: Transfe
   const id = ++serial;
   const action = currentButton();
   return trackButtonWork(new Promise((resolve, reject) => {
-    if (!kind.startsWith('cancel')) requireAccess(kind === 'configure' || kind === 'fields' ? 'settings' : 'page');
+    if (!kind.startsWith('cancel')) requireAccess(kind === 'configure' || kind === 'commitConfiguration' || kind === 'fields' ? 'settings' : 'page');
     try {
       if (!target) throw Error('数据会话已关闭或取消');
       pending.set(id, { worker: target, kind, resolve, reject, progress });
@@ -353,6 +384,13 @@ const timingPanel = new TimingPanel(
   (start, end, fileId, progress) => rpc('timing', { start, end, fileId }, [], progress),
   () => worker?.postMessage({ id: 0, kind: 'cancelTiming' }),
   state => pageLoad('timing', state), channelId=>rpc('timingPoints',{channelId}),
+  (file,time,id)=>{
+    if (!info || !timeline.count) return;
+    const ns=BigInt(info.originNs)+BigInt(Math.round(time*1e9));
+    const index=timeline.indexNear({id:id ?? '',file,t:time,logNs:String(ns)});
+    if (timeline.frameAt(index)?.file!==file) error('当前来源未找到该序号。');
+    else jumpTimelineFrame(index);
+  },
 );
 const obstaclePanel = new ObstaclePanel({
   catalog:()=>rpc('obstacleCatalog'), scene:(frameId,inspection,obstacleEvent)=>rpc('obstacleScene',{frameId,inspection,obstacleEvent}),
@@ -377,19 +415,36 @@ function syncCoordinates() {
   selection.frame=egoAvailable ? preferredFrame : 'map';
   coordinate.value=selection.frame;
 }
-let workspaceBusy = false;
 function busy(value: boolean) {
   workspaceBusy = value;
   $('importStatus').hidden = !value;
-  for (const id of ['profileApply', 'statsRun']) buttonById(id).disabled = value;
+  buttonById('profileApply').disabled = value;
+  syncCycleActions();
   redrawHeader();
 }
 function renderFiles() {
   const summary = $('fileSummary');
   const expanded = new Set([...summary.querySelectorAll<HTMLDetailsElement>('details[open]')].map(node => node.dataset.file));
   summary.replaceChildren();
+  if (info) {
+    const size = info.files.reduce((sum,f)=>sum+f.size,0);
+    const issues = info.files.reduce((sum,f)=>sum+f.warnings.length,0);
+    const line = text('strong',[
+      t('{0} 个文件',info.files.length), (size/1024**2).toFixed(1)+' MiB',
+      t('{0} 条消息',info.totalMessages.toLocaleString()), t('{0} 个控制周期',info.cycles.length.toLocaleString()),
+      issues ? t('{0} 项读取提示',issues) : '',
+    ].filter(Boolean).join(' · '));
+    line.dataset.datasetSummary = '';
+    if (info.files.length>1)summary.append(line);
+  }
   for (const [fileIndex, f] of (info?.files ?? []).entries()) {
     const chip = text('div', `F${fileIndex + 1} · ${f.name} · ${f.format} · ${(f.size / 1024 ** 2).toFixed(1)} MiB · ${t('{0} 条消息', f.count.toLocaleString())}`, 'file-badge');
+    const controls=controlByFile.get(fileIndex), bounds=fileBounds.get(fileIndex);
+    const extra=[t('{0} 个控制周期',controls?.length ?? 0),
+      bounds && t('录包时间 {0} ～ {1} s',bounds.first.toFixed(6),bounds.last.toFixed(6))].filter(Boolean).join(' · ');
+    if (controls?.length) chip.append(text('span',' · '+extra));
+    chip.dataset.curveSource=extra;
+    chip.tabIndex=0;
     if (f.warnings.length) {
       const details = document.createElement('details');
       details.dataset.file = String(fileIndex);
@@ -427,6 +482,12 @@ function resetStatisticsInterval() {
     field.value = field.defaultValue;
   }
 }
+function clearSourceIndexes() {
+  selectById('spectrumSource').replaceChildren();
+  selectById('statsSource').replaceChildren(new Option(t('全部来源（保留重复）'),''));
+  fileBounds.clear();
+  controlByFile.clear();
+}
 function setDataset(value: DatasetInfo) {
   headingRequest = failedHeadingRequest = undefined;
   ++sourceVersion;
@@ -437,10 +498,7 @@ function setDataset(value: DatasetInfo) {
   faultHistoryPanel.setDataset(value);
   posePanel.reset();
   resetStatisticsInterval();
-  selectById('spectrumSource').replaceChildren();
-  selectById('statsSource').replaceChildren(new Option(t('全部来源（保留重复）'),''));
-  fileBounds.clear();
-  controlByFile.clear();
+  clearSourceIndexes();
   for (const cycle of value.cycles) {
     let controls = controlByFile.get(cycle.file);
     if (!controls) controlByFile.set(cycle.file, controls = []);
@@ -558,6 +616,10 @@ async function openFiles(selected: File[], kind: InputKind = 'file', replace = f
   }
 }
 function clearDataView(keepMap=false) {
+  clearSourceIndexes();
+  headingRequest = failedHeadingRequest = undefined;
+  rawCache = new WeakMap();
+  dirtyPages.clear();
   headingPanel.roads.reset(keepMap);
   readingCache.clear();
   exitChartFullscreen();
@@ -782,6 +844,11 @@ async function selectControlContext(c: CycleMeta | undefined, action?: ButtonTim
   if (timing) timing.armed = true;
   selection.primary = c.id;
   cycleLoad = 'loading';
+  // Start the foreground read before updating labels and laying out the timeline.
+  const cached = snapshots.get(c.id);
+  const initial = !cached && !activeCycleRequest && window.centuryAccess.allowed('page')
+    ? duringButton(action, () => rpc('cycle', {cycleId:c.id})) : undefined;
+  if (initial) activeCycleRequest=initial;
   updateLoadStatus();
   if (selection.tab === 'trajectory' && current?.meta.id !== c.id) $('trajectoryComparison').hidden = true;
   mpcPanel.select(c);
@@ -793,12 +860,14 @@ async function selectControlContext(c: CycleMeta | undefined, action?: ButtonTim
   controlErrorsPanel.refresh();
   try {
     wakeWaitingCycle();
-    let data = snapshots.get(c.id);
+    let data = cached;
     if (!data) {
-      if (activeCycleRequest) await new Promise<void>(resolve => { resumeCycle = resolve; });
-      if (requestRevision !== revision) return;
-      if (!window.centuryAccess.allowed('page')) { deferredSelection = true; return; }
-      const request = duringButton(action, () => rpc('cycle', { cycleId: c.id }));
+      if (!initial) {
+        if (activeCycleRequest) await new Promise<void>(resolve => { resumeCycle = resolve; });
+        if (requestRevision !== revision) return;
+        if (!window.centuryAccess.allowed('page')) { deferredSelection = true; return; }
+      }
+      const request = initial ?? duringButton(action, () => rpc('cycle', { cycleId: c.id }));
       activeCycleRequest = request;
       try { data = await request as CycleView; }
       finally { if (activeCycleRequest === request) { activeCycleRequest = undefined; wakeWaitingCycle(); } }
@@ -926,6 +995,7 @@ function refreshLanguage() {
   metaText(false);
   renderTrajectoryMode();
   refreshPages(false, 'trajectory', 'trajectorySequence', 'heading', 'speed', 'faults', 'statistics', 'cilqrCost', 'solver');
+  syncCycleActions();
   statsPanel.refreshChartLanguage();
   if (statsPanel.hasRange) renderRangeResult(false);
   else emptyRangeCharts();
@@ -1042,19 +1112,18 @@ function bindActions() {
       renderRecordingNotices([message('操作已取消')]);
     }
   };
+  $('retryCycle').onclick = () => jumpTimelineFrame(timeline.index);
   $('prev').onclick = () => jumpTimelineFrame(timeline.index - 1);
   $('next').onclick = () => jumpTimelineFrame(timeline.index + 1);
   const jumpByTime = () => {
     const raw = inputById('timeInput').value.trim();
     const time = Number(raw);
     if (!raw || !Number.isFinite(time)) return;
-    jumpTimelineFrame(timeline.indexAtTime(time));
+    timeline.locateTime(time);
   };
   const jumpBySeq = () => {
     const raw = inputById('seqInput').value.trim();
-    const i = timeline.indexForSequence(raw);
-    if (i >= 0) jumpTimelineFrame(i);
-    else error(timeline.role === 'control' ? '未找到该控制序号。' : '当前来源未找到该序号。');
+    if (!timeline.locateSequence(raw)) error(timeline.role === 'control' ? '未找到该控制序号。' : '当前来源未找到该序号。');
   };
   $('jumpTime').onclick = jumpByTime;
   $('jumpSeq').onclick = jumpBySeq;
@@ -1069,8 +1138,12 @@ function bindActions() {
     });
   }
   document.addEventListener('keydown', e => {
-    if (!timeline.count || e.defaultPrevented || document.querySelector('dialog[open]') ||
-        (e.target as Element).closest('input, textarea, select, #tabs, [role="menu"], [data-chart-readout]')) return;
+    if (!timeline.count || e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey ||
+        document.querySelector('dialog[open]') || !(e.target instanceof Element) ||
+        e.target.closest('input, textarea, select, [contenteditable], #tabs, [role="menu"], [role="combobox"], [role="slider"], [data-chart-readout], [data-keyboard-local]')) return;
+    for (let el: Element | null = e.target; el && el !== document.body; el = el.parentElement) {
+      if (el.scrollWidth > el.clientWidth && /^(auto|scroll)$/.test(getComputedStyle(el).overflowX)) return;
+    }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       const back = e.key === 'ArrowLeft';
@@ -1137,6 +1210,7 @@ const mascot = __MASCOT_BUNDLED__
   : undefined;
 const settings = new Settings(() => profile, () => info, selectedCycle, async (value, project, reload, signal, save, commitLocal) => {
   const sourceWorker = worker;
+  let accepted = false;
   busy(true); clearError();
   try {
     let data: (DatasetInfo & {configurationId: number}) | undefined;
@@ -1152,22 +1226,54 @@ const settings = new Settings(() => profile, () => info, selectedCycle, async (v
     signal.throwIfAborted(); requireAccess('settings');
     const previous = timelineSelection();
     const poseDurationChanged = value.defaults.localizationPoseDurationSec !== profile.defaults.localizationPoseDurationSec;
+    const pins = selection.pinned.slice(), hidden = new Set(hiddenPins);
     profile = value;
     if (data && sourceWorker) {
-      sourceWorker.postMessage({ id: 0, kind: 'commitConfiguration', configurationId: data.configurationId });
-      revision++;
-      current = undefined; selection.primary = null;
-      readingCache.clear(); snapshots.clear(); selection.pinned = []; hiddenPins.clear();
-      invalidateRange(); clearRangeView(); mpcPanel.select(undefined, true);
-      setDataset(data);
-      if (!data.cycles.length) $('horizonStats').replaceChildren();
+      ++revision;
+      try {
+        const id = await rpc('commitConfiguration', {configurationId:data.configurationId}, [], undefined, sourceWorker);
+        if (id !== data.configurationId || worker !== sourceWorker) throw new UiError(message('配置已失效，请重试。'));
+        accepted = true;
+      } catch (reason) {
+        // Storage committed. Never resume a worker whose configuration is uncertain.
+        stopWorker(sourceWorker);
+        clearDataView();
+        await commitLocal();
+        if (!window.centuryAccess.allowed('page')) throw reason;
+        const files = recordingFiles;
+        recordingFiles = [];
+        busy(false);
+        await openFiles(files, 'file', true);
+        if (!info || !worker) throw new UiError(message('设置已保存，请重新添加录包。'));
+        data = {...info, configurationId:data.configurationId};
+        accepted = true;
+      }
+      if (worker === sourceWorker) {
+        clearDataView(true);
+        setDataset(data);
+      }
+      const known = new Set(pins.length ? data.cycles.map(c => c.id) : []);
+      for (const id of pins) {
+        try {
+          if (!known.has(id)) throw new UiError(message('当前时刻无有效控制周期'));
+          const cycle:CycleView = await rpc('cycle',{cycleId:id});
+          if (cycle.meta.id !== id || !window.centuryAccess.allowed('page')) continue;
+          snapshots.set(id, cycle);
+          selection.pinned.push(id);
+          if (hidden.has(id)) hiddenPins.add(id);
+        } catch (reason) {
+          renderRecordingNotices([...recordingNotices,message('未能恢复叠加周期 {0}。{1}',id,errorNotice(reason))]);
+        }
+      }
     }
-    const local = commitLocal();
+    if (!data || worker === sourceWorker) await commitLocal();
     if (poseDurationChanged) posePanel.applyDefault();
     if (data) await restoreTimeline(previous);
-    await local;
     refreshPages(true, 'heading', 'speed');
-  } finally { busy(false); }
+  } finally {
+    if (!accepted && sourceWorker && sourceWorker === worker) sourceWorker.postMessage({id:0,kind:'cancelConfiguration'});
+    busy(false);
+  }
 }, channelId => rpc('fields', { channelId }), () => {
   showStatus('settingsProgress', message('已请求取消，等待当前数据块结束…'));
   void rpc('cancelConfiguration').catch(error);
@@ -1175,7 +1281,7 @@ const settings = new Settings(() => profile, () => info, selectedCycle, async (v
   requireAccess('settings');
   profile.defaults.logging = value;
   await logger.configure(value);
-}, mascot);
+}, () => posePanel.applyDefault(), mascot);
 window.addEventListener('error', e => { if (e.error) { currentButton()?.mark('failed'); logFailure(e.error); } });
 window.addEventListener('unhandledrejection', e => logFailure(e.reason));
 $('buildInfo').textContent = __BUILD_INFO__;
@@ -1222,9 +1328,11 @@ installButtonTiming($('businessHost'));
 bindActions();
 initAppearance(refreshLanguage, redrawHeader);
 observeRecordingStrip();
+installWorkbench();
 recordLog(releaseShell === 'full' ? 'INFO' : 'WARNING', message(shellNotice[releaseShell]['zh-CN']));
 recordLog('INFO', message('工作区已就绪。'));
 applyTabLayout(analysisTabLayout().startupTab);
+syncCycleActions();
 sections.show(selection.tab ? analysisTabs.get(selection.tab)!.page : undefined);
 faultPanel.reset();
 mascot?.boot();

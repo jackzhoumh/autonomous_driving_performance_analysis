@@ -83,7 +83,11 @@ async function verifyModelToolsAndCodecs() {
     assert(wheels.platforms[platform]?.length,'Missing model generator wheels for '+platform);
     for (const pkg of wheels.platforms[platform]) files.set(pkg.file,pkg.sha256);
   }
-  for (const record of ['acados','acado','libzip',
+  const pip = await readJson(path.join(vendor, 'pip/source.json'));
+  files.set(pip.distributions[0], pip.wheelSha256);
+  const manager = await readJson(path.join(vendor, 'npm/source.json'));
+  assert.equal((await readJson(path.join(root, 'package.json'))).packageManager, 'npm@' + manager.version);
+  for (const record of ['acados','acado','libzip','npm','pip','liblz4','python-lz4',
     'zlib','protobuf-cpp','protocompile','protobuf-go','go-golang.org--x--sync']) {
     const source = await readJson(path.join(vendor,record,'source.json'));
     files.set(source.localArchive,source.archiveSha256);
@@ -97,6 +101,9 @@ async function verifyModelToolsAndCodecs() {
     const base = path.join(root,'components',component);
     const proof = await readJson(path.join(base,'prebuilt',codec+'-provenance.json'));
     await checkFile(path.join(base,'native',bridge),'sha256','hex',proof.inputs.bridge,bridge);
+    if (codec === 'record') {
+      await checkFile(path.join(base, 'native/cyber/CMakeLists.txt'), 'sha256', 'hex', proof.inputs.cmake, 'record codec CMake');
+    }
     for (const [name,sha] of Object.entries(proof.hashes)) {
       await checkFile(path.join(base,'prebuilt',name),'sha256','hex',sha,name);
     }
@@ -186,17 +193,18 @@ async function install({installNpm = true} = {}) {
   const env = { ...process.env, PYTHONNOUSERSITE: '1', PIP_CONFIG_FILE: os.devNull, PIP_NO_INDEX: '1', PIP_DISABLE_PIP_VERSION_CHECK: '1' };
   delete env.PYTHONPATH;
   assert(supportedHosts.includes(host), 'Unsupported offline platform: ' + host);
-  run(pythonCommand, ['-c', 'import sys; assert sys.implementation.name == "cpython" and sys.version_info[:2] == (3,12)'], env);
+  const pythonVersion = (await readJson(path.join(vendor, 'model-python.json'))).python;
+  run(pythonCommand, ['-c', 'import sys; assert sys.implementation.name == "cpython" and sys.version_info[:2] == tuple(map(int, sys.argv[1].split(".")))', pythonVersion], env);
   if (installNpm) {
     const cache = await fs.mkdtemp(path.join(os.tmpdir(), 'adpa-npm-cache-'));
     try {
       const args = ['ci', '--offline', '--no-audit', '--no-fund', '--include=dev', '--include=optional', '--cache', cache];
-      if (process.env.npm_execpath) run(process.execPath, [process.env.npm_execpath, ...args], env);
-      else run('npm', args, env);
+      run(pythonCommand, ['-B', 'buildtools/package_managers.py', 'npm', process.execPath, ...args], env);
     } finally { await fs.rm(cache, { recursive: true, force: true }); }
   }
   run(pythonCommand, ['-m', 'venv', '.venv'], env);
   const python = pythonBin('python');
+  run(pythonCommand, ['-B', 'buildtools/package_managers.py', 'pip', python], env);
   const manifest = await readJson(path.join(vendor, 'manifest.json'));
   const hostWheels = host === 'linux-x64' ? manifest.python.wheels : manifest.python.platforms[host];
   const wheelPaths = [...new Set(hostWheels.map(p => path.dirname(path.join(vendor, p.file))))].flatMap(dir => ['--find-links', dir]);

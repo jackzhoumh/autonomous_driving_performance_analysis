@@ -5,10 +5,11 @@
 
 # Zig 独立源码目标按需下载的归档
 /zig/upstream-*.tar.gz
+/zig/zig-*.tar.xz
 
 # 构建从锁定来源直接准备的大型归档
 /llvm-project/source.tar.gz
-/node/source.tar.gz
+/gcc/gcc-*.tar.xz
 /centos-gcc-libraries/gcc-libraries-8.3.1-2.1.1.el7.src.rpm
 /undici-types/submodule-test-web-platform-tests-wpt.tar.gz
 

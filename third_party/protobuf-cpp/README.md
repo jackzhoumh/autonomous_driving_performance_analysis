@@ -1,11 +1,11 @@
-# protobuf-cpp 3.21.12
+# protobuf-cpp 7.37.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | protobuf-cpp |
-| Version | 3.21.12 |
+| Version | 7.37.1 |
 | URL | https://github.com/protocolbuffers/protobuf |
-| Revision | v21.12 |
+| Revision | v37.1 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/protobuf-cpp@3.21.12
-npm run review -- --target vendor/protobuf-cpp@3.21.12
+npm run build:target -- vendor/protobuf-cpp@7.37.1
+npm run review -- --target vendor/protobuf-cpp@7.37.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

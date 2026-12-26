@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/minimatch@11.0.11",
+  "id": "vendor/minimatch@11.0.28",
   "sourceDirectory": "minimatch/src",
-  "treeSha256": "8f3649d09d1e708e884eb99c21b9f1e619e549fa95f19bf4f0142a5be0a33171"
+  "treeSha256": "6bddcec62b8185878c8e9aea4348ba6ea5c80afd14c581ea3e26bc7766ddf352"
 }

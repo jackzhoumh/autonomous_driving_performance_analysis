@@ -187,7 +187,7 @@ def run_matrix(args):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--image", default="adpa-platform-verify:ubuntu24-v1")
+    p.add_argument("--image", default="adpa-platform-verify:ubuntu24-v2")
     p.add_argument("--snapshot", type=Path, default=ROOT)
     p.add_argument("--output", type=Path)
     p.add_argument("--reference", type=Path, default=ROOT / "artifacts/wasm-validation.json")

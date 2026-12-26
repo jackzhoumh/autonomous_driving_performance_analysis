@@ -6,9 +6,9 @@
     "-DHPIPM_TARGET=GENERIC",
     "-DACADOS_WITH_OPENMP=OFF"
   ],
-  "id": "vendor/acados@0.6.1",
+  "id": "vendor/acados@0.6.2",
   "sourceDirectory": "acados/src",
-  "treeSha256": "165d7ad9bdd8d241aa9356c460ab720b0861d9fc3f0ef732171229e8034904df",
+  "treeSha256": "c8d368754de763f101f1df448230f040902879fd6f1c50f0a243276c57b875fb",
   "sourceExcludes": [
     "interfaces/acados_template/acados_template/__pycache__",
     "interfaces/acados_template/acados_template/ros2/__pycache__"

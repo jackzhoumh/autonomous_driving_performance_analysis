@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/semver@7.8.6",
+  "sourceDirectory": "semver/src",
+  "treeSha256": "26d0e1f7f19ce04a39a638196c101090fee975ddfe9dfa2e263fb6cb5c1552b8"
+}

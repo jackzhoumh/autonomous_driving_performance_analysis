@@ -10,6 +10,8 @@ import sys
 import tempfile
 import venv
 
+from package_managers import install_pip, pip_wheel
+
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "third_party"
 
@@ -45,7 +47,7 @@ def prepare():
     if f"{sys.version_info.major}.{sys.version_info.minor}" != manifest["python"]:
         raise ValueError("Model generation requires Python " + manifest["python"])
     files = manifest["platforms"][tag]
-    signature = hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()
+    signature = hashlib.sha256(json.dumps(files,sort_keys=True).encode() + pip_wheel().read_bytes()).hexdigest()
     # Immutable environment names also isolate simultaneous version upgrades.
     directory = ROOT / "out" / tag / "model-python" / signature
     executable = directory / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
@@ -66,6 +68,7 @@ def prepare():
         if marker.is_file() and marker.read_text() == signature and executable.is_file():
             return executable
         venv.EnvBuilder(with_pip=True).create(directory)
+        install_pip(executable)
         with tempfile.TemporaryDirectory() as work:
             recipe = Path(work) / "requirements.txt"
             recipe.write_text("\n".join(requirements)+"\n")

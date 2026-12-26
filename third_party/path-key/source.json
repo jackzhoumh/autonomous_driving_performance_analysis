@@ -1,13 +1,14 @@
 {
   "name": "path-key",
-  "version": "3.1.1",
+  "version": "4.0.0",
   "kind": "upstream",
-  "origin": "git+https://github.com/sindresorhus/path-key.git",
-  "revision": "caea269db3a5eb0c09c793f4be5435312971d2fa",
+  "origin": "https://github.com/sindresorhus/path-key",
+  "revision": "d5ad08865acad539d2d64655f14987a7ad764451",
   "distributions": [
-    "path-key/distfiles/path-key-3.1.1.tgz"
+    "path-key/distfiles/path-key-4.0.0.tgz"
   ],
-  "archiveSha256": "75a5c14d4d8847cf1bbb83a29a18807dbc95eb0754e6eed20f41c612bf7e2dca",
-  "archiveUrl": "https://codeload.github.com/sindresorhus/path-key/tar.gz/caea269db3a5eb0c09c793f4be5435312971d2fa",
-  "localArchive": "path-key/source.tar.gz"
+  "archiveSha256": "c07e495bfae6cf1bb624766a8e7f5c0e295fcff05d9002591aba552ea912d111",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/path-key/tar.gz/d5ad08865acad539d2d64655f14987a7ad764451",
+  "localArchive": "path-key/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

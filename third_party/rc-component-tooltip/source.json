@@ -1,15 +1,14 @@
 {
   "name": "@rc-component/tooltip",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "kind": "upstream",
   "origin": "https://github.com/react-component/tooltip",
-  "revision": "a43ecc7977059b91c96951556c31be29981d6b72",
+  "revision": "4ee76ff5d2b940b5116c7eab20583f5279232ee7",
   "distributions": [
-    "rc-component-tooltip/distfiles/tooltip-1.5.2.tgz"
+    "rc-component-tooltip/distfiles/tooltip-1.5.3.tgz"
   ],
-  "archiveSha256": "62d405d10b33036804cf93694427fba96e2813b85062c41d15a929f9ea9cca4f",
-  "archiveUrl": "https://codeload.github.com/react-component/tooltip/tar.gz/a43ecc7977059b91c96951556c31be29981d6b72",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "rc-component-tooltip/react-component-tooltip-a43ecc7977059b91c96951556c31be29981d6b72.tar.gz",
+  "archiveSha256": "5f89c46822910689eb7d2e0c58e40eb7dfbb2af2c0dc172eb6dc5435ee3d77f9",
+  "archiveUrl": "https://codeload.github.com/react-component/tooltip/tar.gz/4ee76ff5d2b940b5116c7eab20583f5279232ee7",
+  "localArchive": "rc-component-tooltip/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

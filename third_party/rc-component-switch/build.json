@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/rc-component-switch@1.0.3",
+  "id": "vendor/rc-component-switch@1.0.4",
   "sourceDirectory": "rc-component-switch/src",
-  "treeSha256": "931452b9783a03813b97f0ae60f4d4cda2f728c252774015c8b6c87239b47f0f"
+  "treeSha256": "6f3d617426ea215c8fde59db9d93e41a3b56eb906518bb3429a874e650a3f012"
 }

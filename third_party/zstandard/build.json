@@ -5,7 +5,7 @@
     "-DZSTD_BUILD_PROGRAMS=OFF",
     "-DZSTD_BUILD_TESTS=OFF"
   ],
-  "id": "vendor/zstandard@1.5.7",
+  "id": "vendor/zstandard@1.6.0",
   "sourceDirectory": "zstandard/src",
-  "treeSha256": "20921ad259ab771c8cb05fab5f57f13cec406b6c7d4f4c64950bbf52d7d4c07f"
+  "treeSha256": "0f053673e92a62a962bf6882168577708156512a63b773e5de3c67152ec651cb"
 }

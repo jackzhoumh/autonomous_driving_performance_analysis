@@ -1,11 +1,11 @@
-# d3-regression 1.3.10
+# d3-regression 2.2.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | d3-regression |
-| Version | 1.3.10 |
+| Version | 2.2.0 |
 | URL | https://github.com/HarryStevens/d3-regression |
-| Revision | 638dbe69324ad2de9ad204c0b628e2928136d51f |
+| Revision | f53500316d75e427b4ccf2495c7bd048ad7572fb |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | BSD-3-Clause |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/d3-regression@1.3.10
-npm run review -- --target vendor/d3-regression@1.3.10
+npm run build:target -- vendor/d3-regression@2.2.0
+npm run review -- --target vendor/d3-regression@2.2.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: Independent rebuild from this revision awaits its upstream build dependencies.

@@ -1,14 +1,15 @@
 {
   "name": "@inversifyjs/reflect-metadata-utils",
-  "version": "1.4.1",
+  "version": "1.5.2",
   "kind": "upstream",
   "origin": "https://github.com/inversify/monorepo",
-  "revision": "4121bcf5c058ed5a95e690c039e3de8a5e2b4d31",
+  "revision": "436a555c57e75202572b617ea4e5dc39b489812b",
   "distributions": [
-    "inversifyjs-reflect-metadata-utils/distfiles/reflect-metadata-utils-1.4.1.tgz"
+    "inversifyjs-reflect-metadata-utils/distfiles/reflect-metadata-utils-1.5.2.tgz"
   ],
-  "archiveSha256": "362b17d7ef911b3c1be82fcba6e97096e27f14d1c32fbaf0cb2bd5efc02a2c27",
-  "subdirectory": "packages/foundation/libraries/reflect-metadata-utils",
-  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/4121bcf5c058ed5a95e690c039e3de8a5e2b4d31",
-  "localArchive": "inversifyjs-reflect-metadata-utils/source.tar.gz"
+  "archiveSha256": "ba7fb2e0ecda88a3447e5ec036fcc84b74291190d57bae2de44e87ebf7c8f063",
+  "archiveUrl": "https://codeload.github.com/inversify/monorepo/tar.gz/436a555c57e75202572b617ea4e5dc39b489812b",
+  "localArchive": "inversifyjs-reflect-metadata-utils/source.tar.gz",
+  "revisionEvidence": "upstream @inversifyjs/reflect-metadata-utils@1.5.2",
+  "subdirectory": "packages/foundation/libraries/reflect-metadata-utils"
 }

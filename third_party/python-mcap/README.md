@@ -1,9 +1,9 @@
-# mcap 1.4.0
+# mcap 1.7.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | mcap |
-| Version | 1.4.0 |
+| Version | 1.7.0 |
 | URL | https://github.com/foxglove/mcap |
 | Revision | See the source archive digest in source.json |
 | Update Mechanism | Explicit maintainer refresh and independent review |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/python-mcap@1.4.0
-npm run review -- --target vendor/python-mcap@1.4.0
+npm run build:target -- vendor/python-mcap@1.7.0
+npm run review -- --target vendor/python-mcap@1.7.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

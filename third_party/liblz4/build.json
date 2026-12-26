@@ -1,0 +1,11 @@
+{
+  "builder": "cmake",
+  "subdirectory": "build/cmake",
+  "options": [
+    "-DLZ4_BUILD_CLI=OFF",
+    "-DBUILD_SHARED_LIBS=OFF"
+  ],
+  "id": "vendor/liblz4@1.12.0",
+  "sourceDirectory": "liblz4/src",
+  "treeSha256": "484280e97f3b114c03d7dc3ab59280afb5cdadeca8fdc1f77b6c2cbd0bcdcdd6"
+}

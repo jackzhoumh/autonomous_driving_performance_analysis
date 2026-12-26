@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import sysconfig
 import tarfile
 import tempfile
 import zipfile
@@ -58,6 +59,11 @@ def python_inputs(entries):
 
 def platform_wheels(manifest, host):
     return manifest['wheels'] if host == 'linux-x64' else manifest['platforms'][host]
+
+
+def pip_input():
+    pin = read_json(VENDOR / 'pip/source.json')
+    return Input('third_party/' + pin['distributions'][0], pin['wheelSha256'], pin['wheelUrl'])
 
 
 def seed_inputs(platform):
@@ -150,7 +156,7 @@ def restore_sources(versions, npm, offline):
         list(workers.map(restore, versions))
 
 
-def install_npm(node, npm, host):
+def install_npm(node, host):
     system, architecture = host.split('-', 1)
     expected = read_json(ROOT / 'package-lock.json')['packages']
     installed = ROOT / 'node_modules/.package-lock.json'
@@ -165,7 +171,8 @@ def install_npm(node, npm, host):
         if compatible and all(actual.get(name, {}).get('integrity') == expected[name]['integrity']
                               and (ROOT / name / 'package.json').is_file() for name in compatible):
             return
-        subprocess.run([node, npm, 'ci', '--offline', '--no-audit', '--no-fund', '--include=dev', '--include=optional',
+        subprocess.run([sys.executable, '-B', 'buildtools/package_managers.py', 'npm', node,
+                        'ci', '--offline', '--no-audit', '--no-fund', '--include=dev', '--include=optional',
                         '--cache', str(ROOT / '.npm-cache')], cwd=ROOT, check=True)
 
 
@@ -222,6 +229,27 @@ def platform_tools(seeds):
     ]
 
 
+def build_lz4(host, wheel, npm):
+    # No cp315 wheels are published for this release. Prefer the verified
+    # cross-built wheel in the bundle, then try the host SDK and check its hash.
+    from lz4_wheel import build
+
+    restore_sources(['python-lz4', 'liblz4'], npm, False)
+    sdk = read_json(VENDOR / 'zig/source.json')['validationSdks'][host]
+    archive = Input(sdk.get('cache', 'third_party/zig/' + sdk['archive']), sdk['sha256'], sdk['url'])
+    with locked('materialize-inputs'):
+        prepare([archive])
+    directory = CACHE / 'sdk' / host / 'zig' / archive.digest
+    binary = 'zig.exe' if host == 'win32-x64' else 'zig'
+    unpack_tool(archive.destination, directory, binary)
+    with tempfile.TemporaryDirectory() as work:
+        result = build(host, directory / binary, Path(sysconfig.get_path('include')), Path(work))
+        if checksum(result) != wheel.digest:
+            raise ValueError(f'Host build differs from {wheel.name}. Use the verified offline bundle.')
+        with locked('materialize-inputs'), result.open('rb') as stream:
+            publish_file(stream, wheel.destination, wheel)
+
+
 def prepare_profile(args):
     manifest = read_json(VENDOR / 'manifest.json')
     npm = list(npm_inputs(manifest))
@@ -233,7 +261,7 @@ def prepare_profile(args):
         restore_sources(args.target, npm, args.offline)
         return
     if args.profile in {'bundle', 'offline'}:
-        inputs = list(npm)
+        inputs = [*npm, pip_input()]
         inputs.extend(python_inputs(python['wheels']))
         for entries in [*python['platforms'].values(), *wheels.values()]:
             inputs.extend(python_inputs(entries))
@@ -263,6 +291,8 @@ def prepare_profile(args):
     inputs = []
     sources = []
     built = []
+    if args.profile in {'python', 'platform', 'model'}:
+        inputs.append(pip_input())
     if args.profile in {'npm', 'release'}:
         inputs.extend(npm)
     if args.profile == 'release':
@@ -302,7 +332,8 @@ def prepare_profile(args):
     if args.profile in {'python', 'platform'}:
         packages = list(python_inputs(platform_wheels(python, args.host)))
         inputs.extend(packages)
-        built.extend(item.name for item in packages if not item.url and not item.destination.exists() and '/cyber-record/' in item.name)
+        built.extend(item.name for item in packages if not item.url and
+                     ('/cyber-record/' in item.name or '/python-lz4/' in item.name))
     if args.profile == 'platform':
         if args.host != 'linux-x64' or args.output is None:
             raise ValueError('Platform inputs require --host linux-x64 and --output <tool receipt>')
@@ -337,7 +368,7 @@ def prepare_profile(args):
     if sources:
         restore_sources(sources, npm, args.offline)
     if args.node and args.npm:
-        install_npm(args.node, args.npm, args.host)
+        install_npm(args.node, args.host)
     if args.profile == 'release' and missing:
         if not args.node:
             raise ValueError('Native release preparation requires a Node executable')
@@ -364,6 +395,10 @@ def prepare_profile(args):
     if args.profile in {'python', 'platform'} and missing:
         if args.offline:
             raise FileNotFoundError(f'Local wheel missing: {missing[0].name}')
+        for item in missing:
+            if '/python-lz4/' in item.name:
+                build_lz4(args.host, item, npm)
+    if args.profile in {'python', 'platform'} and any('/cyber-record/' in item.name for item in missing):
         record = next(item for item in python['wheels'] if item['name'] == 'cyber-record')
         restore_sources([str(Path(record['sourceDirectory']).parent)], npm, args.offline)
         from importlib.util import module_from_spec, spec_from_file_location

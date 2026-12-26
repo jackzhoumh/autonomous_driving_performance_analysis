@@ -1,0 +1,7 @@
+{
+  "builder": "npm-source",
+  "subdirectory": "",
+  "id": "vendor/figures@6.1.0",
+  "sourceDirectory": "figures/src",
+  "treeSha256": "a143404833fc04b5e8a5eb6d25dcbab79cb3f71bde5907d5e201b75178cb00e3"
+}

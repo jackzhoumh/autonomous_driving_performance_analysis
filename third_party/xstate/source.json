@@ -1,16 +1,15 @@
 {
   "name": "xstate",
-  "version": "5.33.4",
+  "version": "5.33.5",
   "kind": "upstream",
   "origin": "https://github.com/statelyai/xstate",
-  "revision": "bd77717b8d33c49af1c8ee4a7e22cebb936cc8b1",
+  "revision": "54e82ec4a5ce8a593482af3706b6e954e6e9320a",
   "distributions": [
-    "xstate/distfiles/xstate-5.33.4.tgz"
+    "xstate/distfiles/xstate-5.33.5.tgz"
   ],
-  "archiveSha256": "12f59c4c3b6ddeb6f923c28bfcf308b8fce43ab5e02d5cfdff1393b61c3fe6db",
-  "archiveUrl": "https://codeload.github.com/statelyai/xstate/tar.gz/bd77717b8d33c49af1c8ee4a7e22cebb936cc8b1",
-  "sourceIssue": "An independent package build from this revision has not been verified.",
-  "localArchive": "xstate/statelyai-xstate-bd77717b8d33c49af1c8ee4a7e22cebb936cc8b1.tar.gz",
-  "revisionEvidence": "refs/tags/xstate@5.33.4",
+  "archiveSha256": "19a61c5a933b75b6caf21edfea83ad53a1834cc35ebacc3915fb41f7bb17c982",
+  "archiveUrl": "https://codeload.github.com/statelyai/xstate/tar.gz/54e82ec4a5ce8a593482af3706b6e954e6e9320a",
+  "localArchive": "xstate/source.tar.gz",
+  "revisionEvidence": "release tag or source tree matching the published package",
   "subdirectory": "packages/core"
 }

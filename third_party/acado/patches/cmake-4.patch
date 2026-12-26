@@ -1,0 +1,19 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -27,3 +27,3 @@
+ #
+-CMAKE_MINIMUM_REQUIRED( VERSION 2.8 )
++CMAKE_MINIMUM_REQUIRED( VERSION 3.5 )
+
+@@ -157,11 +157,3 @@
+ ################################################################################
+-
+-# Suppressing some stupid warnings from CMake 3.0
+-IF (POLICY CMP0026)
+-	CMAKE_POLICY(SET CMP0026 OLD)
+-ENDIF( )
+-IF (POLICY CMP0042)
+-	CMAKE_POLICY(SET CMP0042 OLD)
+-ENDIF( )
+
+ #

@@ -1,13 +1,14 @@
 {
   "name": "golang.org/x/term",
-  "version": "v0.44.0",
+  "version": "v0.49.0",
   "kind": "upstream",
-  "origin": "https://pkg.go.dev/golang.org/x/term@v0.44.0",
-  "revision": "v0.44.0",
+  "origin": "https://pkg.go.dev/golang.org/x/term@v0.49.0",
+  "revision": "v0.49.0",
   "goModule": "golang.org/x/term",
-  "goSum": "h1:0rLvDRCtNj0gZkyIXhCyOb2OAzEhLVqc4B+hrsBhrmc=",
-  "goModSum": "h1:7ze4MdzUzLXpSAoFP1H0bOI9aXDqveSvatT5vKcFh2Y=",
-  "archiveSha256": "e420c6640012a697d806c2e865df26993c82a9ab1b16d286787cb77fc10062f7",
+  "goSum": "h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=",
+  "goModSum": "h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=",
+  "archiveSha256": "e0fc940cf8fa0aeceb8badbdc36631aa16d62abe5f9f84de31b795236321dfa6",
   "distributions": [],
-  "localArchive": "go-golang.org--x--term/v0.44.0.zip"
+  "localArchive": "go-golang.org--x--term/v0.49.0.zip",
+  "archiveUrl": "https://proxy.golang.org/golang.org/x/term/@v/v0.49.0.zip"
 }

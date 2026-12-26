@@ -1,11 +1,11 @@
-# @noble/hashes 2.4.0
+# @noble/hashes 2.5.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @noble/hashes |
-| Version | 2.4.0 |
+| Version | 2.5.1 |
 | URL | https://github.com/paulmillr/noble-hashes |
-| Revision | 663c2aeeffc308ac0cded59bd32f7c212adacfc2 |
+| Revision | 46049eca89d373665b062ff5f28801736aa0d29c |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/noble-hashes@2.4.0
-npm run review -- --target vendor/noble-hashes@2.4.0
+npm run build:target -- vendor/noble-hashes@2.5.1
+npm run review -- --target vendor/noble-hashes@2.5.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

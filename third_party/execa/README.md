@@ -1,11 +1,11 @@
-# execa 5.1.1
+# execa 10.2.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | execa |
-| Version | 5.1.1 |
-| URL | git+https://github.com/sindresorhus/execa.git |
-| Revision | 9216ec8035f55a3ddcbf07de8667f9d9d5c40c84 |
+| Version | 10.2.1 |
+| URL | https://github.com/sindresorhus/execa |
+| Revision | 247faa0ff0641020e8790475989cee72df85d62b |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/execa@5.1.1
-npm run review -- --target vendor/execa@5.1.1
+npm run build:target -- vendor/execa@10.2.1
+npm run review -- --target vendor/execa@10.2.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

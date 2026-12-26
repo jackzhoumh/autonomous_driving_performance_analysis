@@ -1,11 +1,11 @@
-# tsx 4.23.15
+# tsx 4.23.16
 
 | Item | Recorded value |
 | --- | --- |
 | Name | tsx |
-| Version | 4.23.15 |
-| URL | git+https://github.com/privatenumber/tsx.git |
-| Revision | ca66105a17a2a4c6503fe3a12b5b9ec408286011 |
+| Version | 4.23.16 |
+| URL | https://github.com/privatenumber/tsx |
+| Revision | 1cf040bd70669f726953ca2029d376b1756e8906 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/tsx@4.23.15
-npm run review -- --target vendor/tsx@4.23.15
+npm run build:target -- vendor/tsx@4.23.16
+npm run review -- --target vendor/tsx@4.23.16
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

@@ -1,11 +1,11 @@
-# @ant-design/cssinjs 2.1.2
+# @ant-design/cssinjs 2.2.1
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @ant-design/cssinjs |
-| Version | 2.1.2 |
+| Version | 2.2.1 |
 | URL | https://github.com/ant-design/cssinjs |
-| Revision | d4ae688ef1ada8ce238f0b292f7713c5e9c346d6 |
+| Revision | 89e870f18e8d3cfe0039bc7d2cac1b343cb84dcd |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/ant-design-cssinjs@2.1.2
-npm run review -- --target vendor/ant-design-cssinjs@2.1.2
+npm run build:target -- vendor/ant-design-cssinjs@2.2.1
+npm run review -- --target vendor/ant-design-cssinjs@2.2.1
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

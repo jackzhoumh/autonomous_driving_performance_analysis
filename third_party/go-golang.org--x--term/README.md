@@ -1,11 +1,11 @@
-# golang.org/x/term v0.44.0
+# golang.org/x/term v0.49.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | golang.org/x/term |
-| Version | v0.44.0 |
-| URL | https://pkg.go.dev/golang.org/x/term@v0.44.0 |
-| Revision | v0.44.0 |
+| Version | v0.49.0 |
+| URL | https://pkg.go.dev/golang.org/x/term@v0.49.0 |
+| Revision | v0.49.0 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | See upstream license files |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/go-golang.org--x--term@v0.44.0
-npm run review -- --target vendor/go-golang.org--x--term@v0.44.0
+npm run build:target -- vendor/go-golang.org--x--term@v0.49.0
+npm run review -- --target vendor/go-golang.org--x--term@v0.49.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

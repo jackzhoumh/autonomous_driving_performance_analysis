@@ -17,7 +17,16 @@ declare module 'live2d-cubism-runtime' {
   export interface CubismIdHandle {
     getString(): string;
   }
+  export class CubismMoc {
+    static create(bytes: ArrayBuffer, checkConsistency: boolean): CubismMoc | null;
+    createModel(): CubismModel | null;
+    deleteModel(model: CubismModel): void;
+    release(): void;
+  }
   export class CubismModel {
+    getCanvasWidth(): number;
+    getCanvasHeight(): number;
+    getPixelsPerUnit(): number;
     getParameterCount(): number;
     getParameterId(index: number): CubismIdHandle;
     getParameterMinimumValue(index: number): number;

@@ -1,11 +1,11 @@
-# @rc-component/color-picker 3.1.1
+# @rc-component/color-picker 3.2.2
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @rc-component/color-picker |
-| Version | 3.1.1 |
+| Version | 3.2.2 |
 | URL | https://github.com/react-component/color-picker |
-| Revision | 77e1e7e9e419a9a1d4ae65dd81c1d15a9ca23e0c |
+| Revision | 97da30a3980be2b545af8ebeecade4d11ffeb709 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,10 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/rc-component-color-picker@3.1.1
-npm run review -- --target vendor/rc-component-color-picker@3.1.1
+npm run build:target -- vendor/rc-component-color-picker@3.2.2
+npm run review -- --target vendor/rc-component-color-picker@3.2.2
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
-
-Source limitation: An independent package build from this revision has not been verified.

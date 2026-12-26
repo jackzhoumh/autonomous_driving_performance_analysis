@@ -1,0 +1,14 @@
+{
+  "name": "which-command",
+  "version": "0.1.0",
+  "kind": "upstream",
+  "origin": "https://github.com/sindresorhus/which-command",
+  "revision": "927ea950075962b744162cd08495a86f9fa22f4f",
+  "distributions": [
+    "which-command/distfiles/which-command-0.1.0.tgz"
+  ],
+  "archiveSha256": "805d05e5d0be724571e140120eb8f19aba8e1fc83dd9f1ba40eea75512c24558",
+  "archiveUrl": "https://codeload.github.com/sindresorhus/which-command/tar.gz/927ea950075962b744162cd08495a86f9fa22f4f",
+  "localArchive": "which-command/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
+}

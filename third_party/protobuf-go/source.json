@@ -1,12 +1,14 @@
 {
   "name": "protobuf-go",
-  "version": "v1.36.6",
+  "version": "v1.36.12",
   "kind": "upstream",
-  "origin": "https://google.golang.org/protobuf",
-  "revision": "v1.36.6",
+  "origin": "https://pkg.go.dev/google.golang.org/protobuf@v1.36.12",
+  "revision": "v1.36.12",
   "goModule": "google.golang.org/protobuf",
   "distributions": [],
-  "archiveUrl": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.6.zip",
-  "localArchive": "protobuf-go/v1.36.6.zip",
-  "archiveSha256": "3294ac8ea5089b3c231351afaea4f012e8027a9beeb523bbf31dcb383cc0ab99"
+  "archiveUrl": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.12.zip",
+  "localArchive": "protobuf-go/v1.36.12.zip",
+  "archiveSha256": "68f8a3174aff42950fd9bd02c11b45c6986eb8060508d124d1c3dd6bf86b9be6",
+  "goSum": "h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=",
+  "goModSum": "h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco="
 }

@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/antv-g2@5.4.8",
+  "id": "vendor/antv-g2@5.4.9",
   "sourceDirectory": "antv-g2/src",
-  "treeSha256": "8452e406e4131b8b7d6db21f56952d8404590fac22518d2b17a906d54b833ed0"
+  "treeSha256": "89f9fd98492d50b8228840d4b534cd4a33329098d698fa086b3475649db4d3fb"
 }

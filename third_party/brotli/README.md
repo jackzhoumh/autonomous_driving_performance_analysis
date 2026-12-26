@@ -1,11 +1,11 @@
-# brotli 2.1.0
+# brotli 2.2.0
 
 | Item | Recorded value |
 | --- | --- |
 | Name | brotli |
-| Version | 2.1.0 |
-| URL | git+https://github.com/devongovett/brotli.js.git |
-| Revision | 4011e59a5c35bb602f3e97f114727aa662f795f7 |
+| Version | 2.2.0 |
+| URL | https://github.com/devongovett/brotli.js |
+| Revision | b382e31f2aec134a22003303c1e8aaa8bfe9ea43 |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/brotli@2.1.0
-npm run review -- --target vendor/brotli@2.1.0
+npm run build:target -- vendor/brotli@2.2.0
+npm run review -- --target vendor/brotli@2.2.0
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

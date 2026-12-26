@@ -1,0 +1,6 @@
+{
+  "builder": "npm-cli",
+  "id": "toolchain/npm@12.2.3",
+  "sourceDirectory": "npm/src",
+  "treeSha256": "7a0cb4a14aab4027e4981687a5584d5c413bbbb95569ba12874afe1563c77a31"
+}

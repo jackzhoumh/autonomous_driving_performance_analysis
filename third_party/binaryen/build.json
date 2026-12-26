@@ -5,7 +5,7 @@
     "-DBUILD_TESTS=OFF",
     "-DENABLE_WERROR=OFF"
   ],
-  "id": "toolchain/binaryen@a9141c8ccdd082009c61970e715c02a8652a3f6f",
+  "id": "toolchain/binaryen@9db90750b6795d4bd6bac7ba15054634f5c17ffd",
   "sourceDirectory": "binaryen/src",
-  "treeSha256": "56da3cc1cdede14ba97dedcfdf8821dea38221e37aec5725970346b5e4d9afe8"
+  "treeSha256": "7f85ece2805edc37b0972dcc064995caf4ca1070ea7d4363ae7a41f5fa855191"
 }

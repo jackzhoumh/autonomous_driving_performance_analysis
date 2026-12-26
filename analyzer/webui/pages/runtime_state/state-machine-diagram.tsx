@@ -1,5 +1,5 @@
 import {loadFeature} from '../../../../ui/feature-loader';
-import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {createRoot, type Root} from 'react-dom/client';
 import {Popover} from 'antd';
@@ -14,9 +14,8 @@ import {bodyLineHeight, isPseudostate, roundedPath, stateBodyFont, stateDiagramL
   stateTitleFont, titleLineHeight, transitionRef, type StateBox} from './state-machine-layout';
 
 
-const mermaidStyles = {graph: {height: 'auto', display: 'block', overflow: 'visible', padding: 0,
-  border: 0, background: 'transparent'}};
-const mermaidActions = {enableZoom: false, enableCopy: false, enableDownload: false};
+type StateLanguage = typeof import('@mermaid-js/diagram-state/language');
+let markerSerial = 0;
 type Selection = {state?: StateNode; transition?: StateEdge};
 type Choose = {state(id: string): void; edge(from: string, to: string): void};
 interface Diagram {
@@ -117,24 +116,30 @@ interface Bindings {
   edges: Map<StateEdge, BoundEdge>;
 }
 
-// Keep Mermaid's stable node groups, directed paths and marker IDs. Its unconstrained
-// transforms and label rectangles are replaced together by the width-aware layout.
-function bindMermaid(svg: SVGSVGElement, diagram: Diagram): Bindings {
+// Mermaid 13 exposes the state graph directly. Build our responsive SVG from
+// its model without relying on a particular renderer's generated DOM or IDs.
+function bindMermaid(language: StateLanguage, diagram: Diagram): Bindings {
+  const {model, diagnostics} = language.parseState(definition(diagram));
+  const error = diagnostics.find(item => item.severity === 'error');
+  if (error) throw Error(error.message);
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   const nodes = new Map<string, SVGGElement>(), edges = new Map<StateEdge, BoundEdge>();
-  for (const group of svg.querySelectorAll<SVGGElement>('g[id]')) {
-    const regular = /(?:^|-)state-S(\d+)-/.exec(group.id);
-    const boundary = /(?:^|-)state-root_(start|end)-/.exec(group.id);
-    const id = regular ? diagram.machine.states[Number(regular[1])]?.id :
-      boundary && (boundary[1] === 'start' ? initialStateId : finalStateId);
-    if (id) { group.replaceChildren(); nodes.set(id, group); }
+  const markerId = 'transition-arrow-' + ++markerSerial;
+  for (const state of model.states) {
+    const alias = /^S(\d+)$/.exec(state.id);
+    const id = state.kind === 'start' ? initialStateId : state.kind === 'end' ? finalStateId :
+      alias && diagram.machine.states[Number(alias[1])]?.id;
+    if (id) nodes.set(id, document.createElementNS('http://www.w3.org/2000/svg', 'g'));
   }
-  const paths = new Map([...svg.querySelectorAll<SVGPathElement>('path[data-id]')].map(path => [path.dataset.id, path]));
-  for (const caption of svg.querySelectorAll<SVGGElement>('g[data-id]')) {
-    const ref = /^T(\d+)(?:\s*\[false\])?$/.exec(caption.textContent?.trim() ?? '');
-    const edge = ref && diagram.edges[Number(ref[1]) - 1], path = paths.get(caption.dataset.id);
-    if (!edge || !path) continue;
-    const description = [caption.textContent, ...edge.labels].join(' · ');
-    caption.replaceChildren();
+  for (const transition of model.transitions) {
+    const ref = /^T(\d+)(?:\s*\[false\])?$/.exec(transition.label.trim());
+    if (!ref) continue;
+    const edge = diagram.edges[Number(ref[1]) - 1];
+    if (!edge) continue;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const caption = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    path.setAttribute('marker-end', 'url(#' + markerId + ')');
+    const description = [transition.label, ...edge.labels].join(' · ');
     caption.dataset.transitionLabel = transitionRef(Number(ref[1]) - 1);
     path.dataset.from = edge.from;
     path.dataset.to = edge.to;
@@ -158,17 +163,11 @@ function bindMermaid(svg: SVGSVGElement, diagram: Diagram): Bindings {
     edges.set(edge, {path, caption});
   }
   const defs = svgElement('defs', {});
-  for (const marker of svg.querySelectorAll<SVGMarkerElement>('marker')) {
-    if (marker.id.endsWith('barbEnd')) {
-      marker.classList.add('state-arrow');
-      const tip = marker.querySelector('path')!;
-      tip.setAttribute('d', 'M11 3 L19 7 L11 11');
-      tip.style.setProperty('fill', 'none', 'important');
-      tip.style.setProperty('stroke', 'context-stroke', 'important');
-      tip.setAttribute('stroke-width', '1.6');
-    }
-    defs.append(marker);
-  }
+  const marker = svgElement('marker', {id: markerId, markerWidth: 10, markerHeight: 10,
+    viewBox: '0 0 10 10', refX: 9, refY: 5, orient: 'auto', markerUnits: 'userSpaceOnUse'});
+  marker.classList.add('state-arrow');
+  marker.append(svgElement('path', {d: 'M1 1 L9 5 L1 9', fill: 'none', stroke: 'context-stroke', 'stroke-width': 1.6}));
+  defs.append(marker);
   const pathsLayer = svgElement('g', {}), labelsLayer = svgElement('g', {}), nodesLayer = svgElement('g', {});
   for (const {path, caption} of edges.values()) { pathsLayer.append(path); labelsLayer.append(caption); }
   svg.replaceChildren(defs, pathsLayer, labelsLayer, nodesLayer);
@@ -177,39 +176,38 @@ function bindMermaid(svg: SVGSVGElement, diagram: Diagram): Bindings {
 }
 
 function Drawing({diagram}: {diagram: Diagram}) {
-  type Module = typeof import('@ant-design/x/es/mermaid');
-  const [runtime,setRuntime] = useState<{api?:Module; error?:string}>({});
-  const [attempt,setAttempt] = useState(0);
+  const [runtime, setRuntime] = useState<{bound?: Bindings; error?: string}>({});
+  const [attempt, setAttempt] = useState(0);
+  const view = useRef<HTMLDivElement>(null);
+  const [frame, setFrame] = useState<{bound: Bindings; layout: ReturnType<typeof stateDiagramLayout>}>();
   useEffect(() => {
     let active = true;
-    diagram.host.setAttribute('aria-busy','true');
-    void loadFeature<Module>('diagram').then(api=>{if (active) setRuntime({api});},error=>{
-      if (active) { setRuntime({error:String(error)}); diagram.host.setAttribute('aria-busy','false'); }
+    diagram.host.setAttribute('aria-busy', 'true');
+    void loadFeature<StateLanguage>('diagram').then(language => {
+      if (active) setRuntime({bound: bindMermaid(language, diagram)});
+    }).catch(error => {
+      if (active) {
+        setRuntime({error: String(error)});
+        diagram.host.setAttribute('aria-busy', 'false');
+      }
     });
-    return () => { active=false; };
-  },[diagram,attempt]);
-  const Mermaid=runtime.api?.default;
-  const view = useRef<HTMLDivElement>(null);
-  const source = useMemo(() => definition(diagram), [diagram]);
-  const [frame, setFrame] = useState<{bound: Bindings; layout: ReturnType<typeof stateDiagramLayout>}>();
-  const dark = document.documentElement.dataset.theme === 'dark';
-  const config = useMemo(() => ({
-    securityLevel: 'strict' as const, theme: dark ? 'dark' as const : 'default' as const,
-    htmlLabels: false, startOnLoad: false, state: {useMaxWidth: false},
-  }), [dark]);
+    return () => { active = false; };
+  }, [diagram, attempt]);
 
   useLayoutEffect(() => {
-    const surface = view.current!;
+    if (!runtime.bound) return;
+    const bound = runtime.bound;
+    const {svg} = bound;
+    view.current!.replaceChildren(svg);
     const canvas = document.createElement('canvas').getContext('2d')!;
     const measure = (value: string, title: boolean) => {
       canvas.font = title ? stateTitleFont : stateBodyFont;
       return canvas.measureText(value).width;
     };
-    let bound: Bindings | undefined, lastWidth = 0;
+    let lastWidth = 0;
     function fit() {
-      const svg = surface.querySelector('svg'), width = diagram.host.clientWidth;
-      if (!svg || !width || (svg === bound?.svg && lastWidth === width)) return;
-      if (svg !== bound?.svg) bound = bindMermaid(svg, diagram);
+      const width = diagram.host.clientWidth;
+      if (!width || lastWidth === width) return;
       lastWidth = width;
       const layout = stateDiagramLayout(diagram.machine.states, diagram.edges, width, measure);
       svg.setAttribute('viewBox', '0 0 ' + width + ' ' + layout.height);
@@ -234,12 +232,11 @@ function Drawing({diagram}: {diagram: Diagram}) {
       }
       setFrame({bound, layout});
     }
-    const update = new MutationObserver(fit), resize = new ResizeObserver(fit);
-    update.observe(surface, {childList: true, subtree: true});
+    const resize = new ResizeObserver(fit);
     resize.observe(diagram.host);
     fit();
-    return () => { update.disconnect(); resize.disconnect(); };
-  }, [diagram]);
+    return () => { resize.disconnect(); svg.remove(); };
+  }, [diagram, runtime.bound]);
 
   useLayoutEffect(() => {
     if (!frame) return;
@@ -262,11 +259,8 @@ function Drawing({diagram}: {diagram: Diagram}) {
     return () => { diagram.highlight = undefined; };
   }, [diagram, frame]);
 
-  // Ant Design X installs mouse panning separately from its zoom action.
-  // Leave the native focus, click and vertical page scroll on this fixed-width surface.
-  return <><div ref={view} onMouseDownCapture={event => event.stopPropagation()}>
-    {Mermaid ? <Mermaid header={null} config={config} styles={mermaidStyles} actions={mermaidActions}>{source}</Mermaid> : runtime.error && <div role="alert">{runtime.error} <button type="button"
-      onClick={()=>{setRuntime({});setAttempt(n=>n+1);}}>{t('重试')}</button></div>}</div>{frame?.layout.boxes.map(box => {
+  return <><div ref={view}/>{runtime.error && <div role="alert">{runtime.error} <button type="button"
+      onClick={()=>{setRuntime({});setAttempt(n=>n+1);}}>{t('重试')}</button></div>}{frame?.layout.boxes.map(box => {
     const holder = frame.bound.nodes.get(box.state.id);
     return holder && createPortal(<StateShape box={box} choose={diagram.choose}/>, holder, box.state.id);
   })}</>;

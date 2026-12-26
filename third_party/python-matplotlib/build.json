@@ -1,6 +1,6 @@
 {
   "builder": "python-wheel",
-  "id": "vendor/python-matplotlib@3.10.7",
+  "id": "vendor/python-matplotlib@3.11.2",
   "sourceDirectory": "python-matplotlib/src",
-  "treeSha256": "87a127c2a9b0f3a15d0987abeaa45b6b577f33af0d05947919b914782571817c"
+  "treeSha256": "033db80a48ab015039e22d47e4d6d2d62e81c09f49c6367cf1401a9b400ac9be"
 }

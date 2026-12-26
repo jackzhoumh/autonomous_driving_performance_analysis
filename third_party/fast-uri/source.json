@@ -1,15 +1,14 @@
 {
   "name": "fast-uri",
-  "version": "3.1.9",
+  "version": "4.2.4",
   "kind": "upstream",
   "origin": "https://github.com/fastify/fast-uri",
-  "revision": "0def70338a0fa2f12a10c83ae8eafc2139ae9a07",
+  "revision": "821fd7094f0950e01b4d2897a568ee809a91d9fd",
   "distributions": [
-    "fast-uri/distfiles/fast-uri-3.1.9.tgz"
+    "fast-uri/distfiles/fast-uri-4.2.4.tgz"
   ],
-  "archiveSha256": "a4b9550cb6c9fff83506f0924376603054c09199dc0483c08efc3bafacef82ca",
-  "archiveUrl": "https://codeload.github.com/fastify/fast-uri/tar.gz/0def70338a0fa2f12a10c83ae8eafc2139ae9a07",
-  "sourceIssue": "Independent rebuild from this revision awaits its upstream build dependencies.",
-  "localArchive": "fast-uri/fastify-fast-uri-0def70338a0fa2f12a10c83ae8eafc2139ae9a07.tar.gz",
+  "archiveSha256": "781e494ae96ac9add72387583ad2debd6f136e622de58b3bdff966c6113ef331",
+  "archiveUrl": "https://codeload.github.com/fastify/fast-uri/tar.gz/821fd7094f0950e01b4d2897a568ee809a91d9fd",
+  "localArchive": "fast-uri/source.tar.gz",
   "revisionEvidence": "publisher gitHead"
 }

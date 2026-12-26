@@ -1,11 +1,11 @@
-# @inversifyjs/plugin 0.2.0
+# @inversifyjs/plugin 0.3.3
 
 | Item | Recorded value |
 | --- | --- |
 | Name | @inversifyjs/plugin |
-| Version | 0.2.0 |
+| Version | 0.3.3 |
 | URL | https://github.com/inversify/monorepo |
-| Revision | 55f8b6d9dc130741c866656be20a4b90671ac66a |
+| Revision | 436a555c57e75202572b617ea4e5dc39b489812b |
 | Update Mechanism | Explicit maintainer refresh and independent review |
 | License | MIT |
 | License File | [LICENSE](LICENSE) |
@@ -19,8 +19,8 @@ The expanded files are in [src/](src/). Archive identity and exact submodule rev
 Run these commands from the project root.
 
 ```sh
-npm run build:target -- vendor/inversifyjs-plugin@0.2.0
-npm run review -- --target vendor/inversifyjs-plugin@0.2.0
+npm run build:target -- vendor/inversifyjs-plugin@0.3.3
+npm run review -- --target vendor/inversifyjs-plugin@0.3.3
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.

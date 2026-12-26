@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/libphonenumber-js@1.13.17",
+  "id": "vendor/libphonenumber-js@1.13.19",
   "sourceDirectory": "libphonenumber-js/src",
-  "treeSha256": "e969612dd09386f748b77dde2d2aa23b326f026964d4d310f251c582f42bf2a7"
+  "treeSha256": "b2830d6022878c27d4b015232673df287b5889ba247fb44bd02115ba21214380"
 }

@@ -1,11 +1,11 @@
 {
   "kind": "upstream",
   "name": "llvm-project",
-  "version": "84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
-  "revision": "84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
-  "archiveSha256": "06e15ba80099e543fdf07db3f96667320e623c33af19654fd30f409d50536a99",
-  "archiveUrl": "https://codeload.github.com/llvm/llvm-project/tar.gz/84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
-  "origin": "https://codeload.github.com/llvm/llvm-project/tar.gz/84ba7b37f02df5a5567e31a1bcfa0f607e578f12",
+  "version": "57e4f60633e86b57c995d8415ee79b26f9f30c7c",
+  "revision": "57e4f60633e86b57c995d8415ee79b26f9f30c7c",
+  "archiveSha256": "93ac486c09b1832259ea8ab6882e1bf896b674e4db33ec87075d37905569ada8",
+  "archiveUrl": "https://codeload.github.com/llvm/llvm-project/tar.gz/57e4f60633e86b57c995d8415ee79b26f9f30c7c",
+  "origin": "https://codeload.github.com/llvm/llvm-project/tar.gz/57e4f60633e86b57c995d8415ee79b26f9f30c7c",
   "distributions": [],
   "localArchive": "llvm-project/source.tar.gz",
   "downloadOnly": true

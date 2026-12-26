@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/type-check@0.3.2",
+  "id": "vendor/type-check@0.4.0",
   "sourceDirectory": "type-check/src",
-  "treeSha256": "884d63c46af1fb3727e9cbac5d3b213164e34baa15a23c4b61affc56bac5ef97"
+  "treeSha256": "52d04fc9498668d819530678a2de596e9c9386b37eb40f1ca74335d0cbbc46a6"
 }

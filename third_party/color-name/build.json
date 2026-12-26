@@ -1,7 +1,7 @@
 {
   "builder": "npm-source",
   "subdirectory": "",
-  "id": "vendor/color-name@1.1.4",
+  "id": "vendor/color-name@2.1.1",
   "sourceDirectory": "color-name/src",
-  "treeSha256": "f277754f333f2bf150feae5aca01df1ace18b201183a28fdb8a506856283986b"
+  "treeSha256": "ca06907318852eea47852d5975b2615b89ddfb320fbe82899876d375e37d5730"
 }

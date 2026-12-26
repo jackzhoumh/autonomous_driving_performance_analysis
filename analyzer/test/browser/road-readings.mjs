@@ -192,6 +192,8 @@ try {
   assert.match(await readout('speed').innerText(),/Δv =/);
   await tab('controlErrors');
   const delta=page.locator('#errorsTimefrontCommandAngleErrorChart');
+  await page.locator('tr[data-row-key="frontCommandAngleError"]').getByRole('button',{name:'详情'}).click();
+  await delta.waitFor();
   await delta.press('Home');
   await delta.locator('..').locator('details[open]').filter({hasText:'bridge_1_left_wheel_angle'}).waitFor();
   const cdf=page.locator('#errorsCdffrontCommandAngleErrorChart');
@@ -231,7 +233,11 @@ try {
   const comparison=page.locator('#timingChart');
   await comparison.press('Home');
   const timingCards=cards(comparison.locator('..').locator('[data-chart-readout]'));
-  const tableOrder=()=>timingCards.evaluateAll(items=>items.map(c=>JSON.parse(c.dataset.readingCurve)[2]));
+  const tableOrder=()=>timingCards.evaluateAll(items=>items.map(c=>{
+    const [file,channel,topic,group]=JSON.parse(c.dataset.readingCurve);
+    if(!Number.isInteger(file) || !channel || !topic.startsWith('/'))throw Error('Missing physical timing identity');
+    return group;
+  }));
   assert.deepEqual(await tableOrder(),['component','planning','control']);
   await planningTiming.uncheck();
   assert.deepEqual(await tableOrder(),['component','planning','control']);

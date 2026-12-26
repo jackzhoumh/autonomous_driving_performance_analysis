@@ -1,14 +1,14 @@
 {
   "name": "@isaacs/nonrecursive-glob-match",
-  "version": "1.1.0",
+  "version": "1.1.13",
   "kind": "upstream",
   "origin": "https://github.com/isaacs/nonrecursive-glob-match",
-  "revision": "0ac7bea32e2be9613ca4eab38bbf108ef8f6f9fe",
+  "revision": "d3211aa9d110a4ea2633d425ed4d1fdb921b4391",
   "distributions": [
-    "isaacs-nonrecursive-glob-match/distfiles/nonrecursive-glob-match-1.1.0.tgz"
+    "isaacs-nonrecursive-glob-match/distfiles/nonrecursive-glob-match-1.1.13.tgz"
   ],
-  "archiveSha256": "4631384895117e903d1c0cbedec3fc98ee19e89642092b7c00f43d211fa48730",
-  "subdirectory": "",
-  "archiveUrl": "https://codeload.github.com/isaacs/nonrecursive-glob-match/tar.gz/0ac7bea32e2be9613ca4eab38bbf108ef8f6f9fe",
-  "localArchive": "isaacs-nonrecursive-glob-match/source.tar.gz"
+  "archiveSha256": "f1239527b3f65359cad4988fa480df53fd7f4a0f8ad90bc13b2e439c47095500",
+  "archiveUrl": "https://codeload.github.com/isaacs/nonrecursive-glob-match/tar.gz/d3211aa9d110a4ea2633d425ed4d1fdb921b4391",
+  "localArchive": "isaacs-nonrecursive-glob-match/source.tar.gz",
+  "revisionEvidence": "publisher gitHead"
 }

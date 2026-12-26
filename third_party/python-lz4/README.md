@@ -24,3 +24,5 @@ npm run review -- --target vendor/python-lz4@4.4.5
 ```
 
 Review evidence is bound to the tree digest. The human compliance verdict is pending independent review.
+
+CPython 3.15 wheels are built with tools/vendor/lz4_wheel.py and liblz4 1.12.0. See projectBuild for SDK identities.
